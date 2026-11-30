@@ -61,7 +61,7 @@ export function Examples() {
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `image` | `string` | `"/carousel-4.jpg"` | — | The card's center photo; it is stretched with object-cover into a 3:4 frame and stays black-and-white with low contrast (so the sheen reads as holographic on top). |
+| `image` | `string` | `"/carousel-4.webp"` | — | The card's center photo; it is stretched with object-cover into a 3:4 frame and stays black-and-white with low contrast (so the sheen reads as holographic on top). |
 | `imageAlt` | `string` | `"عکسِ پس‌زمینهٔ کارت"` | — | Alt text for the photo. |
 | `title` | `string` | `"فارسیفای"` | — | Label of the bottom row (right side in RTL). If it grows wider than the card, it is clipped silently. |
 | `description` | `string` | `"دعوت‌نامه"` | — | Caption beside the title in the bottom row — muted in color and set heavier. |

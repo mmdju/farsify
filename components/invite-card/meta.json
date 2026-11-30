@@ -13,7 +13,7 @@
     {
       "name": "image",
       "type": "string",
-      "defaultValue": "\"/carousel-4.jpg\"",
+      "defaultValue": "\"/carousel-4.webp\"",
       "description": "The card's center photo; it is stretched with object-cover into a 3:4 frame and stays black-and-white with low contrast (so the sheen reads as holographic on top)."
     },
     {
