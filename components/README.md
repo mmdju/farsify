@@ -1,6 +1,6 @@
 # Components
 
-**84 components** in 5 categories. Each folder holds the component source, its CSS (if any), `meta.json` and a short guide.
+**85 components** in 5 categories. Each folder holds the component source, its CSS (if any), `meta.json` and a short guide.
 
 ## Inputs (17)
 
@@ -74,7 +74,7 @@
 | [Scan Document Button](scan-document/) | `scan-document` |
 | [Toast Stack](toast-stack/) | `toast-stack` |
 
-## Showcase (32)
+## Showcase (33)
 
 | Component | ID |
 | --- | --- |
@@ -110,3 +110,4 @@
 | [Testimonial Drawer](testimonial-drawer/) | `testimonial-drawer` |
 | [Pinfold](pinfold/) | `pinfold` |
 | [Pennant](pennant/) | `pennant` |
+| [File Tree](file-tree/) | `file-tree` |

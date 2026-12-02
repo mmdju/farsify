@@ -1,0 +1,20 @@
+{
+  "description": "An animated file explorer with spring folder expand/collapse, a hover highlight that glides between rows, and automatic file-type icons.",
+  "interactionType": "Click / Hover / Keyboard",
+  "interactionNotes": "Clicking a folder springs its children open while the folder icon swaps with a small rotation. One highlight layer springs from row to row as the pointer moves, and the tree clears it when the pointer leaves. Every folder is a button, so Tab reaches it and Enter or Space toggles it, with the state exposed through aria-expanded.",
+  "props": {
+    "elements": "Tree nodes to render; `id` must be unique and `name` is the visible label.",
+    "className": "Extra class for the root box.",
+    "highlightColor": "Base color for nodes marked `highlight`, mixed with the theme foreground to stay readable in both themes.",
+    "indentSize": "Horizontal indent per nesting level, in pixels.",
+    "showIcons": "Renders the file and folder icons.",
+    "defaultOpenIds": "Folder ids that start expanded."
+  },
+  "tips": [
+    "Folders start closed: pass folder ids through `defaultOpenIds`, or set `defaultOpen` on a single node.",
+    "Highlighted names are mixed with the theme foreground, so a medium color such as the default green reads on both a light and a dark plate.",
+    "The component draws the tree only; put it inside a fixed-height scrollable parent when the list can outgrow the layout.",
+    "File names are truncated with an ellipsis, so long paths never widen the column.",
+    "The automatic icon comes from the file extension; pass `icon` on a node to use your own component instead."
+  ]
+}
