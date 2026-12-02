@@ -1,8 +1,8 @@
 # Components
 
-**84 components** in 5 categories. Each folder holds the component source, its CSS (if any), `meta.json` and a short guide.
+**85 components** in 5 categories. Each folder holds the component source, its CSS (if any), `meta.json` and a short guide.
 
-## Inputs (17)
+## Inputs (18)
 
 | Component | ID |
 | --- | --- |
@@ -23,6 +23,7 @@
 | [Input Switch](input-switch/) | `input-switch` |
 | [Voice Note](voice-note/) | `voice-note` |
 | [OTP](otp/) | `otp` |
+| [Favicon Search](favicon-search/) | `favicon-search` |
 
 ## Buttons (15)
 
