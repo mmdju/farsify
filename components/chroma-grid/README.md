@@ -53,12 +53,12 @@ export function GrayGallery() {
 | `dim` | `number` | `0.12` | — | Darkness behind the light. |
 | `glow` | `number` | `0.5` | — | The hue of the light that settles on the card under the spotlight. |
 | `borderGlow` | `number` | `1` | — | Glow of the card edges in their own hue. |
-| `reveal` | `"spotlight" | "card"` (`spotlight` · `card`) | `"spotlight"` | — | A global light under the pointer, or each card coloring independently on hover. |
+| `reveal` | `"spotlight" \| "card"` (`spotlight` · `card`) | `"spotlight"` | — | A global light under the pointer, or each card coloring independently on hover. |
 | `aspectRatio` | `string` | `"3 / 2"` | — | Image ratio of the cards; such as "1 / 1" or "16 / 10". |
 | `cardRadius` | `number` | `22` | — | Corner radius of the cards. |
 | `showInfo` | `boolean` | `true` | — | The title and subtitle on the cards. |
 | `frame` | `boolean` | `false` | — | Glass frame around the grid. |
-| `theme` | `"dark" | "light"` | `"dark"` | — | Palette of the frame and the tiles. |
+| `theme` | `"dark" \| "light"` | `"dark"` | — | Palette of the frame and the tiles. |
 | `className` | `string` | `''` | — | Extra class for the root. |
 
 ## Tips

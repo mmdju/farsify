@@ -65,7 +65,7 @@ export function Examples() {
 | `background` | `string` | `"#27272a"` | — | Button surface in the off state. |
 | `onColor` | `string` | `"#18181b"` | — | Text and icon color in the on state. |
 | `onBackground` | `string` | `"#f5f5f5"` | — | Button surface in the on state. |
-| `size` | `"sm" | "md" | "lg"` (`sm` · `md` · `lg`) | `"md"` | — | Size of the button, icon and text. |
+| `size` | `"sm" \| "md" \| "lg"` (`sm` · `md` · `lg`) | `"md"` | — | Size of the button, icon and text. |
 | `radius` | `number` | `22` | — | Corner rounding, pixels. |
 | `ringAmplitude` | `number` | `17` | — | Amplitude of the bell's shake, degrees. |
 | `ringPasses` | `number` | `5` | — | Number of back-and-forth shakes. |

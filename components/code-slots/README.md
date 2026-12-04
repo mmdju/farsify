@@ -87,7 +87,7 @@ export function Examples() {
 | `defaultValue` | `string` | `""` | — | Initial uncontrolled code; it renders already settled from the start. |
 | `onChange` | `(code: string) => void` | — | — | Called on every edit — including clearing at the end of a rejection. |
 | `onComplete` | `(code: string) => void` | — | — | Once, when the last slot fills. |
-| `status` | `"idle" | "error" | "success"` (`idle` · `error` · `success`) | `"idle"` | — | Error empties the slots from last to first under a danger tint and clears the code; success merges the fills into a curtain and locks the input. |
+| `status` | `"idle" \| "error" \| "success"` (`idle` · `error` · `success`) | `"idle"` | — | Error empties the slots from last to first under a danger tint and clears the code; success merges the fills into a curtain and locks the input. |
 | `mask` | `boolean` | `false` | — | Shows a dot in place of each digit. |
 | `caret` | `boolean` | `true` | — | Blinking caret in the active slot. |
 | `disabled` | `boolean` | `false` | — | Dims the row and ignores input. |

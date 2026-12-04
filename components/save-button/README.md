@@ -54,7 +54,7 @@ export function Examples() {
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `onSave` | `() => void | Promise<void>` | — | — | Called when the button is pressed. Return a promise and the loading state lasts exactly until it settles; a rejection returns the button to idle. |
+| `onSave` | `() => void \| Promise<void>` | — | — | Called when the button is pressed. Return a promise and the loading state lasts exactly until it settles; a rejection returns the button to idle. |
 | `idleLabel` | `string` | `"ذخیره"` | — | Label in the idle state. |
 | `loadingLabel` | `string` | `"در حال ذخیره"` | — | Label while the save is running. |
 | `successLabel` | `string` | `"ذخیره شد"` | — | Label after a successful save. |

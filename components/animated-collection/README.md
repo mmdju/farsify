@@ -58,7 +58,7 @@ export function Examples() {
 | --- | --- | --- | --- | --- |
 | `title` | `string` | `"کالکشن من"` | — | The heading above the tab switcher. |
 | `items` | `CollectionItem[]` | — | — | The collection items; each has `id`, `title`, `subtitle`, `idNumber` and `image` (any `<img>` source, such as a URL or an inline SVG data URI). Without them, two sample items appear. |
-| `defaultView` | `"list" | "card" | "pack"` | `"list"` | — | The view the collection starts in. |
+| `defaultView` | `"list" \| "card" \| "pack"` | `"list"` | — | The view the collection starts in. |
 | `autoPreview` | `boolean` | `false` | — | Site preview only — the collection walks list, card and pack by itself. Leave it off in normal use; a real interaction never fires while it runs. |
 | `className` | `string` | `""` | — | Extra class for the outer block. |
 | `accentColor` | `string` | `""` | — | Accent of the active view tab; leave it empty to keep the theme's primary color. |

@@ -57,7 +57,7 @@ export function SpeakerTile() {
 | `showUserInfo` | `boolean` | `true` | — | Whether the handle/status/contact footer is shown. |
 | `onContactClick` | `() => void` | — | — | Click of the contact button. |
 | `contactHref` | `string` | — | — | If passed, the contact button becomes a real link (new tab, `rel=noreferrer`). |
-| `theme` | `"dark" | "light"` | `"dark"` | — | Frame and tile palette. |
+| `theme` | `"dark" \| "light"` | `"dark"` | — | Frame and tile palette. |
 | `backdropColor` | `string` | — | — | Background color of the tile; the hologram foil derives from how dark or light this color is. Omitting it means the theme tile. |
 | `radius` | `number` | `16` | — | Card corner radius. |
 | `holo` | `number` | `0.8` | — | Hologram layer intensity; 0 to 1. |

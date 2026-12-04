@@ -71,9 +71,9 @@ export function Examples() {
 | `fillColor` | `string` | `"#fafafa"` | — | Color of the fill and the glow. |
 | `textColor` | `string` | `"#fafafa"` | — | Text color in the normal state. |
 | `fillTextColor` | `string` | `"#0a0a0a"` | — | Text color over the filled part. |
-| `size` | `"sm" | "md" | "lg"` (`sm` · `md` · `lg`) | `"md"` | — | Height and font size: 36 / 44 / 52 pixels. |
+| `size` | `"sm" \| "md" \| "lg"` (`sm` · `md` · `lg`) | `"md"` | — | Height and font size: 36 / 44 / 52 pixels. |
 | `radius` | `number` | `14` | — | Corner radius, pixels. |
-| `fillDirection` | `"right" | "up"` (`right` · `up`) | `"right"` | — | Fill direction. In RTL, "right" is still the start edge and it does not flip. |
+| `fillDirection` | `"right" \| "up"` (`right` · `up`) | `"right"` | — | Fill direction. In RTL, "right" is still the start edge and it does not flip. |
 | `holdTime` | `number` | `2000` | — | How many milliseconds to hold for confirmation. |
 | `releaseTime` | `number` | `200` | — | Duration of emptying after release or when returning to idle. |
 | `pressScale` | `number` | `0.97` | — | Button scale while holding with the pointer. |

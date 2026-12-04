@@ -46,11 +46,11 @@ export function HoverFlags() {
 | --- | --- | --- | --- | --- |
 | `items` | `PennantItem[]` | `—` | — | Testimonials in the strip, in reading order; each one carries a quote and a name, with an optional role, rating, photo URL, link and its own paper colour. |
 | `startAt` | `number` | `1` | — | Which testimonial is open first, counted from 1; it is clamped to the list. |
-| `openOn` | `"click" | "hover"` (`click` · `hover`) | `"click"` | — | Whether a pennant opens on click or as soon as the pointer enters it. |
+| `openOn` | `"click" \| "hover"` (`click` · `hover`) | `"click"` | — | Whether a pennant opens on click or as soon as the pointer enters it. |
 | `autoplay` | `boolean` | `false` | — | Moves to the next pennant on its own while the strip is on screen. |
 | `interval` | `number` | `5` | — | Seconds between two autoplay steps. |
 | `pauseOnHover` | `boolean` | `true` | — | Stops autoplay while the pointer is over the strip. |
-| `sizing` | `"ratio" | "fill"` (`ratio` · `fill`) | `"ratio"` | — | How the row height is decided: from `ratio` and the width, or filled to `height`. |
+| `sizing` | `"ratio" \| "fill"` (`ratio` · `fill`) | `"ratio"` | — | How the row height is decided: from `ratio` and the width, or filled to `height`. |
 | `ratio` | `number` | `0.62` | — | Height of the row as a share of its width, in ratio mode. |
 | `tabWidth` | `number` | `48` | — | Width of a closed pennant, px; a narrow strip shrinks it to leave the open card room. |
 | `gap` | `number` | `4` | — | Space between pennants, px. |
@@ -66,7 +66,7 @@ export function HoverFlags() {
 | `photoSize` | `number` | `52` | — | Side of the square photo in the author row, px. |
 | `photoRadius` | `number` | `12` | — | Corner radius of that photo, px. |
 | `duration` | `number` | `0.46` | — | Length of the unfold, in seconds. |
-| `curve` | `"smooth" | "snappy" | "gentle"` (`smooth` · `snappy` · `gentle`) | `"smooth"` | — | Easing of the unfold. |
+| `curve` | `"smooth" \| "snappy" \| "gentle"` (`smooth` · `snappy` · `gentle`) | `"smooth"` | — | Easing of the unfold. |
 | `drift` | `number` | `22` | — | How far the card content slides while it is hidden, px. |
 | `height` | `number` | `440` | — | Height of the frame, px; on a narrow screen the row uses it instead of `ratio`. |
 | `background` | `string` | `"transparent"` | — | Surface behind the strip; `transparent` leaves the page showing through. |

@@ -52,14 +52,14 @@ export function Examples() {
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `items` | `CarouselEntry[]` | — | — | The cards; a string (image URL), a CarouselItem object, or any custom ReactElement. |
-| `baseWidth` | `number | string` | `300` | — | Maximum width of the carousel, pixels. |
+| `baseWidth` | `number \| string` | `300` | — | Maximum width of the carousel, pixels. |
 | `aspectRatio` | `number` | `1.25` | — | Width-to-height ratio of the card; 0.5 to 4. Use 0.62 for a vertical story. |
 | `peek` | `number` | `0` | — | How much of the neighboring card is visible from the edge, pixels. |
 | `gap` | `number` | `16` | — | Spacing between the cards, pixels. |
 | `radius` | `number` | `12` | — | Corner radius of the cards. |
 | `frame` | `boolean` | `true` | — | Glass frame around the carousel. |
-| `effect` | `"tilt" | "slide" | "scale" | "fade" | "cube"` (`tilt` · `slide` · `scale` · `fade` · `cube`) | `"tilt"` | — | Transition effect between the cards; cube needs 3D perspective and shadow and provides them itself. |
-| `indicator` | `"dots" | "bars" | "counter" | "none"` (`dots` · `bars` · `counter` · `none`) | `"dots"` | — | Indicator shape; with autoplay, bars fill so you know when the next one is. |
+| `effect` | `"tilt" \| "slide" \| "scale" \| "fade" \| "cube"` (`tilt` · `slide` · `scale` · `fade` · `cube`) | `"tilt"` | — | Transition effect between the cards; cube needs 3D perspective and shadow and provides them itself. |
+| `indicator` | `"dots" \| "bars" \| "counter" \| "none"` (`dots` · `bars` · `counter` · `none`) | `"dots"` | — | Indicator shape; with autoplay, bars fill so you know when the next one is. |
 | `arrows` | `boolean` | `false` | — | Previous/next arrow buttons — they mirror themselves in RTL. |
 | `autoplay` | `boolean` | `false` | — | Autoplay; it stops on hover (if pauseOnHover), focus, dragging, or when the tab is hidden. |
 | `autoplayDelay` | `number` | `3000` | — | Autoplay interval, milliseconds (minimum 600). |
@@ -68,7 +68,7 @@ export function Examples() {
 | `draggable` | `boolean` | `true` | — | Dragging with pointer/touch and the horizontal mouse wheel. |
 | `round` | `boolean` | `false` | — | Full-height round card — for avatars and badges. |
 | `initialIndex` | `number` | `0` | — | The first slide. |
-| `theme` | `"dark" | "light"` | `"dark"` | — | Palette of the frame and the controls; it can also be changed from outside with `--carousel-*` variables. |
+| `theme` | `"dark" \| "light"` | `"dark"` | — | Palette of the frame and the controls; it can also be changed from outside with `--carousel-*` variables. |
 | `onChange` | `(index: number) => void` | — | — | Called on every arrival at a new slide. |
 | `className` | `string` | `''` | — | Extra class for the root. |
 | `style` | `CSSProperties` | — | — | Inline style of the root. |

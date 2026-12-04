@@ -75,20 +75,20 @@ export function AlbumCard() {
 | `flipped` | `boolean` | — | — | Which side to show. Do not set it to let the click flip it itself. |
 | `onFlip` | `(flipped: boolean) => void` | — | — | Reports the new side on every flip. |
 | `onClick` | `(event) => void` | — | — | Called on click or keyboard activation. |
-| `containerWidth` | `number | string` | `"100%"` | — | Width of the area that reacts to the pointer. |
-| `containerHeight` | `number | string` | `"300px"` | — | Height of that same area. |
-| `imageWidth` | `number | string` | `"300px"` | — | Width of the card itself. |
-| `imageHeight` | `number | string` | `"300px"` | — | Height of the card itself. |
+| `containerWidth` | `number \| string` | `"100%"` | — | Width of the area that reacts to the pointer. |
+| `containerHeight` | `number \| string` | `"300px"` | — | Height of that same area. |
+| `imageWidth` | `number \| string` | `"300px"` | — | Width of the card itself. |
+| `imageHeight` | `number \| string` | `"300px"` | — | Height of the card itself. |
 | `rotateAmplitude` | `number` | `12` | — | How far the card tilts toward the pointer, in degrees. The maximum is 60. |
 | `scaleOnHover` | `number` | `1.05` | — | How much it grows on hover. |
-| `perspective` | `number | string` | `800` | — | Viewing distance, in pixels. Lower means a harsher 3D effect. |
-| `radius` | `number | string` | `15` | — | Corner radius of the card. |
+| `perspective` | `number \| string` | `800` | — | Viewing distance, in pixels. Lower means a harsher 3D effect. |
+| `radius` | `number \| string` | `15` | — | Corner radius of the card. |
 | `smoothness` | `number` | `0.6` | — | 0 to 1. Low means glued to the pointer, high means slipping and catching up gently with a small wobble. |
 | `glare` | `number` | `0.5` | — | Intensity of the light glare that slides over the surface and edges as it tilts, 0 to 1. |
 | `glareColor` | `string` | `"#ffffff"` | — | Glare color. |
 | `shadow` | `number` | `0.5` | — | Intensity of the soft shadow under the card, which shifts and widens as it lifts, 0 to 1. |
 | `parallax` | `number` | `1` | — | How much the image and layers shift with the tilt. Zero flattens everything. |
-| `axis` | `"both" | "horizontal" | "vertical"` (`both` · `horizontal` · `vertical`) | `"both"` | — | Restricts the tilt to horizontal or vertical. |
+| `axis` | `"both" \| "horizontal" \| "vertical"` (`both` · `horizontal` · `vertical`) | `"both"` | — | Restricts the tilt to horizontal or vertical. |
 | `reverse` | `boolean` | `false` | — | Tilt away from the pointer instead of toward it. |
 | `trackWindow` | `boolean` | `false` | — | The card follows the pointer across the whole page, not just on hover. |
 | `floating` | `boolean` | `false` | — | At rest, the card stays afloat with a gentle shimmer. |

@@ -79,10 +79,10 @@ export function Examples() {
 | `label` | `string` | `"در حال فکر"` | — | Label for the working state. |
 | `doneLabel` | `string` | `"انجام شد در"` | — | The label that comes before the finish time. |
 | `errorLabel` | `string` | `"شکست پس از"` | — | The label that comes before the failure time. |
-| `status` | `"working" | "done" | "error"` (`working` · `done` · `error`) | `"working"` | — | The current status. |
-| `pattern` | `string | LatticePattern` | `"orbit"` | — | Name of a preset pattern, or a custom pattern with a `cells` array. |
+| `status` | `"working" \| "done" \| "error"` (`working` · `done` · `error`) | `"working"` | — | The current status. |
+| `pattern` | `string \| LatticePattern` | `"orbit"` | — | Name of a preset pattern, or a custom pattern with a `cells` array. |
 | `grid` | `number` (`3` · `4`) | `3` | — | Grid size; any value other than 4 is rounded to 3. |
-| `shape` | `"square" | "round"` (`square` · `round`) | `"round"` | — | Shape of the cells. |
+| `shape` | `"square" \| "round"` (`square` · `round`) | `"round"` | — | Shape of the cells. |
 | `color` | `string` | `"currentColor"` | — | Color of the cells in the working state. |
 | `doneColor` | `string` | `"#22c55e"` | — | Color of the finish mark. |
 | `errorColor` | `string` | `"#ef4444"` | — | Color of the failure mark. |

@@ -63,7 +63,7 @@ export function Examples() {
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `options` | `Array<string | GlideSelectOption>` | `["One", "Two", "Three"]` | — | The options; a string or an object `{ value, label, tag }`. |
+| `options` | `Array<string \| GlideSelectOption>` | `["One", "Two", "Three"]` | — | The options; a string or an object `{ value, label, tag }`. |
 | `value` | `string` | — | — | Controlled state. |
 | `defaultValue` | `string` | — | — | Initial value in uncontrolled mode. |
 | `onChange` | `(value: string, option: GlideSelectOption) => void` | — | — | Called on selection and returns the option itself too. |
@@ -73,11 +73,11 @@ export function Examples() {
 | `surfaceColor` | `string` | `"#27272a"` | — | Background of the menu. |
 | `highlightColor` | `string` | `"#3f3f46"` | — | Color of the raised pill. |
 | `textColor` | `string` | `"#f5f5f5"` | — | Text color of the button and the options. |
-| `size` | `"sm" | "md" | "lg"` (`sm` · `md` · `lg`) | `"md"` | — | Size of the button and the rows. |
+| `size` | `"sm" \| "md" \| "lg"` (`sm` · `md` · `lg`) | `"md"` | — | Size of the button and the rows. |
 | `radius` | `number` | `10` | — | Roundness of the button and the menu, pixels. |
 | `menuWidth` | `number` | `176` | — | Minimum width of the menu, pixels. |
-| `placement` | `"top" | "bottom"` (`top` · `bottom`) | `"bottom"` | — | Whether the menu opens above or below the button. |
-| `align` | `"left" | "right"` (`left` · `right`) | `"left"` | — | Which edge to stick to; it mirrors automatically in RTL. |
+| `placement` | `"top" \| "bottom"` (`top` · `bottom`) | `"bottom"` | — | Whether the menu opens above or below the button. |
+| `align` | `"left" \| "right"` (`left` · `right`) | `"left"` | — | Which edge to stick to; it mirrors automatically in RTL. |
 | `popDuration` | `number` | `180` | — | Duration of the menu opening, milliseconds. |
 | `glideDuration` | `number` | `220` | — | Duration of the pill gliding between options, milliseconds. |
 | `rememberPosition` | `boolean` | `true` | — | When the pointer leaves the list, the active position is kept. |

@@ -67,22 +67,22 @@ export function Examples() {
 | `color` | `string` | `"#f5f5f5"` | — | Ink of the label and icon; the streaks and undertones are derived from it. |
 | `background` | `string` | `"#27272a"` | — | Surface of the pill. |
 | `fuseColor` | `string` | `"#f5a524"` | — | The glowing line or ring. |
-| `size` | `"sm" | "md" | "lg"` (`sm` · `md` · `lg`) | `"md"` | — | Height of 36, 44, or 52 pixels with matching type and icon. |
+| `size` | `"sm" \| "md" \| "lg"` (`sm` · `md` · `lg`) | `"md"` | — | Height of 36, 44, or 52 pixels with matching type and icon. |
 | `radius` | `number` | `22` | — | Corner roundness, px; 22 is a full pill at the medium size. |
 | `undoWindow` | `number` | `4000` | — | How many milliseconds the fuse burns and undo is offered. |
-| `fuse` | `"outline" | "bottom" | "top"` (`outline` · `bottom` · `top`) | `"outline"` | — | The ring around the pill that burns clockwise, or a line on the bottom or top edge. |
+| `fuse` | `"outline" \| "bottom" \| "top"` (`outline` · `bottom` · `top`) | `"outline"` | — | The ring around the pill that burns clockwise, or a line on the bottom or top edge. |
 | `fuseThickness` | `number` | `1.5` | — | Thickness of the line or of the ring's stroke, px. |
 | `crossfadeMs` | `number` | `200` | — | Crossfade of the faces after a pointer press; the keyboard switches without a transition. |
-| `commitOn` | `"press" | "fuseEnd"` (`press` · `fuseEnd`) | `"press"` | — | When `onCommit` is called: on press with undo as the way back, or only after the fuse ends. |
+| `commitOn` | `"press" \| "fuseEnd"` (`press` · `fuseEnd`) | `"press"` | — | When `onCommit` is called: on press with undo as the way back, or only after the fuse ends. |
 | `pauseOnHover` | `boolean` | `true` | — | Moving the mouse in and out freezes the fuse until the next pointer exit. |
-| `settle` | `"reset" | "stay"` (`reset` · `stay`) | `"reset"` | — | After the fuse, go back to the initial state or stay on the done face to be mounted again. |
+| `settle` | `"reset" \| "stay"` (`reset` · `stay`) | `"reset"` | — | After the fuse, go back to the initial state or stay on the done face to be mounted again. |
 | `disabled` | `boolean` | `false` | — | Dims the idle face and ignores presses; undoing mid-fuse still works. |
 | `autoPreview` | `boolean` | `false` | — | Site preview only: it alternately burns the fuse to the end and hits "Undo" mid-burn. Keep it off in normal use. |
-| `onCommit` | `(reason: "press" | "fuseEnd") => void` | — | — | The main action — at the moment `commitOn` specifies. |
+| `onCommit` | `(reason: "press" \| "fuseEnd") => void` | — | — | The main action — at the moment `commitOn` specifies. |
 | `onUndo` | `() => void` | — | — | When undo or `Escape` takes the action back. |
 | `onFuseEnd` | `() => void` | — | — | When the window closes without an undo. |
-| `onPhaseChange` | `(phase: "idle" | "armed" | "settled") => void` | — | — | On every phase change. |
-| `type` | `"button" | "submit" | "reset"` | `"button"` | — | Type of the idle button. |
+| `onPhaseChange` | `(phase: "idle" \| "armed" \| "settled") => void` | — | — | On every phase change. |
+| `type` | `"button" \| "submit" \| "reset"` | `"button"` | — | Type of the idle button. |
 | `className` | `string` | `""` | — | Extra class for the pill. |
 
 ## Tips

@@ -86,13 +86,13 @@ export function Examples() {
 | `gap` | `number` | `10` | — | Spacing between frames in pixels. |
 | `radius` | `number` | `16` | — | Corner radius of the frames in pixels. |
 | `expandRatio` | `number` | `0.52` | — | Share of the row width taken by the open frame, 0.2 to 0.9; a higher number means a wider open frame and narrower remaining frames. |
-| `orientation` | `'horizontal' | 'vertical'` (`horizontal` · `vertical`) | `'horizontal'` | — | Direction of the row; vertical for sidebars and tall columns. |
+| `orientation` | `'horizontal' \| 'vertical'` (`horizontal` · `vertical`) | `'horizontal'` | — | Direction of the row; vertical for sidebars and tall columns. |
 | `duration` | `number` | `0.6` | — | Duration of opening and closing in seconds. |
 | `ease` | `string` | `'power3.out'` | — | Motion curve by gsap ease name (such as `power2.out` or `power3.inOut`); an unknown name falls back to the default. |
 | `parallax` | `number` | `0.5` | — | Images in closed frames slide by how far they are from the open frame; 0 means no parallax. |
 | `tilt` | `number` | `8` | — | Three-dimensional backward tilt of the closed frames, in degrees. |
 | `stagger` | `number` | `0.06` | — | Staggered delay for the open frame's label to reveal, in seconds. |
-| `trigger` | `'hover' | 'click'` (`hover` · `click`) | `'hover'` | — | Whether a frame opens on pointer hover or on click. |
+| `trigger` | `'hover' \| 'click'` (`hover` · `click`) | `'hover'` | — | Whether a frame opens on pointer hover or on click. |
 | `showLabels` | `boolean` | `true` | — | Whether the open frame's label is shown. |
 | `grayscale` | `boolean` | `true` | — | Keep closed frames black and white so the open frame gains color. |
 | `className` | `string` | `''` | — | Extra class for the root. |

@@ -76,9 +76,9 @@ export function Examples() {
 | `value` | `number` | — | — | Controlled mode; pass it to own the value control. |
 | `defaultValue` | `number` | `0` | — | Initial value in uncontrolled mode. |
 | `onChange` | `(value: number) => void` | — | — | Called on every commit; zero means cleared. |
-| `onPreview` | `(value: number | null) => void` | — | — | Gives the step under the pointer on every pointer move; `null` on leave. |
+| `onPreview` | `(value: number \| null) => void` | — | — | Gives the step under the pointer on every pointer move; `null` on leave. |
 | `count` | `number` | `5` | — | Number of stars. |
-| `shape` | `"star" | "heart" | "bolt"` (`star` · `heart` · `bolt`) | `"star"` | — | Built-in glyph. |
+| `shape` | `"star" \| "heart" \| "bolt"` (`star` · `heart` · `bolt`) | `"star"` | — | Built-in glyph. |
 | `icon` | `ReactNode` | — | — | Custom glyph instead of the built-in one. |
 | `labels` | `string[]` | `[]` | — | Label for each step, used for the bubble and the star's accessible name. |
 | `activeColor` | `string` | `"#f5b400"` | — | Color of lit stars and the focus ring. |

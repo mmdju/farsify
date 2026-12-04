@@ -85,7 +85,7 @@ export function Examples() {
 | `intro` | `boolean` | `true` | — | Play a short intro spin when the component comes into view. |
 | `showInfo` | `boolean` | `true` | — | Show the title/description and action of the front tile. |
 | `renderInfo` | `(item, index, moving) => ReactNode` | — | — | Full replacement for the info layer; for a custom headline/action. |
-| `theme` | `'dark' | 'light'` (`dark` · `light`) | `'dark'` | — | Palette for the ink, shadows and shader placeholder. |
+| `theme` | `'dark' \| 'light'` (`dark` · `light`) | `'dark'` | — | Palette for the ink, shadows and shader placeholder. |
 | `inkColor` | `string` | — | — | Ink color for the title/description; defaults by theme (`#fafafa` / `#0a0a0a`). |
 | `accentColor` | `string` | — | — | Color of the action arrow; defaults to the ink color. The blue comes only from the variant doc. |
 | `backgroundColor` | `string` | — | — | Root background; transparent by default so the card surface shows through. |

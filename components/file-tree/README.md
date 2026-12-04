@@ -79,7 +79,7 @@ export function CompactFiles() {
 | `indentSize` | `number` | `24` | — | Horizontal indent per nesting level, in pixels. |
 | `rowPadding` | `number` | `8` | — | Padding inside each row, in pixels. |
 | `corner` | `number` | `12` | — | Corner radius of the root frame, in pixels. |
-| `size` | `"sm" | "md" | "lg"` (`sm` · `md` · `lg`) | `"md"` | — | Text and icon size of the rows. |
+| `size` | `"sm" \| "md" \| "lg"` (`sm` · `md` · `lg`) | `"md"` | — | Text and icon size of the rows. |
 | `showIcons` | `boolean` | `true` | — | Renders the file and folder icons. |
 | `showGuides` | `boolean` | `true` | — | Draw the vertical guide line for each nesting level. |
 | `defaultOpenIds` | `string[]` | `[]` | — | Folder ids that start expanded. |

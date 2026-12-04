@@ -77,7 +77,7 @@ export function Examples() {
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `items` | `Array<string | { image: string; link?: string; alt?: string }>` | `[]` | — | The poster images; each is center-cropped to fill its frame and repeated to fill the view. The desktop demo supplies six local photos. |
+| `items` | `Array<string \| { image: string; link?: string; alt?: string }>` | `[]` | — | The poster images; each is center-cropped to fill its frame and repeated to fill the view. The desktop demo supplies six local photos. |
 | `planeWidth` | `number` | `320` | — | Width of each poster in pixels, at the default camera. |
 | `planeHeight` | `number` | `320` | — | Height of each poster in pixels, at the default camera. |
 | `distortion` | `number` | `3` | — | How much sooner one corner of a poster turns than the other corner; the same twist while passing, 0 to 10. |
@@ -90,7 +90,7 @@ export function Examples() {
 | `alternate` | `boolean` | `true` | — | Alternating columns move in the opposite direction. |
 | `radius` | `number` | `0` | — | Corner radius of the posters in pixels. |
 | `rotation` | `number` | `180` | — | How far each poster rotates while passing through view, in degrees. |
-| `axis` | `'vertical' | 'horizontal' | 'diagonal'` (`vertical` · `horizontal` · `diagonal`) | `'vertical'` | — | The axis the posters rotate around. |
+| `axis` | `'vertical' \| 'horizontal' \| 'diagonal'` (`vertical` · `horizontal` · `diagonal`) | `'vertical'` | — | The axis the posters rotate around. |
 | `speed` | `number` | `0` | — | Continuous drift in pixels per second when nobody is scrolling; a negative value drifts downward. |
 | `lean` | `number` | `0` | — | How far the posters bend back on fast scroll, 0 to 2. |
 | `fade` | `number` | `0` | — | The posters fade toward the top and bottom edges, 0 to 1. |

@@ -39,7 +39,7 @@ export function SixDigits() {
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `length` | `number` (`4` · `6`) | `4` | — | How many cells: 4 or 6. Anything else is read as 6. |
-| `answer` | `string ("Accept" | "Reject")` (`Accept` · `Reject`) | `"Accept"` | — | What a full row gets back. Anything other than `Reject` verifies it. |
+| `answer` | `string ("Accept" \| "Reject")` (`Accept` · `Reject`) | `"Accept"` | — | What a full row gets back. Anything other than `Reject` verifies it. |
 | `corner` | `number` | `12` | — | Corner radius of a cell, px, up to half the cell height; the verified capsule always wears a full pill. |
 | `surfaceColor` | `string` | `"#232323"` | — | Cell and capsule surface. |
 | `textColor` | `string` | `"#fafafa"` | — | Digits, the caret and the focus ring. |

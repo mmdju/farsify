@@ -76,7 +76,7 @@ export function Examples() {
 | `bounce` | `number` | `0.2` | — | Spring bounciness, between 0 and 1. Zero means fully damped; above 0.4 it looks too jittery. |
 | `strikeLag` | `number` | `0.12` | — | How much of the motion progress passes before the line starts. Zero means at the same time as the fill. |
 | `doneOpacity` | `number` | `0.42` | — | Final text opacity in the done state; one means the text doesn't dim at all. |
-| `strike` | `left | center | right | none` (`left` · `center` · `right` · `none`) | `right` | — | Which side the line is drawn from. The default is right for Persian text (the reading start); for English text it is left. |
+| `strike` | `left \| center \| right \| none` (`left` · `center` · `right` · `none`) | `right` | — | Which side the line is drawn from. The default is right for Persian text (the reading start); for English text it is left. |
 | `ariaLabel` | `string` | — | — | Screen reader label. It isn't needed if `label` has readable text, but always give it when you put an icon next to it. |
 | `className` | `string` | — | — | Extra class on the button itself. |
 

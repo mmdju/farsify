@@ -81,7 +81,7 @@ export function Examples() {
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `themes` | `ThemeOption[]` | `DEFAULT_THEMES` | — | The theme options; each has a `value`, a label, and a six-color palette for painting the preview (sidebar/panel/border/strong/muted/tile). You can supply your own palette. |
-| `value` | `string | null` | — | — | Controlled value; `undefined` means the component holds its own state, and `null` means controlled with nothing selected (for example before the theme is known on the client). |
+| `value` | `string \| null` | — | — | Controlled value; `undefined` means the component holds its own state, and `null` means controlled with nothing selected (for example before the theme is known on the client). |
 | `defaultValue` | `string` | `themes[0].value` | — | The initially selected option in uncontrolled mode; if you do not pass it, the first option is selected. |
 | `onChange` | `(value: string) => void` | — | — | Called on every new selection; in controlled mode it is the only way to learn about the user's choice. |
 | `labels` | `boolean` | `true` | — | Show the Persian label ("Dark"/"Light") under each card; the label lights up when selected. |

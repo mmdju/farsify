@@ -64,7 +64,7 @@ export function Examples() {
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `items` | `Array<string | RubberSegmentItem>` | — | yes | The options; a string or a `{ value, label, icon }` object. |
+| `items` | `Array<string \| RubberSegmentItem>` | — | yes | The options; a string or a `{ value, label, icon }` object. |
 | `value` | `string` | — | — | Controlled mode; pass it to own the value control. |
 | `defaultValue` | `string` | — | — | Initial value in uncontrolled mode; if omitted, the first option. |
 | `onChange` | `(value: string, index: number) => void` | — | — | Called on every settled change. |
@@ -72,7 +72,7 @@ export function Examples() {
 | `thumbColor` | `string` | `"#fafafa"` | — | Color of the glass thumb. |
 | `textColor` | `string` | `"#fafafa"` | — | Text color of inactive options. |
 | `activeTextColor` | `string` | `"#18181b"` | — | Text color of the one the thumb sits on. |
-| `size` | `"sm" | "md" | "lg"` (`sm` · `md` · `lg`) | `"md"` | — | Bar and text size. |
+| `size` | `"sm" \| "md" \| "lg"` (`sm` · `md` · `lg`) | `"md"` | — | Bar and text size. |
 | `radius` | `number` | `10` | — | Corner rounding, in pixels. |
 | `inset` | `number` | `3` | — | Inner margin of the thumb from the bar's edge, in pixels. |
 | `equalSlots` | `boolean` | `true` | — | Equal width for all options. |

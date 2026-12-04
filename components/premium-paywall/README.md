@@ -53,8 +53,8 @@ export function Examples() {
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `plan` | `"annual" | "lifetime"` | — | — | Controlled plan; pass it together with `onPlanChange`, otherwise the switch never moves. |
-| `defaultPlan` | `"annual" | "lifetime"` | `"annual"` | — | Plan on the first render in uncontrolled mode. |
+| `plan` | `"annual" \| "lifetime"` | — | — | Controlled plan; pass it together with `onPlanChange`, otherwise the switch never moves. |
+| `defaultPlan` | `"annual" \| "lifetime"` | `"annual"` | — | Plan on the first render in uncontrolled mode. |
 | `step` | `number` | — | — | Controlled slider position, clamped into the caption range; pass it together with `onStepChange`. |
 | `defaultStep` | `number` | `2` | — | Slider position on the first render in uncontrolled mode. |
 | `annualPrices` | `number[]` | `[100000, 180000, 240000, 300000, 400000]` | — | Yearly amounts in Toman, one per slider step. |
@@ -66,7 +66,7 @@ export function Examples() {
 | `radius` | `number` | `28` | — | Corner rounding of the card, pixels. |
 | `showCaptions` | `boolean` | `true` | — | Whether the line under the price is rendered. |
 | `onContinue` | `() => void` | — | — | Called when the action button is pressed. |
-| `onPlanChange` | `(plan: "annual" | "lifetime") => void` | — | — | Called with the new plan whenever the switch changes. |
+| `onPlanChange` | `(plan: "annual" \| "lifetime") => void` | — | — | Called with the new plan whenever the switch changes. |
 | `onStepChange` | `(step: number) => void` | — | — | Called with the new slider position whenever it changes. |
 | `className` | `string` | `""` | — | Extra class for the root card. |
 

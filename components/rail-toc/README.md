@@ -60,7 +60,7 @@ export function Examples() {
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `items` | `RailTocItem[]` | — | yes | The page headings. Each item is `{ id, label, depth }`: `id` must be exactly the id of that heading in the DOM, and `depth` (0 and up) sets the subheading indentation. |
-| `containerRef` | `React.RefObject<HTMLElement | null>` | — | — | The scroll container of the content. Omit it to read height and scroll from the window itself; in a scrollable frame (such as a docs panel) pass this one, and the headings must be inside that same container. |
+| `containerRef` | `React.RefObject<HTMLElement \| null>` | — | — | The scroll container of the content. Omit it to read height and scroll from the window itself; in a scrollable frame (such as a docs panel) pass this one, and the headings must be inside that same container. |
 | `offset` | `number` | `96` | — | Distance of the "sight line" from the top of the container, in pixels. A heading reaching this height becomes active; a lower value means earlier activation. |
 | `indent` | `number` | `14` | — | Indentation per depth level, in pixels. Zero means a flat hierarchy and a straight rail. |
 | `planeColor` | `string` | `currentColor` | — | Color of the plane — the thing that moves up and down the rail. Any CSS value is accepted; omit it to take its own text color (the default behavior). |

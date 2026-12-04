@@ -84,7 +84,7 @@ export function Examples() {
 | `tilt` | `number` | `0.45` | — | How strongly the level tilts with movement velocity. |
 | `splash` | `number` | `0.42` | — | Velocity bounce coefficient when the level hits the top or bottom; higher means more splash. |
 | `unit` | `string` | `"٪"` | — | Display unit next to the number. |
-| `digits` | `"fa" | "en"` (`fa` · `en`) | `"fa"` | — | Display digits on the gauge: Persian or Latin. |
+| `digits` | `"fa" \| "en"` (`fa` · `en`) | `"fa"` | — | Display digits on the gauge: Persian or Latin. |
 | `ariaLabel` | `string` | `"سطح مخزن"` | — | Screen reader label. |
 | `className` | `string` | `""` | — | Extra classes on the element itself. |
 

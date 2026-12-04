@@ -81,7 +81,7 @@ export function Examples() {
 | `min` | `number` | `0` | — | Minimum of the range. |
 | `max` | `number` | `100` | — | Maximum of the range. |
 | `step` | `number` | `1` | — | Size of each step; the number of decimal places comes from it too. |
-| `size` | `"sm" | "md" | "lg"` (`sm` · `md` · `lg`) | `"md"` | — | Height, font size, radius and the chip's width. |
+| `size` | `"sm" \| "md" \| "lg"` (`sm` · `md` · `lg`) | `"md"` | — | Height, font size, radius and the chip's width. |
 | `sensitivity` | `number` | `2` | — | How many pixels of dragging count as one `step`; a lower number means faster. |
 | `rubberReach` | `number` | `8` | — | How many percent of the range the spring can reach outside `min`/`max`. |
 | `returnDuration` | `number` | `300` | — | Duration of the return into the range after release. |

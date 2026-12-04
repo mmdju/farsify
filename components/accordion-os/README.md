@@ -52,16 +52,16 @@ export function Examples() {
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `items` | `Array<{ id?: string | number; title: string; badge?: string; claim: string; image: string; alt?: string }>` | `۵ آیتمِ نمونه` | — | The accordion entries; `title` is the pill label, `badge` is the small index shown on the open pill, `claim` is the line of copy revealed under the title, `image` is the full-bleed photo shown while the item is open and `alt` is its alternative text. |
+| `items` | `Array<{ id?: string \| number; title: string; badge?: string; claim: string; image: string; alt?: string }>` | `۵ آیتمِ نمونه` | — | The accordion entries; `title` is the pill label, `badge` is the small index shown on the open pill, `claim` is the line of copy revealed under the title, `image` is the full-bleed photo shown while the item is open and `alt` is its alternative text. |
 | `staticImage` | `string` | `پس‌زمینهٔ SVGِ نمونه` | — | The photo shown while every item is closed — the resting backdrop behind the title pills. |
-| `defaultActiveIndex` | `number | null` | `0` | — | The item open on the first render; pass `null` to start with everything closed. It only affects that render — later changes have no effect. |
+| `defaultActiveIndex` | `number \| null` | `0` | — | The item open on the first render; pass `null` to start with everything closed. It only affects that render — later changes have no effect. |
 | `className` | `string` | `''` | — | Extra class for the root. |
-| `containerHeight` | `number | string` | `520` | — | Height of the card in pixels, or any CSS height. |
-| `containerWidth` | `number | string` | `840` | — | Width of the card in pixels, or any CSS width; the card never grows past its container. |
+| `containerHeight` | `number \| string` | `520` | — | Height of the card in pixels, or any CSS height. |
+| `containerWidth` | `number \| string` | `840` | — | Width of the card in pixels, or any CSS width; the card never grows past its container. |
 | `autoPlay` | `boolean` | `true` | — | Whether the open item advances on its own. |
 | `autoPlayInterval` | `number` | `3500` | — | Milliseconds between auto-play steps, clamped to at least 500. |
 | `pauseOnHover` | `boolean` | `true` | — | Pause auto-play while the pointer is over the card. |
-| `onItemChange` | `(index: number | null) => void` | — | — | Called with the open item's index whenever it changes, or `null` when everything is closed. |
+| `onItemChange` | `(index: number \| null) => void` | — | — | Called with the open item's index whenever it changes, or `null` when everything is closed. |
 
 ## Tips
 

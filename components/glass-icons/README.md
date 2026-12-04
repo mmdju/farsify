@@ -107,14 +107,14 @@ export function Examples() {
 | `tint` | `string` | `'#dfdfdf'` | — | The glass's own color. |
 | `tintOpacity` | `number` | `0.2` | — | How much `tint` colors the glass; from 0 to 1. |
 | `iconColor` | `string` | `-` | — | Icon color on the glass. The default is white; on clear glass in a light theme it becomes near-black. |
-| `plate` | `'tilt' | 'offset' | 'circle' | 'none'` | `'tilt'` | — | Shape of the colored layer behind the glass: tilted card, offset card, circle, or none — which makes the glass fully clear. |
+| `plate` | `'tilt' \| 'offset' \| 'circle' \| 'none'` | `'tilt'` | — | Shape of the colored layer behind the glass: tilted card, offset card, circle, or none — which makes the glass fully clear. |
 | `tilt` | `number` | `30` | — | Angle of the tilted card in degrees. |
 | `spread` | `number` | `0.5` | — | How far the offset card or circle pokes out from behind the glass; from 0 to 1. |
-| `hover` | `'lift' | 'float' | 'press' | 'none'` | `'press'` | — | Hover animation: `lift` raises the glass and tilts the card, `float` only raises it, `press` presses it in. |
+| `hover` | `'lift' \| 'float' \| 'press' \| 'none'` | `'press'` | — | Hover animation: `lift` raises the glass and tilts the card, `float` only raises it, `press` presses it in. |
 | `parallax` | `number` | `1` | — | How far the card behind the glass moves with the cursor; from 0 to 1. |
-| `labels` | `'hover' | 'always' | 'none'` | `'hover'` | — | When the label under the icon appears. |
+| `labels` | `'hover' \| 'always' \| 'none'` | `'hover'` | — | When the label under the icon appears. |
 | `intro` | `boolean` | `true` | — | The first time the icons come into view, the glass settles and the cards pop out one by one. |
-| `theme` | `'dark' | 'light'` | `'dark'` | — | Color of the labels and the glass edge. |
+| `theme` | `'dark' \| 'light'` | `'dark'` | — | Color of the labels and the glass edge. |
 | `className` | `string` | `''` | — | Extra class for the main container. |
 | `style` | `CSSProperties` | — | — | Inline style for the main container. |
 | `ref` | `Ref<GlassIconsHandle>` | — | — | Imperative handle with `hover(index, on, aim?)` — a virtual hover on one cell without a real pointer; for preview drivers and storytelling. |

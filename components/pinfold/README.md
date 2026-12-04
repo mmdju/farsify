@@ -55,9 +55,9 @@ export function TidyBoard() {
 | `scatter` | `number` | `32` | — | How far a note drifts from the middle of its cell, 0 to 100. |
 | `tilt` | `number` | `6` | — | Largest resting tilt of a note, degrees; 0 lines the whole wall up. |
 | `seed` | `number` | `4` | — | Arrangement number: the same seed always rebuilds the same scatter. |
-| `pin` | `"pin" | "tack" | "tape" | "none"` (`pin` · `tack` · `tape` · `none`) | `"pin"` | — | How the notes hang: a coloured push pin, a brass tack, a strip of tape, or nothing. |
+| `pin` | `"pin" \| "tack" \| "tape" \| "none"` (`pin` · `tack` · `tape` · `none`) | `"pin"` | — | How the notes hang: a coloured push pin, a brass tack, a strip of tape, or nothing. |
 | `showTools` | `boolean` | `false` | — | Shows the board's own two pill buttons; off by default so the host keeps its own dock. |
-| `action` | `"shuffle" | "tidy"` (`shuffle` · `tidy`) | `—` | — | Runs one tool once, together with a new `actionNonce`. |
+| `action` | `"shuffle" \| "tidy"` (`shuffle` · `tidy`) | `—` | — | Runs one tool once, together with a new `actionNonce`. |
 | `actionNonce` | `number` | `0` | — | Bump it to run `action` once; two clicks in a row both land. |
 | `breeze` | `boolean` | `true` | — | A slow sway per note, each on its own period, so the wall never moves as one. |
 | `height` | `number` | `640` | — | Height of the board, px; on a narrow board it is a minimum, not a cap. |

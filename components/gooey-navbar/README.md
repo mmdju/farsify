@@ -70,7 +70,7 @@ export function Examples() {
 | `cornerRadius` | `number` | `12` | — | Corner radius of the pills, clamped to half the pill height. |
 | `gap` | `number` | `0` | — | Space between the pills at rest. |
 | `neighborPush` | `number` | `32` | — | How far the gap opens around the hovered or active item, pixels. |
-| `anchorEdge` | `"start" | "center" | "end"` | `"center"` | — | Which edge stays put while the gaps push the bar wider. It is logical, so `start` means the right edge in a right-to-left page. |
+| `anchorEdge` | `"start" \| "center" \| "end"` | `"center"` | — | Which edge stays put while the gaps push the bar wider. It is logical, so `start` means the right edge in a right-to-left page. |
 | `neckRatio` | `number` | `0.35` | — | Thickness of the liquid neck as a fraction of the pill height. |
 | `stiffness` | `number` | `260` | — | Spring stiffness of the gaps; higher snaps faster. |
 | `damping` | `number` | `30` | — | Spring damping; lower lets the gaps overshoot more. |

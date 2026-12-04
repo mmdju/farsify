@@ -74,7 +74,7 @@ export function Examples() {
 | `perspective` | `number` | `1200` | — | Perspective viewing distance in pixels. |
 | `depth` | `number` | `120` | — | How far the plane recedes in depth; a larger number makes the wall look farther away and smaller. |
 | `speed` | `number` | `42` | — | Base drift speed in pixels per second; zero builds a static wall. |
-| `direction` | `'up' | 'down'` (`up` · `down`) | `'up'` | — | Base drift direction; every other column always goes the opposite way. |
+| `direction` | `'up' \| 'down'` (`up` · `down`) | `'up'` | — | Base drift direction; every other column always goes the opposite way. |
 | `variance` | `number` | `0.45` | — | How much the column speeds differ (0 to 1); zero means all at the same speed. |
 | `parallax` | `number` | `0.6` | — | How strongly the plane tilts with pointer movement; zero turns parallax off. |
 | `pauseOnHover` | `boolean` | `false` | — | On hover over the wall, all columns stop gently. |

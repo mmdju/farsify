@@ -58,8 +58,8 @@ export function CrumplableNote() {
 | `width` | `number` | `320` | — | Paper width, in pixels. Together with `height` it sets the paper's aspect ratio. |
 | `height` | `number` | `400` | — | Paper height, in pixels. |
 | `sceneHeight` | `number` | `560` | — | Total scene height, in pixels. |
-| `imageFit` | `"cover" | "contain"` (`cover` · `contain`) | `"cover"` | — | How the image fits on the paper. |
-| `releaseBehavior` | `"stay" | "restore" | "creased"` (`stay` · `restore` · `creased`) | `"restore"` | — | What happens after release: stay crumpled, fully unfold, or unfold while keeping some creases. |
+| `imageFit` | `"cover" \| "contain"` (`cover` · `contain`) | `"cover"` | — | How the image fits on the paper. |
+| `releaseBehavior` | `"stay" \| "restore" \| "creased"` (`stay` · `restore` · `creased`) | `"restore"` | — | What happens after release: stay crumpled, fully unfold, or unfold while keeping some creases. |
 | `crumpleAmount` | `number` | `0.85` | — | How much it crumples, 0 to 1. Holding longer does not increase it — it is the fixed target of the spring. |
 | `crumpleDuration` | `number` | `0.55` | — | Crumple duration, in seconds. |
 | `releaseDuration` | `number` | `0.4` | — | Unfold duration after release, in seconds. |
@@ -82,7 +82,7 @@ export function CrumplableNote() {
 | `seed` | `number` | `7` | — | Random seed for the folds; each number gives a fresh crumple pattern. |
 | `detail` | `number` | `64` | — | Mesh density; more means softer folds and heavier computation. Changing it rebuilds the scene. |
 | `disabled` | `boolean` | `false` | — | Disables input and reverts a half-finished crumple. |
-| `resetKey` | `number | string` | — | — | Changing it returns the paper to its initial state — for external resets. |
+| `resetKey` | `number \| string` | — | — | Changing it returns the paper to its initial state — for external resets. |
 | `onStateChange` | `(state) => void` | — | — | On every state transition: `flat` / `holding` / `crumpled` / `creased`. |
 | `onError` | `(error: Error) => void` | — | — | Called if WebGL is unavailable or the image fails to load; the component falls back to a plain image itself. |
 | `autoPreview` | `boolean` | `false` | — | Automatic crumple preview without any interaction. |

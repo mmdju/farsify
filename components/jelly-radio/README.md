@@ -52,7 +52,7 @@ export function VolumeLevel() {
 | `value` | `string` | — | — | Controlled value. If you want uncontrolled, do not pass this and pass defaultValue instead. |
 | `defaultValue` | `string` | — | — | The selected option in uncontrolled mode; defaults to the first option. |
 | `onChange` | `(value: string, index: number) => void` | — | — | Returns the new option's value and index on every selection. |
-| `size` | `sm | md | lg` (`sm` · `md` · `lg`) | `md` | — | Chip size: sm 28, md 36 and lg 44 pixels. |
+| `size` | `sm \| md \| lg` (`sm` · `md` · `lg`) | `md` | — | Chip size: sm 28, md 36 and lg 44 pixels. |
 | `chipColor` | `string` | `#232323` | — | Background color of the inactive chips. |
 | `activeColor` | `string` | `#fafafa` | — | Background color of the selected chip. |
 | `textColor` | `string` | `#fafafa` | — | Text color of the inactive chips; the same color is used when the pointer moves over them. |

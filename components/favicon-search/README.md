@@ -54,18 +54,18 @@ export function QuietSearch() {
 | `value` | `string` | `—` | — | Controlled value of the field. |
 | `defaultValue` | `string` | `""` | — | Initial value in uncontrolled mode. |
 | `onChange` | `(value: string) => void` | `—` | — | Called on every keystroke. |
-| `onSearch` | `(value: string, domain: string | null) => void` | `—` | — | Called on Enter with the current value and the extracted domain. |
-| `onDomainChange` | `(domain: string | null) => void` | `—` | — | Called after the debounced domain is read; useful for forms and analytics. |
+| `onSearch` | `(value: string, domain: string \| null) => void` | `—` | — | Called on Enter with the current value and the extracted domain. |
+| `onDomainChange` | `(domain: string \| null) => void` | `—` | — | Called after the debounced domain is read; useful for forms and analytics. |
 | `faviconSrc` | `(domain: string, size: number) => string` | `—` | — | Custom favicon URL builder; replaces the default service. |
 | `placeholder` | `string` | `"آدرس سایت رو بنویس…"` | — | Placeholder text. |
 | `ariaLabel` | `string` | `"جست‌وجوی آدرس سایت"` | — | Accessible name of the input. |
-| `size` | `"sm" | "md" | "lg"` (`sm` · `md` · `lg`) | `"md"` | — | Field height and text size. |
+| `size` | `"sm" \| "md" \| "lg"` (`sm` · `md` · `lg`) | `"md"` | — | Field height and text size. |
 | `corner` | `number` | `12` | — | Field corner radius, in pixels. |
 | `surfaceColor` | `string` | `theme` | — | Field surface; follows the theme when omitted. |
 | `textColor` | `string` | `theme` | — | Text and URL color; follows the theme when omitted. |
 | `borderColor` | `string` | `theme` | — | Border color; follows the theme when omitted. |
 | `clearable` | `boolean` | `true` | — | Shows the clear button when the field has text. |
-| `faviconSize` | `16 | 32 | 64 | 128` (`16` · `32` · `64` · `128`) | `64` | — | Requested favicon resolution, pixels. |
+| `faviconSize` | `16 \| 32 \| 64 \| 128` (`16` · `32` · `64` · `128`) | `64` | — | Requested favicon resolution, pixels. |
 | `debounce` | `number` | `350` | — | Delay before the domain is read, milliseconds. |
 | `disabled` | `boolean` | `false` | — | Disable the field and its typing. |
 | `className` | `string` | `—` | — | Extra class for the root. |

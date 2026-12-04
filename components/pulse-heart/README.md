@@ -64,7 +64,7 @@ export function Examples() {
 | `count` | `number` | `0` | — | The number shown; each press adds or subtracts one. Rendering uses Persian digits and a thousands separator. |
 | `onChange` | `(liked: boolean, count: number) => void` | — | — | Gives the new state and count on every press. |
 | `showCount` | `boolean` | `true` | — | Whether the count is shown; turning it off collapses the pill into a circle. |
-| `icon` | `"heart" | "star" | "thumb" | ReactNode` (`heart` · `star` · `thumb`) | `"heart"` | — | Built-in glyph or any custom element. |
+| `icon` | `"heart" \| "star" \| "thumb" \| ReactNode` (`heart` · `star` · `thumb`) | `"heart"` | — | Built-in glyph or any custom element. |
 | `idleOutline` | `boolean` | `true` | — | Whether the idle icon is outlined; turning it off gives a dimmed solid version. |
 | `size` | `number` | `40` | — | Icon size, px; padding, gap and counter size derive from it. |
 | `corner` | `number` | `32` | — | Pill corner radius, px. |

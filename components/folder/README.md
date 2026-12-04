@@ -80,14 +80,14 @@ export function Examples() {
 | --- | --- | --- | --- | --- |
 | `items` | `FolderEntry[]` | `سه سندِ نمونه` | — | What the folder holds, at most 6 entries. Each entry can be a string, `{ title, description }`, `{ image, title, alt }`, `{ content }`, or a React element. |
 | `children` | `ReactNode` | `undefined` | — | Custom documents as children; each child becomes a paper (it takes precedence over `items`). |
-| `mode` | `'flap' | 'book'` (`flap` · `book`) | `'flap'` | — | `flap` keeps the folder upright and opens its flap; `book` lays it flat and turns the cover like a book. |
-| `variant` | `'solid' | 'glass' | 'matte'` (`solid` · `glass` · `matte`) | `'solid'` | — | The folder's material; `glass` makes the flap refractive glass and shows the papers inside through it. |
-| `layout` | `'spread' | 'stack' | 'row'` (`spread` · `stack` · `row`) | `'spread'` | — | Arrangement of the papers when the folder is open: free spread, vertical stack, or tidy row. |
+| `mode` | `'flap' \| 'book'` (`flap` · `book`) | `'flap'` | — | `flap` keeps the folder upright and opens its flap; `book` lays it flat and turns the cover like a book. |
+| `variant` | `'solid' \| 'glass' \| 'matte'` (`solid` · `glass` · `matte`) | `'solid'` | — | The folder's material; `glass` makes the flap refractive glass and shows the papers inside through it. |
+| `layout` | `'spread' \| 'stack' \| 'row'` (`spread` · `stack` · `row`) | `'spread'` | — | Arrangement of the papers when the folder is open: free spread, vertical stack, or tidy row. |
 | `color` | `string` | `تم‌آگاه (#232323)` | — | Color of the folder; shadows and the light/dark layers are derived from it. Omit it to stay in tune with the mono surface theme; the blue `#3b82f6` is only the accent of the dock's blue slot. |
 | `paperColor` | `string` | `'#ffffff'` | — | Color of the papers. |
 | `label` | `string` | `undefined` | — | Text of the tab label; the tab grows to fit the text. |
-| `tabPosition` | `'left' | 'center' | 'right'` (`left` · `center` · `right`) | `'right'` | — | Where the tab sits on the top edge (in right-to-left layout, `right` is the start side). |
-| `openOn` | `'click' | 'hover'` (`click` · `hover`) | `'click'` | — | Open on click, or while the pointer is over the folder. |
+| `tabPosition` | `'left' \| 'center' \| 'right'` (`left` · `center` · `right`) | `'right'` | — | Where the tab sits on the top edge (in right-to-left layout, `right` is the start side). |
+| `openOn` | `'click' \| 'hover'` (`click` · `hover`) | `'click'` | — | Open on click, or while the pointer is over the folder. |
 | `open` | `boolean` | `undefined` | — | Controlled state; pass `onOpenChange` alongside it. |
 | `defaultOpen` | `boolean` | `false` | — | The folder starts open. |
 | `onOpenChange` | `(open: boolean) => void` | `undefined` | — | Called on every open or close. |
@@ -103,7 +103,7 @@ export function Examples() {
 | `speed` | `number` | `1` | — | Speed of all animations. |
 | `bounce` | `number` | `0.4` | — | How much the flap/cover/papers bounce when settling, 0 to 1. |
 | `closeOnOutsideClick` | `boolean` | `true` | — | Close on an outside click or Escape. |
-| `theme` | `'dark' | 'light'` (`dark` · `light`) | `'dark'` | — | Matches the shadows and focus to a dark or light theme. |
+| `theme` | `'dark' \| 'light'` (`dark` · `light`) | `'dark'` | — | Matches the shadows and focus to a dark or light theme. |
 | `className` | `string` | `''` | — | Extra class for the root. |
 | `style` | `CSSProperties` | — | — | Inline style; it sits after the color variables. |
 

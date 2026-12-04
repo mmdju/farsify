@@ -87,7 +87,7 @@ export function Examples() {
 | `flight` | `number` | `120` | — | How far the leading point travels, px; the rest scatter around it. |
 | `particles` | `number` | `14` | — | Number of launch particles. Each gets a random angle, range, size, drift, speed and delay. 1 means a single dot, zero means none. |
 | `spread` | `number` | `60` | — | The cone the burst spreads within, in degrees, around the launch direction. |
-| `axis` | `"any" | "horizontal" | "vertical"` (`any` · `horizontal` · `vertical`) | `"any"` | — | Free dragging, or one axis with a little play on the other axis. |
+| `axis` | `"any" \| "horizontal" \| "vertical"` (`any` · `horizontal` · `vertical`) | `"any"` | — | Free dragging, or one axis with a little play on the other axis. |
 | `tapSends` | `boolean` | `true` | — | Whether a simple tap also sends; Enter always sends. |
 | `disabled` | `boolean` | `false` | — | Dims the pad and ignores input. |
 | `autoPreview` | `boolean` | `false` | — | Site preview only: it performs the pull, arm and release itself so the flight, the particles and the elastic return can be seen along the real path. |

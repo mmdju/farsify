@@ -56,7 +56,7 @@ export function Examples() {
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `defaultDay` | `number` | `0` | — | Starting weekday, counted from Saturday (0) to Friday (6). |
-| `defaultFrequency` | `"daily" | "weekly" | "monthly" | "yearly"` | `"daily"` | — | Starting repeat interval. |
+| `defaultFrequency` | `"daily" \| "weekly" \| "monthly" \| "yearly"` | `"daily"` | — | Starting repeat interval. |
 | `onChange` | `(value: { day: number; frequency: DayFrequency }) => void` | — | — | Runs on every interval or weekday pick with the whole current value. |
 | `autoPreview` | `boolean` | `false` | — | Site preview only — the picker opens, picks weekly and confirms by itself. Leave it off in normal use; a real `onChange` never fires while it runs. |
 | `className` | `string` | `""` | — | Extra class for the outer block. |

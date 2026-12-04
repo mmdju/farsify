@@ -75,11 +75,11 @@ export function Examples() {
 | `initialActiveIndex` | `number` | `0` | — | Which item is selected initially. |
 | `activeIndex` | `number` | — | — | Controlled state; pass it with `onChange` to keep control of the selection yourself. |
 | `onChange` | `(index: number, item: GooeyNavItem) => void` | — | — | On every selection, returns the index and the item itself. |
-| `theme` | `"dark" | "light"` (`dark` · `light`) | `"dark"` | — | Theme of the frame and text; the pill color is derived from its own luminance. |
+| `theme` | `"dark" \| "light"` (`dark` · `light`) | `"dark"` | — | Theme of the frame and text; the pill color is derived from its own luminance. |
 | `color` | `string` | `تم‌آگاه (#fafafa / #27272a)` | — | Color of the active pill. Pass a hex or `rgb()`; the text color inside is chosen automatically. |
 | `activeTextColor` | `string` | — | — | Text color inside the pill. Omit it to have it derived from the luminance of `color`. |
 | `colors` | `string[]` | `[]` | — | Color of the droplets; they blend when they meet. Empty means the pill color itself. |
-| `size` | `"sm" | "md" | "lg"` (`sm` · `md` · `lg`) | `"md"` | — | Size of the pill and the type. |
+| `size` | `"sm" \| "md" \| "lg"` (`sm` · `md` · `lg`) | `"md"` | — | Size of the pill and the type. |
 | `frame` | `boolean` | `true` | — | The frosted glass frame around the bar. |
 | `animationTime` | `number` | `600` | — | Roughly how long the droplets take to reach the new item, milliseconds. |
 | `particleCount` | `number` | `15` | — | How many droplets the active pill breaks into on each selection. |

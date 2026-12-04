@@ -66,7 +66,7 @@ export function DocsNav() {
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `items` | `BranchedMenuItem[]` | `DEFAULT_ITEMS` | — | The sections. Each section has a `label` and a list of children (`value`, `label`, `icon`), or is itself a leaf with a `value`. |
-| `defaultOpen` | `number | number[]` | `0` | — | Which sections are open at first. A negative number means none. |
+| `defaultOpen` | `number \| number[]` | `0` | — | Which sections are open at first. A negative number means none. |
 | `defaultActive` | `string` | `""` | — | The initial selected value. Leave it empty so the first child of the open section is selected. |
 | `activeLabelColor` | `string` | — | — | Color of the active section's label; falls back to the accent color. |
 | `sectionFontSize` | `number` | — | — | Font size of the section labels in pixels. |

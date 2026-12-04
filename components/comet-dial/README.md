@@ -65,7 +65,7 @@ export function Examples() {
 | `min` | `number` | `0` | — | Minimum value. |
 | `max` | `number` | `100` | — | Maximum value. |
 | `step` | `number` | `1` | — | Value step. |
-| `unit` | `"%" | "٪" | "°" | "dB" | ""` (`%` · `٪` · `°` · `dB` · ``) | `"%"` | — | The unit next to the number; an empty string means no unit. |
+| `unit` | `"%" \| "٪" \| "°" \| "dB" \| ""` (`%` · `٪` · `°` · `dB` · ``) | `"%"` | — | The unit next to the number; an empty string means no unit. |
 | `label` | `string` | `"مقدار"` | — | Accessible name of the dial. |
 | `accent` | `string` | `"#f5f5f5"` | — | Color of the filled arc. |
 | `ink` | `string` | `"#fdfdfd"` | — | Color of the centered number. |

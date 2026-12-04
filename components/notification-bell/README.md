@@ -58,9 +58,9 @@ export function Examples() {
 | --- | --- | --- | --- | --- |
 | `count` | `number` | `0` | — | Number of unread notifications. Every increase rattles the bell; a decrease or staying the same has no rattle. |
 | `max` | `number` | `99` | — | From this number up the badge shows "99+" and the digits do not roll. |
-| `variant` | `"count" | "dot"` (`count` · `dot`) | `"count"` | — | `count` shows the number, `dot` shows just a dot — for when the count does not matter. |
+| `variant` | `"count" \| "dot"` (`count` · `dot`) | `"count"` | — | `count` shows the number, `dot` shows just a dot — for when the count does not matter. |
 | `size` | `number` | `48` | — | Button diameter in pixels; the bell, badge and badge font are all scaled from it. |
-| `color` | `"red" | "orange" | "green" | "blue" | "violet"` (`red` · `orange` · `green` · `blue` · `violet`) | `"red"` | — | Badge color; the same five default system colors. |
+| `color` | `"red" \| "orange" \| "green" \| "blue" \| "violet"` (`red` · `orange` · `green` · `blue` · `violet`) | `"red"` | — | Badge color; the same five default system colors. |
 | `disabled` | `boolean` | `false` | — | Dimmed and unresponsive to the pointer. |
 | `className` | `string` | — | — | Extra class for the button itself. |
 

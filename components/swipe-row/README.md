@@ -80,7 +80,7 @@ export function TaskList() {
 | `height` | `number` | `64` | — | Height of the row. |
 | `radius` | `number` | `16` | — | Corner radius. |
 | `actionWidth` | `number` | `80` | — | Width of each action. |
-| `direction` | `"left" | "right"` (`left` · `right`) | `"left"` | — | The direction the row moves as it opens; the drawer comes out from the opposite edge. |
+| `direction` | `"left" \| "right"` (`left` · `right`) | `"left"` | — | The direction the row moves as it opens; the drawer comes out from the opposite edge. |
 | `snapBounce` | `number` | `0.2` | — | Spring bounce when it snaps into place. |
 | `resistance` | `number` | `0.55` | — | Resistance against over-dragging. |
 | `collapseMs` | `number` | `200` | — | Duration of the collapse after an action runs. |

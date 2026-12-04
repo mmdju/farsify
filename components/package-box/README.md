@@ -80,8 +80,8 @@ export function Examples() {
 | `maxWidth` | `number` | `460` | — | Maximum scene width, in pixels. The whole scene scales to fit its container (the minimum of the width ratio and `maxHeight`). |
 | `maxHeight` | `number` | `undefined` | — | Maximum scene height, in pixels. Pass it for short frames so the open box does not overflow the frame; omit it so only width constrains the scene. |
 | `tape` | `boolean` | `true` | — | The tape over the seam between the flaps; opening begins when it splits. |
-| `label` | `ReactNode | false` | `برچسبِ پیش‌فرض` | — | Label on the front face; `false` removes it. |
-| `symbols` | `ReactNode | false` | `نشانه‌های پیش‌فرض` | — | Shipping symbols ("fragile" and "this side up") on the side face; `false` removes them. |
+| `label` | `ReactNode \| false` | `برچسبِ پیش‌فرض` | — | Label on the front face; `false` removes it. |
+| `symbols` | `ReactNode \| false` | `نشانه‌های پیش‌فرض` | — | Shipping symbols ("fragile" and "this side up") on the side face; `false` removes them. |
 | `hint` | `boolean` | `true` | — | Label of the button under the box. With `false` the button remains for screen readers only (it is never removed). |
 | `openLabel` | `string` | `"برای بازکردن کلیک کن"` | — | Button text in the closed state. |
 | `closeLabel` | `string` | `"ببند"` | — | Button text in the open state. |

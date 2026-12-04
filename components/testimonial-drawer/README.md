@@ -63,8 +63,8 @@ export function DarkDrawer() {
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `items` | `DocketItem[]` | `—` | — | Testimonials in order; each one carries a name, a role and a quote, with an optional company, rating, image URL, link and tab label. |
-| `theme` | `"orchard" | "atelier" | "tidewater" | "spice" | "riviera" | "sorbet" | "graphite" | "nocturne"` (`orchard` · `atelier` · `tidewater` · `spice` · `riviera` · `sorbet` · `graphite` · `nocturne`) | `"spice"` | — | Palette of the drawer, its plate and the cards; the ink of each card is picked from its own colour for contrast. |
-| `material` | `"oak" | "walnut" | "kraft" | "steel" | "theme"` (`oak` · `walnut` · `kraft` · `steel` · `theme`) | `"oak"` | — | Face of the drawer: oak, walnut, kraft board, steel, or the theme's own front colour. |
+| `theme` | `"orchard" \| "atelier" \| "tidewater" \| "spice" \| "riviera" \| "sorbet" \| "graphite" \| "nocturne"` (`orchard` · `atelier` · `tidewater` · `spice` · `riviera` · `sorbet` · `graphite` · `nocturne`) | `"spice"` | — | Palette of the drawer, its plate and the cards; the ink of each card is picked from its own colour for contrast. |
+| `material` | `"oak" \| "walnut" \| "kraft" \| "steel" \| "theme"` (`oak` · `walnut` · `kraft` · `steel` · `theme`) | `"oak"` | — | Face of the drawer: oak, walnut, kraft board, steel, or the theme's own front colour. |
 | `cards` | `string[]` | — | — | Paper colours of the card stack, in order; replaces the theme's own card list while the drawer still comes from `theme`. |
 | `label` | `string` | `"پرونده"` | — | Main line on the label plate. |
 | `sublabel` | `string` | `"بازخورد مشتریان"` | — | Second line on the plate; it is dropped when the drawer face gets too short. |

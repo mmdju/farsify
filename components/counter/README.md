@@ -82,15 +82,15 @@ export function Examples() {
 | `minDigits` | `number` | `1` | — | Minimum digits in the integer part — leading zeros of the number. |
 | `prefix` | `ReactNode` | `—` | — | Content before the number. |
 | `suffix` | `ReactNode` | `—` | — | Content after the number. |
-| `direction` | `'auto' | 'up' | 'down' | 'shortest'` (`auto` · `up` · `down` · `shortest`) | `'auto'` | — | Roll direction; 'auto' goes up as the value grows and down as it shrinks. |
+| `direction` | `'auto' \| 'up' \| 'down' \| 'shortest'` (`auto` · `up` · `down` · `shortest`) | `'auto'` | — | Roll direction; 'auto' goes up as the value grows and down as it shrinks. |
 | `duration` | `number` | `0.7` | — | Approximately the length of one roll, in seconds. |
 | `bounce` | `number` | `0.2` | — | How far the digits overshoot before settling, from 0 to 0.9. |
 | `stagger` | `number` | `0.04` | — | Delay between neighboring digits, in seconds — the wave of change comes from this, and it falls from the right of the number. |
 | `motionBlur` | `boolean` | `true` | — | Blur of fast-spinning digits along their path; it only activates during a fast roll. |
 | `intro` | `boolean` | `true` | — | A full welcome roll as soon as half of the frame is visible — once per sample. |
 | `fade` | `number` | `0.3` | — | How far (in em) a digit rolls outside the text before fading; zero means clipping at the edge. |
-| `fontSize` | `number | string` | `100` | — | Font size in px, or any CSS value such as "inherit". |
-| `fontWeight` | `number | string` | `'inherit'` | — | Font weight of the number. |
+| `fontSize` | `number \| string` | `100` | — | Font size in px, or any CSS value such as "inherit". |
+| `fontWeight` | `number \| string` | `'inherit'` | — | Font weight of the number. |
 | `textColor` | `string` | `'inherit'` | — | Color of the number; it defaults to the surrounding ink. |
 | `gap` | `number` | `0` | — | Spacing between digits and symbols, px. |
 | `padding` | `number` | `0` | — | Extra height per digit, px — it also opens up the roll space. |

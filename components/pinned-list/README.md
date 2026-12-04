@@ -82,7 +82,7 @@ export function CompactPins() {
 | `corner` | `number` | `16` | — | Row corner radius, in pixels. |
 | `gap` | `number` | `6` | — | Space between rows, in pixels. |
 | `iconSize` | `number` | `44` | — | Width and height of the icon well, in pixels. |
-| `size` | `"sm" | "md" | "lg"` (`sm` · `md` · `lg`) | `"md"` | — | Row padding and text size. |
+| `size` | `"sm" \| "md" \| "lg"` (`sm` · `md` · `lg`) | `"md"` | — | Row padding and text size. |
 | `pinColor` | `string` | `"var(--foreground)"` | — | Fill of the pin button while an item is pinned. |
 | `surfaceColor` | `string` | `theme` | — | Row surface; follows the theme when omitted. |
 | `textColor` | `string` | `theme` | — | Row title color; follows the theme when omitted. |

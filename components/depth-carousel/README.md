@@ -69,7 +69,7 @@ export function Examples() {
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `items` | `Array<string | { image: string; alt?: string }>` | `۶ عکسِ نمونه` | — | The carousel images; a plain string works too. `alt` is the image's alternative text. |
+| `items` | `Array<string \| { image: string; alt?: string }>` | `۶ عکسِ نمونه` | — | The carousel images; a plain string works too. `alt` is the image's alternative text. |
 | `cardWidth` | `number` | `300` | — | Width of each card in pixels; a narrow scene scales itself down to fit. |
 | `cardHeight` | `number` | `380` | — | Height of each card in pixels. |
 | `radius` | `number` | `18` | — | Corner rounding radius of the cards. |
@@ -77,7 +77,7 @@ export function Examples() {
 | `depth` | `number` | `220` | — | Depth of each step along the Z axis; a larger number spreads the rear cards further apart and farther away. |
 | `spread` | `number` | `90` | — | Horizontal distance of each step from the front card. |
 | `tilt` | `number` | `22` | — | Rotation angle of the first rear card (rotateY) in degrees; cards further back keep the same angle. |
-| `tiltDirection` | `'right' | 'left'` (`right` · `left`) | `'right'` | — | Which side the rail opens toward and which way the cards bend. |
+| `tiltDirection` | `'right' \| 'left'` (`right` · `left`) | `'right'` | — | Which side the rail opens toward and which way the cards bend. |
 | `perspective` | `number` | `1400` | — | Perspective viewing distance in pixels; a smaller value shows the depth more steeply. |
 | `visibleCards` | `number` | `4` | — | Number of cards shown on each side of the front card; the rest are hidden. |
 | `falloff` | `number` | `0.2` | — | How strongly the rear cards darken; zero keeps all cards equally bright. |

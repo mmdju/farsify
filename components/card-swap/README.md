@@ -66,7 +66,7 @@ export function TravelDeck() {
 | `dim` | `number` | `0.5` | — | Dimming of the back cards; 0 to 1. |
 | `cardRadius` | `number` | `18` | — | Corner radius of the cards. |
 | `intro` | `boolean` | `true` | — | Staggered entry of the cards on mount. |
-| `theme` | `"dark" | "light"` | `"dark"` | — | Palette of the tile, border and dimming; it can also be changed with `--swap-*` variables. |
+| `theme` | `"dark" \| "light"` | `"dark"` | — | Palette of the tile, border and dimming; it can also be changed with `--swap-*` variables. |
 | `onCardClick` | `(index: number) => void` | — | — | A click on any card (even the back ones). |
 | `onChange` | `(index: number) => void` | — | — | On every swap of the front card. |
 | `className` | `string` | `''` | — | Extra class for the root. |

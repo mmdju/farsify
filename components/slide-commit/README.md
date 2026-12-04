@@ -75,7 +75,7 @@ export function Examples() {
 | `label` | `ReactNode` | `"برای پرداخت بکش"` | — | The text in the middle of the chip; it clears as you drag. |
 | `doneLabel` | `ReactNode` | `"پرداخت شد"` | — | The text next to the check mark after confirmation. |
 | `errorLabel` | `ReactNode` | `"پرداخت انجام نشد"` | — | Replaces the hint text, in the danger color, after a rejection. |
-| `onConfirm` | `() => void | Promise<unknown>` | — | — | Called when the handle reaches the end. If it returns a Promise, a spinner is shown. |
+| `onConfirm` | `() => void \| Promise<unknown>` | — | — | Called when the handle reaches the end. If it returns a Promise, a spinner is shown. |
 | `onDone` | `() => void` | — | — | Called when the completed chip opens. |
 | `onError` | `(reason: unknown) => void` | — | — | Called with the rejection reason; otherwise the component swallows it. |
 | `trackColor` | `string` | `"#232323"` | — | The track behind the handle. |

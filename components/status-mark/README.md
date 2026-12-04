@@ -60,7 +60,7 @@ export function Examples() {
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `status` | `"pending" | "running" | "done" | "failed" | "cancelled"` (`pending` · `running` · `done` · `failed` · `cancelled`) | `"pending"` | — | The current state; each of the five states has its own Persian text. |
+| `status` | `"pending" \| "running" \| "done" \| "failed" \| "cancelled"` (`pending` · `running` · `done` · `failed` · `cancelled`) | `"pending"` | — | The current state; each of the five states has its own Persian text. |
 | `progress` | `number` | — | — | Only meaningful in `running`; 0 to 1 or 0 to 100 (values above 1 are read as a percentage). |
 | `label` | `string` | — | — | The label next to the glyph; if omitted, only the glyph is shown. |
 | `color` | `string` | `"currentColor"` | — | The primary color of the ring and the marks. |

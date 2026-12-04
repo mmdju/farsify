@@ -64,7 +64,7 @@ export function Examples() {
 | --- | --- | --- | --- | --- |
 | `children` | `ReactNode` | `"Get Started"` | — | The button's label or content. |
 | `href` | `string` | — | — | If given, the button becomes a link (`<a>`); without it, a `<button>`. |
-| `size` | `"sm" | "md" | "lg"` (`sm` · `md` · `lg`) | `"md"` | — | Size; padding and font change together. |
+| `size` | `"sm" \| "md" \| "lg"` (`sm` · `md` · `lg`) | `"md"` | — | Size; padding and font change together. |
 | `radius` | `number` | `12` | — | Corner radius, pixels. Above half the height means a pill. |
 | `tint` | `string` | `var(--primary)` | — | The glass body color; any CSS color format. |
 | `tintOpacity` | `number` | `1` | — | Body color density, 0 to 1. Zero to put a gradient behind the button. |

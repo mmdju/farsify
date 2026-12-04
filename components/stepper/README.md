@@ -55,9 +55,9 @@ export function SignupFlow() {
 | `initialStep` | `number` | `1` | — | The step shown first. |
 | `onStepChange` | `(step: number) => void` | `() => {}` | — | Called every time the step changes. |
 | `onFinalStepCompleted` | `() => void` | `() => {}` | — | When the last step is passed. |
-| `indicator` | `"numbers" | "dots" | "bars"` (`numbers` · `dots` · `bars`) | `"numbers"` | — | The shape of the indicators in horizontal layout; vertical always uses numbers. |
-| `orientation` | `"horizontal" | "vertical"` (`horizontal` · `vertical`) | `"horizontal"` | — | Indicators above the content or in a rail beside it; below 520 pixels the rail collapses on its own. |
-| `transition` | `"slide" | "fade" | "none"` (`slide` · `fade` · `none`) | `"slide"` | — | How content moves between steps; the height eases in every mode too. |
+| `indicator` | `"numbers" \| "dots" \| "bars"` (`numbers` · `dots` · `bars`) | `"numbers"` | — | The shape of the indicators in horizontal layout; vertical always uses numbers. |
+| `orientation` | `"horizontal" \| "vertical"` (`horizontal` · `vertical`) | `"horizontal"` | — | Indicators above the content or in a rail beside it; below 520 pixels the rail collapses on its own. |
+| `transition` | `"slide" \| "fade" \| "none"` (`slide` · `fade` · `none`) | `"slide"` | — | How content moves between steps; the height eases in every mode too. |
 | `linear` | `boolean` | `false` | — | Linear navigation: you can only go back to steps you have already reached. |
 | `disableStepIndicators` | `boolean` | `false` | — | Turns off clicking on the indicators. |
 | `renderStepIndicator` | `(props: StepIndicatorProps) => ReactNode` | — | — | Render your own custom indicator. |
@@ -68,11 +68,11 @@ export function SignupFlow() {
 | `backButtonProps` | `ButtonHTMLAttributes` | `{}` | — | Extra props for the back button, such as `disabled`. |
 | `nextButtonProps` | `ButtonHTMLAttributes` | `{}` | — | Extra props for the next button. |
 | `completedContent` | `ReactNode` | — | — | Content that takes the place of the steps; if omitted, the buttons collapse and only the checks remain. |
-| `theme` | `"dark" | "light"` | `"dark"` | — | Palette for the frame and controls; you can also override the colors from outside with the `--stepper-*` variables. |
+| `theme` | `"dark" \| "light"` | `"dark"` | — | Palette for the frame and controls; you can also override the colors from outside with the `--stepper-*` variables. |
 | `accentColor` | `string` | — | — | Color of completed steps, the progress bar, and the next button; the text color on top is derived automatically from the color's lightness. |
 | `frame` | `boolean` | `true` | — | The glass frame around the stepper. |
 | `radius` | `number` | `24` | — | Corner roundness of the frame, in pixels. |
-| `width` | `number | string` | `440` | — | Maximum width of the stepper. |
+| `width` | `number \| string` | `440` | — | Maximum width of the stepper. |
 | `className` | `string` | `''` | — | Extra class for the root. |
 | `style` | `CSSProperties` | — | — | Inline style for the root. |
 

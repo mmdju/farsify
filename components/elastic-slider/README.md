@@ -60,13 +60,13 @@ export function VolumeControl() {
 | `stepSize` | `number` | `1` | — | Size of each step when `isStepped` is on. |
 | `onChange` | `(value: number) => void` | — | — | Called on every value change. |
 | `onChangeEnd` | `(value: number) => void` | — | — | End of a drag, key, or wheel — once. |
-| `orientation` | `'horizontal' | 'vertical'` (`horizontal` · `vertical`) | `'horizontal'` | — | Track direction; vertical fills from the bottom. |
+| `orientation` | `'horizontal' \| 'vertical'` (`horizontal` · `vertical`) | `'horizontal'` | — | Track direction; vertical fills from the bottom. |
 | `startIcon` | `ReactNode` | — | — | Icon of the low end. It is logical: it sits on the left in LTR and on the right in RTL. `null` hides it. |
 | `endIcon` | `ReactNode` | — | — | Icon of the high end. On the right in LTR and on the left in RTL. `null` hides it. |
-| `iconPlacement` | `'outside' | 'inside'` (`outside` · `inside`) | `'outside'` | — | Outside the track or inside it. For inside, the thickness should be around 40px or the icons get clipped. |
-| `valuePosition` | `'top' | 'bubble' | 'inside' | 'none'` (`top` · `bubble` · `inside` · `none`) | `'top'` | — | Where the number goes: above the track, in a moving bubble, inside the track, or nowhere. |
+| `iconPlacement` | `'outside' \| 'inside'` (`outside` · `inside`) | `'outside'` | — | Outside the track or inside it. For inside, the thickness should be around 40px or the icons get clipped. |
+| `valuePosition` | `'top' \| 'bubble' \| 'inside' \| 'none'` (`top` · `bubble` · `inside` · `none`) | `'top'` | — | Where the number goes: above the track, in a moving bubble, inside the track, or nowhere. |
 | `formatValue` | `(value: number) => string` | — | — | Formats the number and `aria-valuetext`; by default Persian digits via `Intl.NumberFormat('fa-IR')`. |
-| `ticks` | `boolean | number[]` | `false` | — | Dots on the track: every step, every tenth, or explicit values. |
+| `ticks` | `boolean \| number[]` | `false` | — | Dots on the track: every step, every tenth, or explicit values. |
 | `thumb` | `boolean` | `false` | — | Round handle at the head of the fill. |
 | `fillFrom` | `number` | — | — | The value the fill grows from; the middle of the range means a two-sided fill. |
 | `thickness` | `number` | `6` | — | Track thickness at rest, in pixels. |
@@ -86,7 +86,7 @@ export function VolumeControl() {
 | `thumbColor` | `string` | `'#ffffff'` | — | Handle color. |
 | `disabled` | `boolean` | `false` | — | Turns interaction off and dims the whole slider. |
 | `ariaLabel` | `string` | `'لغزنده'` | — | Accessible name of the slider. |
-| `dir` | `'ltr' | 'rtl'` | — | — | Provide the direction manually; by default it is read from the computed `direction`. |
+| `dir` | `'ltr' \| 'rtl'` | — | — | Provide the direction manually; by default it is read from the computed `direction`. |
 | `ref` | `Ref<ElasticSliderHandle>` | — | — | Imperative handle with `bump(side)` — stretches the track past one end and springs it back without changing the value; for preview drivers and storytelling. |
 | `className` | `string` | `''` | — | Extra class for the root. |
 | `style` | `CSSProperties` | — | — | Inline style; it is applied after the color variables. |

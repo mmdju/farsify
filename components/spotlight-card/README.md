@@ -62,14 +62,14 @@ export function Examples() {
 | `intensity` | `number` | `0.15` | — | Brightness of the light on the card surface; 0 to 1. |
 | `spotlightSize` | `number` | `240` | — | Light radius, pixels. |
 | `softness` | `number` | `0.7` | — | How soft the light's falloff is; 0 gives a sharp disc and 1 a halo that fades from the very center. |
-| `shape` | `"circle" | "beam"` (`circle` · `beam`) | `"circle"` | — | A circle is a round light around the cursor; a beam pours from the card's top edge toward the cursor like stage light. |
+| `shape` | `"circle" \| "beam"` (`circle` · `beam`) | `"circle"` | — | A circle is a round light around the cursor; a beam pours from the card's top edge toward the cursor like stage light. |
 | `borderGlow` | `number` | `0.6` | — | How much the card edge glows near the light; 0 to 1. |
 | `proximity` | `number` | `80` | — | The distance outside the card from which the light reaches for it, pixels. Adjacent cards share this one light; zero means it only lights on hover. |
 | `smoothing` | `number` | `0.3` | — | How much the light lags behind the cursor; zero means glued to the cursor. |
 | `ambient` | `boolean` | `false` | — | When nobody points at the card, the light wanders slowly across the surface — to keep the card alive on touch screens. |
 | `flare` | `boolean` | `true` | — | Pressing the card makes the light bigger and brighter. |
 | `grain` | `number` | `0` | — | Film grain inside the light; 0 to 1. A little of it kills the banding of large soft gradients. |
-| `theme` | `"dark" | "light"` | `"dark"` | — | Surface, border and light behavior for a dark or light page. You can also override the colors from outside with the `--spotlight-card-surface` and `--spotlight-card-border` variables. |
+| `theme` | `"dark" \| "light"` | `"dark"` | — | Surface, border and light behavior for a dark or light page. You can also override the colors from outside with the `--spotlight-card-surface` and `--spotlight-card-border` variables. |
 | `className` | `string` | `""` | — | Extra class for the card. |
 | `style` | `CSSProperties` | — | — | The card's inline style. |
 | `...rest` | `HTMLAttributes<HTMLDivElement>` | — | — | The remaining div props — like `onClick`, `id` and `aria` — go straight to the card. |

@@ -67,10 +67,10 @@ export function Examples() {
 | `glareAngle` | `number` | `-45` | — | Angle of the light band in degrees; the sweep direction comes from it. |
 | `glareSize` | `number` | `30` | — | Width of the light band as a percentage of the frame's diagonal. |
 | `softness` | `number` | `0.6` | — | Softness of the band's edges in the chosen profile (0 sharp to 1 open). |
-| `variant` | `'streak' | 'twin' | 'sheen'` (`streak` · `twin` · `sheen`) | `'streak'` | — | Light profile: a single line, a close pair of lines, or a broad sheen. |
+| `variant` | `'streak' \| 'twin' \| 'sheen'` (`streak` · `twin` · `sheen`) | `'streak'` | — | Light profile: a single line, a close pair of lines, or a broad sheen. |
 | `blendMode` | `CSSProperties['mixBlendMode']` | `'screen'` | — | How the light blends with the content; `screen` glows on a dark image. |
 | `rimGlint` | `boolean` | `true` | — | Whether the frame's edge glints along with the band. |
-| `mode` | `'hover' | 'follow' | 'loop' | 'click'` (`hover` · `follow` · `loop` · `click`) | `'hover'` | — | What sets the band in motion — hover, following the cursor, a timed loop, or click. |
+| `mode` | `'hover' \| 'follow' \| 'loop' \| 'click'` (`hover` · `follow` · `loop` · `click`) | `'hover'` | — | What sets the band in motion — hover, following the cursor, a timed loop, or click. |
 | `transitionDuration` | `number` | `650` | — | Duration of one full sweep in milliseconds; shorter sweeps scale to the shorter distance. |
 | `interval` | `number` | `3` | — | Gap between sweeps in `mode: loop`, in seconds (minimum 0.5). |
 | `playOnce` | `boolean` | `false` | — | In `mode: hover`, sweep only on entry and not on exit. |

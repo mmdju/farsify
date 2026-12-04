@@ -61,7 +61,7 @@ export function Examples() {
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `status` | `"queued" | "generating" | "refining" | "complete" | "error"` (`queued` · `generating` · `refining` · `complete` · `error`) | `"generating"` | — | Current stage; advances the mip to the corresponding point. |
+| `status` | `"queued" \| "generating" \| "refining" \| "complete" \| "error"` (`queued` · `generating` · `refining` · `complete` · `error`) | `"generating"` | — | Current stage; advances the mip to the corresponding point. |
 | `children` | `ReactNode` | — | — | The content image. It must be an `<img>` with a `src` for the pyramid to be built. |
 | `aspectRatio` | `string` | `"4 / 3"` | — | Frame aspect ratio, in CSS form. |
 | `width` | `number` | `320` | — | Frame width, in pixels. |

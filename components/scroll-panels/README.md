@@ -58,7 +58,7 @@ const boxRef = useRef<HTMLDivElement>(null);
 | `items` | `ScrollPanelCard[]` | — | — | Up to three cards; each card is `{ title, description, bgColor, textColor, kicker? }` and sits behind one panel. If omitted, the component's own three Persian panels are used. |
 | `imageSrc` | `string` | `منظرهٔ کوهستان` | — | The shared image of the three panels — a wide image looks best. If omitted, the online default is kept. |
 | `className` | `string` | — | — | Applies to the scroll track container; an `h-` class lets you change the 400vh height for tighter spaces. |
-| `containerRef` | `RefObject<HTMLElement | null>` | — | — | The scroll area to track — for example a div with `overflow-y-auto`. If omitted, the page itself is tracked. |
+| `containerRef` | `RefObject<HTMLElement \| null>` | — | — | The scroll area to track — for example a div with `overflow-y-auto`. If omitted, the page itself is tracked. |
 | `paneHeight` | `string` | `"100vh"` | — | Height of the sticky stage. For embedding inside a box, give a fixed value, not a percentage. |
 | `panelHeight` | `string` | `"min(420px,56vh)"` | — | Height of the panel row. |
 | `peak` | `number` | `48` | — | How many pixels the side panels open outward at their peak before returning. |
