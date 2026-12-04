@@ -1,8 +1,8 @@
 # Components
 
-**84 components** in 5 categories. Each folder holds the component source, its CSS (if any), `meta.json` and a short guide.
+**88 components** in 5 categories. Each folder holds the component source, its CSS (if any), `meta.json` and a short guide.
 
-## Inputs (17)
+## Inputs (19)
 
 | Component | ID |
 | --- | --- |
@@ -23,6 +23,8 @@
 | [Input Switch](input-switch/) | `input-switch` |
 | [Voice Note](voice-note/) | `voice-note` |
 | [OTP](otp/) | `otp` |
+| [Favicon Search](favicon-search/) | `favicon-search` |
+| [Pinned List](pinned-list/) | `pinned-list` |
 
 ## Buttons (15)
 
@@ -44,7 +46,7 @@
 | [Countdown Delete](countdown-delete/) | `countdown-delete` |
 | [Slingshot](slingshot/) | `slingshot` |
 
-## Navigation (14)
+## Navigation (15)
 
 | Component | ID |
 | --- | --- |
@@ -62,6 +64,7 @@
 | [Gooey Navbar](gooey-navbar/) | `gooey-navbar` |
 | [Discrete Tabs](discrete-tabs/) | `discrete-tabs` |
 | [Filter Menu](filter-menu/) | `filter-menu` |
+| [File Tree](file-tree/) | `file-tree` |
 
 ## Loaders & status (6)
 
@@ -74,7 +77,7 @@
 | [Scan Document Button](scan-document/) | `scan-document` |
 | [Toast Stack](toast-stack/) | `toast-stack` |
 
-## Showcase (32)
+## Showcase (33)
 
 | Component | ID |
 | --- | --- |
@@ -110,3 +113,4 @@
 | [Testimonial Drawer](testimonial-drawer/) | `testimonial-drawer` |
 | [Pinfold](pinfold/) | `pinfold` |
 | [Pennant](pennant/) | `pennant` |
+| [Notion Mention Link](notion-mention-link/) | `notion-mention-link` |

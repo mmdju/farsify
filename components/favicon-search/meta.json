@@ -1,0 +1,161 @@
+{
+  "slug": "favicon-search",
+  "name": "Favicon Search",
+  "description": "A search field that reads a website URL, extracts its domain, and fades that site's favicon into the field as you type.",
+  "category": "inputs",
+  "dependencies": [
+    "clsx",
+    "lucide-react",
+    "motion",
+    "tailwind-merge"
+  ],
+  "interactionType": "Typing / Keyboard",
+  "interactionNotes": "Typing a URL debounces for 350 milliseconds, then a globe marks the loading state while the site favicon fades and unblurs into place. The clear button appears with the first character and returns focus to the input. Pressing Enter calls `onSearch` with the value and its domain. In RTL the favicon sits at the start (right) and the clear button at the end (left), and a typed URL stays readable without extra direction classes.",
+  "props": [
+    {
+      "name": "value",
+      "type": "string",
+      "defaultValue": "—",
+      "description": "Controlled value of the field."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Initial value in uncontrolled mode."
+    },
+    {
+      "name": "onChange",
+      "type": "(value: string) => void",
+      "defaultValue": "—",
+      "description": "Called on every keystroke."
+    },
+    {
+      "name": "onSearch",
+      "type": "(value: string, domain: string | null) => void",
+      "defaultValue": "—",
+      "description": "Called on Enter with the current value and the extracted domain."
+    },
+    {
+      "name": "onDomainChange",
+      "type": "(domain: string | null) => void",
+      "defaultValue": "—",
+      "description": "Called after the debounced domain is read; useful for forms and analytics."
+    },
+    {
+      "name": "faviconSrc",
+      "type": "(domain: string, size: number) => string",
+      "defaultValue": "—",
+      "description": "Custom favicon URL builder; replaces the default service."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "defaultValue": "\"آدرس سایت رو بنویس…\"",
+      "description": "Placeholder text."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "defaultValue": "\"جست‌وجوی آدرس سایت\"",
+      "description": "Accessible name of the input."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "defaultValue": "\"md\"",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "description": "Field height and text size."
+    },
+    {
+      "name": "corner",
+      "type": "number",
+      "defaultValue": "12",
+      "description": "Field corner radius, in pixels."
+    },
+    {
+      "name": "surfaceColor",
+      "type": "string",
+      "defaultValue": "theme",
+      "description": "Field surface; follows the theme when omitted."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "defaultValue": "theme",
+      "description": "Text and URL color; follows the theme when omitted."
+    },
+    {
+      "name": "borderColor",
+      "type": "string",
+      "defaultValue": "theme",
+      "description": "Border color; follows the theme when omitted."
+    },
+    {
+      "name": "clearable",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Shows the clear button when the field has text."
+    },
+    {
+      "name": "faviconSize",
+      "type": "16 | 32 | 64 | 128",
+      "defaultValue": "64",
+      "options": [
+        "16",
+        "32",
+        "64",
+        "128"
+      ],
+      "description": "Requested favicon resolution, pixels."
+    },
+    {
+      "name": "debounce",
+      "type": "number",
+      "defaultValue": "350",
+      "description": "Delay before the domain is read, milliseconds."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Disable the field and its typing."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "—",
+      "description": "Extra class for the root."
+    },
+    {
+      "name": "inputClassName",
+      "type": "string",
+      "defaultValue": "—",
+      "description": "Extra class for the input."
+    },
+    {
+      "name": "autoPreview",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Site preview only: types an address, waits for its favicon, then clears it."
+    }
+  ],
+  "tips": [
+    "The default favicon comes from a third-party service; if it fails, two more sources and finally the domain's own `favicon.ico` are tried. Pass `faviconSrc` to skip both and serve icons from your own domain.",
+    "The focus ring is a deliberate neutral gray, not the brand color, so the field stays quiet next to monochrome toolbars.",
+    "In RTL the favicon sits at the start (right) and the clear button at the end (left); typed URLs stay readable without extra direction classes.",
+    "The accessible name comes from `ariaLabel`; a placeholder alone is not a name, so keep it when you restyle the field.",
+    "Use `value` and `onChange` for a controlled field; `defaultValue` is enough for an uncontrolled one.",
+    "`onDomainChange` fires after the same debounce, so you can store the domain without a call on every keystroke.",
+    "`size`, `corner` and the three colors fit the field into a toolbar; all three colors follow the theme by default.",
+    "With `disabled` the typing and the clear button are off; good for a form that is submitting."
+  ],
+  "hasCss": false,
+  "assets": [],
+  "lines": 363,
+  "version": 1
+}

@@ -1,0 +1,35 @@
+{
+  "description": "A link mention that opens a rich preview card on hover, with the card data supplied by you or by an optional same-origin endpoint.",
+  "interactionType": "Hover / Focus / Click",
+  "interactionNotes": "Pointing at the mention or focusing it with the keyboard opens a preview card after openDelay; leaving the link or blurring it closes the card after closeDelay, and Escape closes it at once. The card is anchored to the link, aligns to the start or end edge in the reading direction, clamps itself to the viewport and follows the preferred placement, falling back to the side with room. The card is exposed as a tooltip and linked to the anchor with aria-describedby.",
+  "props": {
+    "url": "Address the mention points to; a bare domain is given an https prefix.",
+    "endpoint": "Optional same-origin route that returns the metadata JSON for `?url=` and proxies images for `?asset=1&url=`.",
+    "metadata": "Card data to render without fetching; when set, it wins over anything loaded from the endpoint.",
+    "prefetch": "When the endpoint is asked for metadata, if an endpoint is set.",
+    "openDelay": "How long the pointer or focus rests on the link before the card opens, in milliseconds.",
+    "closeDelay": "How long the card waits after the pointer or focus leaves before closing, in milliseconds.",
+    "previewWidth": "Card width in pixels; it shrinks on narrow screens.",
+    "previewHeight": "Height of the card image in pixels; ignored when the metadata has no image.",
+    "align": "Edge of the link the card lines up with, in the reading direction.",
+    "placement": "Preferred side of the link for the card; `auto` flips to the side with room.",
+    "showPreview": "Turn the hover card off and render only the inline mention.",
+    "showFavicon": "Show the site favicon next to the mention and in the card footer.",
+    "showSiteName": "Show the site name next to the title; hidden automatically when it equals the title.",
+    "underline": "Underline the link title.",
+    "onOpenChange": "Called whenever the card opens or closes.",
+    "invalidLabel": "Text shown in place of the mention when the URL is not a valid website address.",
+    "previewClassName": "Extra class for the card surface.",
+    "autoPreview": "Site preview only: opens the card, holds it for a moment and closes it."
+  },
+  "tips": [
+    "The card opens on hover and on keyboard focus and closes with Escape, so a keyboard user can read it without a mouse.",
+    "Without `metadata` and without an `endpoint` the mention falls back to the domain and the card becomes a compact domain chip, so the link never looks broken.",
+    "`endpoint` must be same-origin. It receives `?url=` and answers with the metadata JSON, and its images are requested through `?asset=1&url=`.",
+    "Item names, titles and descriptions come from your data, so wrapping a long name in a narrow column simply truncates it with an ellipsis.",
+    "The card stays inside the viewport, flips to the side with room and its single fade is skipped under `prefers-reduced-motion`.",
+    "Set the card side with `placement`; `auto` picks the side that has room and always keeps the card inside the viewport.",
+    "When the title and the site name are the same, `showSiteName` hides the duplicate automatically.",
+    "`showFavicon` and `underline` simplify the mention, and `onOpenChange` reports when the card opens or closes."
+  ]
+}

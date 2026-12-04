@@ -1,0 +1,131 @@
+{
+  "slug": "file-tree",
+  "name": "File Tree",
+  "description": "An animated file explorer with spring folder expand/collapse, a hover highlight that glides between rows, and automatic file-type icons.",
+  "category": "navigation",
+  "dependencies": [
+    "clsx",
+    "lucide-react",
+    "motion",
+    "tailwind-merge"
+  ],
+  "interactionType": "Click / Hover / Keyboard",
+  "interactionNotes": "Clicking a folder springs its children open while the folder icon swaps with a small rotation. One highlight layer springs from row to row as the pointer moves, and the tree clears it when the pointer leaves. Every folder is a button, so Tab reaches it and Enter or Space toggles it, with the state exposed through aria-expanded. Files are buttons too: clicking one selects it and reports the node through onSelect.",
+  "props": [
+    {
+      "name": "elements",
+      "type": "FileTreeElement[]",
+      "defaultValue": "—",
+      "description": "Tree nodes to render; `id` must be unique and `name` is the visible label."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "—",
+      "description": "Extra class for the root box."
+    },
+    {
+      "name": "highlightColor",
+      "type": "string",
+      "defaultValue": "\"#22c55e\"",
+      "description": "Base color for nodes marked `highlight`, mixed with the theme foreground to stay readable in both themes."
+    },
+    {
+      "name": "indentSize",
+      "type": "number",
+      "defaultValue": "24",
+      "description": "Horizontal indent per nesting level, in pixels."
+    },
+    {
+      "name": "rowPadding",
+      "type": "number",
+      "defaultValue": "8",
+      "description": "Padding inside each row, in pixels."
+    },
+    {
+      "name": "corner",
+      "type": "number",
+      "defaultValue": "12",
+      "description": "Corner radius of the root frame, in pixels."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "defaultValue": "\"md\"",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "description": "Text and icon size of the rows."
+    },
+    {
+      "name": "showIcons",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Renders the file and folder icons."
+    },
+    {
+      "name": "showGuides",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Draw the vertical guide line for each nesting level."
+    },
+    {
+      "name": "defaultOpenIds",
+      "type": "string[]",
+      "defaultValue": "[]",
+      "description": "Folder ids that start expanded."
+    },
+    {
+      "name": "selectedId",
+      "type": "string",
+      "defaultValue": "—",
+      "description": "Id of the selected file; controlled mode."
+    },
+    {
+      "name": "defaultSelectedId",
+      "type": "string",
+      "defaultValue": "—",
+      "description": "File selected on first render, uncontrolled mode."
+    },
+    {
+      "name": "onSelect",
+      "type": "(node: FileTreeElement) => void",
+      "defaultValue": "—",
+      "description": "Called when a file is selected."
+    },
+    {
+      "name": "surfaceColor",
+      "type": "string",
+      "defaultValue": "theme",
+      "description": "Frame surface; follows the theme when omitted."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "defaultValue": "theme",
+      "description": "File name color; follows the theme when omitted."
+    },
+    {
+      "name": "autoPreview",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Site preview only: opens and closes the folders in order."
+    }
+  ],
+  "tips": [
+    "Folders start closed: pass folder ids through `defaultOpenIds`, or set `defaultOpen` on a single node.",
+    "Highlighted names are mixed with the theme foreground, so a medium color such as the default green reads on both a light and a dark plate.",
+    "The component draws the tree only; put it inside a fixed-height scrollable parent when the list can outgrow the layout.",
+    "File names are truncated with an ellipsis, so long paths never widen the column.",
+    "The automatic icon comes from the file extension; pass `icon` on a node to use your own component instead.",
+    "Every file is a button: control the choice with `selectedId` or start from `defaultSelectedId` and read selections from `onSelect`.",
+    "`rowPadding` and `size` build the row height; for a compact tree use `sm` with little padding.",
+    "With `showGuides={false}` the vertical lines disappear and the tree reads flatter."
+  ],
+  "hasCss": false,
+  "assets": [],
+  "lines": 543,
+  "version": 1
+}
