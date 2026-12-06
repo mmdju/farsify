@@ -60,6 +60,38 @@
       "name": "className",
       "type": "string",
       "description": "Extra class for the button itself."
+    },
+    {
+      "name": "badgeColor",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "رنگ دلخواه نشان؛ خالی بماند رنگِ `color` استفاده می‌شود."
+    },
+    {
+      "name": "labels",
+      "type": "{ idle?: string; unread?: string }",
+      "defaultValue": "{ idle: \"اعلان‌ها\", unread: \"اعلان‌ها، {count} خوانده‌نشده\" }",
+      "description": "متن صفحه‌خوان؛ در متنِ خوانده‌نشده جای `{count}` عدد فارسی می‌نشیند."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "description": "گلیف دلخواه جای زنگولهٔ پیش‌فرض؛ ندهی همان زنگوله می‌ماند."
+    },
+    {
+      "name": "ringDuration",
+      "type": "number",
+      "description": "مدت لرزش به میلی‌ثانیه؛ ندهی فنر طبیعیِ خودش می‌لرزد."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": "نام دسترس‌پذیر دکمه؛ ندهی متنِ وضعیتِ پنهان نامش می‌ماند."
+    },
+    {
+      "name": "onClick",
+      "type": "MouseEventHandler<HTMLButtonElement>",
+      "description": "با هر کلیک واقعی روی زنگوله صدا زده می‌شود."
     }
   ],
   "tips": [
@@ -72,6 +104,6 @@
   ],
   "hasCss": false,
   "assets": [],
-  "lines": 354,
+  "lines": 418,
   "version": 1
 }

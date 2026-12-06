@@ -549,7 +549,7 @@ const SlideCommit = ({
     >
       <motion.div
         ref={trackRef}
-        className="relative h-full w-full cursor-grab touch-none select-none rounded-[var(--slc-radius)] [-webkit-touch-callout:none] [-webkit-tap-highlight-color:transparent] [background:var(--slc-track)] group-data-[held]:cursor-grabbing group-data-[phase=pending]:cursor-default group-data-[phase=done]:cursor-default"
+        className="relative h-full w-full cursor-grab touch-none select-none rounded-[var(--slc-radius)] [-webkit-touch-callout:none] [-webkit-tap-highlight-color:transparent] [background:var(--slc-track)] [box-shadow:inset_0_0_0_1px_var(--border,rgb(0_0_0/0.1))] group-data-[held]:cursor-grabbing group-data-[phase=pending]:cursor-default group-data-[phase=done]:cursor-default"
         style={{ transform: trackTransform }}
         onPointerDown={down}
       >

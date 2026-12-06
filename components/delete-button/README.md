@@ -60,6 +60,15 @@ export function Examples() {
 | `onConfirm` | `() => void` | — | — | When confirm is pressed; at the moment the check settles. Hand the actual deletion work to this. |
 | `onCancel` | `() => void` | — | — | Called by the cross, a second click on the bin, or Escape. |
 | `className` | `string` | — | — | Extra class for the root box (whose width changes as it opens). |
+| `idleLabel` | `string` | `"حذف"` | — | نام دسترس‌پذیر دکمهٔ سطل در حالت بسته. |
+| `confirmLabel` | `string` | `"تأییدِ حذف"` | — | نام دسترس‌پذیر دایرهٔ تأیید. |
+| `cancelLabel` | `string` | `"انصراف"` | — | نام دسترس‌پذیر دایرهٔ انصراف. |
+| `doneLabel` | `string` | `"حذف شد"` | — | متنی که بعد از حذف برای صفحه‌خوان اعلام می‌شود. |
+| `canceledLabel` | `string` | `"لغو شد"` | — | متنی که بعد از انصراف برای صفحه‌خوان اعلام می‌شود. |
+| `size` | `number` | `48` | — | اندازهٔ خودِ دکمه به پیکسل؛ پنل و آیکن‌ها با همین نسبت بزرگ می‌شوند. |
+| `radius` | `number` | `16` | — | شعاع گوشهٔ دکمه و پنل، پیکسل. |
+| `icon` | `ReactNode` | — | — | گلیف دلخواه جای سطل؛ ندهی همان سطلِ متحرک می‌ماند. |
+| `ariaLabel` | `string` | — | — | نام دسترس‌پذیر دکمهٔ اصلی؛ بدهی جای `idleLabel` می‌نشیند. |
 
 ## Tips
 

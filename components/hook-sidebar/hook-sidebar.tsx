@@ -29,6 +29,7 @@ import {
   useRef,
   useState,
   type ComponentProps,
+  type CSSProperties,
   type MouseEvent as ReactMouseEvent,
 } from "react";
 import { motion, useReducedMotion } from "motion/react";
@@ -48,6 +49,13 @@ export type HookSidebarProps = Omit<ComponentProps<"nav">, "onChange"> & {
   onChange?: (index: number) => void;
   color?: string;
   dashed?: boolean;
+  cornerRadius?: number;
+  itemHeight?: number;
+  gap?: number;
+  radius?: number;
+  fontSize?: number;
+  width?: number;
+  ariaLabel?: string;
 };
 
 const labelOf = (item: HookSidebarItem) =>
@@ -62,6 +70,7 @@ function Rail({
   visible,
   color,
   dashed,
+  corner,
   className,
 }: {
   from?: number;
@@ -69,6 +78,7 @@ function Rail({
   visible: boolean;
   color?: string;
   dashed: boolean;
+  corner: number;
   className?: string;
 }) {
   const reduce = useReducedMotion();
@@ -87,7 +97,7 @@ function Rail({
     >
       <motion.span
         initial={false}
-        animate={{ top: from, height: Math.max(0, (y ?? 0) - CORNER - from) }}
+        animate={{ top: from, height: Math.max(0, (y ?? 0) - corner - from) }}
         transition={travel}
         style={
           dashed
@@ -98,16 +108,16 @@ function Rail({
       />
       <motion.svg
         initial={false}
-        animate={{ top: (y ?? 0) - CORNER }}
+        animate={{ top: (y ?? 0) - corner }}
         transition={travel}
-        width="12"
-        height="7"
-        viewBox="0 0 12 7"
+        width={corner * 2}
+        height={corner + 1}
+        viewBox={`0 0 ${corner * 2} ${corner + 1}`}
         fill="none"
         className="absolute start-0.5 rtl:-scale-x-100"
       >
         <path
-          d="M0.5 0a6 6 0 0 0 6 6H12"
+          d={`M0.5 0a${corner} ${corner} 0 0 0 ${corner} ${corner}H${corner * 2}`}
           stroke="currentColor"
           strokeDasharray={dashed ? "2 2" : undefined}
         />
@@ -124,7 +134,16 @@ export default function HookSidebar({
   onChange,
   color = "var(--primary, currentColor)",
   dashed = true,
+  cornerRadius = CORNER,
+  itemHeight = 32,
+  gap = 2,
+  radius = 8,
+  fontSize = 14,
+  width,
+  ariaLabel,
   className,
+  style,
+  "aria-label": ariaLabelKebab,
   ...props
 }: HookSidebarProps) {
   const listRef = useRef<HTMLDivElement>(null);
@@ -136,6 +155,8 @@ export default function HookSidebar({
   const [focusInside, setFocusInside] = useState(false);
 
   const activeIndex = value ?? internalValue;
+  const corner = Math.max(1, cornerRadius);
+  const lineHeight = (fontSize * 20) / 14;
 
   useEffect(() => {
     if (value !== undefined) setInternalValue(value);
@@ -164,7 +185,7 @@ export default function HookSidebar({
 
   const hoverFrom =
     activeY !== null && hoverY !== null && hoverY <= activeY
-      ? Math.max(0, hoverY - CORNER)
+      ? Math.max(0, hoverY - corner)
       : (activeY ?? 0);
 
   const select = (index: number) => {
@@ -175,14 +196,21 @@ export default function HookSidebar({
   return (
     <nav
       data-slot="hook-sidebar"
-      aria-label={label}
+      aria-label={ariaLabelKebab ?? ariaLabel ?? label}
       className={cn("flex flex-col", className)}
+      style={
+        {
+          width: width ? `${width}px` : undefined,
+          ...style,
+        } as CSSProperties
+      }
       {...props}
     >
       {label ? (
         <span
           data-slot="hook-sidebar-label"
-          className="pb-3 ps-0.5 pe-2 text-sm font-medium text-foreground"
+          className="pb-3 ps-0.5 pe-2 font-medium text-foreground"
+          style={{ fontSize: `${fontSize}px`, lineHeight: `${lineHeight}px` }}
         >
           {label}
         </span>
@@ -191,16 +219,24 @@ export default function HookSidebar({
       <div
         ref={listRef}
         onMouseLeave={() => setPointerInside(false)}
-        className="relative flex flex-col gap-0.5"
+        className="relative flex flex-col"
+        style={{ gap: `${gap}px` }}
       >
         <Rail
           from={hoverFrom}
           y={hoverY}
           visible={(pointerInside || focusInside) && hoverIndex !== activeIndex}
           dashed={dashed}
+          corner={corner}
           className="text-muted-foreground"
         />
-        <Rail y={activeY} visible={activeY !== null} color={color} dashed={dashed} />
+        <Rail
+          y={activeY}
+          visible={activeY !== null}
+          color={color}
+          dashed={dashed}
+          corner={corner}
+        />
 
         {items.map((item, index) => {
           const text = labelOf(item);
@@ -227,11 +263,17 @@ export default function HookSidebar({
               select(index);
             },
             className: cn(
-              "w-full rounded-lg py-1.5 ps-5 pe-2 text-start text-sm transition-colors duration-200",
+              "flex w-full items-center py-1.5 ps-5 pe-2 text-start transition-colors duration-200",
               "motion-reduce:transition-none",
               "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-primary",
               isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground",
             ),
+            style: {
+              minHeight: itemHeight,
+              borderRadius: radius,
+              fontSize: `${fontSize}px`,
+              lineHeight: `${lineHeight}px`,
+            },
           };
 
           return href ? (

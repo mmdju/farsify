@@ -30,6 +30,7 @@ import {
   useState,
   type ComponentProps,
   type CSSProperties,
+  type ReactNode,
 } from "react";
 import { motion, useReducedMotion, type Transition } from "motion/react";
 
@@ -68,6 +69,8 @@ const SIZES = {
     text: "text-xs",
     line: "1.5px",
     list: "gap-1.5",
+    radius: 12,
+    gap: 6,
   },
   md: {
     row: "gap-3 rounded-[14px] px-3.5 py-2.5",
@@ -75,6 +78,8 @@ const SIZES = {
     text: "text-sm",
     line: "2px",
     list: "gap-2",
+    radius: 14,
+    gap: 8,
   },
   lg: {
     row: "gap-3.5 rounded-2xl px-4 py-3",
@@ -82,10 +87,14 @@ const SIZES = {
     text: "text-base",
     line: "2.5px",
     list: "gap-2.5",
+    radius: 16,
+    gap: 10,
   },
 } as const;
 
 export type TaskSize = keyof typeof SIZES;
+
+type StyleVars = CSSProperties & Record<`--${string}`, string | number>;
 
 const STAGE = {
   idle: "idle",
@@ -102,18 +111,15 @@ const FILLED: Stage[] = ["tick", "strike", "nudge", "settled", "unstrike"];
 const STRUCK: Stage[] = ["strike", "nudge", "settled"];
 
 const CARD = cn(
-  "bg-foreground text-background",
-  "shadow-[0_1px_2px_rgb(0_0_0/0.04),0_3px_10px_rgb(0_0_0/0.06)]",
-  "hover:shadow-[0_1px_2px_rgb(0_0_0/0.05),0_6px_18px_rgb(0_0_0/0.09)]",
-  "active:brightness-95",
-  "dark:bg-accent dark:text-foreground",
-  "dark:shadow-[0_1px_2px_rgb(0_0_0/0.4),0_3px_10px_rgb(0_0_0/0.3)]",
-  "dark:hover:shadow-[0_1px_2px_rgb(0_0_0/0.45),0_6px_18px_rgb(0_0_0/0.4)]",
-  "dark:active:brightness-110",
+  "border border-border bg-card text-foreground",
+  "shadow-[0_1px_2px_rgb(0_0_0/0.04),0_10px_30px_-20px_rgb(0_0_0/0.25)]",
+  "hover:shadow-[0_1px_2px_rgb(0_0_0/0.05),0_14px_36px_-20px_rgb(0_0_0/0.3)]",
+  "active:brightness-[0.98]",
+  "dark:shadow-none dark:hover:shadow-none dark:active:brightness-100",
 );
 
 const FOCUS =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-primary";
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-foreground";
 
 function useTiming() {
   const reduced = useReducedMotion() ?? false;
@@ -201,12 +207,14 @@ function TaskLabel({
   struck,
   size,
   rtl,
+  textColor,
   onStruck,
 }: {
   label: string;
   struck: boolean;
   size: TaskSize;
   rtl: boolean;
+  textColor?: string;
   onStruck: () => void;
 }) {
   const timing = useTiming();
@@ -218,12 +226,19 @@ function TaskLabel({
         style={{
           ...STRIKE_STYLE,
           backgroundPosition: rtl ? "100% 52%" : "0 52%",
+          ...(textColor
+            ? {
+                color: struck
+                  ? `color-mix(in srgb, ${textColor} 45%, transparent)`
+                  : textColor,
+              }
+            : null),
         }}
         className={cn(
           "font-medium transition-colors duration-300",
           "motion-reduce:transition-none",
           text,
-          struck ? "text-neutral-400" : "text-background dark:text-foreground",
+          struck ? "text-muted-foreground" : "text-foreground",
         )}
         initial={false}
         animate={{ backgroundSize: `${struck ? 100 : 0}% ${line}` }}
@@ -246,6 +261,9 @@ export type TaskItemProps = Omit<
   size?: TaskSize;
   accent?: string;
   checkColor?: string;
+  rowColor?: string;
+  textColor?: string;
+  radius?: number;
   onCheckedChange?: (checked: boolean) => void;
   onSettled?: () => void;
   onReverted?: () => void;
@@ -256,12 +274,16 @@ export function TaskItem({
   checked,
   defaultChecked = false,
   size = "md",
-  accent = "currentColor",
-  checkColor = "#0a0a0a",
+  accent = "var(--foreground)",
+  checkColor = "var(--background)",
+  rowColor,
+  textColor,
+  radius,
   onCheckedChange,
   onSettled,
   onReverted,
   className,
+  style,
   onClick,
   ...props
 }: TaskItemProps) {
@@ -323,6 +345,11 @@ export function TaskItem({
         className,
       )}
       {...props}
+      style={{
+        ...style,
+        ...(rowColor ? { backgroundColor: rowColor } : null),
+        ...(radius !== undefined ? { borderRadius: radius } : null),
+      }}
     >
       <TaskCheck
         filled={FILLED.includes(stage)}
@@ -336,6 +363,7 @@ export function TaskItem({
         struck={STRUCK.includes(stage)}
         size={size}
         rtl={rtl}
+        textColor={textColor}
         onStruck={onStruck}
       />
     </motion.button>
@@ -348,13 +376,34 @@ export type Task = {
   done?: boolean;
 };
 
+export type TaskListLabels = {
+  list?: string;
+  done?: string;
+  open?: string;
+};
+
 export type TaskListProps = ComponentProps<"ul"> & {
   tasks?: Task[];
   defaultTasks?: Task[];
   size?: TaskSize;
   accent?: string;
   checkColor?: string;
+  heading?: ReactNode;
+  labels?: TaskListLabels;
+  surfaceColor?: string;
+  textColor?: string;
+  rowColor?: string;
+  radius?: number;
+  gap?: number;
+  disabled?: boolean;
   onTasksChange?: (tasks: Task[]) => void;
+  onTaskToggle?: (task: Task, done: boolean) => void;
+};
+
+const DEFAULT_LABELS: Required<TaskListLabels> = {
+  list: "فهرست کارها",
+  done: "انجام شد",
+  open: "باز شد",
 };
 
 export function TaskList({
@@ -363,13 +412,24 @@ export function TaskList({
   size = "md",
   accent,
   checkColor,
+  heading,
+  labels,
+  surfaceColor,
+  textColor,
+  rowColor,
+  radius,
+  gap,
+  disabled = false,
   onTasksChange,
+  onTaskToggle,
   className,
+  style,
   ...props
 }: TaskListProps) {
   const timing = useTiming();
   const [own, setOwn] = useState(defaultTasks);
   const current = tasks ?? own;
+  const text = { ...DEFAULT_LABELS, ...labels };
 
   const [parked, setParked] = useState<string[]>(() =>
     (tasks ?? defaultTasks).filter((task) => task.done).map((task) => task.id),
@@ -382,7 +442,8 @@ export function TaskList({
     );
     if (tasks === undefined) setOwn(next);
     onTasksChange?.(next);
-    setAnnouncement(`${task.label} ${done ? "انجام شد" : "باز شد"}`);
+    onTaskToggle?.(task, done);
+    setAnnouncement(`${task.label} ${done ? text.done : text.open}`);
   };
 
   const finished = parked
@@ -390,15 +451,28 @@ export function TaskList({
     .filter((task): task is Task => task?.done === true);
   const open = current.filter((task) => !finished.includes(task));
 
-  return (
+  const list = (
     <ul
       data-slot="task-list"
+      aria-label={text.list}
       className={cn(
         "flex w-fit max-w-full flex-col items-start",
         SIZES[size].list,
         className,
       )}
       {...props}
+      style={
+        {
+          ...style,
+          gap: gap ?? style?.gap ?? SIZES[size].gap,
+          ...(surfaceColor
+            ? {
+                "--tl-surface": surfaceColor,
+                backgroundColor: "var(--tl-surface)",
+              }
+            : null),
+        } as StyleVars
+      }
     >
       {[...open, ...finished].map((task) => (
         <motion.li
@@ -413,6 +487,10 @@ export function TaskList({
             size={size}
             accent={accent}
             checkColor={checkColor}
+            rowColor={rowColor}
+            textColor={textColor}
+            radius={radius}
+            disabled={disabled}
             onCheckedChange={(done) => toggle(task, done)}
             onSettled={() =>
               setParked((ids) =>
@@ -429,6 +507,15 @@ export function TaskList({
         {announcement}
       </li>
     </ul>
+  );
+
+  if (heading === undefined || heading === null) return list;
+
+  return (
+    <div className="flex w-fit max-w-full flex-col items-start gap-2">
+      <div className="text-sm font-semibold text-foreground">{heading}</div>
+      {list}
+    </div>
   );
 }
 

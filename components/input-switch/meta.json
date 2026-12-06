@@ -81,6 +81,49 @@
       "name": "className",
       "type": "string",
       "description": "Extra class for the root pill."
+    },
+    {
+      "name": "suggestions",
+      "type": "string[]",
+      "description": "متنِ پیشنهادهای چرخشی بدون آیکن؛ `options` که بیاید بر آن مقدم است و ندهی، دو پیشنهادِ پیش‌فرض می‌ماند."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "description": "یک جای‌نگهدارِ ثابت به‌جای پیشنهادهای چرخشی؛ ندهی، همان چرخشِ همیشگی می‌ماند."
+    },
+    {
+      "name": "submitLabel",
+      "type": "string",
+      "defaultValue": "\"ارسال\"",
+      "description": "نامِ دسترس‌پذیرِ دکمهٔ فلش (دکمه متنی نشان نمی‌دهد)."
+    },
+    {
+      "name": "cycleLabel",
+      "type": "string",
+      "defaultValue": "\"تغییر پیشنهاد\"",
+      "description": "پیشوندِ نامِ دسترس‌پذیرِ دکمهٔ چرخشِ پیشنهادها."
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "description": "گردیِ گوشهٔ نوار، پیکسل؛ ندهی، کاملاً قرصی می‌ماند."
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "description": "ارتفاعِ نوار، پیکسل؛ ندهی، ارتفاعِ طبیعی (۴۸px) می‌ماند."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "چرخشِ پیشنهاد، تایپ و ارسال را خاموش و نوار را کم‌رنگ می‌کند."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": "نامِ دسترس‌پذیرِ فیلد؛ ندهی، متنِ پیشنهادِ فعال استفاده می‌شود."
     }
   ],
   "tips": [
@@ -92,6 +135,6 @@
   ],
   "hasCss": false,
   "assets": [],
-  "lines": 237,
+  "lines": 289,
   "version": 1
 }

@@ -46,9 +46,9 @@ const smooth = (a: number, b: number, v: number) => {
   return u * u * (3 - 2 * u);
 };
 
-const W = 48;
-const H = 60;
-const G = 10;
+const DEFAULT_SLOT = 60;
+const SLOT_RATIO = 0.8;
+const DEFAULT_GAP = 10;
 const CAP = 172;
 const MERGE = (() => {
   const k = 0.075;
@@ -63,9 +63,18 @@ export interface OtpProps {
   length?: number;
   answer?: string;
   corner?: number;
+  radius?: number;
+  slotSize?: number;
+  gap?: number;
   surfaceColor?: string;
   textColor?: string;
   successColor?: string;
+  successLabel?: string;
+  ariaLabel?: string;
+  successAriaLabel?: string;
+  disabled?: boolean;
+  autoFocus?: boolean;
+  onComplete?: (code: string) => void;
   className?: string;
   autoPreview?: boolean;
 }
@@ -74,15 +83,27 @@ export function Otp({
   length = 4,
   answer = "Accept",
   corner = 12,
+  radius,
+  slotSize = DEFAULT_SLOT,
+  gap = DEFAULT_GAP,
   surfaceColor = "#232323",
   textColor = "#fafafa",
   successColor = "#22c55e",
+  successLabel = "تأیید شد",
+  ariaLabel,
+  successAriaLabel = "تأیید شد؛ بزن تا کد جدید بزنی",
+  disabled = false,
+  autoFocus = false,
+  onComplete,
   className,
   autoPreview = false,
 }: OtpProps) {
   const n = length === 4 ? 4 : 6;
-  const r = clamp(corner, 0, H / 2);
-  const rowW = n * W + (n - 1) * G;
+  const slotHeight = Math.max(24, slotSize);
+  const cellW = Math.round(slotHeight * SLOT_RATIO);
+  const cellG = Math.max(0, gap);
+  const r = clamp(radius ?? corner, 0, slotHeight / 2);
+  const rowW = n * cellW + (n - 1) * cellG;
   const still = stillness();
 
   const [code, setCode] = useState("");
@@ -91,15 +112,15 @@ export function Otp({
   const input = useRef<HTMLInputElement | null>(null);
   const held = useRef(false);
 
-  const caret = useRef({ x: W / 2, v: 0 });
+  const caret = useRef({ x: cellW / 2, v: 0 });
   const popAt = useRef<number[]>([]);
   const merge = useRef({ m: 0, v: 0, to: 0 });
   const shook = useRef(0);
   const timers = useRef<number[]>([]);
   const raf = useRef(0);
   const [, setTick] = useState(0);
-  const live = useRef({ code, n });
-  live.current = { code, n };
+  const live = useRef({ code, n, w: cellW, g: cellG });
+  live.current = { code, n, w: cellW, g: cellG };
 
   const later = (fn: () => void, ms: number) => {
     timers.current.push(window.setTimeout(fn, ms));
@@ -112,9 +133,9 @@ export function Otp({
       const dt = prev ? clamp((t - prev) / 16.67, 0, 2.5) : 1;
       prev = t;
       let busy = false;
-      const { code: c, n: count } = live.current;
+      const { code: c, n: count, w: cellWidth, g: cellGap } = live.current;
 
-      const target = Math.min(c.length, count - 1) * (W + G) + W / 2;
+      const target = Math.min(c.length, count - 1) * (cellWidth + cellGap) + cellWidth / 2;
       const k = caret.current;
       if (still) {
         k.x = target;
@@ -194,6 +215,7 @@ export function Otp({
         setPhase("ok");
         fuse(1);
         input.current?.blur();
+        if (!autoPreview) onComplete?.(next);
       } else {
         setPhase("no");
         shook.current = performance.now();
@@ -222,7 +244,7 @@ export function Otp({
   const call = useRef({ type: onChange, again: restart });
   call.current = { type: onChange, again: restart };
   useEffect(() => {
-    if (!autoPreview) return undefined;
+    if (!autoPreview || disabled) return undefined;
     let alive = true;
     let timer = 0;
     const at = (ms: number, fn: () => void) => {
@@ -256,14 +278,14 @@ export function Otp({
       window.clearTimeout(timer);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [autoPreview, n]);
+  }, [autoPreview, n, disabled]);
 
   const now = performance.now();
   const raw = merge.current.m;
   const m = clamp(raw, 0, 1);
   const em = m;
-  const home = (i: number) => i * (W + G);
-  const mid = (rowW - W) / 2;
+  const home = (i: number) => i * (cellW + cellG);
+  const mid = (rowW - cellW) / 2;
   const since = now - shook.current;
   const shaking = phase === "no" && since < SHAKE_MS && !still;
   const shake = (i: number) =>
@@ -281,9 +303,10 @@ export function Otp({
     return 1 - 0.07 * (u > 0 && u < 2 ? Math.sin((u / 2) * Math.PI) : 0);
   };
   const over = raw - 1;
-  const capW = CAP * smooth(0.3, 1, m) * (1 + Math.max(-0.12, over) * 0.9);
+  const capW =
+    CAP * (slotHeight / DEFAULT_SLOT) * smooth(0.3, 1, m) * (1 + Math.max(-0.12, over) * 0.9);
   const capSy = 1 - Math.max(-0.12, over) * 0.55;
-  const cellR = mix(r, H / 2, smooth(0.15, 0.7, m));
+  const cellR = mix(r, slotHeight / 2, smooth(0.15, 0.7, m));
   const typing = phase === "type" && focus;
 
   const { url, goo } = useGoo(3, 24);
@@ -292,22 +315,26 @@ export function Otp({
     <div
       className={className ? `otp ${className}` : "otp"}
       data-phase={phase}
+      data-disabled={disabled || undefined}
       style={
         {
           "--otp-surface": surfaceColor,
           "--otp-ink": textColor,
           "--otp-ok": successColor,
+          "--otp-slot-h": `${slotHeight}px`,
+          "--otp-digit-size": `${Math.round((slotHeight * 26) / DEFAULT_SLOT)}px`,
+          "--otp-caret-h": `${Math.round((slotHeight * 30) / DEFAULT_SLOT)}px`,
         } as CSSProperties
       }
     >
-      <div className="otp-row" style={{ width: rowW, height: H }}>
+      <div className="otp-row" style={{ width: rowW, height: slotHeight }}>
         <div className="otp-goo" aria-hidden="true" style={{ filter: still ? undefined : url }}>
           {Array.from({ length: n }, (_, i) => (
             <span
               key={i}
               className="otp-cell"
               style={{
-                width: W,
+                width: cellW,
                 borderRadius: cellR,
                 transform: `translateX(${cellX(i).toFixed(2)}px) scale(${breath(i).toFixed(3)})`,
               }}
@@ -318,7 +345,7 @@ export function Otp({
               className="otp-cell"
               style={{
                 width: capW,
-                borderRadius: H / 2,
+                borderRadius: slotHeight / 2,
                 transform: `translateX(${((rowW - capW) / 2).toFixed(2)}px) scaleY(${capSy.toFixed(3)})`,
               }}
             />
@@ -334,7 +361,7 @@ export function Otp({
               key={i}
               className="otp-slot"
               style={{
-                width: W,
+                width: cellW,
                 transform: `translateX(${x.toFixed(2)}px)`,
                 opacity: 1 - smooth(0, 0.45, m),
               }}
@@ -368,7 +395,7 @@ export function Otp({
           }}
         >
           <Check size={16} strokeWidth={2} aria-hidden="true" />
-          تأیید شد
+          {successLabel}
         </span>
 
         <input
@@ -386,6 +413,7 @@ export function Otp({
             setFocus(false);
           }}
           onPointerDown={(e) => {
+            if (disabled) return;
             if (phase === "ok") {
               e.preventDefault();
               reopen();
@@ -393,12 +421,19 @@ export function Otp({
           }}
           inputMode="numeric"
           autoComplete="one-time-code"
+          autoFocus={autoFocus && !disabled}
+          disabled={disabled}
+          aria-disabled={disabled || undefined}
           data-1p-ignore
           data-lpignore="true"
           data-bwignore
           data-form-type="other"
           maxLength={n}
-          aria-label={phase === "ok" ? "تأیید شد؛ بزن تا کد جدید بزنی" : `کد ${toFaDigits(n)} رقمی`}
+          aria-label={
+            phase === "ok"
+              ? successAriaLabel
+              : (ariaLabel ?? `کد ${toFaDigits(n)} رقمی`)
+          }
           spellCheck={false}
         />
       </div>

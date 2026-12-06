@@ -38,6 +38,65 @@
       "type": "string",
       "defaultValue": "\"\"",
       "description": "Extra class for the block that holds the card and the button."
+    },
+    {
+      "name": "resetDelay",
+      "type": "number",
+      "defaultValue": "1100",
+      "description": "چند میلی‌ثانیه متن «انجام شد» بماند و بعد دکمه برگردد."
+    },
+    {
+      "name": "scanColor",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "رنگ تیغهٔ اسکن و هاله‌اش؛ خالی بماند نارنجیِ پیش‌فرض می‌ماند."
+    },
+    {
+      "name": "paperColor",
+      "type": "string",
+      "defaultValue": "\"#ffffff\"",
+      "description": "رنگ کاغذ روی هر دو روی کارت."
+    },
+    {
+      "name": "buttonColor",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "رنگ سطح دکمه؛ خالی بماند رنگ تم می‌ماند."
+    },
+    {
+      "name": "buttonTextColor",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "رنگ نوشته و آیکن دکمه؛ خالی بماند رنگ تم می‌ماند."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "description": "گلیف دلخواه دکمه؛ ندهی آیکن اسکن پیش‌فرض می‌ماند."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "defaultValue": "\"اسکنر سند\"",
+      "description": "نام دسترس‌پذیر کل صحنه."
+    },
+    {
+      "name": "width",
+      "type": "number",
+      "defaultValue": "110",
+      "description": "عرض کارت کاغذ به پیکسل؛ تیغهٔ اسکن هم با آن مقیاس می‌شود."
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "defaultValue": "150",
+      "description": "ارتفاع کارت کاغذ به پیکسل؛ مسیر تیغهٔ اسکن از آن مشتق می‌شود."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "دکمه را کم‌رنگ و بی‌اثر می‌کند و پیش‌نمایشِ خودکار را هم متوقف می‌کند."
     }
   ],
   "tips": [
@@ -49,6 +108,6 @@
   ],
   "hasCss": false,
   "assets": [],
-  "lines": 208,
+  "lines": 347,
   "version": 1
 }

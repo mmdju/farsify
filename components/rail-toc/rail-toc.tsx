@@ -82,6 +82,13 @@ export type RailTocProps = React.ComponentProps<"nav"> & {
   indent?: number;
   planeColor?: string;
   title?: string;
+  activeColor?: string;
+  textColor?: string;
+  width?: number;
+  rowHeight?: number;
+  onSelect?: (item: RailTocItem, index: number) => void;
+  showTitle?: boolean;
+  ariaLabel?: string;
 };
 
 const RailToc = ({
@@ -92,6 +99,15 @@ const RailToc = ({
   indent = 14,
   planeColor,
   title = "در این صفحه",
+  activeColor = "var(--foreground)",
+  textColor = "var(--muted-foreground)",
+  width,
+  rowHeight = 32,
+  onSelect,
+  showTitle = true,
+  ariaLabel,
+  style,
+  "aria-label": ariaLabelKebab,
   ...props
 }: RailTocProps) => {
   const reduceMotion = useReducedMotion();
@@ -275,7 +291,9 @@ const RailToc = ({
   }, [containerRef, sync]);
 
   const select = (index: number) => {
-    const el = document.getElementById(items[index].id);
+    const item = items[index];
+    onSelect?.(item, index);
+    const el = document.getElementById(item.id);
     if (!el) return;
     pinned.current = index;
     userScrolled.current = false;
@@ -291,33 +309,42 @@ const RailToc = ({
   };
 
   const active = Math.max(0, reached - 1);
-  const railColor =
-    "[--rail:color-mix(in_oklab,var(--foreground)_45%,var(--background))]";
 
   return (
     <nav
       data-slot="rail-toc"
-      aria-label={title}
-      className={cn("w-max text-sm", railColor, className)}
+      aria-label={ariaLabelKebab ?? ariaLabel ?? title}
+      className={cn("w-max text-sm", className)}
+      style={
+        {
+          "--rail": `color-mix(in oklab, ${activeColor} 45%, var(--background))`,
+          "--rtoc-active": activeColor,
+          "--rtoc-text": textColor,
+          width: width ? `${width}px` : undefined,
+          ...style,
+        } as React.CSSProperties
+      }
       {...props}
     >
-      <p
-        data-slot="rail-toc-title"
-        className="mb-3 flex items-center gap-2 font-medium text-muted-foreground"
-      >
-        <svg
-          viewBox="0 0 16 16"
-          className="-ms-0.5 h-3.5 w-3.5"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          aria-hidden
+      {showTitle ? (
+        <p
+          data-slot="rail-toc-title"
+          className="mb-3 flex items-center gap-2 font-medium text-[var(--rtoc-text)]"
         >
-          <path d="M2 4h12M2 8h8M2 12h10" />
-        </svg>
-        {title}
-      </p>
+          <svg
+            viewBox="0 0 16 16"
+            className="-ms-0.5 h-3.5 w-3.5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            aria-hidden
+          >
+            <path d="M2 4h12M2 8h8M2 12h10" />
+          </svg>
+          {title}
+        </p>
+      ) : null}
 
       <div className="relative">
         <div
@@ -474,12 +501,13 @@ const RailToc = ({
                   onClick={() => select(i)}
                   aria-current={isActive ? "location" : undefined}
                   className={cn(
-                    "block w-full rounded-md py-1.5 pe-2 text-start leading-5 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20",
+                    "flex w-full items-center rounded-md py-1.5 pe-2 text-start leading-5 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20",
                     isActive
-                      ? "font-medium text-foreground"
-                      : "text-muted-foreground hover:text-foreground",
+                      ? "font-medium text-[var(--rtoc-active)]"
+                      : "text-[var(--rtoc-text)] hover:text-[var(--rtoc-active)]",
                   )}
                   style={{
+                    minHeight: rowHeight,
                     paddingInlineStart:
                       RAIL_X + (item.depth ?? 0) * indent + LABEL_GAP,
                   }}

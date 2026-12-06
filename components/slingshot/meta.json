@@ -56,6 +56,47 @@
       "type": "boolean",
       "defaultValue": "false",
       "description": "Site preview only: it plays the interaction on its own. Leave it off in normal use."
+    },
+    {
+      "name": "labels",
+      "type": "{ ball?: string }",
+      "defaultValue": "{}",
+      "description": "برچسب‌های دسترس‌پذیر؛ فعلاً نامِ توپ."
+    },
+    {
+      "name": "socketSize",
+      "type": "number",
+      "defaultValue": "38",
+      "description": "شعاعِ حفره و کپسولِ کش به پیکسل."
+    },
+    {
+      "name": "ballSize",
+      "type": "number",
+      "defaultValue": "29",
+      "description": "شعاعِ توپ به پیکسل؛ اندازهٔ فیزیک و برخورد هم با آن مقیاس می‌خورد."
+    },
+    {
+      "name": "targetSize",
+      "type": "number",
+      "defaultValue": "28",
+      "description": "اندازهٔ نشانِ هدف داخلِ توپ به پیکسل."
+    },
+    {
+      "name": "targetIcon",
+      "type": "ReactNode",
+      "defaultValue": "ArrowUp",
+      "description": "نشانِ هدف داخلِ توپ؛ پیش‌فرض فلشِ رو به بالا."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "کشیدن، کیبورد و پیش‌نمایشِ خودکار را می‌بندد."
+    },
+    {
+      "name": "onLaunch",
+      "type": "(launch: { power: number; angle: number }) => void",
+      "description": "هنگامِ رها شدن، قدرت (۰ تا ۱) و زاویهٔ پرتاب (درجه) را می‌دهد."
     }
   ],
   "tips": [
@@ -67,6 +108,6 @@
   ],
   "hasCss": true,
   "assets": [],
-  "lines": 572,
+  "lines": 607,
   "version": 1
 }

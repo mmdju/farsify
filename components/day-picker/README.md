@@ -61,6 +61,16 @@ export function Examples() {
 | `autoPreview` | `boolean` | `false` | — | Site preview only — the picker opens, picks weekly and confirms by itself. Leave it off in normal use; a real `onChange` never fires while it runs. |
 | `className` | `string` | `""` | — | Extra class for the outer block. |
 | `accentColor` | `string` | `""` | — | Accent of the confirm button and the selected chip; leave it empty to keep the theme's primary color. |
+| `weekdayLabels` | `{ short?: string; name?: string }[]` | `[{ short: "ش", name: "شنبه" }, … تا جمعه]` | — | برچسبِ کوتاه و کاملِ روزهای هفته از شنبه تا جمعه؛ هر خانه با پیش‌فرضش قاطی می‌شود. |
+| `frequencyLabels` | `Partial<Record<DayFrequency, string>>` | `{ daily: "روزانه", weekly: "هفتگی", monthly: "ماهانه", yearly: "سالانه" }` | — | متنِ چهار فاصلهٔ تکرار؛ هر کلید با پیش‌فرضش قاطی می‌شود. |
+| `surfaceColor` | `string` | `""` | — | سطحِ کارت؛ خالی بمانَد، سطحِ لهجهٔ تم می‌ماند. |
+| `textColor` | `string` | `""` | — | رنگِ متنِ کارت؛ خالی بمانَد، رنگِ متنِ تم می‌ماند. |
+| `radius` | `number` | — | — | گردیِ گوشهٔ کارت و پنل‌های داخلی، پیکسل؛ ندهی، گردیِ تم (`rounded-3xl`) می‌ماند. |
+| `size` | `"sm" \| "md" \| "lg"` (`sm` · `md` · `lg`) | `"md"` | — | عرض و اندازهٔ متنِ کارت. |
+| `ariaLabel` | `string` | `"تکرار"` | — | نامِ دسترس‌پذیرِ کلِ گروه. |
+| `openAriaLabel` | `string` | `"انتخاب تکرار"` | — | نامِ دسترس‌پذیرِ چیپی که منو را باز می‌کند. |
+| `confirmAriaLabel` | `string` | `"تأیید تکرار"` | — | نامِ دسترس‌پذیرِ دکمهٔ تیک. |
+| `disabled` | `boolean` | `false` | — | همهٔ انتخاب‌ها را خاموش و کارت را کم‌رنگ می‌کند. |
 
 ## Tips
 

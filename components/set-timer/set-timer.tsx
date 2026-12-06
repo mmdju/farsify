@@ -28,6 +28,7 @@ import "@ncdai/react-wheel-picker/style.css";
 
 import {
   useEffect,
+  useMemo,
   useRef,
   useState,
   type CSSProperties,
@@ -44,7 +45,7 @@ type TimerMode = "compact" | "picker" | "running" | "paused";
 
 const DEFAULT_SURFACE = "#2c2c2c";
 const DEFAULT_PROGRESS = "#ff9f0a";
-const GO_COLOR = "#34c759";
+const DEFAULT_GO = "#34c759";
 
 function inkOn(hex: string) {
   const raw = hex.replace("#", "");
@@ -82,22 +83,10 @@ const SURFACE_SPRING = {
   mass: 1.5,
 } as const;
 
-const MIN_MINUTES = 1;
-const MAX_MINUTES = 60;
+const DEFAULT_MIN_MINUTES = 1;
+const DEFAULT_MAX_MINUTES = 60;
 const DEFAULT_MINUTES = 5;
 const OPTION_ITEM_HEIGHT = 44;
-
-const MINUTE_OPTIONS: WheelPickerOption<number>[] = Array.from(
-  { length: MAX_MINUTES - MIN_MINUTES + 1 },
-  (_, index) => {
-    const value = MIN_MINUTES + index;
-    return {
-      label: toFaDigits(value),
-      value,
-      textValue: `${toFaDigits(value)} دقیقه`,
-    };
-  },
-);
 
 function formatTime(seconds: number) {
   const minutes = Math.floor(seconds / 60);
@@ -201,10 +190,14 @@ function MinutePicker({
   selectedMinutes,
   onChange,
   surface,
+  options,
+  minuteLabel,
 }: {
   selectedMinutes: number;
   onChange: (minutes: number) => void;
   surface: string;
+  options: WheelPickerOption<number>[];
+  minuteLabel: string;
 }) {
   const bandHeight = `calc(50% - ${OPTION_ITEM_HEIGHT / 2}px)`;
 
@@ -212,7 +205,7 @@ function MinutePicker({
     <div className="relative w-[176px] cursor-grab active:cursor-grabbing [&_[data-rwp]]:cursor-grab! [&_[data-rwp]]:active:cursor-grabbing!">
       <WheelPickerPrimitive.WheelPickerWrapper className="w-full">
         <WheelPickerPrimitive.WheelPicker<number>
-          options={MINUTE_OPTIONS}
+          options={options}
           value={selectedMinutes}
           onValueChange={onChange}
           infinite
@@ -259,7 +252,7 @@ function MinutePicker({
         aria-hidden="true"
         className="pointer-events-none absolute start-[90px] top-1/2 mt-1.5 -translate-y-1/2 text-[20px] font-medium text-(--st-ink)"
       >
-        دقیقه
+        {minuteLabel}
       </span>
     </div>
   );
@@ -342,29 +335,99 @@ function TimerBorder({
 const buttonBase =
   "flex cursor-pointer items-center justify-center rounded-full pb-[2px] text-[18px] font-semibold outline-none transition duration-150 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--st-ink)/70";
 
+export interface SetTimerLabels {
+  idle?: string;
+  start?: string;
+  pause?: string;
+  resume?: string;
+  cancel?: string;
+  minute?: string;
+  remaining?: string;
+  paused?: string;
+}
+
+export interface SetTimerProps {
+  autoPreview?: boolean;
+  progressColor?: string;
+  surfaceColor?: string;
+  goColor?: string;
+  minMinutes?: number;
+  maxMinutes?: number;
+  defaultMinutes?: number;
+  labels?: SetTimerLabels;
+  ariaLabel?: string;
+  onStart?: () => void;
+  onPause?: () => void;
+  onResume?: () => void;
+  onCancel?: () => void;
+  onComplete?: () => void;
+  className?: string;
+}
+
+const DEFAULT_LABELS: Required<SetTimerLabels> = {
+  idle: "تایمر بذار",
+  start: "شروع",
+  pause: "توقف",
+  resume: "ادامه",
+  cancel: "لغو",
+  minute: "دقیقه",
+  remaining: "زمان باقی‌مانده {time}",
+  paused: "، متوقف",
+};
+
 export const SetTimer = ({
   autoPreview = false,
   progressColor = DEFAULT_PROGRESS,
   surfaceColor = DEFAULT_SURFACE,
-}: {
-  autoPreview?: boolean;
-  progressColor?: string;
-  surfaceColor?: string;
-}) => {
+  goColor = DEFAULT_GO,
+  minMinutes = DEFAULT_MIN_MINUTES,
+  maxMinutes = DEFAULT_MAX_MINUTES,
+  defaultMinutes = DEFAULT_MINUTES,
+  labels,
+  ariaLabel = "تایمر",
+  onStart,
+  onPause,
+  onResume,
+  onCancel,
+  onComplete,
+  className,
+}: SetTimerProps) => {
   const reduceMotion = useReducedMotion();
+  const copy = { ...DEFAULT_LABELS, ...labels };
+  const minMinute = Math.max(1, Math.round(minMinutes));
+  const maxMinute = Math.max(minMinute, Math.round(maxMinutes));
+  const startMinute = Math.min(
+    maxMinute,
+    Math.max(minMinute, Math.round(defaultMinutes)),
+  );
   const [mode, setMode] = useState<TimerMode>("compact");
-  const [selectedMinutes, setSelectedMinutes] = useState(DEFAULT_MINUTES);
-  const [remainingSeconds, setRemainingSeconds] = useState(DEFAULT_MINUTES * 60);
-  const [totalSeconds, setTotalSeconds] = useState(DEFAULT_MINUTES * 60);
+  const [selectedMinutes, setSelectedMinutes] = useState(startMinute);
+  const [remainingSeconds, setRemainingSeconds] = useState(startMinute * 60);
+  const [totalSeconds, setTotalSeconds] = useState(startMinute * 60);
   const deadlineRef = useRef<number | null>(null);
   const surfaceRef = useRef<HTMLDivElement>(null);
   const restoreFocusRef = useRef(false);
   const selectedRef = useRef(selectedMinutes);
   selectedRef.current = selectedMinutes;
+  const latest = useRef({ autoPreview, onComplete });
+  latest.current = { autoPreview, onComplete };
+
+  const minuteOptions = useMemo<WheelPickerOption<number>[]>(
+    () =>
+      Array.from({ length: maxMinute - minMinute + 1 }, (_, index) => {
+        const value = minMinute + index;
+        return {
+          label: toFaDigits(value),
+          value,
+          textValue: `${toFaDigits(value)} ${copy.minute}`,
+        };
+      }),
+    [minMinute, maxMinute, copy.minute],
+  );
 
   const isTimerActive = mode === "running" || mode === "paused";
   const dimensions = SURFACE_DIMENSIONS[mode];
-  const goInk = inkOn(surfaceColor) === "#111111" ? "#15803d" : GO_COLOR;
+  const goInk = inkOn(surfaceColor) === "#111111" ? "#15803d" : goColor;
 
   useEffect(() => {
     if (!autoPreview) return;
@@ -388,7 +451,7 @@ export const SetTimer = ({
       );
     };
     const cycle = () => {
-      const reset = DEFAULT_MINUTES;
+      const reset = startMinute;
       setSelectedMinutes(reset);
       setTotalSeconds(reset * 60);
       setRemainingSeconds(reset * 60);
@@ -414,7 +477,15 @@ export const SetTimer = ({
       deadlineRef.current = null;
       setMode("compact");
     };
-  }, [autoPreview]);
+  }, [autoPreview, startMinute]);
+
+  useEffect(() => {
+    if (selectedMinutes >= minMinute && selectedMinutes <= maxMinute) return;
+    const next = Math.min(maxMinute, Math.max(minMinute, selectedMinutes));
+    setSelectedMinutes(next);
+    setTotalSeconds(next * 60);
+    setRemainingSeconds(next * 60);
+  }, [minMinute, maxMinute, selectedMinutes]);
 
   useEffect(() => {
     if (mode !== "running") return;
@@ -432,6 +503,7 @@ export const SetTimer = ({
         restoreFocusRef.current =
           surfaceRef.current?.contains(document.activeElement) ?? false;
         setMode("picker");
+        if (!latest.current.autoPreview) latest.current.onComplete?.();
       }
     };
 
@@ -470,18 +542,21 @@ export const SetTimer = ({
     setRemainingSeconds(seconds);
     deadlineRef.current = Date.now() + seconds * 1000;
     setMode("running");
+    onStart?.();
   };
 
   const pauseOrResume = () => {
     if (mode === "running") {
       deadlineRef.current = null;
       setMode("paused");
+      onPause?.();
       return;
     }
 
     if (mode === "paused") {
       deadlineRef.current = Date.now() + remainingSeconds * 1000;
       setMode("running");
+      onResume?.();
     }
   };
 
@@ -489,6 +564,7 @@ export const SetTimer = ({
     trackFocus(event);
     deadlineRef.current = null;
     setMode("compact");
+    onCancel?.();
   };
 
   const handleMinutesChange = (minutes: number) => {
@@ -502,7 +578,7 @@ export const SetTimer = ({
     <motion.div
       ref={surfaceRef}
       role="group"
-      aria-label="تایمر"
+      aria-label={ariaLabel}
       initial={{ opacity: 0, ...SURFACE_DIMENSIONS.compact }}
       animate={{ opacity: 1, ...dimensions }}
       transition={
@@ -510,7 +586,10 @@ export const SetTimer = ({
           ? { duration: 0.15 }
           : { ...SURFACE_SPRING, opacity: { duration: 0.2 } }
       }
-      className="relative min-w-[250px] overflow-hidden text-(--st-ink) shadow-sm"
+      className={cn(
+        "relative min-w-[250px] overflow-hidden text-(--st-ink) shadow-sm",
+        className,
+      )}
       style={
         {
           backgroundColor: surfaceColor,
@@ -528,7 +607,7 @@ export const SetTimer = ({
             <span className="absolute start-[22px] top-1/2 -translate-y-1/2">
               <TimerIcon ink={surfaceColor} />
             </span>
-            <span className="-translate-y-px">تایمر بذار</span>
+            <span className="-translate-y-px">{copy.idle}</span>
           </button>
         </div>
       </ContentLayer>
@@ -543,6 +622,8 @@ export const SetTimer = ({
             selectedMinutes={selectedMinutes}
             onChange={handleMinutesChange}
             surface={surfaceColor}
+            options={minuteOptions}
+            minuteLabel={copy.minute}
           />
           <motion.button
             type="button"
@@ -550,11 +631,11 @@ export const SetTimer = ({
             whileTap={reduceMotion ? undefined : { scale: 0.96 }}
             className={cn(buttonBase, "h-14 w-24 hover:brightness-125")}
             style={{
-              backgroundColor: "color-mix(in oklab, #34c759 20%, transparent)",
+              backgroundColor: `color-mix(in oklab, ${goColor} 20%, transparent)`,
               color: goInk,
             }}
           >
-            شروع
+            {copy.start}
           </motion.button>
         </div>
       </ContentLayer>
@@ -580,7 +661,7 @@ export const SetTimer = ({
             style={{
               backgroundColor:
                 mode === "paused"
-                  ? "color-mix(in oklab, #34c759 20%, transparent)"
+                  ? `color-mix(in oklab, ${goColor} 20%, transparent)`
                   : `color-mix(in oklab, ${progressColor} 20%, transparent)`,
               color: mode === "paused" ? goInk : progressColor,
             }}
@@ -598,16 +679,17 @@ export const SetTimer = ({
                 }
                 className="block"
               >
-                {mode === "paused" ? "ادامه" : "توقف"}
+                {mode === "paused" ? copy.resume : copy.pause}
               </motion.span>
             </AnimatePresence>
           </motion.button>
 
           <span
             role="timer"
-            aria-label={`زمان باقی‌مانده ${formatTime(remainingSeconds)}${
-              mode === "paused" ? "، متوقف" : ""
-            }`}
+            aria-label={`${copy.remaining.replace(
+              "{time}",
+              formatTime(remainingSeconds),
+            )}${mode === "paused" ? copy.paused : ""}`}
             className="relative -translate-y-px text-[48px] font-light leading-none tabular-nums"
           >
             {formatTime(remainingSeconds)}
@@ -619,7 +701,7 @@ export const SetTimer = ({
             whileTap={reduceMotion ? undefined : { scale: 0.96 }}
             className={cn(buttonBase, "relative h-14 w-24 bg-(--st-ink)/10 hover:bg-(--st-ink)/15")}
           >
-            لغو
+            {copy.cancel}
           </motion.button>
         </div>
       </ContentLayer>

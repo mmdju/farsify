@@ -87,6 +87,41 @@
       "type": "boolean",
       "defaultValue": "false",
       "description": "Site preview only: it plays the interaction on its own. Leave it off in normal use."
+    },
+    {
+      "name": "toasts",
+      "type": "ToastItem[]",
+      "defaultValue": "POOL",
+      "description": "فهرستِ اعلان‌ها؛ پیش‌فرض همان پنج اعلانِ نمونه است."
+    },
+    {
+      "name": "maxVisible",
+      "type": "number",
+      "defaultValue": "3",
+      "description": "چند اعلان هم‌زمان دیده شود."
+    },
+    {
+      "name": "dismissLabel",
+      "type": "string",
+      "defaultValue": "\"بستن اعلان\"",
+      "description": "بخشِ ثابتِ برچسبِ دکمهٔ بستن؛ عنوانِ اعلان به آن اضافه می‌شود."
+    },
+    {
+      "name": "actionDoneTitle",
+      "type": "string",
+      "defaultValue": "\"پرداخت انجام شد\"",
+      "description": "عنوانی که اعلان بعد از زدنِ دکمهٔ اقدام می‌گیرد."
+    },
+    {
+      "name": "actionDoneBody",
+      "type": "string",
+      "defaultValue": "\"مبلغ از کارتت کم شد.\"",
+      "description": "متنی که اعلان بعد از زدنِ دکمهٔ اقدام می‌گیرد."
+    },
+    {
+      "name": "onAction",
+      "type": "(toast: ToastItem) => void",
+      "description": "جای رفتارِ پیش‌فرضِ دکمهٔ اقدام را می‌گیرد."
     }
   ],
   "tips": [
@@ -99,6 +134,6 @@
   ],
   "hasCss": true,
   "assets": [],
-  "lines": 236,
+  "lines": 282,
   "version": 1
 }

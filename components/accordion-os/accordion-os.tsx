@@ -24,7 +24,7 @@ function formatFa(value: number, decimals = 0) {
   );
 }
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import {
   AnimatePresence,
   motion,
@@ -54,6 +54,16 @@ export interface AccordionOSProps {
   autoPlayInterval?: number;
   pauseOnHover?: boolean;
   onItemChange?: (index: number | null) => void;
+  prevLabel?: string;
+  nextLabel?: string;
+  ariaLabel?: string;
+  staticImageAlt?: string;
+  surfaceColor?: string;
+  textColor?: string;
+  accentColor?: string;
+  radius?: number;
+  gap?: number;
+  showNavigation?: boolean;
 }
 
 const artwork = (hue: number) =>
@@ -133,6 +143,16 @@ export default function AccordionOS({
   autoPlayInterval = 3500,
   pauseOnHover = true,
   onItemChange,
+  prevLabel = "قبلی",
+  nextLabel = "بعدی",
+  ariaLabel = "آکاردئونِ مراحلِ سفر",
+  staticImageAlt = "کمپ در غروبِ کوهستان",
+  surfaceColor = "",
+  textColor = "",
+  accentColor = "",
+  radius = 36,
+  gap = 10,
+  showNavigation = true,
 }: AccordionOSProps) {
   const reduce = useReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -140,6 +160,9 @@ export default function AccordionOS({
   const [isHovered, setIsHovered] = useState(false);
   const spring: Transition = reduce ? { duration: 0 } : springPhysics;
   const soft: Transition = reduce ? { duration: 0 } : softSpring;
+  const radiusMd = Math.round(radius * (2 / 3));
+  const radiusSm = Math.round(radius * (5 / 9));
+  const gapSm = Math.round(gap * 0.8);
 
   const handleToggle = useCallback(
     (index: number) => {
@@ -213,10 +236,22 @@ export default function AccordionOS({
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       className={`accordion-os-root ${className}`}
-      style={{
-        width: typeof containerWidth === "number" ? `${containerWidth}px` : containerWidth,
-        maxWidth: "100%",
-      }}
+      role="group"
+      aria-label={ariaLabel}
+      style={
+        {
+          width: typeof containerWidth === "number" ? `${containerWidth}px` : containerWidth,
+          maxWidth: "100%",
+          "--aos-surface": surfaceColor || undefined,
+          "--aos-ink": textColor || undefined,
+          "--aos-accent": accentColor || undefined,
+          "--aos-r": `${radius}px`,
+          "--aos-r-md": `${radiusMd}px`,
+          "--aos-r-sm": `${radiusSm}px`,
+          "--aos-gap": `${gap}px`,
+          "--aos-gap-sm": `${gapSm}px`,
+        } as CSSProperties
+      }
     >
       <motion.div
         className="accordion-os-card"
@@ -305,7 +340,7 @@ export default function AccordionOS({
           >
             <img
               src={staticImage}
-              alt="کمپ در غروبِ کوهستان"
+              alt={staticImageAlt}
               className="accordion-os-image"
               loading="eager"
               decoding="async"
@@ -337,47 +372,49 @@ export default function AccordionOS({
           })}
         </div>
 
-        <div className="accordion-os-bottom-deck">
-          <AnimatePresence>
-            {activeIndex !== null && (
-              <motion.div
-                initial={{ opacity: 0, y: 8, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 8, scale: 0.96 }}
-                transition={soft}
-                className="accordion-os-nav-stack"
-              >
-                <button
-                  type="button"
-                  onClick={handlePrev}
-                  aria-label="قبلی"
-                  className="accordion-os-nav-btn"
+        {showNavigation ? (
+          <div className="accordion-os-bottom-deck">
+            <AnimatePresence>
+              {activeIndex !== null && (
+                <motion.div
+                  initial={{ opacity: 0, y: 8, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 8, scale: 0.96 }}
+                  transition={soft}
+                  className="accordion-os-nav-stack"
                 >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="accordion-os-nav-svg">
-                    <polyline points="18 15 12 9 6 15" />
-                  </svg>
-                </button>
+                  <button
+                    type="button"
+                    onClick={handlePrev}
+                    aria-label={prevLabel}
+                    className="accordion-os-nav-btn"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="accordion-os-nav-svg">
+                      <polyline points="18 15 12 9 6 15" />
+                    </svg>
+                  </button>
 
-                <div className="accordion-os-counter">
-                  <span>{toFaDigits(String((activeIndex ?? 0) + 1).padStart(2, "0"))}</span>
-                  <span className="accordion-os-counter-divider">/</span>
-                  <span>{toFaDigits(String(items.length).padStart(2, "0"))}</span>
-                </div>
+                  <div className="accordion-os-counter">
+                    <span>{toFaDigits(String((activeIndex ?? 0) + 1).padStart(2, "0"))}</span>
+                    <span className="accordion-os-counter-divider">/</span>
+                    <span>{toFaDigits(String(items.length).padStart(2, "0"))}</span>
+                  </div>
 
-                <button
-                  type="button"
-                  onClick={handleNext}
-                  aria-label="بعدی"
-                  className="accordion-os-nav-btn"
-                >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="accordion-os-nav-svg">
-                    <polyline points="6 9 12 15 18 9" />
-                  </svg>
-                </button>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
+                  <button
+                    type="button"
+                    onClick={handleNext}
+                    aria-label={nextLabel}
+                    className="accordion-os-nav-btn"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="accordion-os-nav-svg">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </button>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        ) : null}
       </motion.div>
     </div>
   );

@@ -72,6 +72,13 @@ const index = items.findIndex((item) => item.href === pathname);
 | `color` | `string` | `var(--primary, currentColor)` | — | Color of the active line. Any CSS value works; if your project has no `--brand`, it falls back to the text color. |
 | `dashed` | `boolean` | `true` | — | Dashed line (default) or a solid line. |
 | `className` | `string` | — | — | Outer class on the `nav`; set the column width here. |
+| `cornerRadius` | `number` | `6` | — | شعاعِ گوشهٔ قلاب و اندازهٔ نشانگر به px. |
+| `itemHeight` | `number` | `32` | — | حداقلِ ارتفاعِ هر ردیف به px. |
+| `gap` | `number` | `2` | — | فاصلهٔ بینِ ردیف‌ها به px. |
+| `radius` | `number` | `8` | — | شعاعِ گوشهٔ هر ردیف به px. |
+| `fontSize` | `number` | `14` | — | اندازهٔ متنِ ردیف‌ها و سرتیتر به px. |
+| `width` | `number` | — | — | عرضِ ریل به px؛ خالی یعنی به اندازهٔ محتوا. |
+| `ariaLabel` | `string` | — | — | برچسبِ دسترس‌پذیریِ ناوبری؛ خالی یعنی از label استفاده شود. |
 
 ## Tips
 

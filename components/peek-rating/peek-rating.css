@@ -1,8 +1,8 @@
 .peek-rating {
   --pr-active: #f5b400;
   --pr-idle: #525252;
-  --pr-tip: #232323;
-  --pr-tip-text: #fafafa;
+  --pr-tip: var(--foreground, #0a0a0a);
+  --pr-tip-text: var(--background, #ffffff);
   --pr-size: 28px;
   --pr-gap: 6px;
   --pr-room: 31px;

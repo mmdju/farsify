@@ -1,5 +1,5 @@
 .spring-check {
-  --sc-ink: #ffffff;
+  --sc-ink: var(--background, #ffffff);
   --sc-fill: #ffffff;
   --sc-check: #0a0a0a;
   --sc-box: 28px;

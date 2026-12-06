@@ -16,7 +16,7 @@
 
   --folder-ground: rgba(24, 24, 27, 0.16);
   --folder-ground-soft: rgba(24, 24, 27, 0.1);
-  --folder-focus: #18181b;
+  --folder-focus: var(--foreground, #0a0a0a);
 }
 
 .folder-stage {

@@ -86,6 +86,14 @@ export interface ScrollPanelsProps {
   peak?: number;
   flipStart?: number;
   innerRadius?: number;
+  radius?: number;
+  gap?: number;
+  ariaLabel?: string;
+  imageAlt?: string;
+  surfaceColor?: string;
+  textColor?: string;
+  accentColor?: string;
+  showProgress?: boolean;
 }
 
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
@@ -123,9 +131,15 @@ function panelScale(progress: number) {
   return lerp(1, 0.92, remap(progress, 0, 0.4));
 }
 
-function panelRadius(progress: number, pos: number, count: number, max: number) {
+function panelRadius(
+  progress: number,
+  pos: number,
+  count: number,
+  max: number,
+  outerRadius: number,
+) {
   const inner = lerp(0, max, remap(progress, 0, 0.2));
-  const outer = "16px";
+  const outer = `${outerRadius}px`;
   if (count <= 1) return outer;
   if (pos === 0) return `${outer} ${inner}px ${inner}px ${outer}`;
   if (pos === count - 1) return `${inner}px ${outer} ${outer} ${inner}px`;
@@ -169,6 +183,10 @@ function Panel({
   peak,
   flipStart,
   innerRadius,
+  outerRadius,
+  imageAlt,
+  textColor,
+  accentColor,
 }: {
   card: ScrollPanelCard;
   index: number;
@@ -180,6 +198,10 @@ function Panel({
   peak: MotionValue<number>;
   flipStart: number;
   innerRadius: number;
+  outerRadius: number;
+  imageAlt: string;
+  textColor: string;
+  accentColor: string;
 }) {
   const pos = rtl ? count - 1 - index : index;
   const x = useTransform([progress, peak], ([p, peakPx]: number[]) =>
@@ -189,7 +211,7 @@ function Panel({
     reduced ? 0 : panelRotateY(p, flipStart),
   );
   const radius = useTransform(progress, (p) =>
-    panelRadius(reduced ? 0 : p, pos, count, innerRadius),
+    panelRadius(reduced ? 0 : p, pos, count, innerRadius, outerRadius),
   );
   const frontOpacity = useTransform(progress, (p) =>
     reduced ? 1 - panelFlip(p, flipStart) : 1,
@@ -219,6 +241,8 @@ function Panel({
     >
       <motion.div
         className="absolute inset-0 [backface-visibility:hidden]"
+        role={imageAlt ? "img" : undefined}
+        aria-label={imageAlt || undefined}
         style={{
           borderRadius: radius,
           backgroundColor: card.bgColor,
@@ -240,14 +264,17 @@ function Panel({
         className="absolute inset-0 flex flex-col justify-between p-4 antialiased [backface-visibility:hidden] @[230px]:p-5 @[300px]:p-6"
         style={{
           backgroundColor: card.bgColor,
-          color: card.textColor,
+          color: textColor || card.textColor,
           borderRadius: radius,
           rotateY: reduced ? 0 : 180,
           opacity: backOpacity,
           boxShadow: "inset 0 1px 0 rgba(255,255,255,0.16)",
         }}
       >
-        <div className="flex items-center justify-between gap-3 text-[10px] font-medium tabular-fa">
+        <div
+          className="flex items-center justify-between gap-3 text-[10px] font-medium tabular-fa"
+          style={accentColor ? { color: accentColor } : undefined}
+        >
           <span>{toFaDigits(String(index + 1).padStart(2, "0"))}</span>
           {card.kicker ? <span className="truncate">{card.kicker}</span> : null}
         </div>
@@ -278,6 +305,14 @@ const ScrollPanels = ({
   peak = 48,
   flipStart = 0.4,
   innerRadius = 16,
+  radius = 16,
+  gap = 0,
+  ariaLabel = "پنل‌های اسکرولی",
+  imageAlt = "",
+  surfaceColor = "",
+  textColor = "",
+  accentColor = "",
+  showProgress = false,
 }: ScrollPanelsProps) => {
   const cards = items.slice(0, 3);
   const count = cards.length;
@@ -363,9 +398,14 @@ const ScrollPanels = ({
     <div
       ref={trackRef}
       className={cn(
-        "relative h-[400vh] w-full bg-neutral-100 dark:bg-neutral-950",
+        "relative h-[400vh] w-full bg-transparent",
         className,
       )}
+      role="group"
+      aria-label={ariaLabel}
+      style={
+        surfaceColor ? { backgroundColor: surfaceColor } : undefined
+      }
     >
       <img
         src={imageSrc}
@@ -381,7 +421,11 @@ const ScrollPanels = ({
         <motion.div
           ref={rowRef}
           className="flex w-full max-w-4xl px-4 [transform-style:preserve-3d]"
-          style={{ scale, height: panelHeight }}
+          style={{
+            scale,
+            height: panelHeight,
+            columnGap: gap || undefined,
+          }}
         >
           {cards.map((card, index) => (
             <Panel
@@ -396,9 +440,28 @@ const ScrollPanels = ({
               peak={peakValue}
               flipStart={flipStart}
               innerRadius={innerRadius}
+              outerRadius={radius}
+              imageAlt={imageAlt}
+              textColor={textColor}
+              accentColor={accentColor}
             />
           ))}
         </motion.div>
+
+        {showProgress ? (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-5 z-10 mx-auto h-[3px] w-40 overflow-hidden rounded-full bg-foreground/10"
+          >
+            <motion.div
+              className="h-full w-full origin-left rounded-full"
+              style={{
+                scaleX: progress,
+                backgroundColor: accentColor || "currentColor",
+              }}
+            />
+          </div>
+        ) : null}
       </div>
     </div>
   );

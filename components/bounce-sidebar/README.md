@@ -73,6 +73,13 @@ const index = items.findIndex(
 | `onChange` | `(index: number) => void` | — | — | Returns the new index on every selection. |
 | `dotColor` | `string` | `var(--primary, currentColor)` | — | Dot color. Any CSS value is accepted; if your project has no `--brand`, it falls back to the text color. |
 | `className` | `string` | — | — | Outer class on the `ul`; set the column width from here. |
+| `dotSize` | `number` | `6` | — | قطرِ نقطهٔ نشانگر به px. |
+| `itemHeight` | `number` | `28` | — | حداقلِ ارتفاعِ هر ردیف به px. |
+| `gap` | `number` | `4` | — | فاصلهٔ بینِ ردیف‌ها به px. |
+| `radius` | `number` | `8` | — | شعاعِ گوشهٔ هر ردیف به px. |
+| `fontSize` | `number` | `14` | — | اندازهٔ متنِ ردیف‌ها و سرگروه به px. |
+| `width` | `number` | — | — | عرضِ فهرست به px؛ خالی یعنی به اندازهٔ محتوا. |
+| `ariaLabel` | `string` | — | — | برچسبِ دسترس‌پذیریِ فهرست. |
 
 ## Tips
 

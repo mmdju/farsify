@@ -24,7 +24,14 @@ function formatFa(value: number, decimals = 0) {
   );
 }
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   Bell,
@@ -42,23 +49,63 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-const AUTO_STEPS = ["home", "search", "notifications", "profile", "theme"] as const;
+const AUTO_STEPS: BottomMenuView[] = [
+  "home",
+  "search",
+  "notifications",
+  "profile",
+  "theme",
+];
 const AUTO_START_MS = 700;
 const AUTO_VIEW_MS = 1900;
 const AUTO_THEME_MS = 1100;
 const AUTO_REST_MS = 1500;
 
-type View =
-  | "default"
+export type BottomMenuView =
   | "home"
   | "search"
   | "notifications"
   | "profile"
   | "theme";
 
-type ThemeChoice = "light" | "dark" | "system";
+export type BottomMenuState = "default" | BottomMenuView;
 
-const MAIN_NAV: { icon: LucideIcon; view: View; label: string }[] = [
+export type BottomMenuTheme = "light" | "dark" | "system";
+
+type View = BottomMenuState;
+
+export interface BottomMenuNavItem {
+  view: BottomMenuView;
+  label: string;
+  icon?: LucideIcon;
+}
+
+export interface BottomMenuLink {
+  text: string;
+  icon?: LucideIcon;
+}
+
+export interface BottomMenuThemeOption {
+  key: BottomMenuTheme;
+  text: string;
+  icon?: LucideIcon;
+}
+
+const NAV_ICON: Record<BottomMenuView, LucideIcon> = {
+  home: Plus,
+  search: Search,
+  notifications: Bell,
+  profile: UserPen,
+  theme: Sun,
+};
+
+const THEME_ICON: Record<BottomMenuTheme, LucideIcon> = {
+  light: Sun,
+  dark: Moon,
+  system: Monitor,
+};
+
+const MAIN_NAV: BottomMenuNavItem[] = [
   { icon: Plus, view: "home", label: "افزودن" },
   { icon: Search, view: "search", label: "جستجو" },
   { icon: Bell, view: "notifications", label: "اعلان‌ها" },
@@ -66,13 +113,13 @@ const MAIN_NAV: { icon: LucideIcon; view: View; label: string }[] = [
   { icon: Sun, view: "theme", label: "پوسته" },
 ];
 
-const HOME_ITEMS = [
+const HOME_ITEMS: BottomMenuLink[] = [
   { icon: Pencil, text: "یادداشت" },
   { icon: Mic, text: "صدا" },
   { icon: Camera, text: "تصویر" },
 ];
 
-const SEARCH_OPTIONS = [
+const SEARCH_OPTIONS: BottomMenuLink[] = [
   { icon: SlidersHorizontal, text: "فیلتر" },
   { icon: MessagesSquare, text: "داغ‌ترین‌ها" },
 ];
@@ -81,30 +128,99 @@ const NOTIFICATION_TYPES = ["پیام‌ها", "هشدارهای سیستم"];
 
 const PROFILE_LINKS = ["حساب من", "تنظیمات", "اشتراک و پرداخت"];
 
-const THEME_OPTIONS: { key: ThemeChoice; icon: LucideIcon; text: string }[] = [
+const THEME_OPTIONS: BottomMenuThemeOption[] = [
   { key: "light", icon: Sun, text: "روشن" },
   { key: "dark", icon: Moon, text: "تیره" },
   { key: "system", icon: Monitor, text: "سیستم" },
 ];
 
 const SHARED_ITEM =
-  "group w-full rounded-[12px] px-3 py-2 text-start text-[15px] text-neutral-400 transition-all duration-75 hover:bg-white/10 hover:text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:text-muted-foreground dark:hover:bg-muted/80 dark:hover:text-foreground";
+  "group w-full rounded-[12px] px-3 py-2 text-start text-[15px] text-muted-foreground transition-colors duration-100 hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+
+const PAPER_SURFACE =
+  "border border-border bg-card text-foreground shadow-[0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-22px_rgb(0_0_0/0.3)] dark:shadow-none";
+
+export interface BottomMenuProps {
+  autoPreview?: boolean;
+  accentColor?: string;
+  mainNav?: BottomMenuNavItem[];
+  homeItems?: BottomMenuLink[];
+  searchOptions?: BottomMenuLink[];
+  notificationTypes?: string[];
+  profileLinks?: string[];
+  themeOptions?: BottomMenuThemeOption[];
+  searchPlaceholder?: string;
+  searchLabel?: string;
+  logoutLabel?: string;
+  view?: View;
+  defaultView?: View;
+  onViewChange?: (view: View) => void;
+  theme?: BottomMenuTheme;
+  defaultTheme?: BottomMenuTheme;
+  onThemeChange?: (theme: BottomMenuTheme) => void;
+  surfaceColor?: string;
+  textColor?: string;
+  mutedColor?: string;
+  radius?: number;
+  ariaLabel?: string;
+  toolbarLabel?: string;
+  className?: string;
+}
 
 const BottomMenu = ({
   autoPreview = false,
   accentColor = "",
-}: {
-  autoPreview?: boolean;
-  accentColor?: string;
-}) => {
+  mainNav = MAIN_NAV,
+  homeItems = HOME_ITEMS,
+  searchOptions = SEARCH_OPTIONS,
+  notificationTypes = NOTIFICATION_TYPES,
+  profileLinks = PROFILE_LINKS,
+  themeOptions = THEME_OPTIONS,
+  searchPlaceholder = "جستجو…",
+  searchLabel = "جستجو",
+  logoutLabel = "خروج",
+  view,
+  defaultView = "default",
+  onViewChange,
+  theme,
+  defaultTheme = "light",
+  onThemeChange,
+  surfaceColor = "",
+  textColor = "",
+  mutedColor = "",
+  radius = 18,
+  ariaLabel = "منوی پایین",
+  toolbarLabel = "منوی پایین",
+  className = "",
+}: BottomMenuProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const hiddenRef = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
-  const [view, setView] = useState<View>("default");
-  const [theme, setTheme] = useState<ThemeChoice>("light");
+  const [innerView, setInnerView] = useState<View>(defaultView);
+  const [innerTheme, setInnerTheme] = useState<BottomMenuTheme>(defaultTheme);
+  const activeView = view ?? innerView;
+  const activeTheme = theme ?? innerTheme;
   const accentStyle = accentColor
-    ? { backgroundColor: `color-mix(in srgb, ${accentColor} 22%, transparent)` }
+    ? { backgroundColor: `color-mix(in srgb, ${accentColor} 10%, transparent)` }
     : undefined;
+  const surfaceStyle = surfaceColor
+    ? { backgroundColor: "var(--bm-surface)" }
+    : undefined;
+  const inkStyle = textColor ? { color: "var(--bm-ink)" } : undefined;
+  const mutedStyle = mutedColor ? { color: "var(--bm-muted)" } : undefined;
+
+  const changeView = (next: View) => {
+    if (view === undefined) setInnerView(next);
+    if (!autoPreview) onViewChange?.(next);
+  };
+  const changeTheme = (next: BottomMenuTheme) => {
+    if (theme === undefined) setInnerTheme(next);
+    if (!autoPreview) onThemeChange?.(next);
+  };
+  const changeViewRef = useRef(changeView);
+  changeViewRef.current = changeView;
+  const changeThemeRef = useRef(changeTheme);
+  changeThemeRef.current = changeTheme;
 
   useEffect(() => {
     if (!autoPreview) return;
@@ -121,13 +237,15 @@ const BottomMenu = ({
       let step = 0;
       const next = () => {
         if (step >= AUTO_STEPS.length) {
-          setView("default");
+          changeViewRef.current("default");
           at(AUTO_REST_MS, tour);
           return;
         }
-        const view = AUTO_STEPS[step++];
-        setView(view);
-        if (view === "theme") at(AUTO_THEME_MS, () => setTheme("dark"));
+        const nextView = AUTO_STEPS[step++];
+        changeViewRef.current(nextView);
+        if (nextView === "theme") {
+          at(AUTO_THEME_MS, () => changeThemeRef.current("dark"));
+        }
         at(AUTO_VIEW_MS, next);
       };
       at(AUTO_START_MS, next);
@@ -136,7 +254,7 @@ const BottomMenu = ({
     return () => {
       alive = false;
       pending.forEach((timer) => window.clearTimeout(timer));
-      setView("default");
+      setInnerView("default");
     };
   }, [autoPreview]);
 
@@ -144,7 +262,7 @@ const BottomMenu = ({
     const node = hiddenRef.current;
     if (!node) return;
     setSize({ width: node.offsetWidth, height: node.offsetHeight });
-  }, [view, theme]);
+  }, [activeView, activeTheme]);
 
   useEffect(() => {
     const handlePointerDown = (event: MouseEvent) => {
@@ -152,12 +270,12 @@ const BottomMenu = ({
         containerRef.current &&
         !containerRef.current.contains(event.target as Node)
       ) {
-        setView("default");
+        changeViewRef.current("default");
       }
     };
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setView("default");
+      if (event.key === "Escape") changeViewRef.current("default");
     };
 
     document.addEventListener("mousedown", handlePointerDown);
@@ -169,21 +287,26 @@ const BottomMenu = ({
   }, []);
 
   const content = useMemo(() => {
-    switch (view) {
+    switch (activeView) {
       case "home":
         return (
           <div className="min-w-[210px] space-y-0.5 p-[6px] py-0.5">
-            {HOME_ITEMS.map(({ icon: Icon, text }) => (
+            {homeItems.map(({ icon: Icon, text }, index) => (
               <button
-                key={text}
+                key={`${text}-${index}`}
                 type="button"
                 className={cn(SHARED_ITEM, "flex items-center gap-3")}
               >
-                <Icon
-                  size={20}
-                  className="shrink-0 text-neutral-400 transition-all duration-75 group-hover:text-background dark:text-muted-foreground dark:group-hover:text-foreground"
-                />
-                <span className="transition-all duration-75">{text}</span>
+                {Icon ? (
+                  <Icon
+                    size={20}
+                    style={mutedStyle}
+                    className="shrink-0 transition-colors"
+                  />
+                ) : null}
+                <span style={mutedStyle} className="transition-all duration-75">
+                  {text}
+                </span>
               </button>
             ))}
           </div>
@@ -195,30 +318,36 @@ const BottomMenu = ({
             <div className="relative">
               <Search
                 size={17}
-                className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-neutral-400 dark:text-muted-foreground"
+                className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-muted-foreground"
               />
               <input
                 type="text"
-                aria-label="جستجو"
-                placeholder="جستجو…"
-                className="w-full rounded-[12px] border border-border bg-white/10 py-[6px] pe-3 ps-9 text-[14.5px] text-background placeholder:text-neutral-400 focus:border-transparent focus:ring-2 focus:ring-ring focus:outline-none dark:bg-muted/80 dark:text-foreground dark:placeholder:text-muted-foreground"
+                aria-label={searchLabel}
+                placeholder={searchPlaceholder}
+                style={inkStyle}
+                className="w-full rounded-[12px] border border-border bg-muted py-[6px] pe-3 ps-9 text-[14.5px] text-foreground placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
               />
             </div>
             <div className="flex gap-1.5">
-              {SEARCH_OPTIONS.map(({ icon: Icon, text }) => (
+              {searchOptions.map(({ icon: Icon, text }, index) => (
                 <button
-                  key={text}
+                  key={`${text}-${index}`}
                   type="button"
                   className={cn(
                     SHARED_ITEM,
-                    "flex flex-1 items-center justify-center gap-1.5 bg-white/10 hover:bg-white/20 dark:bg-muted dark:hover:bg-accent",
+                    "flex flex-1 items-center justify-center gap-1.5 bg-muted hover:bg-accent",
                   )}
                 >
-                  <Icon
-                    size={14}
-                    className="shrink-0 text-neutral-400 transition-all duration-75 group-hover:text-background dark:text-muted-foreground dark:group-hover:text-foreground"
-                  />
-                  <span className="transition-all duration-75">{text}</span>
+                  {Icon ? (
+                    <Icon
+                      size={14}
+                      style={mutedStyle}
+                      className="shrink-0 transition-colors"
+                    />
+                  ) : null}
+                  <span style={mutedStyle} className="transition-all duration-75">
+                    {text}
+                  </span>
                 </button>
               ))}
             </div>
@@ -228,9 +357,15 @@ const BottomMenu = ({
       case "notifications":
         return (
           <div className="min-w-[210px] space-y-0.5 p-[6px] py-0.5">
-            {NOTIFICATION_TYPES.map((type) => (
-              <button key={type} type="button" className={SHARED_ITEM}>
-                <span className="transition-all duration-75">{type}</span>
+            {notificationTypes.map((type, index) => (
+              <button
+                key={`${type}-${index}`}
+                type="button"
+                className={SHARED_ITEM}
+              >
+                <span style={mutedStyle} className="transition-all duration-75">
+                  {type}
+                </span>
               </button>
             ))}
           </div>
@@ -239,17 +374,23 @@ const BottomMenu = ({
       case "profile":
         return (
           <div className="w-[200px] space-y-0.5 p-[6px] py-0.5 md:min-w-[230px]">
-            {PROFILE_LINKS.map((link) => (
-              <button key={link} type="button" className={SHARED_ITEM}>
-                <span className="transition-all duration-75">{link}</span>
+            {profileLinks.map((link, index) => (
+              <button
+                key={`${link}-${index}`}
+                type="button"
+                className={SHARED_ITEM}
+              >
+                <span style={mutedStyle} className="transition-all duration-75">
+                  {link}
+                </span>
               </button>
             ))}
             <div className="mx-3 my-[2px] border-t border-border" />
             <button
               type="button"
-              className="w-full rounded-[12px] px-3 py-2 text-start text-[15px] text-destructive transition-all duration-75 hover:bg-destructive/10 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+              className="w-full rounded-[12px] px-3 py-2 text-start text-[15px] text-destructive transition-colors duration-100 hover:bg-destructive/10 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
             >
-              خروج
+              {logoutLabel}
             </button>
           </div>
         );
@@ -257,59 +398,89 @@ const BottomMenu = ({
       case "theme":
         return (
           <div className="flex w-[240px] flex-col items-center justify-between gap-1.5 py-0.5 md:min-w-[295px] md:flex-row md:p-[6px]">
-            {THEME_OPTIONS.map(({ key, icon: Icon, text }) => (
-              <button
-                key={key}
-                type="button"
-                onClick={() => setTheme(key)}
-                aria-pressed={theme === key}
-                style={theme === key ? accentStyle : undefined}
-                className={cn(
-                  "flex items-center justify-center gap-2 rounded-[12px] px-3 py-2 text-[15px] transition-all duration-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
-                  theme === key
-                    ? "bg-white/15 text-background dark:bg-accent dark:text-foreground"
-                    : "text-neutral-400 hover:bg-white/10 dark:text-muted-foreground dark:hover:bg-muted",
-                )}
-              >
-                <Icon
-                  size={18}
+            {themeOptions.map(({ key, icon, text }) => {
+              const Icon = icon ?? THEME_ICON[key];
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => changeTheme(key)}
+                  aria-pressed={activeTheme === key}
+                  style={
+                    activeTheme === key
+                      ? { ...accentStyle, ...inkStyle }
+                      : undefined
+                  }
                   className={cn(
-                    "shrink-0",
-                    theme === key
-                      ? "text-background dark:text-foreground"
-                      : "text-neutral-400 dark:text-muted-foreground",
+                    "flex items-center justify-center gap-2 rounded-[12px] px-3 py-2 text-[15px] transition-colors duration-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+                    activeTheme === key
+                      ? "bg-foreground/8 text-foreground"
+                      : "text-muted-foreground hover:bg-muted hover:text-foreground",
                   )}
-                />
-                <span>{text}</span>
-              </button>
-            ))}
+                >
+                  <Icon
+                    size={18}
+                    style={activeTheme === key ? inkStyle : undefined}
+                    className="shrink-0 transition-colors"
+                  />
+                  <span>{text}</span>
+                </button>
+              );
+            })}
           </div>
         );
 
       default:
         return null;
     }
-  }, [view, theme]);
+  }, [
+    activeView,
+    activeTheme,
+    accentStyle,
+    changeTheme,
+    homeItems,
+    searchOptions,
+    notificationTypes,
+    profileLinks,
+    themeOptions,
+    searchPlaceholder,
+    searchLabel,
+    logoutLabel,
+    inkStyle,
+    mutedStyle,
+  ]);
 
   return (
     <div
       ref={containerRef}
-      className="relative flex flex-col items-center"
+      className={
+        "relative flex flex-col items-center" + (className ? ` ${className}` : "")
+      }
       role="group"
-      aria-label="منوی پایین"
+      aria-label={ariaLabel}
+      style={
+        {
+          ...(surfaceColor ? { "--bm-surface": surfaceColor } : {}),
+          ...(textColor ? { "--bm-ink": textColor } : {}),
+          ...(mutedColor ? { "--bm-muted": mutedColor } : {}),
+        } as CSSProperties
+      }
     >
       <div
         ref={hiddenRef}
         aria-hidden="true"
         className="pointer-events-none invisible absolute -start-[9999px] -top-[9999px]"
       >
-        <div className="rounded-[18px] border border-white/10 bg-foreground/95 py-1 text-background dark:border-border dark:bg-background/95 dark:text-foreground">
+        <div
+          style={{ ...surfaceStyle, ...inkStyle, borderRadius: radius }}
+          className={cn(PAPER_SURFACE, "py-1")}
+        >
           {content}
         </div>
       </div>
 
       <AnimatePresence mode="wait">
-        {view !== "default" && (
+        {activeView !== "default" && (
           <motion.div
             key="submenu"
             initial={{
@@ -334,12 +505,17 @@ const BottomMenu = ({
               width: 0,
             }}
             transition={{ duration: 0.3, ease: [0.45, 0, 0.25, 1] }}
-            style={{ transformOrigin: "bottom center" }}
-            className="absolute bottom-[70px] overflow-hidden rounded-[18px] border border-white/10 bg-foreground/95 text-background backdrop-blur-xl dark:border-border dark:bg-background/95 dark:text-foreground"
+            style={{
+              transformOrigin: "bottom center",
+              borderRadius: radius,
+              ...surfaceStyle,
+              ...inkStyle,
+            }}
+            className={cn("absolute bottom-[70px] overflow-hidden", PAPER_SURFACE)}
           >
             <AnimatePresence initial={false} mode="popLayout">
               <motion.div
-                key={view}
+                key={activeView}
                 initial={{ opacity: 0, scale: 0.96, filter: "blur(10px)" }}
                 animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
                 exit={{ opacity: 0, scale: 0.95, filter: "blur(12px)" }}
@@ -355,30 +531,30 @@ const BottomMenu = ({
 
       <div
         role="toolbar"
-        aria-label="منوی پایین"
+        aria-label={toolbarLabel}
         aria-orientation="horizontal"
-        className="z-10 mt-3 flex items-center gap-1 rounded-[18px] border border-white/10 bg-foreground/95 p-1 text-background backdrop-blur-xl dark:border-border dark:bg-background/95 dark:text-foreground"
+        style={{ borderRadius: radius, ...surfaceStyle, ...inkStyle }}
+        className={cn("z-10 mt-3 flex items-center gap-1 p-1", PAPER_SURFACE)}
       >
-        {MAIN_NAV.map(({ icon: Icon, view: itemView, label }) => {
-          const isOpen = view === itemView;
+        {mainNav.map(({ icon, view: itemView, label }) => {
+          const isOpen = activeView === itemView;
+          const Icon = icon ?? NAV_ICON[itemView] ?? Plus;
           return (
             <button
               key={itemView}
               type="button"
               aria-label={label}
               aria-expanded={isOpen}
-              onClick={() => setView(isOpen ? "default" : itemView)}
-              style={isOpen ? accentStyle : undefined}
+              onClick={() => changeView(isOpen ? "default" : itemView)}
+              style={isOpen ? { ...accentStyle, ...inkStyle } : undefined}
               className={cn(
-                "rounded-[16px] p-3 transition-all focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
-                isOpen ? "bg-white/15" : "hover:bg-white/10",
+                "rounded-[16px] p-3 transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+                isOpen ? "bg-foreground/8 text-foreground" : "text-muted-foreground",
               )}
             >
               <Icon
-                className={cn(
-                  "transition-all",
-                  isOpen ? "text-background dark:text-foreground" : "text-neutral-400 dark:text-muted-foreground",
-                )}
+                style={isOpen ? inkStyle : undefined}
+                className="transition-colors"
               />
             </button>
           );

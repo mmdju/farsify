@@ -67,6 +67,13 @@ export function Examples() {
 | `autoPreview` | `boolean` | `false` | — | Site preview only — the button saves, shows the tick and repeats by itself. Leave it off in normal use; `onSave` never fires while it runs. |
 | `ariaLabel` | `string` | — | — | Accessible name, for when you do not want the visible label alone to name the button. |
 | `className` | `string` | — | — | Extra class for the root wrapper. |
+| `errorLabel` | `string` | `"ذخیره نشد"` | — | متنِ دکمه وقتی `onSave` رد می‌شود. |
+| `errorColor` | `string` | `"#e5484d"` | — | رنگِ نشان در حالتِ خطا. |
+| `icon` | `LucideIcon` | — | — | آیکنِ نشانِ موفقیت؛ ندهی، تیکِ پیش‌فرض می‌ماند. |
+| `radius` | `number` | — | — | گردیِ گوشهٔ دکمه، پیکسل؛ ندهی، کاملاً قرصی می‌ماند. |
+| `paddingX` | `number` | — | — | فاصلهٔ افقیِ داخلِ دکمه، پیکسل؛ ندهی، `px-8` می‌ماند. |
+| `minWidth` | `number` | — | — | کمترین عرضِ دکمه، پیکسل؛ ندهی، `min-w-36` می‌ماند. |
+| `onError` | `(error: unknown) => void` | — | — | با رد شدنِ `onSave` صدا زده می‌شود و دلیلِ خطا را می‌دهد. |
 
 ## Tips
 

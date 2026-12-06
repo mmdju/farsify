@@ -25,7 +25,12 @@ function formatFa(value: number, decimals = 0) {
 }
 
 import { useEffect, useRef } from "react";
-import type { ComponentProps } from "react";
+import type {
+  ComponentProps,
+  CSSProperties,
+  MouseEventHandler,
+  ReactNode,
+} from "react";
 import {
   animate,
   AnimatePresence,
@@ -39,8 +44,8 @@ import {
   type MotionValue,
 } from "motion/react";
 
-const SURFACE = "bg-foreground text-background dark:bg-accent dark:text-foreground";
-const GLYPH = "text-neutral-300 dark:text-muted-foreground";
+const SURFACE = "border border-border bg-card text-foreground";
+const GLYPH = "text-muted-foreground";
 const FOCUS =
   "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-foreground";
 
@@ -54,6 +59,11 @@ const COLORS = {
 
 export type NotificationBellColor = keyof typeof COLORS;
 export type NotificationBellVariant = "count" | "dot";
+
+export type NotificationBellLabels = {
+  idle?: string;
+  unread?: string;
+};
 
 const ICON = 0.56;
 const BADGE = 0.38;
@@ -101,7 +111,11 @@ function badgeMetrics(size: number, dot: boolean) {
   };
 }
 
-function useBellRing(total: number, reduced: boolean) {
+function useBellRing(
+  total: number,
+  reduced: boolean,
+  duration?: number,
+) {
   const swing = useMotionValue(0);
   const swingVelocity = useVelocity(swing);
   const clapperLag = useTransform(
@@ -123,11 +137,19 @@ function useBellRing(total: number, reduced: boolean) {
     const moving = swing.getVelocity();
     const along = moving > 1 ? 1 : -1;
 
-    ringing.current = animate(swing, 0, {
-      ...SWING_SPRING,
-      velocity: clamp(moving + along * IMPULSE * weight, MAX_VELOCITY),
-    });
-  }, [total, reduced, swing]);
+    ringing.current =
+      duration && duration > 0
+        ?
+          animate(
+            swing,
+            [0, 18 * weight, -11 * weight, 5 * weight, 0],
+            { duration: duration / 1000, ease: "easeOut" },
+          )
+        : animate(swing, 0, {
+            ...SWING_SPRING,
+            velocity: clamp(moving + along * IMPULSE * weight, MAX_VELOCITY),
+          });
+  }, [total, reduced, swing, duration]);
 
   useEffect(() => () => ringing.current?.stop(), []);
 
@@ -218,6 +240,7 @@ function CountBadge({
   max,
   size,
   color,
+  badgeColor,
   dot,
   reduced,
 }: {
@@ -225,6 +248,7 @@ function CountBadge({
   max: number;
   size: number;
   color: NotificationBellColor;
+  badgeColor?: string;
   dot: boolean;
   reduced: boolean;
 }) {
@@ -247,7 +271,7 @@ function CountBadge({
             minWidth: side,
             paddingInline: dot ? 0 : size * PAD,
             fontSize: size * FONT,
-            backgroundColor: COLORS[color],
+            backgroundColor: badgeColor ? "var(--nb-badge)" : COLORS[color],
             color: "#ffffff",
           }}
           initial={{ scale: 0, opacity: 0 }}
@@ -280,10 +304,13 @@ function CountBadge({
   );
 }
 
+type StyleVars = CSSProperties & Record<`--${string}`, string | number>;
+
 export type NotificationBellProps = Omit<
   ComponentProps<"button">,
   | "children"
   | "color"
+  | "onClick"
   | "onAnimationStart"
   | "onDrag"
   | "onDragStart"
@@ -294,6 +321,12 @@ export type NotificationBellProps = Omit<
   variant?: NotificationBellVariant;
   size?: number;
   color?: NotificationBellColor;
+  badgeColor?: string;
+  labels?: NotificationBellLabels;
+  icon?: ReactNode;
+  ringDuration?: number;
+  ariaLabel?: string;
+  onClick?: MouseEventHandler<HTMLButtonElement>;
 };
 
 export function NotificationBell({
@@ -302,13 +335,24 @@ export function NotificationBell({
   variant = "count",
   size = 48,
   color = "red",
+  badgeColor = "",
+  labels,
+  icon,
+  ringDuration,
+  ariaLabel,
   className,
   style,
+  onClick,
   ...props
 }: NotificationBellProps) {
   const reduced = useReducedMotion() ?? false;
   const total = Number.isFinite(count) ? Math.max(0, Math.floor(count)) : 0;
-  const { swing, clapper } = useBellRing(total, reduced);
+  const { swing, clapper } = useBellRing(total, reduced, ringDuration);
+  const text = {
+    idle: "اعلان‌ها",
+    unread: "اعلان‌ها، {count} خوانده‌نشده",
+    ...labels,
+  };
 
   const badge = (
     <CountBadge
@@ -316,6 +360,7 @@ export function NotificationBell({
       max={max}
       size={size}
       color={color}
+      badgeColor={badgeColor}
       dot={variant === "dot"}
       reduced={reduced}
     />
@@ -324,8 +369,8 @@ export function NotificationBell({
   const label = (
     <span role="status" className="sr-only">
       {total > 0
-        ? `اعلان‌ها، ${toFaDigits(total)} خوانده‌نشده`
-        : "اعلان‌ها"}
+        ? text.unread.replace("{count}", toFaDigits(total))
+        : text.idle}
     </span>
   );
 
@@ -333,6 +378,7 @@ export function NotificationBell({
     <button
       type="button"
       data-slot="notification-bell"
+      aria-label={ariaLabel}
       className={cn(
         "relative grid place-items-center rounded-full transition-transform active:scale-90 motion-reduce:active:scale-100 disabled:pointer-events-none disabled:opacity-50",
         FOCUS,
@@ -340,11 +386,29 @@ export function NotificationBell({
         GLYPH,
         className,
       )}
-      style={{ width: size, height: size, ...style }}
+      style={
+        {
+          width: size,
+          height: size,
+          ...(badgeColor ? { "--nb-badge": badgeColor } : null),
+          ...style,
+        } as StyleVars
+      }
+      onClick={onClick}
       {...props}
     >
       {label}
-      <BellIcon side={size * ICON} swing={swing} clapper={clapper} />
+      {icon === undefined ? (
+        <BellIcon side={size * ICON} swing={swing} clapper={clapper} />
+      ) : (
+        <span
+          aria-hidden
+          className="grid place-items-center"
+          style={{ width: size * ICON, height: size * ICON }}
+        >
+          {icon}
+        </span>
+      )}
       {badge}
     </button>
   );

@@ -1,6 +1,6 @@
 .vn-frame {
-  --vn-surface: #232323;
-  --vn-ink: #fafafa;
+  --vn-surface: var(--card, #ffffff);
+  --vn-ink: var(--foreground, #0a0a0a);
   --vn-wave: #8f8f94;
   --vn-accent: #e5484d;
 
@@ -31,6 +31,10 @@
 
 .vn[data-phase="clip"],
 .vn[data-phase="cancel"] {
+  cursor: default;
+}
+
+.vn[data-disabled] {
   cursor: default;
 }
 

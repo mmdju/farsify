@@ -3,8 +3,8 @@
   --mm-frame-bg: var(--muted, #f4f4f5);
   --mm-frame-line: var(--border, rgb(0 0 0 / 0.1));
   --mm-solid-bg: var(--foreground, #0a0a0a);
-  --mm-solid-ink: var(--background, #fafafa);
-  --mm-ghost-bg: var(--background, #fafafa);
+  --mm-solid-ink: var(--background, #ffffff);
+  --mm-ghost-bg: var(--card, #ffffff);
   --mm-ghost-ink: var(--foreground, #0a0a0a);
   --mm-ghost-line: var(--border, rgb(0 0 0 / 0.1));
   --mm-ghost-hover: var(--accent, #e4e4e7);

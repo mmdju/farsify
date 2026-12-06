@@ -88,6 +88,16 @@ export function Examples() {
 | `disabled` | `boolean` | `false` | — | Dims the whole group and makes it ignore the pointer and the keyboard (`aria-disabled` is set too). |
 | `itemClassName` | `string` | — | — | Extra class for each option's button — for example, to change the width of the cards. |
 | `className` | `string` | — | — | Extra class for the group container (it sits on `flex gap-5`). |
+| `title` | `string` | — | — | سرتیترِ بالای گزینه‌ها؛ خالی یعنی بدونِ سرتیتر. |
+| `surfaceColor` | `string` | `""` | — | رنگِ سطحِ نوارِ کنارِ پیش‌نمایش؛ خالی یعنی رنگِ همان تم. |
+| `panelColor` | `string` | `""` | — | رنگِ پنلِ پیش‌نمایش؛ خالی یعنی رنگِ همان تم. |
+| `borderColor` | `string` | `""` | — | رنگِ خط‌های دورِ اجزای پیش‌نمایش؛ خالی یعنی رنگِ همان تم. |
+| `textColor` | `string` | `""` | — | رنگِ جوهرِ پررنگِ پیش‌نمایش؛ خالی یعنی رنگِ همان تم. |
+| `mutedColor` | `string` | `""` | — | رنگِ بلوک‌های کم‌رنگِ پیش‌نمایش؛ خالی یعنی رنگِ همان تم. |
+| `accentColor` | `string` | `""` | — | رنگِ کاشی‌های پیش‌نمایش؛ خالی یعنی رنگِ همان تم. |
+| `radius` | `number` | `12` | — | شعاعِ گوشهٔ کارت‌ها به px. |
+| `itemSize` | `number` | — | — | عرضِ هر گزینه به px؛ خالی یعنی اندازهٔ پیش‌فرض. |
+| `ariaLabel` | `string` | `"تم"` | — | برچسبِ دسترس‌پذیریِ گروهِ گزینه‌ها. |
 
 ## Tips
 

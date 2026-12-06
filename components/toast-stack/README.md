@@ -51,6 +51,12 @@ export function TightStack() {
 | `ariaLabel` | `string` | `"اعلان‌ها"` | — | Accessible name of the region the stack lives in. |
 | `className` | `string` | `—` | — | Extra class for the frame. |
 | `autoPreview` | `boolean` | `false` | — | Site preview only: it plays the interaction on its own. Leave it off in normal use. |
+| `toasts` | `ToastItem[]` | `POOL` | — | فهرستِ اعلان‌ها؛ پیش‌فرض همان پنج اعلانِ نمونه است. |
+| `maxVisible` | `number` | `3` | — | چند اعلان هم‌زمان دیده شود. |
+| `dismissLabel` | `string` | `"بستن اعلان"` | — | بخشِ ثابتِ برچسبِ دکمهٔ بستن؛ عنوانِ اعلان به آن اضافه می‌شود. |
+| `actionDoneTitle` | `string` | `"پرداخت انجام شد"` | — | عنوانی که اعلان بعد از زدنِ دکمهٔ اقدام می‌گیرد. |
+| `actionDoneBody` | `string` | `"مبلغ از کارتت کم شد."` | — | متنی که اعلان بعد از زدنِ دکمهٔ اقدام می‌گیرد. |
+| `onAction` | `(toast: ToastItem) => void` | — | — | جای رفتارِ پیش‌فرضِ دکمهٔ اقدام را می‌گیرد. |
 
 ## Tips
 

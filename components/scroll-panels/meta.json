@@ -59,6 +59,54 @@
       "type": "number",
       "defaultValue": "16",
       "description": "Maximum radius of the panels' inner corners while they collapse."
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "defaultValue": "16",
+      "description": "شعاعِ گوشه‌های بیرونیِ پنل‌ها، پیکسل."
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "defaultValue": "0",
+      "description": "فاصلهٔ بین پنل‌ها، پیکسل."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "defaultValue": "\"پنل‌های اسکرولی\"",
+      "description": "برچسبِ دسترس‌پذیریِ ناحیه."
+    },
+    {
+      "name": "imageAlt",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "نامِ تصویر برای صفحه‌خوان؛ خالی یعنی تزئینی."
+    },
+    {
+      "name": "surfaceColor",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "رنگِ پس‌زمینهٔ صحنه؛ خالی یعنی رنگِ تم."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "رنگِ متنِ روی کارت‌ها؛ خالی یعنی رنگِ هر کارت."
+    },
+    {
+      "name": "accentColor",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "رنگِ ردیفِ شماره/کیکر و نوارِ پیشرفت."
+    },
+    {
+      "name": "showProgress",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "نوارِ نازکِ پیشرفتِ اسکرول را نشان می‌دهد."
     }
   ],
   "tips": [
@@ -69,6 +117,6 @@
   ],
   "hasCss": false,
   "assets": [],
-  "lines": 409,
+  "lines": 472,
   "version": 1
 }

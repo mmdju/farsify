@@ -68,6 +68,59 @@
       "name": "className",
       "type": "string",
       "description": "Extra class on the component's container."
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "defaultValue": "1",
+      "description": "کمترین سهمِ ممکن برای قهوه، درصد."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "defaultValue": "99",
+      "description": "بیشترین سهمِ ممکن برای قهوه، درصد."
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "defaultValue": "1",
+      "description": "گامِ صفحه‌کلید با هر فلش، درصد؛ PageUp و PageDown ده برابرِ همین گام می‌روند."
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "description": "بلندیِ نوار در حالتِ عادی، پیکسل؛ نامِ تازهٔ `tallHeight` و وقتی بیاید بر آن مقدم است."
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "defaultValue": "16",
+      "description": "گردیِ گوشهٔ نوار در حالتِ عادی، پیکسل؛ حالتِ لاغر همیشه قرصی می‌ماند."
+    },
+    {
+      "name": "coffeeWordColor",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "رنگِ واژهٔ «قهوه»؛ خالی بمانَد، رنگِ متنِ تم می‌ماند."
+    },
+    {
+      "name": "milkWordColor",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "رنگِ واژهٔ «شیر»؛ خالی بمانَد، رنگِ متنِ تم می‌ماند."
+    },
+    {
+      "name": "showLabels",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "برچسبِ واژه و درصدِ دو طرف را نشان می‌دهد."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "کشیدن و صفحه‌کلید را خاموش و نوار را کم‌رنگ می‌کند."
     }
   ],
   "tips": [
@@ -80,6 +133,6 @@
   ],
   "hasCss": true,
   "assets": [],
-  "lines": 335,
+  "lines": 367,
   "version": 1
 }

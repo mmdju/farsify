@@ -59,6 +59,14 @@ export function Examples() {
 | `accent` | `string` | `"#fafafa"` | — | Colour of the active pill's icon and label; the foreground token keeps it readable in both themes. |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | — | Icon size, padding and label size of every pill. |
 | `className` | `string` | `""` | — | Extra class for the row. |
+| `gap` | `number` | `16` | — | فاصلهٔ بینِ تب‌ها به px. |
+| `radius` | `number` | `25` | — | شعاعِ گوشهٔ هر تب به px. |
+| `surfaceColor` | `string` | `""` | — | پس‌زمینهٔ تب‌ها؛ خالی یعنی رنگِ تم. |
+| `textColor` | `string` | `""` | — | رنگِ متن و آیکنِ تبِ فعال؛ خالی یعنی accent. |
+| `idleColor` | `string` | `""` | — | رنگِ متن و آیکنِ تب‌های غیرفعال؛ خالی یعنی رنگِ تم. |
+| `fontSize` | `number` | — | — | اندازهٔ متنِ تب به px؛ خالی یعنی اندازهٔ size. |
+| `ariaLabel` | `string` | `"بخش‌ها"` | — | برچسبِ دسترس‌پذیریِ گروه. |
+| `disabled` | `boolean` | `false` | — | غیرفعال‌کردنِ همهٔ تب‌ها. |
 
 ## Tips
 

@@ -136,6 +136,12 @@
       "type": "(index: number, item: { image: string; alt?: string }) => void",
       "defaultValue": "—",
       "description": "Called when the active card changes."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "کلاس‌های اضافی روی ریشهٔ کاروسل."
     }
   ],
   "tips": [

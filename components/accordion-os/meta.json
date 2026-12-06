@@ -67,6 +67,66 @@
       "name": "onItemChange",
       "type": "(index: number | null) => void",
       "description": "Called with the open item's index whenever it changes, or `null` when everything is closed."
+    },
+    {
+      "name": "prevLabel",
+      "type": "string",
+      "defaultValue": "\"قبلی\"",
+      "description": "برچسبِ دسترس‌پذیریِ دکمهٔ قبلی."
+    },
+    {
+      "name": "nextLabel",
+      "type": "string",
+      "defaultValue": "\"بعدی\"",
+      "description": "برچسبِ دسترس‌پذیریِ دکمهٔ بعدی."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "defaultValue": "\"آکاردئونِ مراحلِ سفر\"",
+      "description": "برچسبِ دسترس‌پذیریِ ناحیهٔ کارت."
+    },
+    {
+      "name": "staticImageAlt",
+      "type": "string",
+      "defaultValue": "\"کمپ در غروبِ کوهستان\"",
+      "description": "متنِ جایگزینِ تصویرِ پس‌زمینه."
+    },
+    {
+      "name": "surfaceColor",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "رنگِ سطحِ کارت؛ خالی یعنی رنگِ تم."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "رنگِ متنِ کارت؛ خالی یعنی رنگِ تم."
+    },
+    {
+      "name": "accentColor",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "رنگِ لهجه (دیسکِ علامتِ باز)؛ خالی یعنی رنگِ تم."
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "defaultValue": "36",
+      "description": "شعاعِ گوشهٔ بیرونیِ کارت و تصویر، پیکسل."
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "defaultValue": "10",
+      "description": "فاصلهٔ بین قرص‌ها، پیکسل."
+    },
+    {
+      "name": "showNavigation",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "نوارِ قبلی/بعدی را نشان می‌دهد."
     }
   ],
   "tips": [
@@ -78,6 +138,6 @@
   ],
   "hasCss": true,
   "assets": [],
-  "lines": 385,
+  "lines": 422,
   "version": 1
 }

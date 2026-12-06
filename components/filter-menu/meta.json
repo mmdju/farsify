@@ -54,6 +54,54 @@
       "type": "string",
       "defaultValue": "\"\"",
       "description": "Extra class for the row that holds the two circles."
+    },
+    {
+      "name": "triggerLabel",
+      "type": "string",
+      "defaultValue": "\"انتخاب فیلتر\"",
+      "description": "برچسبِ دسترس‌پذیریِ دکمهٔ بازکننده."
+    },
+    {
+      "name": "menuLabel",
+      "type": "string",
+      "defaultValue": "\"انتخاب فیلتر\"",
+      "description": "برچسبِ دسترس‌پذیریِ فهرستِ باز."
+    },
+    {
+      "name": "surfaceColor",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "پس‌زمینهٔ پنل و نشانگرِ کنار؛ خالی یعنی رنگِ تم."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "رنگِ متن و آیکن‌های پنل و نشانگر؛ خالی یعنی رنگِ تم."
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "defaultValue": "20",
+      "description": "شعاعِ گوشهٔ پنلِ باز به px."
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "defaultValue": "2",
+      "description": "فاصلهٔ بینِ ردیف‌ها به px."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "defaultValue": "\"فیلترها\"",
+      "description": "برچسبِ دسترس‌پذیریِ کلِ گروه."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "غیرفعال‌کردنِ بازشدن و انتخاب."
     }
   ],
   "tips": [
@@ -65,6 +113,6 @@
   ],
   "hasCss": false,
   "assets": [],
-  "lines": 227,
+  "lines": 264,
   "version": 1
 }

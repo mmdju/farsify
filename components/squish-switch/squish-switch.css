@@ -11,10 +11,10 @@
   --ss-thumb: 30px;
   --ss-r: 19px;
   --ss-thumb-r: 15px;
-  --ss-track: #232323;
-  --ss-track-on: #fafafa;
-  --ss-thumb-color: #525252;
-  --ss-thumb-on: #232323;
+  --ss-track: var(--muted, #f4f4f5);
+  --ss-track-on: var(--foreground, #0a0a0a);
+  --ss-thumb-color: var(--muted-foreground, #525252);
+  --ss-thumb-on: var(--card, #ffffff);
   --ss-fade: 320ms;
 
   position: relative;

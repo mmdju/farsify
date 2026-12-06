@@ -68,6 +68,36 @@
       "type": "boolean",
       "defaultValue": "false",
       "description": "Site preview only: it plays the interaction on its own. Leave it off in normal use."
+    },
+    {
+      "name": "labels",
+      "type": "{ idle?: string; holdAria?: string; recordingAria?: string; play?: string; pause?: string; delete?: string; cancel?: string; cancelArmed?: string }",
+      "defaultValue": "{}",
+      "description": "متن‌ها و نام‌های دسترس‌پذیر: راهنمای بی‌کاری، حالتِ ضبط، پخش/مکث، حذف و دو حالتِ لغو."
+    },
+    {
+      "name": "minDuration",
+      "type": "number",
+      "defaultValue": "500",
+      "description": "کوتاه‌ترین ضبطی که نگه داشته می‌شود، به میلی‌ثانیه."
+    },
+    {
+      "name": "maxDuration",
+      "type": "number",
+      "defaultValue": "30000",
+      "description": "بلندترین ضبط پیش از توقفِ خودکار، به میلی‌ثانیه."
+    },
+    {
+      "name": "showTimer",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "نمایشِ زمانِ ضبط و طولِ کلیپ."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "ضبط، پخش و جابه‌جاییِ کلیپ را می‌بندد."
     }
   ],
   "tips": [
@@ -80,6 +110,6 @@
   ],
   "hasCss": true,
   "assets": [],
-  "lines": 481,
+  "lines": 511,
   "version": 1
 }

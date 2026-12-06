@@ -53,6 +53,45 @@
       "name": "className",
       "type": "string",
       "description": "Extra class for the root; set the column width from here."
+    },
+    {
+      "name": "activeColor",
+      "type": "string",
+      "defaultValue": "\"var(--foreground)\"",
+      "description": "رنگِ ردیف‌های رسیده و گره‌های ریل."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "defaultValue": "\"var(--muted-foreground)\"",
+      "description": "رنگِ ردیف‌هایی که هنوز نرسیده‌اند."
+    },
+    {
+      "name": "width",
+      "type": "number",
+      "description": "عرضِ فهرست به px؛ خالی یعنی به اندازهٔ محتوا."
+    },
+    {
+      "name": "rowHeight",
+      "type": "number",
+      "defaultValue": "32",
+      "description": "حداقلِ ارتفاعِ هر ردیف به px."
+    },
+    {
+      "name": "onSelect",
+      "type": "(item: RailTocItem, index: number) => void",
+      "description": "هنگامِ کلیک روی هر سرتیتر، همان آیتم و اندیسش را می‌دهد."
+    },
+    {
+      "name": "showTitle",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "نمایشِ سرتیترِ بالای ریل."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": "برچسبِ دسترس‌پذیریِ ناوبری؛ خالی یعنی از title استفاده شود."
     }
   ],
   "tips": [
@@ -65,6 +104,6 @@
   ],
   "hasCss": false,
   "assets": [],
-  "lines": 500,
+  "lines": 528,
   "version": 1
 }

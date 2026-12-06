@@ -48,6 +48,56 @@
       "name": "className",
       "type": "string",
       "description": "Outer class on the `ul`; set the list width here."
+    },
+    {
+      "name": "heading",
+      "type": "ReactNode",
+      "description": "عنوان اختیاری بالای فهرست؛ خالی بماند، چیزی رندر نمی‌شود."
+    },
+    {
+      "name": "labels",
+      "type": "{ list?: string; done?: string; open?: string }",
+      "defaultValue": "{ list: \"فهرست کارها\", done: \"انجام شد\", open: \"باز شد\" }",
+      "description": "متن نام دسترس‌پذیر فهرست و اعلام وضعیت انجام/باز شدن کار."
+    },
+    {
+      "name": "surfaceColor",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "رنگ سطح پشت فهرست؛ خالی بماند شفاف و هم‌رنگ صفحه می‌ماند."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "رنگ نوشتهٔ کارها؛ خالی بماند رنگ تمِ خودِ ردیف می‌ماند."
+    },
+    {
+      "name": "rowColor",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "رنگ کارت هر ردیف؛ خالی بماند رنگ تمِ خودِ ردیف می‌ماند."
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "description": "شعاع گوشهٔ ردیف به پیکسل؛ ندهی از `size` پیروی می‌کند."
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "description": "فاصلهٔ عمودی ردیف‌ها به پیکسل؛ ندهی از `size` پیروی می‌کند."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "همهٔ ردیف‌ها را کم‌رنگ و غیرقابل‌تیک می‌کند."
+    },
+    {
+      "name": "onTaskToggle",
+      "type": "(task: Task, done: boolean) => void",
+      "description": "با هر تیک یا برداشتنِ تیک، همان کار و وضعیت تازه‌اش را می‌دهد."
     }
   ],
   "tips": [
@@ -59,6 +109,6 @@
   ],
   "hasCss": false,
   "assets": [],
-  "lines": 436,
+  "lines": 523,
   "version": 1
 }

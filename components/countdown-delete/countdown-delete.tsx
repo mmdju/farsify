@@ -24,7 +24,7 @@ function formatFa(value: number, decimals = 0) {
   );
 }
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Undo2 } from "lucide-react";
 import {
   AnimatePresence,
@@ -49,7 +49,13 @@ export interface CountdownDeleteProps {
   cancelLabel?: string;
   countdown?: number;
   deleteColor?: string;
+  surfaceColor?: string;
   softColor?: string;
+  textColor?: string;
+  radius?: number;
+  size?: number;
+  icon?: ReactNode;
+  ariaLabel?: string;
   onCountdownEnd?: () => void;
   autoPreview?: boolean;
   className?: string;
@@ -60,11 +66,18 @@ export default function CountdownDelete({
   cancelLabel = "لغو حذف",
   countdown = 10,
   deleteColor = "#e5484d",
+  surfaceColor = "",
   softColor = "#fdecec",
+  textColor = "",
+  radius = 999,
+  size = 16,
+  icon,
+  ariaLabel,
   onCountdownEnd,
   autoPreview = false,
   className,
 }: CountdownDeleteProps) {
+  const soft = surfaceColor || softColor;
   const reduce = useReducedMotion();
   const total = Math.max(1, Math.round(countdown));
   const [isDeleting, setIsDeleting] = useState(false);
@@ -194,9 +207,15 @@ export default function CountdownDelete({
             type="button"
             onClick={() => handleClick(true)}
             whileTap={reduce ? undefined : { scale: 0.95 }}
-            style={{ pointerEvents: isAnimating ? "none" : "auto" }}
+            aria-label={ariaLabel}
+            style={{
+              pointerEvents: isAnimating ? "none" : "auto",
+              borderRadius: radius,
+              fontSize: size,
+              color: textColor || undefined,
+            }}
             initial={{
-              backgroundColor: softColor,
+              backgroundColor: soft,
               filter: blurClose,
               opacity: 1,
             }}
@@ -206,7 +225,7 @@ export default function CountdownDelete({
               opacity: 1,
             }}
             exit={{
-              backgroundColor: softColor,
+              backgroundColor: soft,
               filter: blurClose,
               opacity: 0,
             }}
@@ -231,14 +250,19 @@ export default function CountdownDelete({
             type="button"
             onClick={() => handleClick(false)}
             whileTap={reduce ? undefined : { scale: 0.95 }}
-            style={{ pointerEvents: isAnimating ? "none" : "auto" }}
+            aria-label={cancelLabel}
+            style={{
+              pointerEvents: isAnimating ? "none" : "auto",
+              borderRadius: radius,
+              fontSize: size,
+            }}
             initial={{
               backgroundColor: deleteColor,
               filter: blurClose,
               opacity: 0,
             }}
             animate={{
-              backgroundColor: softColor,
+              backgroundColor: soft,
               filter: "blur(0px)",
               opacity: 1,
             }}
@@ -252,7 +276,7 @@ export default function CountdownDelete({
           >
             <motion.div
               className="relative flex h-7 min-w-[32px] shrink-0 items-center justify-center overflow-hidden rounded-full px-3 text-sm font-semibold text-white"
-              style={{ backgroundColor: deleteColor }}
+              style={{ backgroundColor: deleteColor, color: textColor || undefined }}
               initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.5 }}
               animate={reduce ? { opacity: 1 } : { opacity: 1, scale: 1 }}
               exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.5 }}
@@ -290,9 +314,9 @@ export default function CountdownDelete({
               exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.5 }}
               transition={pop(0.1)}
               className="flex shrink-0 items-center justify-center rounded-full p-1.5"
-              style={{ backgroundColor: deleteColor }}
+              style={{ backgroundColor: deleteColor, color: textColor || "#ffffff" }}
             >
-              <Undo2 className="h-4 w-4 -scale-x-100 text-white" />
+              {icon ?? <Undo2 className="h-4 w-4 -scale-x-100" />}
             </motion.div>
           </motion.button>
         )}

@@ -56,6 +56,42 @@
       "type": "boolean",
       "defaultValue": "true",
       "description": "Show the subtitle and year under each title, or keep only the title."
+    },
+    {
+      "name": "labels",
+      "type": "{ list?: string; card?: string; pack?: string; viewSwitcher?: string; count?: string }",
+      "defaultValue": "{}",
+      "description": "متنِ سه تبِ نما، نامِ دسترس‌پذیرِ سوییچ و واحدِ شمارش."
+    },
+    {
+      "name": "surfaceColor",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "رنگِ پس‌زمینهٔ بلوک؛ خالی یعنی شفاف."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "رنگِ تیتر و نامِ اثرها؛ خالی یعنی رنگِ متنِ تم."
+    },
+    {
+      "name": "columns",
+      "type": "number",
+      "defaultValue": "2",
+      "description": "تعدادِ ستون‌های نمای کارت."
+    },
+    {
+      "name": "aspectRatio",
+      "type": "number",
+      "defaultValue": "1",
+      "description": "نسبتِ عرض به ارتفاعِ تصویر در نمای کارت؛ ۱ همان مربعِ فعلی."
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "defaultValue": "—",
+      "description": "فاصلهٔ بینِ آیتم‌ها به پیکسل؛ نده تا فاصلهٔ خودِ هر نما بماند."
     }
   ],
   "tips": [
@@ -68,6 +104,6 @@
   ],
   "hasCss": false,
   "assets": [],
-  "lines": 388,
+  "lines": 436,
   "version": 1
 }

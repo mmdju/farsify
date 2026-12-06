@@ -47,13 +47,27 @@ export interface CollectionItem {
 
 export type ViewMode = "list" | "card" | "pack";
 
+export interface AnimatedCollectionLabels {
+  list?: string;
+  card?: string;
+  pack?: string;
+  viewSwitcher?: string;
+  count?: string;
+}
+
 export interface AnimatedCollectionProps {
   title?: string;
   items?: CollectionItem[];
   defaultView?: ViewMode;
   accentColor?: string;
+  surfaceColor?: string;
+  textColor?: string;
   radius?: number;
+  columns?: number;
+  aspectRatio?: number;
+  gap?: number;
   showMeta?: boolean;
+  labels?: AnimatedCollectionLabels;
   autoPreview?: boolean;
   className?: string;
 }
@@ -120,8 +134,14 @@ export default function AnimatedCollection({
   items = DEFAULT_ITEMS,
   defaultView = "list",
   accentColor = "",
+  surfaceColor = "",
+  textColor = "",
   radius = 24,
+  columns = 2,
+  aspectRatio = 1,
+  gap,
   showMeta = true,
+  labels,
   autoPreview = false,
   className,
 }: AnimatedCollectionProps) {
@@ -133,6 +153,8 @@ export default function AnimatedCollection({
   const tabsId = `${groupId}-tabs`;
   const itemsId = `${groupId}-items`;
   const pillId = `${groupId}-active-tab`;
+  const cols = Math.max(1, Math.round(columns));
+  const countUnit = labels?.count ?? "اثر";
 
   useEffect(() => {
     if (!autoPreview) return;
@@ -165,27 +187,36 @@ export default function AnimatedCollection({
         "mx-auto w-full max-w-xl p-4 font-sans antialiased selection:bg-foreground/10 md:p-8",
         className,
       )}
+      style={{
+        ...(surfaceColor ? { backgroundColor: surfaceColor } : null),
+        ...(textColor ? { color: textColor } : null),
+      }}
     >
       <div className="flex flex-col gap-6">
         <div className="flex flex-col gap-4">
           <div className="flex items-end justify-between gap-4">
-            <h2 className="text-xl font-medium text-balance text-foreground">{title}</h2>
+            <h2
+              className="text-xl font-medium text-balance text-foreground"
+              style={textColor ? { color: textColor } : undefined}
+            >
+              {title}
+            </h2>
             <span className="shrink-0 text-xs font-medium tabular-nums text-muted-foreground">
-              {toFaDigits(items.length)} اثر
+              {toFaDigits(items.length)} {countUnit}
             </span>
           </div>
 
           <LayoutGroup id={tabsId}>
             <div
               role="tablist"
-              aria-label="حالت نمایش کالکشن"
+              aria-label={labels?.viewSwitcher ?? "حالت نمایش کالکشن"}
               className="flex w-fit rounded-full bg-muted/70 p-1 shadow-[0_0_0_1px_rgb(0_0_0/.06)] dark:shadow-[0_0_0_1px_rgb(255_255_255/.08)]"
             >
               <Tab
                 active={view === "list"}
                 onClick={() => setView("list")}
                 icon={List}
-                label="لیست"
+                label={labels?.list ?? "لیست"}
                 layoutId={pillId}
                 transition={spring}
                 accent={accentColor}
@@ -194,7 +225,7 @@ export default function AnimatedCollection({
                 active={view === "card"}
                 onClick={() => setView("card")}
                 icon={LayoutGrid}
-                label="کارت"
+                label={labels?.card ?? "کارت"}
                 layoutId={pillId}
                 transition={spring}
                 accent={accentColor}
@@ -203,7 +234,7 @@ export default function AnimatedCollection({
                 active={view === "pack"}
                 onClick={() => setView("pack")}
                 icon={Layers}
-                label="بسته"
+                label={labels?.pack ?? "بسته"}
                 layoutId={pillId}
                 transition={spring}
                 accent={accentColor}
@@ -227,6 +258,12 @@ export default function AnimatedCollection({
                 view === "pack" &&
                   "absolute inset-x-0 top-0 bottom-16 flex items-center justify-center",
               )}
+              style={{
+                ...(view === "card"
+                  ? { gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }
+                  : null),
+                ...(gap !== undefined ? { gap } : null),
+              }}
             >
               {items.map((item, index) => (
                 <motion.div
@@ -252,7 +289,12 @@ export default function AnimatedCollection({
                     initial={false}
                     transition={spring}
                     style={
-                      view === "list" ? undefined : { borderRadius: radius }
+                      view === "list"
+                        ? undefined
+                        : {
+                            borderRadius: radius,
+                            ...(view === "card" ? { aspectRatio } : null),
+                          }
                     }
                     className={cn(
                       "relative shrink-0 overflow-hidden bg-muted outline outline-1 outline-black/10 dark:outline-white/10",
@@ -299,7 +341,10 @@ export default function AnimatedCollection({
                         )}
                       >
                         <div className="flex min-w-0 flex-col gap-0.5">
-                          <h3 className="truncate text-[15px] font-medium leading-[1.4] text-foreground">
+                          <h3
+                            className="truncate text-[15px] font-medium leading-[1.4] text-foreground"
+                            style={textColor ? { color: textColor } : undefined}
+                          >
                             {item.title}
                           </h3>
                           <p className="m-0 truncate text-xs leading-[1.45] text-muted-foreground">
@@ -324,11 +369,14 @@ export default function AnimatedCollection({
                 transition={fade}
                 className="absolute inset-x-0 bottom-4 flex flex-col items-center gap-1 text-center"
               >
-                <p className="m-0 max-w-[28ch] text-sm font-medium leading-[1.5] text-balance text-foreground">
+                <p
+                  className="m-0 max-w-[28ch] text-sm font-medium leading-[1.5] text-balance text-foreground"
+                  style={textColor ? { color: textColor } : undefined}
+                >
                   {items.map((item) => item.title).join(" · ")}
                 </p>
                 <p className="m-0 text-xs leading-[1.45] tabular-nums text-muted-foreground">
-                  {toFaDigits(items.length)} اثر
+                  {toFaDigits(items.length)} {countUnit}
                 </p>
               </motion.div>
             )}

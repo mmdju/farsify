@@ -66,12 +66,19 @@ export interface MemoriesProps {
   cards?: MemoriesCard[];
   heading?: string;
   startLabel?: string;
+  previousLabel?: string;
+  nextLabel?: string;
+  closeLabel?: string;
+  endLabel?: string;
   spread?: number;
   fanAngle?: number;
   cardWidth?: number;
+  cardRadius?: number;
+  gap?: number;
   open?: boolean;
   index?: number;
   onIndexChange?: (index: number) => void;
+  onOpenChange?: (open: boolean) => void;
   ariaLabel?: string;
   className?: string;
 }
@@ -132,12 +139,19 @@ export function Memories({
   cards = DEFAULT_CARDS,
   heading = "مرورِ خاطره‌ها",
   startLabel = "شروع",
+  previousLabel = "خاطرهٔ قبلی",
+  nextLabel = "خاطرهٔ بعدی",
+  closeLabel = "بستن و برگشتن به دِک",
+  endLabel = "پایان و جمعکردنِ دِک",
   spread = 75,
   fanAngle = 10,
   cardWidth: w = 200,
+  cardRadius = 12,
+  gap = 10,
   open,
   index,
   onIndexChange,
+  onOpenChange,
   ariaLabel = "کارتِ خاطره؛ با کشیدن یا کلیدهای جهتدار مرور کن",
   className,
 }: MemoriesProps) {
@@ -161,11 +175,13 @@ export function Memories({
   const wantFocus = useRef<"region" | "start" | null>(null);
 
   const handleStart = () => {
+    onOpenChange?.(true);
     if (open !== undefined) return;
     wantFocus.current = "region";
     setPhase("expanded");
   };
   const handleClose = () => {
+    onOpenChange?.(false);
     if (open !== undefined) return;
     wantFocus.current = "start";
     setPhase("stacked");
@@ -246,6 +262,9 @@ export function Memories({
   const DECK_H = Math.round(w * 1.2);
   const EXP_W = Math.round(w * 1.48);
   const EXP_H = Math.round(w * 1.76);
+  const openRadius = cardRadius + 6;
+  const innerRadius = Math.max(0, cardRadius - 6);
+  const openInnerRadius = Math.max(0, cardRadius - 4);
   const fanRad = (Math.abs(fanAngle) * Math.PI) / 180;
   const fanHalf = (gapValue: number) =>
     gapValue + (w / 2) * (Math.cos(fanRad) + Math.sin(fanRad));
@@ -253,9 +272,9 @@ export function Memories({
   const fanSpread = Math.max(0, Math.min(spread, room / 2 - fanHalf(0)));
   const regionW = Math.min(EXP_W + 64, Math.max(EXP_W, room));
   const frame = isExpanded
-    ? { width: EXP_W, height: EXP_H, borderRadius: 18, paddingBottom: 46,
+    ? { width: EXP_W, height: EXP_H, borderRadius: openRadius, paddingBottom: 46,
         boxShadow: "0 20px 60px oklch(0 0 0 / 0.2), 0 4px 12px oklch(0 0 0 / 0.1)" }
-    : { width: w, height: DECK_H, borderRadius: 12, paddingBottom: 36,
+    : { width: w, height: DECK_H, borderRadius: cardRadius, paddingBottom: 36,
         boxShadow: "0 10px 32px oklch(0 0 0 / 0.15), 0 2px 6px oklch(0 0 0 / 0.08)" };
   const SIDE_ENTER = Math.round(EXP_W * 0.4);
   const EXIT_OUT = -Math.round(EXP_W * 0.22);
@@ -362,13 +381,13 @@ export function Memories({
           >
             <div style={{
               width: w, height: DECK_H,
-              borderRadius: 12,
+              borderRadius: cardRadius,
               padding: "10px 10px 36px",
               overflow: "hidden",
             }} className="memories__frame">
               <div style={{
                 width: "100%", height: "100%",
-                background: card.bg, borderRadius: 6,
+                background: card.bg, borderRadius: innerRadius,
                 position: "relative", overflow: "hidden",
               }}>
                 <Shot card={card} />
@@ -418,7 +437,7 @@ export function Memories({
             <div style={{
               width: "100%", height: "100%",
               background: current.bg,
-              borderRadius: isExpanded ? 8 : 6,
+              borderRadius: isExpanded ? openInnerRadius : innerRadius,
               position: "relative", overflow: "hidden",
             }}>
               <Shot card={current} eager />
@@ -493,7 +512,7 @@ export function Memories({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.85, y: 8 }}
             transition={reduce ? INSTANT : SPRING_FAST}
-            style={{ display: "flex", alignItems: "center", gap: 10 }}
+            style={{ display: "flex", alignItems: "center", gap }}
           >
             <motion.button
               onClick={goPrev}
@@ -503,7 +522,7 @@ export function Memories({
               disabled={currentIndex === 0}
               transition={reduce ? INSTANT : SPRING_FAST}
               type="button"
-              aria-label="خاطرهٔ قبلی"
+              aria-label={previousLabel}
               style={{
                 width: 44, height: 44, borderRadius: "50%",
                 border: "none",
@@ -522,7 +541,7 @@ export function Memories({
               whileTap={tap}
               transition={reduce ? INSTANT : SPRING_FAST}
               type="button"
-              aria-label="بستن و برگشتن به دِک"
+              aria-label={closeLabel}
               style={{
                 width: 44, height: 44, borderRadius: "50%",
                 border: "none",
@@ -541,7 +560,7 @@ export function Memories({
               whileTap={tap}
               transition={reduce ? INSTANT : SPRING_FAST}
               type="button"
-              aria-label={atEnd ? "پایان و جمعکردنِ دِک" : "خاطرهٔ بعدی"}
+              aria-label={atEnd ? endLabel : nextLabel}
               style={{
                 width: 44, height: 44, borderRadius: "50%",
                 border: "none",

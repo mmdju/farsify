@@ -55,6 +55,41 @@
       "name": "className",
       "type": "string",
       "description": "Extra class for the root box."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": "نامِ دسترس‌پذیرِ هر دو قرص — حذف و لغو."
+    },
+    {
+      "name": "surfaceColor",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "سطحِ ملایمِ قرصِ لغو؛ خالی یعنی همان `softColor`."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "رنگِ متن و آیکن روی سطحِ قرمز؛ خالی یعنی سفید."
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "defaultValue": "999",
+      "description": "گردیِ گوشهٔ قرص به پیکسل؛ ۹۹۹ همان کپسولِ کاملِ فعلی است."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "defaultValue": "16",
+      "description": "اندازهٔ پایهٔ متنِ قرص‌ها به پیکسل."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "defaultValue": "Undo2",
+      "description": "آیکنِ دکمهٔ برگشت روی قرصِ لغو؛ پیش‌فرض آیکنِ بازگشت."
     }
   ],
   "tips": [
@@ -66,6 +101,6 @@
   ],
   "hasCss": false,
   "assets": [],
-  "lines": 303,
+  "lines": 327,
   "version": 1
 }

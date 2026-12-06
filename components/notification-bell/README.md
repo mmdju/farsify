@@ -63,6 +63,12 @@ export function Examples() {
 | `color` | `"red" \| "orange" \| "green" \| "blue" \| "violet"` (`red` · `orange` · `green` · `blue` · `violet`) | `"red"` | — | Badge color; the same five default system colors. |
 | `disabled` | `boolean` | `false` | — | Dimmed and unresponsive to the pointer. |
 | `className` | `string` | — | — | Extra class for the button itself. |
+| `badgeColor` | `string` | `""` | — | رنگ دلخواه نشان؛ خالی بماند رنگِ `color` استفاده می‌شود. |
+| `labels` | `{ idle?: string; unread?: string }` | `{ idle: "اعلان‌ها", unread: "اعلان‌ها، {count} خوانده‌نشده" }` | — | متن صفحه‌خوان؛ در متنِ خوانده‌نشده جای `{count}` عدد فارسی می‌نشیند. |
+| `icon` | `ReactNode` | — | — | گلیف دلخواه جای زنگولهٔ پیش‌فرض؛ ندهی همان زنگوله می‌ماند. |
+| `ringDuration` | `number` | — | — | مدت لرزش به میلی‌ثانیه؛ ندهی فنر طبیعیِ خودش می‌لرزد. |
+| `ariaLabel` | `string` | — | — | نام دسترس‌پذیر دکمه؛ ندهی متنِ وضعیتِ پنهان نامش می‌ماند. |
+| `onClick` | `MouseEventHandler<HTMLButtonElement>` | — | — | با هر کلیک واقعی روی زنگوله صدا زده می‌شود. |
 
 ## Tips
 

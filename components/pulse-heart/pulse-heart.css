@@ -1,10 +1,10 @@
 .pulse-heart {
   --ph-size: 40px;
   --ph-corner: 32px;
-  --ph-pill: #232323;
+  --ph-pill: var(--card, #ffffff);
   --ph-idle: #8a8a8a;
   --ph-liked: #ff4d6d;
-  --ph-text: #fafafa;
+  --ph-text: var(--foreground, #0a0a0a);
   --ph-roll: 350ms;
   --ph-stroke: 2.5px;
   --ph-ease-out: cubic-bezier(0.23, 1, 0.32, 1);

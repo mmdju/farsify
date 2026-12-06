@@ -103,6 +103,17 @@ function MicMark() {
   );
 }
 
+export interface VoiceNoteLabels {
+  idle?: string;
+  holdAria?: string;
+  recordingAria?: string;
+  play?: string;
+  pause?: string;
+  delete?: string;
+  cancel?: string;
+  cancelArmed?: string;
+}
+
 export interface VoiceNoteProps {
   bars?: number;
   gain?: number;
@@ -112,6 +123,11 @@ export interface VoiceNoteProps {
   textColor?: string;
   waveColor?: string;
   accentColor?: string;
+  minDuration?: number;
+  maxDuration?: number;
+  showTimer?: boolean;
+  disabled?: boolean;
+  labels?: VoiceNoteLabels;
   className?: string;
   autoPreview?: boolean;
 }
@@ -125,6 +141,11 @@ export function VoiceNote({
   textColor = "#fafafa",
   waveColor = "#8f8f94",
   accentColor = "#e5484d",
+  minDuration = MIN_MS,
+  maxDuration = MAX_MS,
+  showTimer = true,
+  disabled = false,
+  labels,
   className,
   autoPreview = false,
 }: VoiceNoteProps) {
@@ -199,7 +220,7 @@ export function VoiceNote({
     if (ph.current !== "rec") return;
     clearInterval(timer.current);
     const took = performance.now() - t0.current;
-    const keep = !cancel && took >= MIN_MS;
+    const keep = !cancel && took >= minDuration;
     if (!keep) {
       close();
       return;
@@ -212,7 +233,7 @@ export function VoiceNote({
   };
 
   const begin = () => {
-    if (ph.current !== "idle") return;
+    if (disabled || ph.current !== "idle") return;
     raw.current = [];
     setLevels([]);
     setMs(0);
@@ -226,11 +247,12 @@ export function VoiceNote({
       raw.current.push(standIn(took / 1000));
       setLevels(raw.current.slice(-64));
       setMs(took);
-      if (took >= MAX_MS) end(false);
+      if (took >= maxDuration) end(false);
     }, SAMPLE);
   };
 
   const toggle = () => {
+    if (disabled) return;
     const c = clipRef.current;
     if (!c) return;
     if (praf.current) {
@@ -256,13 +278,14 @@ export function VoiceNote({
   const seek = (clientX: number) => {
     const el = wave.current;
     const c = clipRef.current;
-    if (!el || !c) return;
+    if (disabled || !el || !c) return;
     const b = el.getBoundingClientRect();
     prog.current = clamp((clientX - b.left) / b.width, 0, 1);
     paintProg();
   };
 
   const discard = () => {
+    if (disabled) return;
     stopPlay();
     close();
   };
@@ -270,7 +293,7 @@ export function VoiceNote({
   const call = useRef({ begin, end, toggle, discard });
   call.current = { begin, end, toggle, discard };
   useEffect(() => {
-    if (!autoPreview) return undefined;
+    if (!autoPreview || disabled) return undefined;
     let alive = true;
     let timer = 0;
     const at = (ms: number, fn: () => void) => {
@@ -291,7 +314,7 @@ export function VoiceNote({
       window.clearTimeout(timer);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [autoPreview]);
+  }, [autoPreview, disabled]);
 
   const bar = (v: number, i: number, key: string | number) => (
     <i
@@ -331,13 +354,16 @@ export function VoiceNote({
       <div
         className="vn"
         data-phase={phase}
+        data-disabled={disabled || undefined}
         role={phase === "idle" || phase === "rec" ? "button" : undefined}
-        tabIndex={phase === "idle" || phase === "rec" ? 0 : -1}
+        tabIndex={disabled ? -1 : phase === "idle" || phase === "rec" ? 0 : -1}
+        aria-disabled={disabled || undefined}
         aria-label={
           phase === "rec"
-            ? "در حال ضبط؛ برای نگه داشتن رها کن و برای دور ریختن Escape بزن"
+            ? (labels?.recordingAria ??
+              "در حال ضبط؛ برای نگه داشتن رها کن و برای دور ریختن Escape بزن")
             : phase === "idle"
-              ? "برای ضبط ویس نگه دار"
+              ? (labels?.holdAria ?? "برای ضبط ویس نگه دار")
               : undefined
         }
         style={
@@ -396,14 +422,14 @@ export function VoiceNote({
         {phase === "idle" && (
           <span key="idle" className="vn-in vn-idle">
             <MicMark />
-            نگه دار تا ویس بذاری
+            {labels?.idle ?? "نگه دار تا ویس بذاری"}
           </span>
         )}
 
         {(phase === "rec" || (phase === "cancel" && !clip)) && (
           <span key="rec" className="vn-in vn-rec" style={{ translate: `${shift}px 0` }}>
             <span className="vn-dot" />
-            <span className="vn-time">{fmt(ms)}</span>
+            {showTimer && <span className="vn-time">{fmt(ms)}</span>}
             <span className="vn-wave" style={{ "--n": n } as CSSProperties}>
               {recBars()}
             </span>
@@ -421,7 +447,7 @@ export function VoiceNote({
             <button
               type="button"
               className="vn-play"
-              aria-label={playing ? "مکث" : "پخش"}
+              aria-label={playing ? (labels?.pause ?? "مکث") : (labels?.play ?? "پخش")}
               onClick={toggle}
             >
               <PlayMark on={playing} />
@@ -456,10 +482,12 @@ export function VoiceNote({
             >
               {resample(clip.raw, n).map((v, i) => bar(v, i, i))}
             </span>
-            <span ref={time} className="vn-time">
-              {fmt(clip.ms)}
-            </span>
-            <button type="button" className="vn-x" aria-label="حذف ویس" onClick={discard}>
+            {showTimer && (
+              <span ref={time} className="vn-time">
+                {fmt(clip.ms)}
+              </span>
+            )}
+            <button type="button" className="vn-x" aria-label={labels?.delete ?? "حذف ویس"} onClick={discard}>
               <X size={18} strokeWidth={2} />
             </button>
           </span>
@@ -471,7 +499,9 @@ export function VoiceNote({
         data-armed={armed || undefined}
         aria-hidden="true"
       >
-        {armed ? "رها کن تا لغو شه" : "برای لغو بکش"}
+        {armed
+          ? (labels?.cancelArmed ?? "رها کن تا لغو شه")
+          : (labels?.cancel ?? "برای لغو بکش")}
       </span>
     </div>
   );

@@ -81,9 +81,9 @@ const INSTANT: Transition = { duration: 0 };
 
 const ACCENT = "#e5484d";
 
-const SURFACE = "bg-foreground dark:bg-accent";
-const RECESS = "bg-accent dark:bg-muted";
-const GLYPH = "text-background dark:text-muted-foreground";
+const SURFACE = "border border-border bg-card";
+const RECESS = "bg-muted";
+const GLYPH = "text-muted-foreground";
 
 const FOCUS =
   "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-foreground";
@@ -128,11 +128,15 @@ function Circle({
   label,
   onClick,
   disabled,
+  diameter = 28,
+  iconSize = 14,
   children,
 }: {
   label: string;
   onClick: () => void;
   disabled?: boolean;
+  diameter?: number;
+  iconSize?: number;
   children: ReactNode;
 }) {
   const reduced = useReducedMotion() ?? false;
@@ -148,11 +152,12 @@ function Circle({
         whileTap={reduced || disabled ? undefined : { scale: 0.84 }}
         transition={PRESS}
         className={CIRCLE}
+        style={{ width: diameter, height: diameter }}
       >
         <svg
           {...ICON}
-          width="14"
-          height="14"
+          width={iconSize}
+          height={iconSize}
           stroke="currentColor"
           strokeWidth="3.5"
         >
@@ -172,6 +177,15 @@ export type DeleteButtonProps = Omit<
   accent?: string;
   disabled?: boolean;
   autoPreview?: boolean;
+  idleLabel?: string;
+  confirmLabel?: string;
+  cancelLabel?: string;
+  doneLabel?: string;
+  canceledLabel?: string;
+  size?: number;
+  radius?: number;
+  icon?: ReactNode;
+  ariaLabel?: string;
   onConfirm?: () => void;
   onCancel?: () => void;
 };
@@ -181,9 +195,19 @@ export function DeleteButton({
   accent = ACCENT,
   disabled = false,
   autoPreview = false,
+  idleLabel = "حذف",
+  confirmLabel = "تأییدِ حذف",
+  cancelLabel = "انصراف",
+  doneLabel = "حذف شد",
+  canceledLabel = "لغو شد",
+  size = TILE,
+  radius = 16,
+  icon,
+  ariaLabel,
   onConfirm,
   onCancel,
   onKeyDown,
+  style,
   ...props
 }: DeleteButtonProps) {
   const reduced = useReducedMotion() ?? false;
@@ -193,6 +217,10 @@ export function DeleteButton({
   const trigger = useRef<HTMLButtonElement>(null);
   const timing = (transition: Transition) =>
     reduced ? INSTANT : transition;
+  const panelWidth = Math.round((PANEL * size) / TILE);
+  const iconSize = Math.round((20 * size) / TILE);
+  const circleSize = Math.round((28 * size) / TILE);
+  const circleIconSize = Math.round((14 * size) / TILE);
 
   const top = useMotionValue(WALL_TOP);
   const wall = useTransform(top, (y) => WALL_BASE - y);
@@ -290,7 +318,8 @@ export function DeleteButton({
         disabled && "opacity-50",
         className,
       )}
-      animate={{ width: open ? TILE + PANEL : TILE }}
+      style={{ ...style, height: size, borderRadius: radius }}
+      animate={{ width: open ? size + panelWidth : size }}
       transition={timing(WIDTH)}
       onKeyDown={(event) => {
         onKeyDown?.(event);
@@ -300,7 +329,7 @@ export function DeleteButton({
       <motion.button
         ref={trigger}
         type="button"
-        aria-label="حذف"
+        aria-label={ariaLabel ?? idleLabel}
         aria-expanded={open}
         disabled={disabled}
         onClick={() => {
@@ -315,14 +344,15 @@ export function DeleteButton({
           "relative z-10 grid h-12 w-12 place-items-center rounded-2xl",
           FOCUS,
         )}
+        style={{ width: size, height: size, borderRadius: radius }}
       >
         <AnimatePresence mode="wait" initial={false}>
           {status === "deleted" ? (
             <motion.svg
               key="done"
               {...ICON}
-              width="20"
-              height="20"
+              width={iconSize}
+              height={iconSize}
               stroke={accent}
               strokeWidth="2.5"
               initial={{ opacity: 0, scale: 0.6 }}
@@ -337,12 +367,25 @@ export function DeleteButton({
                 transition={timing(SETTLE)}
               />
             </motion.svg>
+          ) : icon !== undefined ? (
+            <motion.span
+              key="custom"
+              aria-hidden
+              className="grid place-items-center"
+              style={{ width: iconSize, height: iconSize, scale: settle }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={timing(SWAP)}
+            >
+              {icon}
+            </motion.span>
           ) : (
             <motion.svg
               key="bin"
               {...ICON}
-              width="20"
-              height="20"
+              width={iconSize}
+              height={iconSize}
               stroke="currentColor"
               strokeWidth="2"
               className="overflow-visible"
@@ -370,14 +413,14 @@ export function DeleteButton({
       </motion.button>
 
       <span role="status" aria-live="polite" className="sr-only">
-        {status === "deleted" ? "حذف شد" : status === "kept" ? "لغو شد" : ""}
+        {status === "deleted" ? doneLabel : status === "kept" ? canceledLabel : ""}
       </span>
 
       <AnimatePresence>
         {open && (
           <motion.div
             key="panel"
-            style={{ width: PANEL }}
+            style={{ width: panelWidth, borderRadius: radius }}
             className={cn(
               "absolute inset-y-0 start-0 flex items-center justify-center gap-2 rounded-2xl",
               RECESS,
@@ -401,15 +444,19 @@ export function DeleteButton({
               )}
             />
             <Circle
-              label="تأییدِ حذف"
+              label={confirmLabel}
               disabled={disabled}
+              diameter={circleSize}
+              iconSize={circleIconSize}
               onClick={() => resolve("deleted")}
             >
               <path d="M4 12.5 9.5 18 20 7" stroke={accent} />
             </Circle>
             <Circle
-              label="انصراف"
+              label={cancelLabel}
               disabled={disabled}
+              diameter={circleSize}
+              iconSize={circleIconSize}
               onClick={() => resolve("kept")}
             >
               <path d="M6 6 18 18M18 6 6 18" />

@@ -21,6 +21,160 @@
       "type": "string",
       "defaultValue": "\"\"",
       "description": "Tint of the active icon and the picked theme row; mixed into the page, so any accent stays readable in both themes."
+    },
+    {
+      "name": "mainNav",
+      "type": "{ view: BottomMenuView; label: string; icon?: LucideIcon }[]",
+      "defaultValue": "MAIN_NAV",
+      "description": "دکمه‌های نوار پایین به ترتیب؛ آیکنِ هر دکمه اختیاری است و پیش‌فرضِ همان پنل را می‌گیرد."
+    },
+    {
+      "name": "homeItems",
+      "type": "{ text: string; icon?: LucideIcon }[]",
+      "defaultValue": "HOME_ITEMS",
+      "description": "ردیف‌های پنلِ «افزودن»."
+    },
+    {
+      "name": "searchOptions",
+      "type": "{ text: string; icon?: LucideIcon }[]",
+      "defaultValue": "SEARCH_OPTIONS",
+      "description": "ردیف‌های پنلِ جستجو."
+    },
+    {
+      "name": "notificationTypes",
+      "type": "string[]",
+      "defaultValue": "NOTIFICATION_TYPES",
+      "description": "ردیف‌های پنلِ اعلان‌ها."
+    },
+    {
+      "name": "profileLinks",
+      "type": "string[]",
+      "defaultValue": "PROFILE_LINKS",
+      "description": "ردیف‌های پنلِ حساب من."
+    },
+    {
+      "name": "themeOptions",
+      "type": "{ key: BottomMenuTheme; text: string; icon?: LucideIcon }[]",
+      "defaultValue": "THEME_OPTIONS",
+      "description": "گزینه‌های پنلِ پوسته."
+    },
+    {
+      "name": "searchPlaceholder",
+      "type": "string",
+      "defaultValue": "\"جستجو…\"",
+      "description": "متنِ راهنمای کادرِ جستجو."
+    },
+    {
+      "name": "searchLabel",
+      "type": "string",
+      "defaultValue": "\"جستجو\"",
+      "description": "برچسبِ دسترس‌پذیریِ کادرِ جستجو."
+    },
+    {
+      "name": "logoutLabel",
+      "type": "string",
+      "defaultValue": "\"خروج\"",
+      "description": "متنِ دکمهٔ خروج."
+    },
+    {
+      "name": "view",
+      "type": "BottomMenuState",
+      "options": [
+        "default",
+        "home",
+        "search",
+        "notifications",
+        "profile",
+        "theme"
+      ],
+      "description": "پنلِ باز؛ وقتی بدی دکمه‌ها خودشان وضعیت را عوض نمی‌کنند."
+    },
+    {
+      "name": "defaultView",
+      "type": "BottomMenuState",
+      "defaultValue": "\"default\"",
+      "options": [
+        "default",
+        "home",
+        "search",
+        "notifications",
+        "profile",
+        "theme"
+      ],
+      "description": "پنلِ باز در اولین رندر."
+    },
+    {
+      "name": "onViewChange",
+      "type": "(view: BottomMenuState) => void",
+      "description": "هر درخواستِ باز یا بسته‌شدنِ پنل را برمی‌گرداند."
+    },
+    {
+      "name": "theme",
+      "type": "BottomMenuTheme",
+      "options": [
+        "light",
+        "dark",
+        "system"
+      ],
+      "description": "پوستهٔ انتخابیِ controlled."
+    },
+    {
+      "name": "defaultTheme",
+      "type": "BottomMenuTheme",
+      "defaultValue": "\"light\"",
+      "options": [
+        "light",
+        "dark",
+        "system"
+      ],
+      "description": "پوستهٔ انتخابی در اولین رندر."
+    },
+    {
+      "name": "onThemeChange",
+      "type": "(theme: BottomMenuTheme) => void",
+      "description": "پوستهٔ انتخاب‌شده توسط کاربر را برمی‌گرداند."
+    },
+    {
+      "name": "surfaceColor",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "رنگِ سطحِ نوار و پنل‌ها؛ خالی یعنی رنگِ تم."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "رنگِ متنِ نوار و پنل‌ها؛ خالی یعنی رنگِ تم."
+    },
+    {
+      "name": "mutedColor",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "رنگِ متن و آیکن‌های غیرفعال؛ خالی یعنی رنگِ تم."
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "defaultValue": "18",
+      "description": "شعاعِ گوشهٔ نوار و پنل‌ها، پیکسل."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "defaultValue": "\"منوی پایین\"",
+      "description": "برچسبِ دسترس‌پذیریِ کلِ منو."
+    },
+    {
+      "name": "toolbarLabel",
+      "type": "string",
+      "defaultValue": "\"منوی پایین\"",
+      "description": "برچسبِ دسترس‌پذیریِ خودِ نوار."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "کلاسِ اضافه برای ریشه."
     }
   ],
   "tips": [
@@ -33,6 +187,6 @@
   ],
   "hasCss": false,
   "assets": [],
-  "lines": 392,
+  "lines": 568,
   "version": 1
 }

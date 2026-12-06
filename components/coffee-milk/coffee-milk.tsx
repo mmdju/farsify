@@ -8,13 +8,22 @@ import "./coffee-milk.css";
 export interface CoffeeMilkProps {
   defaultValue?: number;
   value?: number;
+  min?: number;
+  max?: number;
+  step?: number;
   leftLabel?: string;
   rightLabel?: string;
   onChange?: (leftValue: number) => void;
   coffeeFill?: string;
   milkFill?: string;
+  coffeeWordColor?: string;
+  milkWordColor?: string;
+  showLabels?: boolean;
+  disabled?: boolean;
   gap?: number;
+  height?: number;
   tallHeight?: number;
+  radius?: number;
   ariaLabel?: string;
   className?: string;
 }
@@ -73,17 +82,30 @@ const numberStyle: CSSProperties = {
 const CoffeeMilk: React.FC<CoffeeMilkProps> = ({
   defaultValue = 65,
   value,
+  min = 1,
+  max = 99,
+  step = 1,
   leftLabel = "قهوه",
   rightLabel = "شیر",
   onChange,
   coffeeFill,
   milkFill,
+  coffeeWordColor = "",
+  milkWordColor = "",
+  showLabels = true,
+  disabled = false,
   gap = 12,
+  height,
   tallHeight = 56,
+  radius = 16,
   ariaLabel,
   className = "",
 }) => {
   const controlled = value !== undefined;
+  const lo = Math.min(min, max);
+  const hi = Math.max(min, max);
+  const nudge = Math.max(1, Math.round(step));
+  const bar = height ?? tallHeight;
   const [inner, setInner] = useState(defaultValue);
   const on = controlled ? value : inner;
   useEffect(() => {
@@ -112,12 +134,12 @@ const CoffeeMilk: React.FC<CoffeeMilkProps> = ({
     return () => observer.disconnect();
   }, []);
 
-  const left = Math.round(Math.max(1, Math.min(99, on)));
+  const left = Math.round(Math.max(lo, Math.min(hi, on)));
   const right = 100 - left;
   const narrow = Math.min(left, right) < NARROW_THRESHOLD;
-  const barHeight = narrow ? SHORT_HEIGHT : tallHeight;
-  const radius = narrow ? barHeight / 2 : 16;
-  const frameHeight = tallHeight + LABEL_LINE + ABOVE_GAP + 14;
+  const barHeight = narrow ? SHORT_HEIGHT : bar;
+  const corner = narrow ? barHeight / 2 : radius;
+  const frameHeight = bar + LABEL_LINE + ABOVE_GAP + 14;
 
   const fits = (pct: number, label: number) =>
     box.track === 0 ||
@@ -145,13 +167,14 @@ const CoffeeMilk: React.FC<CoffeeMilkProps> = ({
     const rect = trackRef.current?.getBoundingClientRect();
     if (!rect || rect.width === 0) return;
     const pct = ((clientX - rect.left) / rect.width) * 100;
-    commit(Math.max(1, Math.min(99, pct)));
+    commit(Math.max(lo, Math.min(hi, pct)));
   };
 
   const detachDrag = useRef<() => void>(() => {});
   useEffect(() => () => detachDrag.current(), []);
 
   const handlePointerDown = (e: React.PointerEvent) => {
+    if (disabled) return;
     detachDrag.current();
     setDragging(true);
     setFromClientX(e.clientX);
@@ -179,29 +202,30 @@ const CoffeeMilk: React.FC<CoffeeMilkProps> = ({
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    const step = (delta: number) => {
-      commit(Math.max(1, Math.min(99, on + delta)));
+    if (disabled) return;
+    const move = (delta: number) => {
+      commit(Math.max(lo, Math.min(hi, on + delta)));
     };
     switch (e.key) {
       case "ArrowRight":
       case "ArrowUp":
-        step(1);
+        move(nudge);
         break;
       case "ArrowLeft":
       case "ArrowDown":
-        step(-1);
+        move(-nudge);
         break;
       case "PageUp":
-        step(10);
+        move(nudge * 10);
         break;
       case "PageDown":
-        step(-10);
+        move(-nudge * 10);
         break;
       case "Home":
-        step(1 - on);
+        move(lo - on);
         break;
       case "End":
-        step(99 - on);
+        move(hi - on);
         break;
       default:
         return;
@@ -212,6 +236,8 @@ const CoffeeMilk: React.FC<CoffeeMilkProps> = ({
   const cssVars = {
     ...(coffeeFill ? { "--cm-coffee-fill": coffeeFill } : {}),
     ...(milkFill ? { "--cm-milk-fill": milkFill } : {}),
+    ...(coffeeWordColor ? { "--cm-coffee-word": coffeeWordColor } : {}),
+    ...(milkWordColor ? { "--cm-milk-word": milkWordColor } : {}),
   } as CSSProperties;
 
   return (
@@ -222,6 +248,7 @@ const CoffeeMilk: React.FC<CoffeeMilkProps> = ({
         maxWidth: 460,
         position: "relative",
         height: frameHeight,
+        opacity: disabled ? 0.5 : undefined,
         ...cssVars,
       }}
     >
@@ -234,7 +261,7 @@ const CoffeeMilk: React.FC<CoffeeMilkProps> = ({
           animate={{
             width: `calc(${left}% - ${gap / 2}px)`,
             opacity: leftPresence,
-            borderRadius: radius,
+            borderRadius: corner,
           }}
           transition={segmentTransition}
           style={{
@@ -251,7 +278,7 @@ const CoffeeMilk: React.FC<CoffeeMilkProps> = ({
           animate={{
             width: `calc(${right}% - ${gap / 2}px)`,
             opacity: rightPresence,
-            borderRadius: radius,
+            borderRadius: corner,
           }}
           transition={segmentTransition}
           style={{
@@ -284,10 +311,11 @@ const CoffeeMilk: React.FC<CoffeeMilkProps> = ({
         ref={trackRef}
         className="coffee-milk__hit"
         role="slider"
-        tabIndex={0}
+        tabIndex={disabled ? -1 : 0}
         aria-label={ariaLabel ?? `${leftLabel} و ${rightLabel}`}
-        aria-valuemin={1}
-        aria-valuemax={99}
+        aria-disabled={disabled || undefined}
+        aria-valuemin={lo}
+        aria-valuemax={hi}
         aria-valuenow={left}
         aria-valuetext={`${toFa(left)}٪ ${leftLabel}`}
         onPointerDown={handlePointerDown}
@@ -297,35 +325,39 @@ const CoffeeMilk: React.FC<CoffeeMilkProps> = ({
           bottom: 0,
           left: 0,
           right: 0,
-          height: tallHeight,
-          cursor: "ew-resize",
+          height: bar,
+          cursor: disabled ? "default" : "ew-resize",
           userSelect: "none",
         }}
       />
 
-      <motion.div
-        ref={leftLabelRef}
-        animate={{ bottom: labelBottom(left, box.leftLabel) }}
-        transition={instant ?? SIZE_SPRING}
-        style={{ ...labelStyle, left: LABEL_INSET, color: "var(--cm-coffee-word)" }}
-      >
-        <span>{leftLabel}</span>
-        <span style={{ ...numberStyle, color: "var(--cm-coffee-num)" }}>
-          {toFa(left)}٪
-        </span>
-      </motion.div>
+      {showLabels && (
+        <motion.div
+          ref={leftLabelRef}
+          animate={{ bottom: labelBottom(left, box.leftLabel) }}
+          transition={instant ?? SIZE_SPRING}
+          style={{ ...labelStyle, left: LABEL_INSET, color: "var(--cm-coffee-word)" }}
+        >
+          <span>{leftLabel}</span>
+          <span style={{ ...numberStyle, color: "var(--cm-coffee-num)" }}>
+            {toFa(left)}٪
+          </span>
+        </motion.div>
+      )}
 
-      <motion.div
-        ref={rightLabelRef}
-        animate={{ bottom: labelBottom(right, box.rightLabel) }}
-        transition={instant ?? SIZE_SPRING}
-        style={{ ...labelStyle, right: LABEL_INSET, color: "var(--cm-milk-word)" }}
-      >
-        <span>{rightLabel}</span>
-        <span style={{ ...numberStyle, color: "var(--cm-milk-num)" }}>
-          {toFa(right)}٪
-        </span>
-      </motion.div>
+      {showLabels && (
+        <motion.div
+          ref={rightLabelRef}
+          animate={{ bottom: labelBottom(right, box.rightLabel) }}
+          transition={instant ?? SIZE_SPRING}
+          style={{ ...labelStyle, right: LABEL_INSET, color: "var(--cm-milk-word)" }}
+        >
+          <span>{rightLabel}</span>
+          <span style={{ ...numberStyle, color: "var(--cm-milk-num)" }}>
+            {toFa(right)}٪
+          </span>
+        </motion.div>
+      )}
     </div>
   );
 };

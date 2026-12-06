@@ -68,6 +68,47 @@
       "name": "className",
       "type": "string",
       "description": "Extra class on the component container."
+    },
+    {
+      "name": "previousLabel",
+      "type": "string",
+      "defaultValue": "\"خاطرهٔ قبلی\"",
+      "description": "برچسبِ دسترس‌پذیریِ دکمهٔ خاطرهٔ قبلی."
+    },
+    {
+      "name": "nextLabel",
+      "type": "string",
+      "defaultValue": "\"خاطرهٔ بعدی\"",
+      "description": "برچسبِ دسترس‌پذیریِ دکمهٔ خاطرهٔ بعدی."
+    },
+    {
+      "name": "closeLabel",
+      "type": "string",
+      "defaultValue": "\"بستن و برگشتن به دِک\"",
+      "description": "برچسبِ دسترس‌پذیریِ دکمهٔ بستن."
+    },
+    {
+      "name": "endLabel",
+      "type": "string",
+      "defaultValue": "\"پایان و جمع‌کردنِ دِک\"",
+      "description": "برچسبِ دسترس‌پذیریِ دکمهٔ پایان که دِک را جمع می‌کند."
+    },
+    {
+      "name": "cardRadius",
+      "type": "number",
+      "defaultValue": "12",
+      "description": "شعاعِ گوشهٔ قابِ کارت‌ها، پیکسل."
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "defaultValue": "10",
+      "description": "فاصلهٔ بین دکمه‌های گردِ پایین، پیکسل."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "description": "درخواستِ باز یا بسته‌شدن را برمی‌گرداند؛ با open کنترل می‌شود."
     }
   ],
   "tips": [
@@ -80,6 +121,6 @@
   ],
   "hasCss": true,
   "assets": [],
-  "lines": 575,
+  "lines": 594,
   "version": 1
 }

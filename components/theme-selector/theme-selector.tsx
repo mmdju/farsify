@@ -146,11 +146,11 @@ const STEPS = new Map([
 ]);
 
 const ring =
-  "pointer-events-none absolute -inset-[3.5px] rounded-[15.5px] border-[1.5px] sm:rounded-[19.5px] transition-opacity duration-150 motion-reduce:transition-none";
+  "pointer-events-none absolute -inset-[3.5px] rounded-[var(--ts-ring)] border-[1.5px] sm:rounded-[var(--ts-ring-sm)] transition-opacity duration-150 motion-reduce:transition-none";
 
 export type ThemeSelectorProps = Omit<
   ComponentProps<"div">,
-  "defaultValue" | "onChange"
+  "defaultValue" | "onChange" | "title"
 > & {
   themes?: ThemeOption[];
   value?: string | null;
@@ -159,6 +159,16 @@ export type ThemeSelectorProps = Omit<
   labels?: boolean;
   disabled?: boolean;
   itemClassName?: string;
+  title?: string;
+  surfaceColor?: string;
+  panelColor?: string;
+  borderColor?: string;
+  textColor?: string;
+  mutedColor?: string;
+  accentColor?: string;
+  radius?: number;
+  itemSize?: number;
+  ariaLabel?: string;
 };
 
 export function ThemeSelector({
@@ -170,6 +180,17 @@ export function ThemeSelector({
   disabled,
   className,
   itemClassName,
+  title,
+  surfaceColor = "",
+  panelColor = "",
+  borderColor = "",
+  textColor = "",
+  mutedColor = "",
+  accentColor = "",
+  radius = 12,
+  itemSize,
+  ariaLabel = "تم",
+  style,
   ...props
 }: ThemeSelectorProps) {
   const [uncontrolled, setUncontrolled] = useState(
@@ -204,79 +225,110 @@ export function ThemeSelector({
   return (
     <div
       role="radiogroup"
-      aria-label="تم"
+      aria-label={ariaLabel}
       aria-disabled={disabled || undefined}
       data-slot="theme-selector"
       {...props}
       className={cn(
-        "flex min-w-0 gap-5",
+        "flex min-w-0 flex-col gap-2",
         disabled && "pointer-events-none opacity-50",
         className,
       )}
+      style={
+        {
+          "--ts-radius": `${radius}px`,
+          "--ts-radius-sm": `${radius + 4}px`,
+          "--ts-ring": `${radius + 3.5}px`,
+          "--ts-ring-sm": `${radius + 7.5}px`,
+          "--ts-focus": `${radius + 7}px`,
+          "--ts-focus-sm": `${radius + 11}px`,
+          ...style,
+        } as CSSProperties
+      }
     >
-      {themes.map((theme, index) => {
-        const active = theme.value === selected;
+      {title ? (
+        <span
+          data-slot="theme-selector-title"
+          className="text-sm font-medium text-foreground"
+        >
+          {title}
+        </span>
+      ) : null}
 
-        return (
-          <div
-            key={theme.value}
-            data-slot="theme-selector-option"
-            className="flex min-w-0 flex-col items-center gap-3"
-          >
-            <button
-              ref={(el) => {
-                items.current[index] = el;
-              }}
-              type="button"
-              role="radio"
-              aria-checked={active}
-              aria-label={theme.label}
-              tabIndex={(selectedIndex === -1 ? index === 0 : active) ? 0 : -1}
-              disabled={disabled}
-              data-slot="theme-selector-item"
-              data-state={active ? "checked" : "unchecked"}
-              onClick={() => select(theme.value)}
-              onKeyDown={(event) => onKeyDown(event, index)}
-              className={cn(
-                "group relative aspect-[4/3] w-40 max-w-full cursor-pointer outline-none",
-                itemClassName,
-              )}
+      <div data-slot="theme-selector-options" className="flex min-w-0 gap-5">
+        {themes.map((theme, index) => {
+          const active = theme.value === selected;
+          const colors: ThemePalette = {
+            sidebar: surfaceColor || theme.colors.sidebar,
+            panel: panelColor || theme.colors.panel,
+            border: borderColor || theme.colors.border,
+            strong: textColor || theme.colors.strong,
+            muted: mutedColor || theme.colors.muted,
+            tile: accentColor || theme.colors.tile,
+          };
+
+          return (
+            <div
+              key={theme.value}
+              data-slot="theme-selector-option"
+              className="flex min-w-0 flex-col items-center gap-3"
             >
-              <span className="@container absolute inset-0 overflow-hidden rounded-xl bg-foreground/10 transition-colors duration-150 group-hover:bg-foreground/15 motion-reduce:transition-none sm:rounded-2xl">
-                <Preview colors={theme.colors} />
-              </span>
-              <span
+              <button
+                ref={(el) => {
+                  items.current[index] = el;
+                }}
+                type="button"
+                role="radio"
+                aria-checked={active}
+                aria-label={theme.label}
+                tabIndex={(selectedIndex === -1 ? index === 0 : active) ? 0 : -1}
+                disabled={disabled}
+                data-slot="theme-selector-item"
+                data-state={active ? "checked" : "unchecked"}
+                onClick={() => select(theme.value)}
+                onKeyDown={(event) => onKeyDown(event, index)}
                 className={cn(
-                  ring,
-                  "border-black/10 opacity-0 dark:border-white/15",
-                  !active && "group-hover:opacity-100",
+                  "group relative aspect-[4/3] w-40 max-w-full cursor-pointer outline-none",
+                  itemClassName,
                 )}
-              />
-              <span
-                data-slot="theme-selector-ring"
-                className={cn(
-                  ring,
-                  "border-black/35 dark:border-white/40",
-                  active ? "opacity-100" : "opacity-0",
-                )}
-              />
-              <span className="pointer-events-none absolute -inset-[7px] rounded-[19px] border-[1.5px] border-primary/0 transition-colors sm:rounded-[23px] group-focus-visible:border-primary/60" />
-            </button>
-            {labels && (
-              <span
-                aria-hidden
-                data-slot="theme-selector-label"
-                className={cn(
-                  "text-xs font-medium transition-colors duration-150 motion-reduce:transition-none",
-                  active ? "text-foreground" : "text-muted-foreground",
-                )}
+                style={itemSize ? { width: `${itemSize}px` } : undefined}
               >
-                {theme.label}
-              </span>
-            )}
-          </div>
-        );
-      })}
+                <span className="@container absolute inset-0 overflow-hidden rounded-[var(--ts-radius)] bg-foreground/10 transition-colors duration-150 group-hover:bg-foreground/15 motion-reduce:transition-none sm:rounded-[var(--ts-radius-sm)]">
+                  <Preview colors={colors} />
+                </span>
+                <span
+                  className={cn(
+                    ring,
+                    "border-black/10 opacity-0 dark:border-white/15",
+                    !active && "group-hover:opacity-100",
+                  )}
+                />
+                <span
+                  data-slot="theme-selector-ring"
+                  className={cn(
+                    ring,
+                    "border-black/35 dark:border-white/40",
+                    active ? "opacity-100" : "opacity-0",
+                  )}
+                />
+                <span className="pointer-events-none absolute -inset-[7px] rounded-[var(--ts-focus)] border-[1.5px] border-foreground/0 transition-colors sm:rounded-[var(--ts-focus-sm)] group-focus-visible:border-foreground/60" />
+              </button>
+              {labels && (
+                <span
+                  aria-hidden
+                  data-slot="theme-selector-label"
+                  className={cn(
+                    "text-xs font-medium transition-colors duration-150 motion-reduce:transition-none",
+                    active ? "text-foreground" : "text-muted-foreground",
+                  )}
+                >
+                  {theme.label}
+                </span>
+              )}
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }

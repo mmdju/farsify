@@ -41,6 +41,58 @@
       "name": "className",
       "type": "string",
       "description": "Extra class for the root box (whose width changes as it opens)."
+    },
+    {
+      "name": "idleLabel",
+      "type": "string",
+      "defaultValue": "\"حذف\"",
+      "description": "نام دسترس‌پذیر دکمهٔ سطل در حالت بسته."
+    },
+    {
+      "name": "confirmLabel",
+      "type": "string",
+      "defaultValue": "\"تأییدِ حذف\"",
+      "description": "نام دسترس‌پذیر دایرهٔ تأیید."
+    },
+    {
+      "name": "cancelLabel",
+      "type": "string",
+      "defaultValue": "\"انصراف\"",
+      "description": "نام دسترس‌پذیر دایرهٔ انصراف."
+    },
+    {
+      "name": "doneLabel",
+      "type": "string",
+      "defaultValue": "\"حذف شد\"",
+      "description": "متنی که بعد از حذف برای صفحه‌خوان اعلام می‌شود."
+    },
+    {
+      "name": "canceledLabel",
+      "type": "string",
+      "defaultValue": "\"لغو شد\"",
+      "description": "متنی که بعد از انصراف برای صفحه‌خوان اعلام می‌شود."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "defaultValue": "48",
+      "description": "اندازهٔ خودِ دکمه به پیکسل؛ پنل و آیکن‌ها با همین نسبت بزرگ می‌شوند."
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "defaultValue": "16",
+      "description": "شعاع گوشهٔ دکمه و پنل، پیکسل."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "description": "گلیف دلخواه جای سطل؛ ندهی همان سطلِ متحرک می‌ماند."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": "نام دسترس‌پذیر دکمهٔ اصلی؛ بدهی جای `idleLabel` می‌نشیند."
     }
   ],
   "tips": [
@@ -52,6 +104,6 @@
   ],
   "hasCss": false,
   "assets": [],
-  "lines": 425,
+  "lines": 472,
   "version": 1
 }

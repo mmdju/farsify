@@ -136,6 +136,12 @@
       "type": "string",
       "defaultValue": "'#060010'",
       "description": "Color of the veil over the inactive tiles; it goes to zero on the active tile."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "کلاس‌های اضافی روی ریشهٔ دیوار."
     }
   ],
   "tips": [

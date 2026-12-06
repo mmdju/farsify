@@ -59,6 +59,14 @@ export function Examples() {
 | `accent` | `string` | `"#fafafa"` | — | Fill of the check on the active row; the tick itself is drawn in the background colour. |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | — | Diameter of the circles, width of the panel, icon size and row height. |
 | `className` | `string` | `""` | — | Extra class for the row that holds the two circles. |
+| `triggerLabel` | `string` | `"انتخاب فیلتر"` | — | برچسبِ دسترس‌پذیریِ دکمهٔ بازکننده. |
+| `menuLabel` | `string` | `"انتخاب فیلتر"` | — | برچسبِ دسترس‌پذیریِ فهرستِ باز. |
+| `surfaceColor` | `string` | `""` | — | پس‌زمینهٔ پنل و نشانگرِ کنار؛ خالی یعنی رنگِ تم. |
+| `textColor` | `string` | `""` | — | رنگِ متن و آیکن‌های پنل و نشانگر؛ خالی یعنی رنگِ تم. |
+| `radius` | `number` | `20` | — | شعاعِ گوشهٔ پنلِ باز به px. |
+| `gap` | `number` | `2` | — | فاصلهٔ بینِ ردیف‌ها به px. |
+| `ariaLabel` | `string` | `"فیلترها"` | — | برچسبِ دسترس‌پذیریِ کلِ گروه. |
+| `disabled` | `boolean` | `false` | — | غیرفعال‌کردنِ بازشدن و انتخاب. |
 
 ## Tips
 

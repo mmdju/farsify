@@ -1,6 +1,6 @@
 .comet-dial {
-  --cd-accent: #fafafa;
-  --cd-ink: #fafafa;
+  --cd-accent: var(--foreground, #0a0a0a);
+  --cd-ink: var(--foreground, #0a0a0a);
   --cd-size: 250px;
   --cd-figure: 40px;
   --cd-track: 0.14;

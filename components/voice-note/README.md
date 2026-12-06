@@ -56,6 +56,11 @@ export function DenseRecorder() {
 | `accentColor` | `string` | `"#e5484d"` | — | The recording dot, and the mark once the take is armed for the throw. |
 | `className` | `string` | `—` | — | Extra class for the wrapper. |
 | `autoPreview` | `boolean` | `false` | — | Site preview only: it plays the interaction on its own. Leave it off in normal use. |
+| `labels` | `{ idle?: string; holdAria?: string; recordingAria?: string; play?: string; pause?: string; delete?: string; cancel?: string; cancelArmed?: string }` | `{}` | — | متن‌ها و نام‌های دسترس‌پذیر: راهنمای بی‌کاری، حالتِ ضبط، پخش/مکث، حذف و دو حالتِ لغو. |
+| `minDuration` | `number` | `500` | — | کوتاه‌ترین ضبطی که نگه داشته می‌شود، به میلی‌ثانیه. |
+| `maxDuration` | `number` | `30000` | — | بلندترین ضبط پیش از توقفِ خودکار، به میلی‌ثانیه. |
+| `showTimer` | `boolean` | `true` | — | نمایشِ زمانِ ضبط و طولِ کلیپ. |
+| `disabled` | `boolean` | `false` | — | ضبط، پخش و جابه‌جاییِ کلیپ را می‌بندد. |
 
 ## Tips
 

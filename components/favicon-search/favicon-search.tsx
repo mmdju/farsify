@@ -319,12 +319,13 @@ export const FaviconSearch = React.forwardRef<
           ...(borderColor ? { borderColor } : {}),
         }}
         className={cn(
-          "flex w-full border text-foreground",
+          "flex w-full border border-border bg-card text-foreground shadow-[0_1px_2px_rgb(0_0_0/0.04),0_10px_28px_-22px_rgb(0_0_0/0.28)]",
           "placeholder:text-muted-foreground",
           "outline-none ring-offset-2 ring-offset-background",
           "transition-[box-shadow,border-color] duration-200",
-          "focus-visible:ring-2 focus-visible:ring-muted-foreground",
-          "hover:border-muted-foreground/50",
+          "focus-visible:ring-2 focus-visible:ring-ring",
+          "hover:border-muted-foreground/40",
+          "dark:shadow-none",
           disabled && "cursor-not-allowed",
           inputClassName,
         )}
@@ -340,7 +341,7 @@ export const FaviconSearch = React.forwardRef<
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.7 }}
             transition={spring}
-            className="absolute flex items-center justify-center rounded-full text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-muted-foreground"
+            className="absolute flex items-center justify-center rounded-full text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
             style={{
               insetInlineEnd: 12,
               width: iconBox,

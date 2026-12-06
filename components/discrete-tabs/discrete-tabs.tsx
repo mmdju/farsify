@@ -97,6 +97,14 @@ export interface DiscreteTabsProps {
   onChange?: (id: string) => void;
   accent?: string;
   size?: "sm" | "md" | "lg";
+  gap?: number;
+  radius?: number;
+  surfaceColor?: string;
+  textColor?: string;
+  idleColor?: string;
+  fontSize?: number;
+  ariaLabel?: string;
+  disabled?: boolean;
   className?: string;
 }
 
@@ -119,6 +127,14 @@ export default function DiscreteTabs({
   onChange,
   accent = "#fafafa",
   size = "md",
+  gap = 16,
+  radius = 25,
+  surfaceColor = "",
+  textColor = "",
+  idleColor = "",
+  fontSize,
+  ariaLabel = "بخش‌ها",
+  disabled = false,
   className,
 }: DiscreteTabsProps) {
   const reduce = useReducedMotion() ?? false;
@@ -128,7 +144,7 @@ export default function DiscreteTabs({
   const scale = SIZES[size];
 
   const select = (id: string) => {
-    if (id === current) return;
+    if (disabled || id === current) return;
     if (active === undefined) setInner(id);
     setInteracted(true);
     onChange?.(id);
@@ -137,8 +153,14 @@ export default function DiscreteTabs({
   return (
     <div
       role="group"
-      aria-label="بخش‌ها"
-      className={cn("flex items-center gap-4", className)}
+      aria-label={ariaLabel}
+      aria-disabled={disabled || undefined}
+      className={cn(
+        "flex items-center",
+        disabled && "pointer-events-none opacity-50",
+        className,
+      )}
+      style={{ gap: `${gap}px` }}
     >
       {tabs.map((tab) => {
         const isActive = tab.id === current;
@@ -149,16 +171,20 @@ export default function DiscreteTabs({
             type="button"
             aria-label={tab.title}
             aria-pressed={isActive}
+            disabled={disabled}
             onClick={() => select(tab.id)}
             layout={!reduce}
             transition={reduce ? { duration: 0 } : SPRING}
             style={{
-              color: isActive ? accent : undefined,
+              borderRadius: radius,
+              backgroundColor: surfaceColor || undefined,
+              color: isActive ? textColor || accent : idleColor || undefined,
               willChange: "transform",
             }}
             className={cn(
-              "group flex cursor-pointer items-center gap-1.5 overflow-hidden rounded-[25px] border border-white/10 bg-foreground text-background shadow-md transition-colors duration-75 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:border-border dark:bg-accent dark:text-foreground",
-              !isActive && "text-neutral-400 dark:text-foreground",
+              "group flex cursor-pointer items-center gap-1.5 overflow-hidden border border-border bg-card text-foreground shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition-colors duration-75 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground dark:shadow-none",
+              !isActive && "text-muted-foreground hover:text-foreground",
+              isActive && "bg-muted",
               scale.pad,
               isActive && scale.activePad,
             )}
@@ -192,7 +218,11 @@ export default function DiscreteTabs({
                     "relative inline-block whitespace-nowrap font-medium leading-[1.4]",
                     scale.text,
                   )}
-                  style={{ willChange: "transform", translate: "0 -1px" }}
+                  style={{
+                    willChange: "transform",
+                    translate: "0 -1px",
+                    fontSize: fontSize ? `${fontSize}px` : undefined,
+                  }}
                 >
                   {tab.title}
                 </motion.span>

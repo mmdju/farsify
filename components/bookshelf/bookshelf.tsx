@@ -24,7 +24,7 @@ function formatFa(value: number, decimals = 0) {
   );
 }
 
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type PointerEvent as ReactPointerEvent, type ReactNode, type Ref } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode, type Ref } from "react";
 import { createPortal } from "react-dom";
 
 import "./bookshelf.css";
@@ -170,6 +170,24 @@ function Frame({
   );
 }
 
+export interface BookshelfLabels {
+  spine?: (title: string, author: string) => string;
+  book?: (title: string, author: string) => string;
+  nextPage?: string;
+  prevPage?: string;
+  end?: string;
+  closeHint?: string;
+}
+
+export interface BookshelfColors {
+  paper?: string;
+  ink?: string;
+  inkStrong?: string;
+  fold?: string;
+  woodTop?: string;
+  woodBottom?: string;
+}
+
 export function Book({
   cloth,
   foil,
@@ -182,6 +200,7 @@ export function Book({
   back,
   onClose,
   focusOnOpen = false,
+  labels,
   children,
 }: {
   cloth: string;
@@ -195,6 +214,7 @@ export function Book({
   back: ReactNode;
   onClose?: (from: DOMRect, backUp: boolean) => void;
   focusOnOpen?: boolean;
+  labels?: BookshelfLabels;
   children: ReactNode;
 }) {
   const wide = useSyncExternalStore(subscribe, () => matchMedia(WIDE).matches, () => true);
@@ -753,7 +773,7 @@ export function Book({
       }}
       role="group"
       tabIndex={0}
-      aria-label={`کتابِ «${title}» نوشتهٔ ${author}`}
+      aria-label={labels?.book?.(title, author) ?? `کتابِ «${title}» نوشتهٔ ${author}`}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
@@ -840,12 +860,12 @@ export function Book({
       )}
 
       {open && pos < last && (
-        <button type="button" aria-label="صفحهٔ بعد" onClick={() => flip("next")} className={`group/ear left-2.5 ${ear}`}>
+        <button type="button" aria-label={labels?.nextPage ?? "صفحهٔ بعد"} onClick={() => flip("next")} className={`group/ear left-2.5 ${ear}`}>
           <span className={`left-0 ${earFold} [clip-path:polygon(0_0,100%_100%,0_100%)]`} />
         </button>
       )}
       {open && pos > 0 && (
-        <button type="button" aria-label="صفحهٔ قبل" onClick={() => flip("prev")} className={`group/ear right-2.5 ${ear}`}>
+        <button type="button" aria-label={labels?.prevPage ?? "صفحهٔ قبل"} onClick={() => flip("prev")} className={`group/ear right-2.5 ${ear}`}>
           <span className={`right-0 ${earFold} [clip-path:polygon(0_100%,100%_0,100%_100%)]`} />
         </button>
       )}
@@ -978,17 +998,31 @@ function homeward(from: Pt, to: Pt, lift: number) {
 
 const caption = `text-[10px] ${faint}`;
 
+export interface BookshelfProps {
+  books?: ShelfBook[];
+  series?: string;
+  autoOpen?: boolean;
+  count?: number;
+  labels?: BookshelfLabels;
+  colors?: BookshelfColors;
+  shelfHeight?: number;
+  onOpenChange?: (open: boolean) => void;
+  className?: string;
+  style?: CSSProperties;
+}
+
 export function Bookshelf({
   books = DEFAULT_BOOKS,
   series = "اتاقِ مطالعه",
   autoOpen = false,
   count,
-}: {
-  books?: ShelfBook[];
-  series?: string;
-  autoOpen?: boolean;
-  count?: number;
-}) {
+  labels,
+  colors,
+  shelfHeight = 400,
+  onOpenChange,
+  className = "",
+  style,
+}: BookshelfProps) {
   const shelf = count && count > 0 ? books.slice(0, count) : books;
   const [picked, setPicked] = useState<string | null>(null);
   const [reading, setReading] = useState<ShelfBook | null>(null);
@@ -1009,11 +1043,27 @@ export function Bookshelf({
   const dimBack = useRef<HTMLSpanElement>(null);
   const dimSpine = useRef<HTMLSpanElement>(null);
 
+  const openChange = useRef(onOpenChange);
+  openChange.current = onOpenChange;
+  const readingNow = useRef(reading);
+  readingNow.current = reading;
+
+  const colorVars = {
+    ...(colors?.paper ? { "--bs-paper": colors.paper } : null),
+    ...(colors?.ink ? { "--bs-ink": colors.ink } : null),
+    ...(colors?.inkStrong ? { "--bs-ink-strong": colors.inkStrong } : null),
+    ...(colors?.fold ? { "--bs-fold": colors.fold } : null),
+    ...(colors?.woodTop ? { "--bs-wood-top": colors.woodTop } : null),
+    ...(colors?.woodBottom ? { "--bs-wood-bottom": colors.woodBottom } : null),
+  } as CSSProperties;
+
   useEffect(() => {
     if (!autoOpen || reading || flying) return;
     const id = setTimeout(() => {
+      if (readingNow.current) return;
       openedByUser.current = false;
-      setReading((current) => current ?? shelf[0] ?? null);
+      setReading(shelf[0] ?? null);
+      openChange.current?.(true);
     }, 900);
     return () => clearTimeout(id);
   }, [autoOpen]);
@@ -1089,7 +1139,10 @@ export function Bookshelf({
     return (
       <div
         ref={readingWrap}
-        className="flex h-[min(720px,calc(100svh_-_170px))] max-h-full w-full items-center justify-center overflow-x-clip px-1 sm:px-3"
+        className={`flex h-[min(720px,calc(100svh_-_170px))] max-h-full w-full items-center justify-center overflow-x-clip px-1 sm:px-3${
+          className ? ` ${className}` : ""
+        }`}
+        style={{ ...colorVars, ...style }}
       >
         <div className="relative flex h-full w-full items-center justify-center">
           <Book
@@ -1101,6 +1154,7 @@ export function Bookshelf({
           blurb={reading.blurb}
           runningHead={reading.title}
           focusOnOpen={openedByUser.current}
+          labels={labels}
           onClose={(from, backUp) => {
             restoreFocus.current = reading.id;
             if (matchMedia("(prefers-reduced-motion: reduce)").matches) setShelved(reading.id);
@@ -1109,6 +1163,7 @@ export function Bookshelf({
               setFlying({ book: reading, from, backUp, scale: host ? viewScale(host) : 1 });
             }
             setReading(null);
+            openChange.current?.(false);
           }}
           front={
             <div className="flex h-full flex-col items-center justify-center gap-4 text-center">
@@ -1120,8 +1175,10 @@ export function Bookshelf({
           }
           back={
             <div className="flex h-full flex-col items-center justify-center gap-3 text-center">
-              <p className="font-display text-xl">پایان.</p>
-              <p className={caption}>با Esc یا کلیک بیرون از کتاب، سرِ قفسه میرود</p>
+              <p className="font-display text-xl">{labels?.end ?? "پایان."}</p>
+              <p className={caption}>
+                {labels?.closeHint ?? "با Esc یا کلیک بیرون از کتاب، سرِ قفسه میرود"}
+              </p>
             </div>
           }
         >
@@ -1135,15 +1192,21 @@ export function Bookshelf({
 
   return (
     <div
-      className="bookshelf flex h-full w-full max-w-3xl flex-col justify-center px-2 py-1"
+      className={`bookshelf flex h-full w-full max-w-3xl flex-col justify-center px-2 py-1${
+        className ? ` ${className}` : ""
+      }`}
+      style={{ ...colorVars, ...style }}
       onPointerLeave={() => setPicked(null)}
     >
-      <div className="flex h-[400px] shrink-0 items-end justify-center gap-[3px] px-2 drop-shadow-[0_6px_6px_rgb(0_0_0/.25)]">
+      <div
+        className="flex h-[400px] shrink-0 items-end justify-center gap-[3px] px-2 drop-shadow-[0_6px_6px_rgb(0_0_0/.25)]"
+        style={{ height: shelfHeight }}
+      >
         {shelf.map((b) => (
           <button
             key={b.id}
             type="button"
-            aria-label={`خواندنِ «${b.title}» نوشتهٔ ${b.author}`}
+            aria-label={labels?.spine?.(b.title, b.author) ?? `خواندنِ «${b.title}» نوشتهٔ ${b.author}`}
             onPointerEnter={() => setPicked(b.id)}
             onFocus={() => setPicked(b.id)}
             onBlur={() => setPicked(null)}
@@ -1151,6 +1214,7 @@ export function Bookshelf({
               openedByUser.current = true;
               setShelved(null);
               setReading(b);
+              openChange.current?.(true);
             }}
             ref={(el) => {
               if (el) slots.current.set(b.id, el);
@@ -1194,6 +1258,7 @@ export function Bookshelf({
               height: flying.from.height,
               perspective: EYE / 2,
               offsetRotate: "0deg",
+              ...colorVars,
             }}
           >
             <div ref={solid} className="relative h-full w-full [transform-style:preserve-3d] [will-change:transform]">

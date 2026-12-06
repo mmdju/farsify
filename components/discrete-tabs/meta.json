@@ -47,6 +47,53 @@
       "type": "string",
       "defaultValue": "\"\"",
       "description": "Extra class for the row."
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "defaultValue": "16",
+      "description": "فاصلهٔ بینِ تب‌ها به px."
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "defaultValue": "25",
+      "description": "شعاعِ گوشهٔ هر تب به px."
+    },
+    {
+      "name": "surfaceColor",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "پس‌زمینهٔ تب‌ها؛ خالی یعنی رنگِ تم."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "رنگِ متن و آیکنِ تبِ فعال؛ خالی یعنی accent."
+    },
+    {
+      "name": "idleColor",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "رنگِ متن و آیکنِ تب‌های غیرفعال؛ خالی یعنی رنگِ تم."
+    },
+    {
+      "name": "fontSize",
+      "type": "number",
+      "description": "اندازهٔ متنِ تب به px؛ خالی یعنی اندازهٔ size."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "defaultValue": "\"بخش‌ها\"",
+      "description": "برچسبِ دسترس‌پذیریِ گروه."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "غیرفعال‌کردنِ همهٔ تب‌ها."
     }
   ],
   "tips": [
@@ -58,6 +105,6 @@
   ],
   "hasCss": false,
   "assets": [],
-  "lines": 207,
+  "lines": 237,
   "version": 1
 }

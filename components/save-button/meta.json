@@ -84,6 +84,43 @@
       "name": "className",
       "type": "string",
       "description": "Extra class for the root wrapper."
+    },
+    {
+      "name": "errorLabel",
+      "type": "string",
+      "defaultValue": "\"ذخیره نشد\"",
+      "description": "متنِ دکمه وقتی `onSave` رد می‌شود."
+    },
+    {
+      "name": "errorColor",
+      "type": "string",
+      "defaultValue": "\"#e5484d\"",
+      "description": "رنگِ نشان در حالتِ خطا."
+    },
+    {
+      "name": "icon",
+      "type": "LucideIcon",
+      "description": "آیکنِ نشانِ موفقیت؛ ندهی، تیکِ پیش‌فرض می‌ماند."
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "description": "گردیِ گوشهٔ دکمه، پیکسل؛ ندهی، کاملاً قرصی می‌ماند."
+    },
+    {
+      "name": "paddingX",
+      "type": "number",
+      "description": "فاصلهٔ افقیِ داخلِ دکمه، پیکسل؛ ندهی، `px-8` می‌ماند."
+    },
+    {
+      "name": "minWidth",
+      "type": "number",
+      "description": "کمترین عرضِ دکمه، پیکسل؛ ندهی، `min-w-36` می‌ماند."
+    },
+    {
+      "name": "onError",
+      "type": "(error: unknown) => void",
+      "description": "با رد شدنِ `onSave` صدا زده می‌شود و دلیلِ خطا را می‌دهد."
     }
   ],
   "tips": [
@@ -95,6 +132,6 @@
   ],
   "hasCss": false,
   "assets": [],
-  "lines": 260,
+  "lines": 296,
   "version": 1
 }

@@ -67,6 +67,12 @@ export function Examples() {
 | `onCountdownEnd` | `() => void` | — | — | Fires once when the countdown reaches zero, right before the button reverts to its delete state. Hand the actual deletion work to this. |
 | `autoPreview` | `boolean` | `false` | — | Site preview only — the button counts down to zero and returns by itself. Leave it off in normal use; `onCountdownEnd` never fires while it runs. |
 | `className` | `string` | — | — | Extra class for the root box. |
+| `ariaLabel` | `string` | — | — | نامِ دسترس‌پذیرِ هر دو قرص — حذف و لغو. |
+| `surfaceColor` | `string` | `""` | — | سطحِ ملایمِ قرصِ لغو؛ خالی یعنی همان `softColor`. |
+| `textColor` | `string` | `""` | — | رنگِ متن و آیکن روی سطحِ قرمز؛ خالی یعنی سفید. |
+| `radius` | `number` | `999` | — | گردیِ گوشهٔ قرص به پیکسل؛ ۹۹۹ همان کپسولِ کاملِ فعلی است. |
+| `size` | `number` | `16` | — | اندازهٔ پایهٔ متنِ قرص‌ها به پیکسل. |
+| `icon` | `ReactNode` | `Undo2` | — | آیکنِ دکمهٔ برگشت روی قرصِ لغو؛ پیش‌فرض آیکنِ بازگشت. |
 
 ## Tips
 

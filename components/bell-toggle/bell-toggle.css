@@ -1,9 +1,9 @@
 .bell-toggle {
   --bt-clip: 0px;
-  --bt-color: #fafafa;
-  --bt-bg: #232323;
-  --bt-on-color: #0a0a0a;
-  --bt-on-bg: #fafafa;
+  --bt-color: var(--foreground, #0a0a0a);
+  --bt-bg: var(--card, #ffffff);
+  --bt-on-color: var(--background, #ffffff);
+  --bt-on-bg: var(--foreground, #0a0a0a);
   --bt-badge: #ef4444;
   --bt-badge-ink: #ffffff;
   --bt-radius: 22px;

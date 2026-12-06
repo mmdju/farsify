@@ -72,6 +72,15 @@ import { TaskItem } from "@/components/farsify/task-list";
 | `accent` | `string` | `currentColor` | — | Fill color of the box. Any CSS value works; it defaults to the row's text color, so it changes with the theme. |
 | `checkColor` | `string` | `var(--background, #ffffff)` | — | Color of the check itself, on the filled box. It must contrast with `accent` — it defaults to the page color. |
 | `className` | `string` | — | — | Outer class on the `ul`; set the list width here. |
+| `heading` | `ReactNode` | — | — | عنوان اختیاری بالای فهرست؛ خالی بماند، چیزی رندر نمی‌شود. |
+| `labels` | `{ list?: string; done?: string; open?: string }` | `{ list: "فهرست کارها", done: "انجام شد", open: "باز شد" }` | — | متن نام دسترس‌پذیر فهرست و اعلام وضعیت انجام/باز شدن کار. |
+| `surfaceColor` | `string` | `""` | — | رنگ سطح پشت فهرست؛ خالی بماند شفاف و هم‌رنگ صفحه می‌ماند. |
+| `textColor` | `string` | `""` | — | رنگ نوشتهٔ کارها؛ خالی بماند رنگ تمِ خودِ ردیف می‌ماند. |
+| `rowColor` | `string` | `""` | — | رنگ کارت هر ردیف؛ خالی بماند رنگ تمِ خودِ ردیف می‌ماند. |
+| `radius` | `number` | — | — | شعاع گوشهٔ ردیف به پیکسل؛ ندهی از `size` پیروی می‌کند. |
+| `gap` | `number` | — | — | فاصلهٔ عمودی ردیف‌ها به پیکسل؛ ندهی از `size` پیروی می‌کند. |
+| `disabled` | `boolean` | `false` | — | همهٔ ردیف‌ها را کم‌رنگ و غیرقابل‌تیک می‌کند. |
+| `onTaskToggle` | `(task: Task, done: boolean) => void` | — | — | با هر تیک یا برداشتنِ تیک، همان کار و وضعیت تازه‌اش را می‌دهد. |
 
 ## Tips
 

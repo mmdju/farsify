@@ -44,6 +44,70 @@
       "type": "string",
       "defaultValue": "\"\"",
       "description": "Accent of the confirm button and the selected chip; leave it empty to keep the theme's primary color."
+    },
+    {
+      "name": "weekdayLabels",
+      "type": "{ short?: string; name?: string }[]",
+      "defaultValue": "[{ short: \"ش\", name: \"شنبه\" }, … تا جمعه]",
+      "description": "برچسبِ کوتاه و کاملِ روزهای هفته از شنبه تا جمعه؛ هر خانه با پیش‌فرضش قاطی می‌شود."
+    },
+    {
+      "name": "frequencyLabels",
+      "type": "Partial<Record<DayFrequency, string>>",
+      "defaultValue": "{ daily: \"روزانه\", weekly: \"هفتگی\", monthly: \"ماهانه\", yearly: \"سالانه\" }",
+      "description": "متنِ چهار فاصلهٔ تکرار؛ هر کلید با پیش‌فرضش قاطی می‌شود."
+    },
+    {
+      "name": "surfaceColor",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "سطحِ کارت؛ خالی بمانَد، سطحِ لهجهٔ تم می‌ماند."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "رنگِ متنِ کارت؛ خالی بمانَد، رنگِ متنِ تم می‌ماند."
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "description": "گردیِ گوشهٔ کارت و پنل‌های داخلی، پیکسل؛ ندهی، گردیِ تم (`rounded-3xl`) می‌ماند."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "defaultValue": "\"md\"",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "description": "عرض و اندازهٔ متنِ کارت."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "defaultValue": "\"تکرار\"",
+      "description": "نامِ دسترس‌پذیرِ کلِ گروه."
+    },
+    {
+      "name": "openAriaLabel",
+      "type": "string",
+      "defaultValue": "\"انتخاب تکرار\"",
+      "description": "نامِ دسترس‌پذیرِ چیپی که منو را باز می‌کند."
+    },
+    {
+      "name": "confirmAriaLabel",
+      "type": "string",
+      "defaultValue": "\"تأیید تکرار\"",
+      "description": "نامِ دسترس‌پذیرِ دکمهٔ تیک."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "همهٔ انتخاب‌ها را خاموش و کارت را کم‌رنگ می‌کند."
     }
   ],
   "tips": [
@@ -56,6 +120,6 @@
   ],
   "hasCss": false,
   "assets": [],
-  "lines": 321,
+  "lines": 403,
   "version": 1
 }

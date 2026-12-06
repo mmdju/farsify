@@ -27,6 +27,40 @@
       "name": "autoOpen",
       "type": "boolean",
       "description": "Open the first book automatically — for the site's auto preview."
+    },
+    {
+      "name": "labels",
+      "type": "{ spine?: (title: string, author: string) => string; book?: (title: string, author: string) => string; nextPage?: string; prevPage?: string; end?: string; closeHint?: string }",
+      "defaultValue": "{}",
+      "description": "برچسب‌های قفسه و صفحه: نامِ دسترس‌پذیرِ عطف و کتاب، دکمهٔ صفحهٔ بعد/قبل و دو خطِ پایانِ کتاب."
+    },
+    {
+      "name": "colors",
+      "type": "{ paper?: string; ink?: string; inkStrong?: string; fold?: string; woodTop?: string; woodBottom?: string }",
+      "defaultValue": "{}",
+      "description": "رنگ‌های خودِ کتاب — کاغذ، مرکب، تای گوشه و چوبِ قفسه؛ هر کلیدِ ناداده از مقدارِ پیش‌فرضِ کامپوننت می‌آید."
+    },
+    {
+      "name": "shelfHeight",
+      "type": "number",
+      "defaultValue": "400",
+      "description": "بلندیِ ردیفِ قفسه به پیکسل."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "description": "با باز و بسته شدنِ کتاب صدا زده می‌شود — برای همگام‌کردن با وضعیتِ بیرونی."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "کلاسِ اضافه روی ریشه — قفسه یا میزِ خواندن."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "description": "استایلِ درون‌خطیِ ریشه؛ بعد از متغیرهای رنگ اعمال می‌شود."
     }
   ],
   "tips": [
@@ -39,6 +73,6 @@
   ],
   "hasCss": true,
   "assets": [],
-  "lines": 1420,
+  "lines": 1485,
   "version": 1
 }

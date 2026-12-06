@@ -1,8 +1,8 @@
 .jelly-radio {
-  --jr-chip: #232323;
-  --jr-active: #fafafa;
-  --jr-text: #fafafa;
-  --jr-active-text: #0a0a0a;
+  --jr-chip: var(--muted, #f4f4f5);
+  --jr-active: var(--foreground, #0a0a0a);
+  --jr-text: var(--foreground, #0a0a0a);
+  --jr-active-text: var(--background, #ffffff);
   --jr-gap: 8px;
   --jr-radius: 18px;
   --jr-h: 36px;
@@ -60,6 +60,7 @@
   border-radius: var(--jr-radius);
   overflow: hidden;
   background: var(--jr-chip);
+  box-shadow: inset 0 0 0 1px var(--border, rgb(0 0 0 / 0.1));
   color: var(--jr-text);
   font-size: var(--jr-font);
   font-weight: 500;

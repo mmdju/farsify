@@ -6,6 +6,7 @@ import {
   type CSSProperties,
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
+  type ReactNode,
 } from "react";
 import { ArrowUp } from "lucide-react";
 
@@ -22,7 +23,6 @@ const SHAKE = 0.7;
 const TENSION = 13;
 const GRAVITY = 700;
 const POOL = 36;
-const FLOOR = H - R;
 const ARROWS: Record<string, number> = {
   ArrowRight: 0,
   ArrowDown: Math.PI / 2,
@@ -56,12 +56,28 @@ const hull = (ax: number, ay: number, ra: number, bx: number, by: number, rb: nu
 type Speck = { x: number; y: number; vx: number; vy: number; t: number; life: number; r: number };
 type Phase = "rest" | "held" | "fly" | "gone";
 
+export interface SlingshotLabels {
+  ball?: string;
+}
+
+export interface SlingshotLaunch {
+  power: number;
+  angle: number;
+}
+
 export interface SlingshotProps {
   power?: number;
   bounce?: number;
   socketColor?: string;
   ballColor?: string;
   markColor?: string;
+  socketSize?: number;
+  ballSize?: number;
+  targetSize?: number;
+  targetIcon?: ReactNode;
+  disabled?: boolean;
+  onLaunch?: (launch: SlingshotLaunch) => void;
+  labels?: SlingshotLabels;
   ariaLabel?: string;
   className?: string;
   autoPreview?: boolean;
@@ -73,19 +89,33 @@ export function Slingshot({
   socketColor,
   ballColor,
   markColor,
-  ariaLabel = "توپ رو بکش و رها کن؛ با کلیدهای جهت‌دار نشونه بگیر و با کلید فاصله پرتش کن",
+  socketSize = SOCKET,
+  ballSize = R,
+  targetSize = 28,
+  targetIcon,
+  disabled = false,
+  onLaunch,
+  labels,
+  ariaLabel,
   className,
   autoPreview = false,
 }: SlingshotProps) {
   const box = useRef<HTMLDivElement | null>(null);
   const ball = useRef<HTMLSpanElement | null>(null);
   const band = useRef<SVGPathElement | null>(null);
-  const arrow = useRef<SVGSVGElement | null>(null);
+  const arrow = useRef<HTMLSpanElement | null>(null);
   const dust = useRef<SVGGElement | null>(null);
   const quiet = useRef(false);
   const unhook = useRef(() => {});
   const knobs = useRef({ power, bounce });
   knobs.current = { power, bounce };
+  const ballR = Math.max(4, ballSize);
+  const socketR = Math.max(4, socketSize);
+  const floor = H - ballR;
+  const name =
+    ariaLabel ??
+    labels?.ball ??
+    "توپ رو بکش و رها کن؛ با کلیدهای جهت‌دار نشونه بگیر و با کلید فاصله پرتش کن";
 
   const state = useRef({
     x: REST.x,
@@ -157,7 +187,7 @@ export function Slingshot({
       s.jx = j * Math.sin(t * 60);
       s.jy = j * Math.cos(t * 49);
       b.style.transform =
-        `translate(${(s.x + s.jx - R).toFixed(2)}px, ${(s.y + s.jy - R).toFixed(2)}px) ` +
+        `translate(${(s.x + s.jx - ballR).toFixed(2)}px, ${(s.y + s.jy - ballR).toFixed(2)}px) ` +
         `rotate(${ang}rad) scale(${(1 + st) * s.appear}, ${(1 - st * 0.7) * s.appear}) rotate(${-ang}rad)`;
       b.style.opacity = s.phase === "gone" ? "0" : "1";
     }
@@ -199,10 +229,10 @@ export function Slingshot({
         hull(
           REST.x,
           REST.y,
-          SOCKET,
+          socketR,
           s.bx + (s.phase === "held" ? s.jx : 0),
           s.by + (s.phase === "held" ? s.jy : 0),
-          R + 6,
+          ballR + 6,
         ),
       );
     }
@@ -266,8 +296,8 @@ export function Slingshot({
       const ux = s.vx / sp;
       const uy = s.vy / sp;
       puff(
-        REST.x + ux * SOCKET,
-        REST.y + uy * SOCKET,
+        REST.x + ux * socketR,
+        REST.y + uy * socketR,
         ux,
         uy,
         Math.round(12 + s.pull * 10),
@@ -279,7 +309,7 @@ export function Slingshot({
     s.vy += GRAVITY * dt;
     s.x += s.vx * dt;
     s.y += s.vy * dt;
-    const m = R * (1 + clamp(Math.hypot(s.vx, s.vy) / 2400, 0, 0.22));
+    const m = ballR * (1 + clamp(Math.hypot(s.vx, s.vy) / 2400, 0, 0.22));
     if (s.x < m) {
       s.x = m;
       s.vx = Math.abs(s.vx) * e;
@@ -292,13 +322,13 @@ export function Slingshot({
       s.y = m;
       s.vy = Math.abs(s.vy) * e;
     }
-    if (s.y > FLOOR) {
-      s.y = FLOOR;
+    if (s.y > floor) {
+      s.y = floor;
       s.vy = -Math.abs(s.vy) * e;
       s.vx *= 0.8;
       if (Math.abs(s.vy) < 40) s.vy = 0;
     }
-    if (s.y >= FLOOR - 0.5 && Math.abs(s.vx) < 12 && Math.abs(s.vy) < 1) {
+    if (s.y >= floor - 0.5 && Math.abs(s.vx) < 12 && Math.abs(s.vy) < 1) {
       s.still += dt;
       if (s.still > 0.5) {
         s.still = 0;
@@ -343,7 +373,7 @@ export function Slingshot({
   }, []);
 
   useEffect(() => {
-    if (!autoPreview) return undefined;
+    if (!autoPreview || disabled) return undefined;
     const s = state.current;
     let alive = true;
     let timer = 0;
@@ -405,7 +435,7 @@ export function Slingshot({
       if (!s.grip && s.phase === "held") settle();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [autoPreview]);
+  }, [autoPreview, disabled]);
 
   const local = (x: number, y: number) => {
     const o = box.current!.getBoundingClientRect();
@@ -437,12 +467,16 @@ export function Slingshot({
     s.phase = "fly";
     s.pull = clamp(pulled / PULL, 0, 1);
     s.fired = false;
+    onLaunch?.({
+      power: s.pull,
+      angle: (Math.atan2(v.vy, v.vx) * 180) / Math.PI,
+    });
     wake();
   };
 
   const key = (e: ReactKeyboardEvent) => {
     const s = state.current;
-    if (s.grip || s.phase === "fly" || s.phase === "gone") return;
+    if (disabled || s.grip || s.phase === "fly" || s.phase === "gone") return;
     if (e.key === "Escape") {
       settle();
       return;
@@ -465,7 +499,7 @@ export function Slingshot({
 
   const down = (e: ReactPointerEvent) => {
     const s = state.current;
-    if (e.button !== 0 || s.phase === "fly" || s.phase === "gone") return;
+    if (disabled || e.button !== 0 || s.phase === "fly" || s.phase === "gone") return;
     if (s.grip && e.nativeEvent.isTrusted && !s.grip.real) {
       s.grip = null;
       unhook.current();
@@ -517,6 +551,8 @@ export function Slingshot({
     <div
       ref={box}
       className={className ? `slingshot ${className}` : "slingshot"}
+      data-disabled={disabled || undefined}
+      aria-disabled={disabled || undefined}
       style={
         {
           width: W,
@@ -539,7 +575,7 @@ export function Slingshot({
         <path
           ref={band}
           className="slingshot__band"
-          d={hull(REST.x, REST.y, SOCKET, REST.x, REST.y, R + 6)}
+          d={hull(REST.x, REST.y, socketR, REST.x, REST.y, ballR + 6)}
         />
         <g ref={dust} className="slingshot__dust">
           {Array.from({ length: POOL }, (_, i) => (
@@ -551,18 +587,17 @@ export function Slingshot({
         ref={ball}
         role="button"
         tabIndex={0}
-        aria-label={ariaLabel}
+        aria-label={name}
+        aria-disabled={disabled || undefined}
         className="slingshot__ball"
-        style={{ width: R * 2, height: R * 2 }}
+        style={{ width: ballR * 2, height: ballR * 2 }}
         onBlur={settle}
       >
-        <ArrowUp
-          ref={arrow}
-          className="slingshot__arrow"
-          size={28}
-          strokeWidth={2}
-          aria-hidden="true"
-        />
+        <span ref={arrow} className="slingshot__arrow" aria-hidden="true">
+          {targetIcon ?? (
+            <ArrowUp size={targetSize} strokeWidth={2} aria-hidden="true" />
+          )}
+        </span>
       </span>
     </div>
   );

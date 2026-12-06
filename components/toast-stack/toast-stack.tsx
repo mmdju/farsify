@@ -9,6 +9,16 @@ import "./toast-stack.css";
 type Kind = "success" | "info" | "error" | "warning";
 type Toast = { id: number; kind: Kind; title: string; body: string; action?: string };
 
+export type ToastType = Kind;
+
+export interface ToastItem {
+  id?: string | number;
+  type: ToastType;
+  title: string;
+  body: string;
+  actionLabel?: string;
+}
+
 const ICON: Record<Kind, LucideIcon> = {
   success: CircleCheck,
   info: Info,
@@ -43,6 +53,12 @@ export interface ToastStackProps {
   ariaLabel?: string;
   className?: string;
   autoPreview?: boolean;
+  toasts?: ToastItem[];
+  maxVisible?: number;
+  dismissLabel?: string;
+  actionDoneTitle?: string;
+  actionDoneBody?: string;
+  onAction?: (toast: ToastItem) => void;
 }
 
 export function ToastStack({
@@ -59,28 +75,46 @@ export function ToastStack({
   ariaLabel = "اعلان‌ها",
   className,
   autoPreview = false,
+  toasts,
+  maxVisible = SHOWN,
+  dismissLabel = "بستن اعلان",
+  actionDoneTitle = "پرداخت انجام شد",
+  actionDoneBody = "مبلغ از کارتت کم شد.",
+  onAction,
 }: ToastStackProps) {
-  const next = useRef(SHOWN);
+  const source: Omit<Toast, "id">[] = toasts
+    ? toasts.map((t) => ({
+        kind: t.type,
+        title: t.title,
+        body: t.body,
+        action: t.actionLabel,
+      }))
+    : POOL;
+  const shown = Math.max(0, Math.min(maxVisible, source.length));
+  const sourceRef = useRef(source);
+  sourceRef.current = source;
+
+  const next = useRef(shown);
   const [stack, setStack] = useState<Toast[]>(() =>
-    POOL.slice(0, SHOWN).map((t, i) => ({ ...t, id: i })),
+    source.slice(0, shown).map((t, i) => ({ ...t, id: i })),
   );
   const [leaving, setLeaving] = useState<number | null>(null);
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement | null>(null);
   const reduce = useReducedMotion();
 
-  const listH = SHOWN * H + (SHOWN - 1) * gap;
-  const stackH = H + (SHOWN - 1) * peek;
+  const listH = shown * H + Math.max(0, shown - 1) * gap;
+  const stackH = H + Math.max(0, shown - 1) * peek;
   const FH = listH;
 
   const place = (k: number) => {
     if (open) {
       const top = (FH - listH) / 2;
-      return { y: top + (SHOWN - 1 - k) * (H + gap), scale: 1 };
+      return { y: top + (shown - 1 - k) * (H + gap), scale: 1 };
     }
     const top = (FH - stackH) / 2;
-    const d = Math.min(k, SHOWN - 1);
-    return { y: top + (SHOWN - 1 - d) * peek, scale: 1 - d * 0.05 };
+    const d = Math.min(k, Math.max(0, shown - 1));
+    return { y: top + (shown - 1 - d) * peek, scale: 1 - d * 0.05 };
   };
 
   const dismiss = (id: number) => {
@@ -90,22 +124,34 @@ export function ToastStack({
       setStack((s) => {
         const rest = s.filter((t) => t.id !== id);
         const n = next.current++;
-        const fresh = { ...POOL[n % POOL.length], id: n };
+        const pool = sourceRef.current;
+        if (pool.length === 0) return rest;
+        const fresh = { ...pool[n % pool.length], id: n };
         return [fresh, ...rest];
       });
       setLeaving(null);
     }, 220);
   };
 
-  const retry = (id: number) => {
+  const act = (toast: Toast) => {
+    if (onAction) {
+      onAction({
+        id: toast.id,
+        type: toast.kind,
+        title: toast.title,
+        body: toast.body,
+        actionLabel: toast.action,
+      });
+      return;
+    }
     setStack((s) =>
       s.map((t) =>
-        t.id === id
+        t.id === toast.id
           ? {
               ...t,
               kind: "success",
-              title: "پرداخت انجام شد",
-              body: "مبلغ از کارتت کم شد.",
+              title: actionDoneTitle,
+              body: actionDoneBody,
               action: undefined,
             }
           : t,
@@ -183,7 +229,7 @@ export function ToastStack({
             className="tst-toast"
             data-kind={t.kind}
             data-front={front || undefined}
-            style={{ height: H, zIndex: SHOWN - k }}
+            style={{ height: H, zIndex: shown - k }}
             initial={{ y: place(0).y + 24, scale: 1, opacity: 0, x: 0 }}
             animate={
               out
@@ -211,7 +257,7 @@ export function ToastStack({
                 type="button"
                 className="tst-act"
                 tabIndex={open || front ? 0 : -1}
-                onClick={() => retry(t.id)}
+                onClick={() => act(t)}
               >
                 {t.action}
               </button>
@@ -219,7 +265,7 @@ export function ToastStack({
             <button
               type="button"
               className="tst-x"
-              aria-label={`بستن اعلان ${t.title}`}
+              aria-label={`${dismissLabel} ${t.title}`}
               tabIndex={open || front ? 0 : -1}
               onClick={() => dismiss(t.id)}
             >

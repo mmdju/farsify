@@ -65,6 +65,13 @@ export function Examples() {
 | `onIndexChange` | `(index: number) => void` | — | — | Returns the card number on every change — dragging, buttons, the automatic return at the end. |
 | `ariaLabel` | `string` | — | — | Accessibility label for the card area — in both the deck and open states. |
 | `className` | `string` | — | — | Extra class on the component container. |
+| `previousLabel` | `string` | `"خاطرهٔ قبلی"` | — | برچسبِ دسترس‌پذیریِ دکمهٔ خاطرهٔ قبلی. |
+| `nextLabel` | `string` | `"خاطرهٔ بعدی"` | — | برچسبِ دسترس‌پذیریِ دکمهٔ خاطرهٔ بعدی. |
+| `closeLabel` | `string` | `"بستن و برگشتن به دِک"` | — | برچسبِ دسترس‌پذیریِ دکمهٔ بستن. |
+| `endLabel` | `string` | `"پایان و جمع‌کردنِ دِک"` | — | برچسبِ دسترس‌پذیریِ دکمهٔ پایان که دِک را جمع می‌کند. |
+| `cardRadius` | `number` | `12` | — | شعاعِ گوشهٔ قابِ کارت‌ها، پیکسل. |
+| `gap` | `number` | `10` | — | فاصلهٔ بین دکمه‌های گردِ پایین، پیکسل. |
+| `onOpenChange` | `(open: boolean) => void` | — | — | درخواستِ باز یا بسته‌شدن را برمی‌گرداند؛ با open کنترل می‌شود. |
 
 ## Tips
 

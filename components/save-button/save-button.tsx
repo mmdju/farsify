@@ -32,23 +32,30 @@ import {
   type CSSProperties,
 } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Check, LoaderCircle } from "lucide-react";
+import { Check, LoaderCircle, X, type LucideIcon } from "lucide-react";
 
 const AUTO_START_MS = 700;
 const AUTO_REST_MS = 1100;
 
-export type SaveStatus = "idle" | "loading" | "success";
+export type SaveStatus = "idle" | "loading" | "success" | "error";
 
 export interface SaveButtonProps {
   onSave?: () => void | Promise<void>;
+  onError?: (error: unknown) => void;
   idleLabel?: string;
   loadingLabel?: string;
   successLabel?: string;
+  errorLabel?: string;
   loadingMs?: number;
   successMs?: number;
   backgroundColor?: string;
   textColor?: string;
   successColor?: string;
+  errorColor?: string;
+  icon?: LucideIcon;
+  radius?: number;
+  paddingX?: number;
+  minWidth?: number;
   disabled?: boolean;
   autoPreview?: boolean;
   ariaLabel?: string;
@@ -57,14 +64,21 @@ export interface SaveButtonProps {
 
 export function SaveButton({
   onSave,
+  onError,
   idleLabel = "ذخیره",
   loadingLabel = "در حال ذخیره",
   successLabel = "ذخیره شد",
+  errorLabel = "ذخیره نشد",
   loadingMs = 1200,
   successMs = 2000,
   backgroundColor = "#232323",
   textColor = "#fafafa",
   successColor = "#22c55e",
+  errorColor = "#e5484d",
+  icon: SuccessIcon = Check,
+  radius,
+  paddingX,
+  minWidth,
   disabled = false,
   autoPreview = false,
   ariaLabel,
@@ -122,8 +136,10 @@ export function SaveButton({
       await (pending && typeof pending.then === "function"
         ? pending
         : new Promise<void>((resolve) => later(resolve, loadingMs)));
-    } catch {
-      setStatus("idle");
+    } catch (error) {
+      setStatus("error");
+      onError?.(error);
+      later(() => setStatus("idle"), successMs);
       return;
     }
     setStatus("success");
@@ -135,7 +151,9 @@ export function SaveButton({
       ? loadingLabel
       : status === "success"
         ? successLabel
-        : idleLabel;
+        : status === "error"
+          ? errorLabel
+          : idleLabel;
   const words = label.split(" ").filter(Boolean);
 
   const spring = reduce
@@ -143,12 +161,17 @@ export function SaveButton({
     : { type: "spring" as const, stiffness: 500, damping: 30, mass: 1 };
 
   const muted = status === "loading";
-  const surface: CSSProperties = muted
-    ? {
-        backgroundColor: `color-mix(in srgb, ${textColor} 5%, ${backgroundColor})`,
-        color: `color-mix(in srgb, ${textColor} 58%, ${backgroundColor})`,
-      }
-    : { backgroundColor, color: textColor };
+  const surface: CSSProperties = {
+    ...(muted
+      ? {
+          backgroundColor: `color-mix(in srgb, ${textColor} 5%, ${backgroundColor})`,
+          color: `color-mix(in srgb, ${textColor} 58%, ${backgroundColor})`,
+        }
+      : { backgroundColor, color: textColor }),
+    ...(radius !== undefined ? { borderRadius: radius } : {}),
+    ...(paddingX !== undefined ? { paddingInline: paddingX } : {}),
+    ...(minWidth !== undefined ? { minWidth } : {}),
+  };
 
   return (
     <span className={cn("group relative inline-flex font-sans", className)}>
@@ -160,7 +183,7 @@ export function SaveButton({
         aria-label={ariaLabel}
         style={surface}
         className={cn(
-          "inline-flex h-12 min-w-36 items-center justify-center rounded-full px-8 text-base font-medium leading-6 transition-[background-color,color,filter] duration-300",
+          "inline-flex h-12 min-w-36 items-center justify-center rounded-full border border-border px-8 text-base font-medium leading-6 transition-[background-color,color,filter] duration-300",
           status === "idle" &&
             "hover:brightness-110 active:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
           status !== "idle" && "cursor-not-allowed",
@@ -208,7 +231,9 @@ export function SaveButton({
               style={
                 status === "success"
                   ? { backgroundColor: successColor, color: "#ffffff" }
-                  : { backgroundColor, color: textColor }
+                  : status === "error"
+                    ? { backgroundColor: errorColor, color: "#ffffff" }
+                    : { backgroundColor, color: textColor }
               }
               className="flex size-6 items-center justify-center rounded-full ring-3 ring-background"
             >
@@ -227,6 +252,17 @@ export function SaveButton({
                       className="size-3.5 animate-spin motion-reduce:animate-none"
                     />
                   </motion.span>
+                ) : status === "error" ? (
+                  <motion.span
+                    key="error"
+                    initial={{ opacity: 0, scale: 0, filter: "blur(4px)" }}
+                    animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+                    exit={{ opacity: 0, scale: 0, filter: "blur(4px)" }}
+                    transition={{ duration: reduce ? 0 : 0.18 }}
+                    className="flex items-center justify-center"
+                  >
+                    <X aria-hidden="true" className="size-3.5" strokeWidth={2.6} />
+                  </motion.span>
                 ) : (
                   <motion.span
                     key="check"
@@ -240,7 +276,7 @@ export function SaveButton({
                     }}
                     className="flex items-center justify-center"
                   >
-                    <Check
+                    <SuccessIcon
                       aria-hidden="true"
                       className="size-3.5"
                       strokeWidth={2.6}

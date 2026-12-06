@@ -1,8 +1,8 @@
 .rubber-segment {
-  --rs-track: #232323;
-  --rs-thumb: #fafafa;
-  --rs-ink: #fafafa;
-  --rs-ink-active: #0a0a0a;
+  --rs-track: var(--muted, #f4f4f5);
+  --rs-thumb: var(--foreground, #0a0a0a);
+  --rs-ink: var(--foreground, #0a0a0a);
+  --rs-ink-active: var(--background, #ffffff);
   --rs-radius: 10px;
   --rs-inset: 3px;
   --rs-thumb-radius: 7px;
@@ -22,6 +22,7 @@
   padding: var(--rs-inset);
   border-radius: var(--rs-radius);
   background: var(--rs-track);
+  box-shadow: inset 0 0 0 1px var(--border, rgb(0 0 0 / 0.1));
   font-family: inherit;
   touch-action: pan-y;
   user-select: none;

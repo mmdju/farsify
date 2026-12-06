@@ -27,6 +27,72 @@
       "type": "string",
       "defaultValue": "\"#2c2c2c\"",
       "description": "The surface behind the whole timer; any CSS color works and the text flips to stay readable on it."
+    },
+    {
+      "name": "goColor",
+      "type": "string",
+      "defaultValue": "\"#34c759\"",
+      "description": "سبزِ دکمه‌های شروع و ادامه؛ روی سطحِ روشن خودش تیره‌تر می‌شود تا خوانا بماند."
+    },
+    {
+      "name": "minMinutes",
+      "type": "number",
+      "defaultValue": "1",
+      "description": "کمترین دقیقه‌ای که چرخ پیشنهاد می‌دهد."
+    },
+    {
+      "name": "maxMinutes",
+      "type": "number",
+      "defaultValue": "60",
+      "description": "بیشترین دقیقه‌ای که چرخ پیشنهاد می‌دهد."
+    },
+    {
+      "name": "defaultMinutes",
+      "type": "number",
+      "defaultValue": "5",
+      "description": "دقیقهٔ شروعِ چرخ و مقداری که پیش‌نمایشِ خودکار هر دور به آن برمی‌گردد."
+    },
+    {
+      "name": "labels",
+      "type": "{ idle?: string; start?: string; pause?: string; resume?: string; cancel?: string; minute?: string; remaining?: string; paused?: string }",
+      "defaultValue": "{ idle: \"تایمر بذار\", start: \"شروع\", pause: \"توقف\", resume: \"ادامه\", cancel: \"لغو\", minute: \"دقیقه\", remaining: \"زمان باقی‌مانده {time}\", paused: \"، متوقف\" }",
+      "description": "متنِ همهٔ چهره‌ها و متنِ دسترس‌پذیرِ شمارش؛ در `remaining` جای‌نگهدارِ `{time}` با زمانِ باقی‌مانده پر می‌شود."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "defaultValue": "\"تایمر\"",
+      "description": "نامِ دسترس‌پذیرِ سطحِ تایمر."
+    },
+    {
+      "name": "onStart",
+      "type": "() => void",
+      "description": "با فشردنِ شروع صدا زده می‌شود."
+    },
+    {
+      "name": "onPause",
+      "type": "() => void",
+      "description": "وقتی شمارش متوقف می‌شود صدا زده می‌شود."
+    },
+    {
+      "name": "onResume",
+      "type": "() => void",
+      "description": "وقتی شمارشِ متوقف دوباره ادامه پیدا می‌کند صدا زده می‌شود."
+    },
+    {
+      "name": "onCancel",
+      "type": "() => void",
+      "description": "با فشردنِ لغو و برگشت به قرصِ اول صدا زده می‌شود."
+    },
+    {
+      "name": "onComplete",
+      "type": "() => void",
+      "description": "وقتی شمارش به صفر می‌رسد صدا زده می‌شود؛ پیش‌نمایشِ خودکار آن را صدا نمی‌زند."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "کلاسِ اضافه برای سطحِ ریشه."
     }
   ],
   "tips": [
@@ -38,6 +104,6 @@
   ],
   "hasCss": false,
   "assets": [],
-  "lines": 631,
+  "lines": 713,
   "version": 1
 }

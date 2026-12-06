@@ -52,6 +52,14 @@ export interface FilterMenuProps {
   accent?: string;
   size?: "sm" | "md" | "lg";
   autoPreview?: boolean;
+  triggerLabel?: string;
+  menuLabel?: string;
+  surfaceColor?: string;
+  textColor?: string;
+  radius?: number;
+  gap?: number;
+  ariaLabel?: string;
+  disabled?: boolean;
   className?: string;
 }
 
@@ -87,6 +95,14 @@ export default function FilterMenu({
   accent = "#fafafa",
   size = "md",
   autoPreview = false,
+  triggerLabel = "انتخاب فیلتر",
+  menuLabel = "انتخاب فیلتر",
+  surfaceColor = "",
+  textColor = "",
+  radius = 20,
+  gap = 2,
+  ariaLabel = "فیلترها",
+  disabled = false,
   className,
 }: FilterMenuProps) {
   const reduce = useReducedMotion() ?? false;
@@ -108,16 +124,17 @@ export default function FilterMenu({
   }, [open, autoPreview]);
 
   const panelHeight =
-    items.length * scale.row + Math.max(items.length - 1, 0) * 2 + 8;
+    items.length * scale.row + Math.max(items.length - 1, 0) * gap + 8;
 
   const pick = (id: string) => {
+    if (disabled) return;
     if (active === undefined) setInner(id);
     onChange?.(id);
     setOpen(false);
   };
 
   useEffect(() => {
-    if (!autoPreview) return undefined;
+    if (!autoPreview || disabled) return undefined;
     let cursor = 0;
     let timer = 0;
     const loop = () => {
@@ -131,34 +148,44 @@ export default function FilterMenu({
     loop();
     return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [autoPreview, items, active]);
+  }, [autoPreview, items, active, disabled]);
 
   return (
     <div
       role="group"
-      aria-label="فیلترها"
+      aria-label={ariaLabel}
+      aria-disabled={disabled || undefined}
       onKeyDown={(event) => {
         if (event.key === "Escape" && open) setOpen(false);
       }}
-      className={cn("flex items-center", className)}
+      className={cn(
+        "flex items-center",
+        disabled && "pointer-events-none opacity-50",
+        className,
+      )}
     >
       <motion.div
         initial={false}
         animate={{
           width: open ? scale.panel : scale.circle,
           height: open ? panelHeight : scale.circle,
-          borderRadius: open ? 20 : scale.circle / 2,
+          borderRadius: open ? radius : scale.circle / 2,
         }}
         transition={reduce ? { duration: 0 } : SPRING}
-        className="relative z-10 shrink-0 overflow-hidden border border-white/10 bg-foreground text-background shadow-md dark:border-border dark:bg-accent dark:text-foreground"
+        className="relative z-10 shrink-0 overflow-hidden border border-border bg-card text-foreground shadow-[0_1px_2px_rgb(0_0_0/0.04),0_12px_30px_-22px_rgb(0_0_0/0.3)] dark:shadow-none"
+        style={{
+          backgroundColor: surfaceColor || undefined,
+          color: textColor || undefined,
+        }}
       >
         {open ? (
           <ul
             ref={listRef}
             tabIndex={-1}
             role="listbox"
-            aria-label="انتخاب فیلتر"
-            className="flex flex-col gap-0.5 p-1 outline-none"
+            aria-label={menuLabel}
+            className="flex flex-col p-1 outline-none"
+            style={{ gap: `${gap}px` }}
           >
             {items.map((item, index) => {
               const Icon = item.icon;
@@ -174,12 +201,13 @@ export default function FilterMenu({
                     type="button"
                     role="option"
                     aria-selected={isSelected}
+                    disabled={disabled}
                     onClick={() => pick(item.id)}
-                    style={{ height: scale.row }}
-                    className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl px-3 text-start text-[14px] font-medium text-background transition-colors duration-100 hover:bg-white/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary dark:text-foreground"
+                    style={{ height: scale.row, color: textColor || undefined }}
+                    className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl px-3 text-start text-[14px] font-medium text-foreground transition-colors duration-100 hover:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground"
                   >
                     <span className="flex items-center gap-2.5">
-                      {Icon && <Icon size={scale.icon} className="shrink-0 text-background dark:text-foreground" />}
+                      {Icon && <Icon size={scale.icon} className="shrink-0" />}
                       <span className="leading-[1.4]">{item.label}</span>
                     </span>
                     <span
@@ -204,10 +232,14 @@ export default function FilterMenu({
           <button
             ref={triggerRef}
             type="button"
-            aria-label="انتخاب فیلتر"
+            aria-label={triggerLabel}
             aria-haspopup="listbox"
-            onClick={() => setOpen(true)}
-            className="flex size-full items-center justify-center text-background focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-primary dark:text-foreground"
+            disabled={disabled}
+            onClick={() => {
+              if (!disabled) setOpen(true);
+            }}
+            style={{ color: textColor || undefined }}
+            className="flex size-full items-center justify-center text-foreground focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-foreground"
           >
             <SlidersHorizontal size={scale.icon} />
           </button>
@@ -216,8 +248,13 @@ export default function FilterMenu({
 
       <div
         aria-hidden="true"
-        style={{ width: scale.circle, height: scale.circle }}
-        className="-ms-3 flex shrink-0 items-center justify-center rounded-full border border-border bg-foreground text-background shadow-md dark:bg-accent dark:text-foreground"
+        style={{
+          width: scale.circle,
+          height: scale.circle,
+          backgroundColor: surfaceColor || undefined,
+          color: textColor || undefined,
+        }}
+        className="-ms-3 flex shrink-0 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-[0_1px_2px_rgb(0_0_0/0.04)]"
       >
         {SelectedIcon && <SelectedIcon size={scale.icon} />}
       </div>

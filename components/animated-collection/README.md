@@ -64,6 +64,12 @@ export function Examples() {
 | `accentColor` | `string` | `""` | — | Accent of the active view tab; leave it empty to keep the theme's primary color. |
 | `radius` | `number` | `24` | — | Corner radius of the card and pack images in pixels; the list thumbnails keep their own small radius. |
 | `showMeta` | `boolean` | `true` | — | Show the subtitle and year under each title, or keep only the title. |
+| `labels` | `{ list?: string; card?: string; pack?: string; viewSwitcher?: string; count?: string }` | `{}` | — | متنِ سه تبِ نما، نامِ دسترس‌پذیرِ سوییچ و واحدِ شمارش. |
+| `surfaceColor` | `string` | `""` | — | رنگِ پس‌زمینهٔ بلوک؛ خالی یعنی شفاف. |
+| `textColor` | `string` | `""` | — | رنگِ تیتر و نامِ اثرها؛ خالی یعنی رنگِ متنِ تم. |
+| `columns` | `number` | `2` | — | تعدادِ ستون‌های نمای کارت. |
+| `aspectRatio` | `number` | `1` | — | نسبتِ عرض به ارتفاعِ تصویر در نمای کارت؛ ۱ همان مربعِ فعلی. |
+| `gap` | `number` | `—` | — | فاصلهٔ بینِ آیتم‌ها به پیکسل؛ نده تا فاصلهٔ خودِ هر نما بماند. |
 
 ## Tips
 

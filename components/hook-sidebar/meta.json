@@ -52,6 +52,46 @@
       "name": "className",
       "type": "string",
       "description": "Outer class on the `nav`; set the column width here."
+    },
+    {
+      "name": "cornerRadius",
+      "type": "number",
+      "defaultValue": "6",
+      "description": "شعاعِ گوشهٔ قلاب و اندازهٔ نشانگر به px."
+    },
+    {
+      "name": "itemHeight",
+      "type": "number",
+      "defaultValue": "32",
+      "description": "حداقلِ ارتفاعِ هر ردیف به px."
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "defaultValue": "2",
+      "description": "فاصلهٔ بینِ ردیف‌ها به px."
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "defaultValue": "8",
+      "description": "شعاعِ گوشهٔ هر ردیف به px."
+    },
+    {
+      "name": "fontSize",
+      "type": "number",
+      "defaultValue": "14",
+      "description": "اندازهٔ متنِ ردیف‌ها و سرتیتر به px."
+    },
+    {
+      "name": "width",
+      "type": "number",
+      "description": "عرضِ ریل به px؛ خالی یعنی به اندازهٔ محتوا."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": "برچسبِ دسترس‌پذیریِ ناوبری؛ خالی یعنی از label استفاده شود."
     }
   ],
   "tips": [
@@ -63,6 +103,6 @@
   ],
   "hasCss": false,
   "assets": [],
-  "lines": 263,
+  "lines": 305,
   "version": 1
 }

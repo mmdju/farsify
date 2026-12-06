@@ -12,8 +12,8 @@
   flex-direction: row;
   justify-content: space-between;
   align-items: stretch;
-  background-color: #f6f6f8;
-  border-radius: 36px;
+  background-color: var(--aos-surface, #f6f6f8);
+  border-radius: var(--aos-r, 36px);
   padding: 24px;
   overflow: hidden;
   width: 100%;
@@ -37,7 +37,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 10px;
+  gap: var(--aos-gap, 10px);
   width: 100%;
   z-index: 10;
 }
@@ -95,7 +95,7 @@
 }
 
 .accordion-os-pill-open .accordion-os-icon-btn {
-  background: rgba(2, 2, 2, 0.9);
+  background: var(--aos-accent, rgba(2, 2, 2, 0.9));
   color: #ffffff;
   border-color: rgba(0, 0, 0, 0.8);
 }
@@ -116,7 +116,7 @@
 .accordion-os-title-text {
   font-size: 15px;
   font-weight: 600;
-  color: #111111;
+  color: var(--aos-ink, #111111);
   letter-spacing: -0.015em;
   white-space: nowrap;
 }
@@ -161,7 +161,7 @@
   margin: 0;
   font-size: 13px;
   line-height: 1.5;
-  color: #4b5563;
+  color: var(--aos-ink, #4b5563);
   word-break: break-word;
 }
 
@@ -225,7 +225,7 @@
   font-size: 11px;
   font-weight: 600;
   line-height: 1;
-  color: #374151;
+  color: var(--aos-ink, #374151);
   font-variant-numeric: tabular-nums;
 }
 
@@ -255,12 +255,12 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
-  border-radius: 36px;
+  border-radius: var(--aos-r, 36px);
   display: block;
 }
 
 .dark .accordion-os-card {
-  background-color: #1e1e20;
+  background-color: var(--aos-surface, #1e1e20);
 }
 
 .dark .accordion-os-pill {
@@ -290,13 +290,13 @@
 }
 
 .dark .accordion-os-pill-open .accordion-os-icon-btn {
-  background: rgba(62, 62, 64, 0.95);
+  background: var(--aos-accent, rgba(62, 62, 64, 0.95));
   color: #fafafa;
   border-color: rgba(255, 255, 255, 0.16);
 }
 
 .dark .accordion-os-title-text {
-  color: #fafafa;
+  color: var(--aos-ink, #fafafa);
 }
 
 .dark .accordion-os-pill-badge {
@@ -308,7 +308,7 @@
 }
 
 .dark .accordion-os-claim-text {
-  color: #a1a1aa;
+  color: var(--aos-ink, #a1a1aa);
 }
 
 .dark .accordion-os-nav-stack {
@@ -324,7 +324,7 @@
 }
 
 .dark .accordion-os-counter {
-  color: #d4d4d8;
+  color: var(--aos-ink, #d4d4d8);
 }
 
 @container (max-width: 640px) {
@@ -334,7 +334,7 @@
     height: auto !important;
     min-height: min(560px, 100%);
     padding: 14px;
-    border-radius: 24px;
+    border-radius: var(--aos-r-md, 24px);
   }
 
   .accordion-os-sidebar {
@@ -364,22 +364,22 @@
   }
 
   .accordion-os-image {
-    border-radius: 24px;
+    border-radius: var(--aos-r-md, 24px);
   }
 }
 
 @container (max-width: 420px) {
   .accordion-os-card {
     padding: 10px;
-    border-radius: 20px;
+    border-radius: var(--aos-r-sm, 20px);
     min-height: 480px;
   }
 
   .accordion-os-items-stack {
-    gap: 8px;
+    gap: var(--aos-gap-sm, 8px);
   }
 
   .accordion-os-image {
-    border-radius: 20px;
+    border-radius: var(--aos-r-sm, 20px);
   }
 }

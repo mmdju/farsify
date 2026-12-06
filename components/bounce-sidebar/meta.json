@@ -41,6 +41,46 @@
       "name": "className",
       "type": "string",
       "description": "Outer class on the `ul`; set the column width from here."
+    },
+    {
+      "name": "dotSize",
+      "type": "number",
+      "defaultValue": "6",
+      "description": "قطرِ نقطهٔ نشانگر به px."
+    },
+    {
+      "name": "itemHeight",
+      "type": "number",
+      "defaultValue": "28",
+      "description": "حداقلِ ارتفاعِ هر ردیف به px."
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "defaultValue": "4",
+      "description": "فاصلهٔ بینِ ردیف‌ها به px."
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "defaultValue": "8",
+      "description": "شعاعِ گوشهٔ هر ردیف به px."
+    },
+    {
+      "name": "fontSize",
+      "type": "number",
+      "defaultValue": "14",
+      "description": "اندازهٔ متنِ ردیف‌ها و سرگروه به px."
+    },
+    {
+      "name": "width",
+      "type": "number",
+      "description": "عرضِ فهرست به px؛ خالی یعنی به اندازهٔ محتوا."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": "برچسبِ دسترس‌پذیریِ فهرست."
     }
   ],
   "tips": [
@@ -52,6 +92,6 @@
   ],
   "hasCss": false,
   "assets": [],
-  "lines": 257,
+  "lines": 290,
   "version": 1
 }

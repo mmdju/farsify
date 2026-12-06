@@ -53,6 +53,28 @@ export function Examples() {
 | --- | --- | --- | --- | --- |
 | `autoPreview` | `boolean` | `false` | — | Site preview only — the toolbar tours its own panels and closes again. Leave it off in normal use. |
 | `accentColor` | `string` | `""` | — | Tint of the active icon and the picked theme row; mixed into the page, so any accent stays readable in both themes. |
+| `mainNav` | `{ view: BottomMenuView; label: string; icon?: LucideIcon }[]` | `MAIN_NAV` | — | دکمه‌های نوار پایین به ترتیب؛ آیکنِ هر دکمه اختیاری است و پیش‌فرضِ همان پنل را می‌گیرد. |
+| `homeItems` | `{ text: string; icon?: LucideIcon }[]` | `HOME_ITEMS` | — | ردیف‌های پنلِ «افزودن». |
+| `searchOptions` | `{ text: string; icon?: LucideIcon }[]` | `SEARCH_OPTIONS` | — | ردیف‌های پنلِ جستجو. |
+| `notificationTypes` | `string[]` | `NOTIFICATION_TYPES` | — | ردیف‌های پنلِ اعلان‌ها. |
+| `profileLinks` | `string[]` | `PROFILE_LINKS` | — | ردیف‌های پنلِ حساب من. |
+| `themeOptions` | `{ key: BottomMenuTheme; text: string; icon?: LucideIcon }[]` | `THEME_OPTIONS` | — | گزینه‌های پنلِ پوسته. |
+| `searchPlaceholder` | `string` | `"جستجو…"` | — | متنِ راهنمای کادرِ جستجو. |
+| `searchLabel` | `string` | `"جستجو"` | — | برچسبِ دسترس‌پذیریِ کادرِ جستجو. |
+| `logoutLabel` | `string` | `"خروج"` | — | متنِ دکمهٔ خروج. |
+| `view` | `BottomMenuState` (`default` · `home` · `search` · `notifications` · `profile` · `theme`) | — | — | پنلِ باز؛ وقتی بدی دکمه‌ها خودشان وضعیت را عوض نمی‌کنند. |
+| `defaultView` | `BottomMenuState` (`default` · `home` · `search` · `notifications` · `profile` · `theme`) | `"default"` | — | پنلِ باز در اولین رندر. |
+| `onViewChange` | `(view: BottomMenuState) => void` | — | — | هر درخواستِ باز یا بسته‌شدنِ پنل را برمی‌گرداند. |
+| `theme` | `BottomMenuTheme` (`light` · `dark` · `system`) | — | — | پوستهٔ انتخابیِ controlled. |
+| `defaultTheme` | `BottomMenuTheme` (`light` · `dark` · `system`) | `"light"` | — | پوستهٔ انتخابی در اولین رندر. |
+| `onThemeChange` | `(theme: BottomMenuTheme) => void` | — | — | پوستهٔ انتخاب‌شده توسط کاربر را برمی‌گرداند. |
+| `surfaceColor` | `string` | `""` | — | رنگِ سطحِ نوار و پنل‌ها؛ خالی یعنی رنگِ تم. |
+| `textColor` | `string` | `""` | — | رنگِ متنِ نوار و پنل‌ها؛ خالی یعنی رنگِ تم. |
+| `mutedColor` | `string` | `""` | — | رنگِ متن و آیکن‌های غیرفعال؛ خالی یعنی رنگِ تم. |
+| `radius` | `number` | `18` | — | شعاعِ گوشهٔ نوار و پنل‌ها، پیکسل. |
+| `ariaLabel` | `string` | `"منوی پایین"` | — | برچسبِ دسترس‌پذیریِ کلِ منو. |
+| `toolbarLabel` | `string` | `"منوی پایین"` | — | برچسبِ دسترس‌پذیریِ خودِ نوار. |
+| `className` | `string` | `""` | — | کلاسِ اضافه برای ریشه. |
 
 ## Tips
 

@@ -724,7 +724,7 @@ const InfiniteMenu = ({
       gl.uniform1f(uniforms.uDim, s.dim * (0.45 + 0.55 * state.settle));
       gl.uniform1f(uniforms.uReveal, state.reveal);
       if (s.theme === 'light') {
-        gl.uniform3f(uniforms.uPlaceholder, 0.9, 0.9, 0.91);
+        gl.uniform3f(uniforms.uPlaceholder, 0.84, 0.84, 0.85);
         gl.uniform3f(uniforms.uTone, 1, 1, 1);
       } else {
         gl.uniform3f(uniforms.uPlaceholder, 0.13, 0.12, 0.15);

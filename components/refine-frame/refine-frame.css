@@ -2,8 +2,8 @@
   --rf-w: 320px;
   --rf-aspect: 4 / 3;
   --rf-radius: 16px;
-  --rf-bg: #232323;
-  --rf-ink: #fafafa;
+  --rf-bg: var(--card, #ffffff);
+  --rf-ink: var(--foreground, #0a0a0a);
   --rf-stage: 400ms;
   --rf-blur: 1.5px;
   --rf-sat: 0.8;

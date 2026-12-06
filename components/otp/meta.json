@@ -64,6 +64,57 @@
       "type": "boolean",
       "defaultValue": "false",
       "description": "Site preview only: it plays the interaction on its own. Leave it off in normal use."
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "description": "گردیِ گوشهٔ خانه‌ها؛ نامِ تازهٔ `corner` و وقتی بیاید بر آن مقدم است."
+    },
+    {
+      "name": "slotSize",
+      "type": "number",
+      "defaultValue": "60",
+      "description": "بلندیِ هر خانه به پیکسل؛ عرض و اندازهٔ رقم‌ها هم با آن مقیاس می‌شوند."
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "defaultValue": "10",
+      "description": "فاصلهٔ خانه‌ها از هم، پیکسل."
+    },
+    {
+      "name": "successLabel",
+      "type": "string",
+      "defaultValue": "\"تأیید شد\"",
+      "description": "متنِ کنارِ تیک پس از کدِ درست."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": "نامِ دسترس‌پذیرِ فیلد هنگامِ تایپ؛ ندهی، «کد N رقمی» ساخته می‌شود."
+    },
+    {
+      "name": "successAriaLabel",
+      "type": "string",
+      "defaultValue": "\"تأیید شد؛ بزن تا کد جدید بزنی\"",
+      "description": "نامِ دسترس‌پذیرِ فیلد پس از تأییدِ کد."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "تایپ و تعامل را خاموش می‌کند و ردیف را کم‌رنگ نشان می‌دهد."
+    },
+    {
+      "name": "autoFocus",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "فیلد را در اولین نمایش فوکوس می‌دهد."
+    },
+    {
+      "name": "onComplete",
+      "type": "(code: string) => void",
+      "description": "با پذیرفته شدنِ کد صدا زده می‌شود و کد را برمی‌گرداند؛ پیش‌نمایشِ خودکار آن را صدا نمی‌زند."
     }
   ],
   "tips": [
@@ -76,6 +127,6 @@
   ],
   "hasCss": true,
   "assets": [],
-  "lines": 411,
+  "lines": 446,
   "version": 1
 }

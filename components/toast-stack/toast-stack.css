@@ -1,7 +1,7 @@
 .tst {
-  --tst-surface: #232323;
-  --tst-ink: #fafafa;
-  --tst-body: #a3a3a7;
+  --tst-surface: var(--card, #ffffff);
+  --tst-ink: var(--foreground, #0a0a0a);
+  --tst-body: var(--muted-foreground, #525252);
   --tst-success: #22c55e;
   --tst-info: #7aa7ff;
   --tst-warning: #f5b544;

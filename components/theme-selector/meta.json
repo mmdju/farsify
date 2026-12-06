@@ -50,6 +50,64 @@
       "name": "className",
       "type": "string",
       "description": "Extra class for the group container (it sits on `flex gap-5`)."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "description": "سرتیترِ بالای گزینه‌ها؛ خالی یعنی بدونِ سرتیتر."
+    },
+    {
+      "name": "surfaceColor",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "رنگِ سطحِ نوارِ کنارِ پیش‌نمایش؛ خالی یعنی رنگِ همان تم."
+    },
+    {
+      "name": "panelColor",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "رنگِ پنلِ پیش‌نمایش؛ خالی یعنی رنگِ همان تم."
+    },
+    {
+      "name": "borderColor",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "رنگِ خط‌های دورِ اجزای پیش‌نمایش؛ خالی یعنی رنگِ همان تم."
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "رنگِ جوهرِ پررنگِ پیش‌نمایش؛ خالی یعنی رنگِ همان تم."
+    },
+    {
+      "name": "mutedColor",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "رنگِ بلوک‌های کم‌رنگِ پیش‌نمایش؛ خالی یعنی رنگِ همان تم."
+    },
+    {
+      "name": "accentColor",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "رنگِ کاشی‌های پیش‌نمایش؛ خالی یعنی رنگِ همان تم."
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "defaultValue": "12",
+      "description": "شعاعِ گوشهٔ کارت‌ها به px."
+    },
+    {
+      "name": "itemSize",
+      "type": "number",
+      "description": "عرضِ هر گزینه به px؛ خالی یعنی اندازهٔ پیش‌فرض."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "defaultValue": "\"تم\"",
+      "description": "برچسبِ دسترس‌پذیریِ گروهِ گزینه‌ها."
     }
   ],
   "tips": [
@@ -62,6 +120,6 @@
   ],
   "hasCss": false,
   "assets": [],
-  "lines": 285,
+  "lines": 337,
   "version": 1
 }

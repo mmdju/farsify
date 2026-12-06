@@ -1,7 +1,7 @@
 .slingshot {
   --sl-socket: #dcdce1;
   --sl-ink: #171717;
-  --sl-mark: #fafafa;
+  --sl-mark: var(--background, #ffffff);
 
   position: relative;
   overflow: hidden;
@@ -55,9 +55,15 @@
 }
 
 .slingshot__arrow {
+  display: grid;
+  place-items: center;
   color: var(--sl-mark);
   pointer-events: none;
   will-change: transform;
+}
+
+.slingshot[data-disabled] .slingshot__ball {
+  cursor: default;
 }
 
 @media (prefers-reduced-motion: reduce) {

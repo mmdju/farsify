@@ -58,6 +58,16 @@ export function Examples() {
 | `duration` | `number` | `5000` | — | Length of the scan in milliseconds; the beam and the card flip are timed from it. |
 | `onComplete` | `() => void` | — | — | Called once the scan ends, before the button falls back to its resting state. |
 | `className` | `string` | `""` | — | Extra class for the block that holds the card and the button. |
+| `resetDelay` | `number` | `1100` | — | چند میلی‌ثانیه متن «انجام شد» بماند و بعد دکمه برگردد. |
+| `scanColor` | `string` | `""` | — | رنگ تیغهٔ اسکن و هاله‌اش؛ خالی بماند نارنجیِ پیش‌فرض می‌ماند. |
+| `paperColor` | `string` | `"#ffffff"` | — | رنگ کاغذ روی هر دو روی کارت. |
+| `buttonColor` | `string` | `""` | — | رنگ سطح دکمه؛ خالی بماند رنگ تم می‌ماند. |
+| `buttonTextColor` | `string` | `""` | — | رنگ نوشته و آیکن دکمه؛ خالی بماند رنگ تم می‌ماند. |
+| `icon` | `ReactNode` | — | — | گلیف دلخواه دکمه؛ ندهی آیکن اسکن پیش‌فرض می‌ماند. |
+| `ariaLabel` | `string` | `"اسکنر سند"` | — | نام دسترس‌پذیر کل صحنه. |
+| `width` | `number` | `110` | — | عرض کارت کاغذ به پیکسل؛ تیغهٔ اسکن هم با آن مقیاس می‌شود. |
+| `height` | `number` | `150` | — | ارتفاع کارت کاغذ به پیکسل؛ مسیر تیغهٔ اسکن از آن مشتق می‌شود. |
+| `disabled` | `boolean` | `false` | — | دکمه را کم‌رنگ و بی‌اثر می‌کند و پیش‌نمایشِ خودکار را هم متوقف می‌کند. |
 
 ## Tips
 

@@ -136,6 +136,12 @@
       "type": "string",
       "defaultValue": "\"مقدار\"",
       "description": "Screen reader label."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "کلاس‌های اضافی روی ریشهٔ اسلایدر."
     }
   ],
   "tips": [
