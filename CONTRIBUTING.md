@@ -58,16 +58,16 @@ English copy lives in `translations/en/<slug>.json` and is what generates each c
 
 ## Credit on the site
 
-Every component page has a short bar under the preview with the name and the social links of the person who made it. Adding yours is optional.
+Every component page has a short bar under the preview: a name, one line under it, up to four social links and a thumbnail. Adding yours is optional.
 
 If you want it, say so in the pull request and include:
 
 - **Name** — exactly as it should appear.
-- **One link** — your site, GitHub profile or portfolio.
-- **Up to three socials** — GitHub, X or Telegram; only the ones you use.
+- **One line under the name** — a few words about you, for example `UI designer`, `Frontend developer` or `Open source, editable`. Write anything you want. Keep it short: the bar is one line, so long text is cut.
+- **Up to four social links** — any network you use: GitHub, X, Telegram, LinkedIn, Dribbble, Behance or your own site. Send the full links; if the network has no icon on the site yet, we add one.
 - **A thumbnail** — 16:9 (1280×720), PNG or JPG, attached to the pull request. Do not commit it: this repository ships code only.
 
-The bar is one line, so a long name may be shortened and a social that does not fit may be dropped. If the thumbnail uses photos or artwork you did not make, say where they came from. Credit appears when the component is accepted and published on the site, not while the pull request is open.
+If you leave the line under the name empty, the bar keeps the site's own line. A long name or line may be shortened, and a social may be dropped when the row no longer fits. If the thumbnail uses photos or artwork you did not make, say where they came from. Credit appears when the component is accepted and published on the site, not while the pull request is open.
 
 ## Component contract
 
