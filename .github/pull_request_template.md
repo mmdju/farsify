@@ -24,3 +24,9 @@
 ## Risks or review notes
 
 <!-- For example: new dependency, meta.json change, or something tested by hand only. -->
+
+## Credit (optional)
+
+<!-- Name, one link, up to three socials, and a 16:9 thumbnail attached to this
+     pull request — only if you want your name on the component page. See
+     CONTRIBUTING.md, "Credit on the site". -->

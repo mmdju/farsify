@@ -56,6 +56,19 @@ Categories: `inputs`, `actions`, `navigation`, `status`, `showcase`. All documen
 
 English copy lives in `translations/en/<slug>.json` and is what generates each component page and `meta.json`. When you add or change a component, add the matching translation file with `description`, `interactionType`, `interactionNotes`, one entry per prop in `props`, and the same number of `tips` in the same order. The check script fails when a translation is missing, misaligned with `meta.json`, or contains non-English text.
 
+## Credit on the site
+
+Every component page has a short bar under the preview with the name and the social links of the person who made it. Adding yours is optional.
+
+If you want it, say so in the pull request and include:
+
+- **Name** — exactly as it should appear.
+- **One link** — your site, GitHub profile or portfolio.
+- **Up to three socials** — GitHub, X or Telegram; only the ones you use.
+- **A thumbnail** — 16:9 (1280×720), PNG or JPG, attached to the pull request. Do not commit it: this repository ships code only.
+
+The bar is one line, so a long name may be shortened and a social that does not fit may be dropped. If the thumbnail uses photos or artwork you did not make, say where they came from. Credit appears when the component is accepted and published on the site, not while the pull request is open.
+
 ## Component contract
 
 These are not negotiable; the shipped code must respect them:
