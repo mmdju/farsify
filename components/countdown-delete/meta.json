@@ -59,37 +59,37 @@
     {
       "name": "ariaLabel",
       "type": "string",
-      "description": "نامِ دسترس‌پذیرِ هر دو قرص — حذف و لغو."
+      "description": "Accessible label of the delete pill; the cancel pill takes its own `cancelLabel`."
     },
     {
       "name": "surfaceColor",
       "type": "string",
       "defaultValue": "\"\"",
-      "description": "سطحِ ملایمِ قرصِ لغو؛ خالی یعنی همان `softColor`."
+      "description": "Soft surface of the cancel pill; when empty it uses `softColor`."
     },
     {
       "name": "textColor",
       "type": "string",
       "defaultValue": "\"\"",
-      "description": "رنگِ متن و آیکن روی سطحِ قرمز؛ خالی یعنی سفید."
+      "description": "Color of the text and icon on the red surface; when empty they are white."
     },
     {
       "name": "radius",
       "type": "number",
       "defaultValue": "999",
-      "description": "گردیِ گوشهٔ قرص به پیکسل؛ ۹۹۹ همان کپسولِ کاملِ فعلی است."
+      "description": "Corner rounding of the pill in px; 999 gives the current full capsule."
     },
     {
       "name": "size",
       "type": "number",
       "defaultValue": "16",
-      "description": "اندازهٔ پایهٔ متنِ قرص‌ها به پیکسل."
+      "description": "Base font size of both pills in px."
     },
     {
       "name": "icon",
       "type": "ReactNode",
       "defaultValue": "Undo2",
-      "description": "آیکنِ دکمهٔ برگشت روی قرصِ لغو؛ پیش‌فرض آیکنِ بازگشت."
+      "description": "Icon of the undo button on the cancel pill; defaults to a mirrored `Undo2`."
     }
   ],
   "tips": [

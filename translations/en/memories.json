@@ -13,7 +13,14 @@
     "index": "Controlled current card (0 to count minus one); do not pass it while the deck is closed so the calm gather is not disturbed.",
     "onIndexChange": "Returns the card number on every change — dragging, buttons, the automatic return at the end.",
     "ariaLabel": "Accessibility label for the card area — in both the deck and open states.",
-    "className": "Extra class on the component container."
+    "className": "Extra class on the component container.",
+    "previousLabel": "Accessible name of the previous-memory button, which is disabled on the first card.",
+    "nextLabel": "Accessible name of the next-memory button; on the last card the same button becomes the end action.",
+    "closeLabel": "Accessible name of the close button, which folds the deck back to its stacked state.",
+    "endLabel": "Accessible name of the end button, the check that gathers the deck once the last card is reached.",
+    "cardRadius": "Corner radius of the card frames, in px; the open frame and the inner photo derive their radii from it.",
+    "gap": "Space between the round buttons under the card, in px.",
+    "onOpenChange": "Returns the open or close request as a boolean; pass `open` to control the deck from outside."
   },
   "tips": [
     "Directions are physical and RTL-friendly: \"next\" is always to the left — both when dragging the card and with the arrow key; the button arrows show the same direction.",

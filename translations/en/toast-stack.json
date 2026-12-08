@@ -15,7 +15,13 @@
     "errorColor": "Icon of the error toasts.",
     "ariaLabel": "Accessible name of the region the stack lives in.",
     "className": "Extra class for the frame.",
-    "autoPreview": "Site preview only: it plays the interaction on its own. Leave it off in normal use."
+    "autoPreview": "Site preview only: it plays the interaction on its own. Leave it off in normal use.",
+    "toasts": "The toast list, each `{ id?, type, title, body, actionLabel? }`; defaults to the five built-in samples that feed back in as items are dismissed.",
+    "maxVisible": "How many toasts are shown at once.",
+    "dismissLabel": "Fixed first part of the close button's label; the toast title is appended to it.",
+    "actionDoneTitle": "Title the toast switches to after its action button is pressed.",
+    "actionDoneBody": "Body text the toast switches to after its action button is pressed.",
+    "onAction": "Replaces the default behavior of the action button."
   },
   "tips": [
     "The stack always holds three toasts: dismissing one pulls the next item from the pool and a new one rises in at the front, so it never runs empty.",

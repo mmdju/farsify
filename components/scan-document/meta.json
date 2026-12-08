@@ -43,60 +43,60 @@
       "name": "resetDelay",
       "type": "number",
       "defaultValue": "1100",
-      "description": "چند میلی‌ثانیه متن «انجام شد» بماند و بعد دکمه برگردد."
+      "description": "How long the done text stays on the button before it returns to idle, in milliseconds."
     },
     {
       "name": "scanColor",
       "type": "string",
       "defaultValue": "\"\"",
-      "description": "رنگ تیغهٔ اسکن و هاله‌اش؛ خالی بماند نارنجیِ پیش‌فرض می‌ماند."
+      "description": "Color of the scan beam and its glow; empty keeps the default orange."
     },
     {
       "name": "paperColor",
       "type": "string",
       "defaultValue": "\"#ffffff\"",
-      "description": "رنگ کاغذ روی هر دو روی کارت."
+      "description": "Color of the paper on both faces of the card."
     },
     {
       "name": "buttonColor",
       "type": "string",
       "defaultValue": "\"\"",
-      "description": "رنگ سطح دکمه؛ خالی بماند رنگ تم می‌ماند."
+      "description": "Surface color of the button; empty keeps the theme color."
     },
     {
       "name": "buttonTextColor",
       "type": "string",
       "defaultValue": "\"\"",
-      "description": "رنگ نوشته و آیکن دکمه؛ خالی بماند رنگ تم می‌ماند."
+      "description": "Color of the button label and its icon; empty keeps the theme color."
     },
     {
       "name": "icon",
       "type": "ReactNode",
-      "description": "گلیف دلخواه دکمه؛ ندهی آیکن اسکن پیش‌فرض می‌ماند."
+      "description": "Custom glyph for the button; when omitted the default scan icon is used."
     },
     {
       "name": "ariaLabel",
       "type": "string",
       "defaultValue": "\"اسکنر سند\"",
-      "description": "نام دسترس‌پذیر کل صحنه."
+      "description": "Accessible name of the whole scene."
     },
     {
       "name": "width",
       "type": "number",
       "defaultValue": "110",
-      "description": "عرض کارت کاغذ به پیکسل؛ تیغهٔ اسکن هم با آن مقیاس می‌شود."
+      "description": "Width of the paper card in px; the scan beam width scales with it."
     },
     {
       "name": "height",
       "type": "number",
       "defaultValue": "150",
-      "description": "ارتفاع کارت کاغذ به پیکسل؛ مسیر تیغهٔ اسکن از آن مشتق می‌شود."
+      "description": "Height of the paper card in px; the travel of the beam is derived from it."
     },
     {
       "name": "disabled",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "دکمه را کم‌رنگ و بی‌اثر می‌کند و پیش‌نمایشِ خودکار را هم متوقف می‌کند."
+      "description": "Dims and disables the button and stops the automatic preview."
     }
   ],
   "tips": [

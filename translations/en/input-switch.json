@@ -15,7 +15,15 @@
     "buttonColor": "The two round buttons: the preset cycler and submit.",
     "buttonTextColor": "Icons inside the round buttons.",
     "textColor": "Typed text and the cycle chevrons.",
-    "placeholderColor": "Placeholder hint; an empty value derives a matte mix of the text and pill colors."
+    "placeholderColor": "Placeholder hint; an empty value derives a matte mix of the text and pill colors.",
+    "suggestions": "Plain-text presets to cycle through, without icons; `options` wins over it, and with neither the two built-in presets remain.",
+    "placeholder": "A fixed placeholder instead of the cycling presets; leave it out to keep the usual rotation.",
+    "submitLabel": "Accessible name of the arrow button, which shows no text of its own.",
+    "cycleLabel": "Prefix of the accessible name on the preset-cycle button, followed by the active preset.",
+    "radius": "Corner rounding of the bar, in px; omit it to keep a fully pill shape.",
+    "height": "Height of the bar in px; omit it to keep the natural 48px height.",
+    "disabled": "Turns off cycling, typing and submitting, and dims the bar.",
+    "ariaLabel": "Accessible name of the field; without it the active preset's text is used."
   },
   "tips": [
     "This is an AI-style prompt bar: the small button on the start side cycles through presets, each with its own icon and animated placeholder.",

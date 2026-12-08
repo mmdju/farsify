@@ -8,7 +8,17 @@
     "onChange": "Runs on every interval or weekday pick with the whole current value.",
     "className": "Extra class for the outer block.",
     "autoPreview": "Site preview only — the picker opens, picks weekly and confirms by itself. Leave it off in normal use; a real `onChange` never fires while it runs.",
-    "accentColor": "Accent of the confirm button and the selected chip; leave it empty to keep the theme's primary color."
+    "accentColor": "Accent of the confirm button and the selected chip; leave it empty to keep the theme's primary color.",
+    "weekdayLabels": "Short and full labels for the seven days from Saturday to Friday; each missing field falls back to the built-in name.",
+    "frequencyLabels": "Text of the four repeat frequencies; any key left out keeps its default.",
+    "surfaceColor": "Card surface; when empty the theme accent surface is used.",
+    "textColor": "Text color of the card; when empty the theme text color is used.",
+    "radius": "Corner rounding of the card and its inner panels in px; when omitted the theme rounding (`rounded-3xl`) is kept.",
+    "size": "Width and text size of the card.",
+    "ariaLabel": "Accessible name of the whole group.",
+    "openAriaLabel": "Accessible name of the chip that opens the frequency menu.",
+    "confirmAriaLabel": "Accessible name of the check button that confirms the choice.",
+    "disabled": "Turns off every selection and dims the card."
   },
   "tips": [
     "`defaultDay` counts from Saturday (0) to Friday (6), so it matches the Persian week without any mapping.",

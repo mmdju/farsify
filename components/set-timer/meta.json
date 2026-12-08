@@ -32,67 +32,67 @@
       "name": "goColor",
       "type": "string",
       "defaultValue": "\"#34c759\"",
-      "description": "سبزِ دکمه‌های شروع و ادامه؛ روی سطحِ روشن خودش تیره‌تر می‌شود تا خوانا بماند."
+      "description": "Green of the start and resume buttons; on a light surface it darkens so the label stays readable."
     },
     {
       "name": "minMinutes",
       "type": "number",
       "defaultValue": "1",
-      "description": "کمترین دقیقه‌ای که چرخ پیشنهاد می‌دهد."
+      "description": "Lowest minute the wheel offers; clamped to at least 1."
     },
     {
       "name": "maxMinutes",
       "type": "number",
       "defaultValue": "60",
-      "description": "بیشترین دقیقه‌ای که چرخ پیشنهاد می‌دهد."
+      "description": "Highest minute the wheel offers; never below `minMinutes`."
     },
     {
       "name": "defaultMinutes",
       "type": "number",
       "defaultValue": "5",
-      "description": "دقیقهٔ شروعِ چرخ و مقداری که پیش‌نمایشِ خودکار هر دور به آن برمی‌گردد."
+      "description": "Minute the wheel opens on and the value the automatic preview resets to each round; clamped into range."
     },
     {
       "name": "labels",
       "type": "{ idle?: string; start?: string; pause?: string; resume?: string; cancel?: string; minute?: string; remaining?: string; paused?: string }",
       "defaultValue": "{ idle: \"تایمر بذار\", start: \"شروع\", pause: \"توقف\", resume: \"ادامه\", cancel: \"لغو\", minute: \"دقیقه\", remaining: \"زمان باقی‌مانده {time}\", paused: \"، متوقف\" }",
-      "description": "متنِ همهٔ چهره‌ها و متنِ دسترس‌پذیرِ شمارش؛ در `remaining` جای‌نگهدارِ `{time}` با زمانِ باقی‌مانده پر می‌شود."
+      "description": "Text of every face plus the accessible countdown text; `{time}` in `remaining` is filled with the time left."
     },
     {
       "name": "ariaLabel",
       "type": "string",
       "defaultValue": "\"تایمر\"",
-      "description": "نامِ دسترس‌پذیرِ سطحِ تایمر."
+      "description": "Accessible name of the timer surface."
     },
     {
       "name": "onStart",
       "type": "() => void",
-      "description": "با فشردنِ شروع صدا زده می‌شود."
+      "description": "Called when start is pressed and the countdown begins."
     },
     {
       "name": "onPause",
       "type": "() => void",
-      "description": "وقتی شمارش متوقف می‌شود صدا زده می‌شود."
+      "description": "Called when a running countdown is paused."
     },
     {
       "name": "onResume",
       "type": "() => void",
-      "description": "وقتی شمارشِ متوقف دوباره ادامه پیدا می‌کند صدا زده می‌شود."
+      "description": "Called when a paused countdown continues."
     },
     {
       "name": "onCancel",
       "type": "() => void",
-      "description": "با فشردنِ لغو و برگشت به قرصِ اول صدا زده می‌شود."
+      "description": "Called when cancel is pressed and the surface returns to the compact pill."
     },
     {
       "name": "onComplete",
       "type": "() => void",
-      "description": "وقتی شمارش به صفر می‌رسد صدا زده می‌شود؛ پیش‌نمایشِ خودکار آن را صدا نمی‌زند."
+      "description": "Called when the countdown reaches zero; the automatic preview does not call it."
     },
     {
       "name": "className",
       "type": "string",
-      "description": "کلاسِ اضافه برای سطحِ ریشه."
+      "description": "Extra class for the root surface."
     }
   ],
   "tips": [

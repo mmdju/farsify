@@ -46,53 +46,53 @@
       "name": "idleLabel",
       "type": "string",
       "defaultValue": "\"حذف\"",
-      "description": "نام دسترس‌پذیر دکمهٔ سطل در حالت بسته."
+      "description": "Accessible name of the bin button while the panel is closed."
     },
     {
       "name": "confirmLabel",
       "type": "string",
       "defaultValue": "\"تأییدِ حذف\"",
-      "description": "نام دسترس‌پذیر دایرهٔ تأیید."
+      "description": "Accessible name of the confirm circle."
     },
     {
       "name": "cancelLabel",
       "type": "string",
       "defaultValue": "\"انصراف\"",
-      "description": "نام دسترس‌پذیر دایرهٔ انصراف."
+      "description": "Accessible name of the cancel circle."
     },
     {
       "name": "doneLabel",
       "type": "string",
       "defaultValue": "\"حذف شد\"",
-      "description": "متنی که بعد از حذف برای صفحه‌خوان اعلام می‌شود."
+      "description": "Text announced to screen readers once the deletion is confirmed."
     },
     {
       "name": "canceledLabel",
       "type": "string",
       "defaultValue": "\"لغو شد\"",
-      "description": "متنی که بعد از انصراف برای صفحه‌خوان اعلام می‌شود."
+      "description": "Text announced to screen readers after the action is canceled."
     },
     {
       "name": "size",
       "type": "number",
       "defaultValue": "48",
-      "description": "اندازهٔ خودِ دکمه به پیکسل؛ پنل و آیکن‌ها با همین نسبت بزرگ می‌شوند."
+      "description": "Width and height of the button in px; the panel and icons scale by the same ratio."
     },
     {
       "name": "radius",
       "type": "number",
       "defaultValue": "16",
-      "description": "شعاع گوشهٔ دکمه و پنل، پیکسل."
+      "description": "Corner radius of the button and the panel in px."
     },
     {
       "name": "icon",
       "type": "ReactNode",
-      "description": "گلیف دلخواه جای سطل؛ ندهی همان سطلِ متحرک می‌ماند."
+      "description": "Custom glyph in place of the bin; when omitted the animated bin is kept."
     },
     {
       "name": "ariaLabel",
       "type": "string",
-      "description": "نام دسترس‌پذیر دکمهٔ اصلی؛ بدهی جای `idleLabel` می‌نشیند."
+      "description": "Accessible name of the main button; when passed it replaces `idleLabel`."
     }
   ],
   "tips": [

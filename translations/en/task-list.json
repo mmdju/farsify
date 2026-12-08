@@ -9,7 +9,16 @@
     "size": "Row and font size; text comes from the project scale, not a raw number.",
     "accent": "Fill color of the box. Any CSS value works; it defaults to the row's text color, so it changes with the theme.",
     "checkColor": "Color of the check itself, on the filled box. It must contrast with `accent` — it defaults to the page color.",
-    "className": "Outer class on the `ul`; set the list width here."
+    "className": "Outer class on the `ul`; set the list width here.",
+    "heading": "Optional heading above the list; nothing is rendered when it is omitted.",
+    "labels": "Accessible name of the list and the done and open words announced after a row is toggled.",
+    "surfaceColor": "Background color behind the list; empty leaves it transparent on the page color.",
+    "textColor": "Color of the task labels; empty keeps the row's theme color.",
+    "rowColor": "Background color of each row card; empty keeps the row's theme color.",
+    "radius": "Row corner radius in px; falls back to the preset of `size`.",
+    "gap": "Vertical gap between the rows in px; falls back to the preset of `size`.",
+    "disabled": "Dims every row and makes it impossible to tick.",
+    "onTaskToggle": "Called with the task and its new state on every tick or untick."
   },
   "tips": [
     "For a single row, export `TaskItem` directly — it has the same state machine, without reordering and without the `aria-live` announcement.",

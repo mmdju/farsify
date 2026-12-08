@@ -67,13 +67,13 @@ export function Examples() {
 | `title` | `string` | `"در این صفحه"` | — | Title above the list. It also becomes the navigation's `aria-label`. |
 | `aria-label` | `string` | — | — | Accessible name of the navigation; if passed, it replaces `title` and the visual title stays untouched. |
 | `className` | `string` | — | — | Extra class for the root; set the column width from here. |
-| `activeColor` | `string` | `"var(--foreground)"` | — | رنگِ ردیف‌های رسیده و گره‌های ریل. |
-| `textColor` | `string` | `"var(--muted-foreground)"` | — | رنگِ ردیف‌هایی که هنوز نرسیده‌اند. |
-| `width` | `number` | — | — | عرضِ فهرست به px؛ خالی یعنی به اندازهٔ محتوا. |
-| `rowHeight` | `number` | `32` | — | حداقلِ ارتفاعِ هر ردیف به px. |
-| `onSelect` | `(item: RailTocItem, index: number) => void` | — | — | هنگامِ کلیک روی هر سرتیتر، همان آیتم و اندیسش را می‌دهد. |
-| `showTitle` | `boolean` | `true` | — | نمایشِ سرتیترِ بالای ریل. |
-| `ariaLabel` | `string` | — | — | برچسبِ دسترس‌پذیریِ ناوبری؛ خالی یعنی از title استفاده شود. |
+| `activeColor` | `string` | `"var(--foreground)"` | — | Color of the reached rows and the rail nodes. |
+| `textColor` | `string` | `"var(--muted-foreground)"` | — | Color of rows the reader has not reached yet. |
+| `width` | `number` | — | — | Width of the list in px; leave it out to size it to its content. |
+| `rowHeight` | `number` | `32` | — | Minimum height of each row, in px. |
+| `onSelect` | `(item: RailTocItem, index: number) => void` | — | — | Gives the clicked heading and its index; scrolling to that section still happens inside the component. |
+| `showTitle` | `boolean` | `true` | — | Shows the heading above the rail. |
+| `ariaLabel` | `string` | — | — | Accessible name for the navigation; leave it out to use `title`. |
 
 ## Tips
 

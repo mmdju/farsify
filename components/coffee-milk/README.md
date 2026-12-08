@@ -63,15 +63,15 @@ export function Examples() {
 | `tallHeight` | `number` | `56` | — | Bar height in the normal state; the slim state is always 26px. |
 | `ariaLabel` | `string` | — | — | Accessible label of the bar; by default it is composed from the two labels. |
 | `className` | `string` | — | — | Extra class on the component's container. |
-| `min` | `number` | `1` | — | کمترین سهمِ ممکن برای قهوه، درصد. |
-| `max` | `number` | `99` | — | بیشترین سهمِ ممکن برای قهوه، درصد. |
-| `step` | `number` | `1` | — | گامِ صفحه‌کلید با هر فلش، درصد؛ PageUp و PageDown ده برابرِ همین گام می‌روند. |
-| `height` | `number` | — | — | بلندیِ نوار در حالتِ عادی، پیکسل؛ نامِ تازهٔ `tallHeight` و وقتی بیاید بر آن مقدم است. |
-| `radius` | `number` | `16` | — | گردیِ گوشهٔ نوار در حالتِ عادی، پیکسل؛ حالتِ لاغر همیشه قرصی می‌ماند. |
-| `coffeeWordColor` | `string` | `""` | — | رنگِ واژهٔ «قهوه»؛ خالی بمانَد، رنگِ متنِ تم می‌ماند. |
-| `milkWordColor` | `string` | `""` | — | رنگِ واژهٔ «شیر»؛ خالی بمانَد، رنگِ متنِ تم می‌ماند. |
-| `showLabels` | `boolean` | `true` | — | برچسبِ واژه و درصدِ دو طرف را نشان می‌دهد. |
-| `disabled` | `boolean` | `false` | — | کشیدن و صفحه‌کلید را خاموش و نوار را کم‌رنگ می‌کند. |
+| `min` | `number` | `1` | — | Lowest possible coffee share, in percent. |
+| `max` | `number` | `99` | — | Highest possible coffee share, in percent. |
+| `step` | `number` | `1` | — | Keyboard step per arrow press, in percent, rounded to at least 1; PageUp and PageDown move ten steps. |
+| `height` | `number` | — | — | Bar height in the normal state, in px; when set it overrides `tallHeight`. |
+| `radius` | `number` | `16` | — | Corner rounding of the bar in the normal state, in px; the slim state is always a full pill. |
+| `coffeeWordColor` | `string` | `""` | — | Color of the coffee word in its label; when empty the built-in color is kept. |
+| `milkWordColor` | `string` | `""` | — | Color of the milk word in its label; when empty the built-in color is kept. |
+| `showLabels` | `boolean` | `true` | — | Whether the word and percentage labels are shown on both sides. |
+| `disabled` | `boolean` | `false` | — | Turns off dragging and the keyboard and dims the bar. |
 
 ## Tips
 

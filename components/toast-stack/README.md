@@ -51,12 +51,12 @@ export function TightStack() {
 | `ariaLabel` | `string` | `"اعلان‌ها"` | — | Accessible name of the region the stack lives in. |
 | `className` | `string` | `—` | — | Extra class for the frame. |
 | `autoPreview` | `boolean` | `false` | — | Site preview only: it plays the interaction on its own. Leave it off in normal use. |
-| `toasts` | `ToastItem[]` | `POOL` | — | فهرستِ اعلان‌ها؛ پیش‌فرض همان پنج اعلانِ نمونه است. |
-| `maxVisible` | `number` | `3` | — | چند اعلان هم‌زمان دیده شود. |
-| `dismissLabel` | `string` | `"بستن اعلان"` | — | بخشِ ثابتِ برچسبِ دکمهٔ بستن؛ عنوانِ اعلان به آن اضافه می‌شود. |
-| `actionDoneTitle` | `string` | `"پرداخت انجام شد"` | — | عنوانی که اعلان بعد از زدنِ دکمهٔ اقدام می‌گیرد. |
-| `actionDoneBody` | `string` | `"مبلغ از کارتت کم شد."` | — | متنی که اعلان بعد از زدنِ دکمهٔ اقدام می‌گیرد. |
-| `onAction` | `(toast: ToastItem) => void` | — | — | جای رفتارِ پیش‌فرضِ دکمهٔ اقدام را می‌گیرد. |
+| `toasts` | `ToastItem[]` | `POOL` | — | The toast list, each `{ id?, type, title, body, actionLabel? }`; defaults to the five built-in samples that feed back in as items are dismissed. |
+| `maxVisible` | `number` | `3` | — | How many toasts are shown at once. |
+| `dismissLabel` | `string` | `"بستن اعلان"` | — | Fixed first part of the close button's label; the toast title is appended to it. |
+| `actionDoneTitle` | `string` | `"پرداخت انجام شد"` | — | Title the toast switches to after its action button is pressed. |
+| `actionDoneBody` | `string` | `"مبلغ از کارتت کم شد."` | — | Body text the toast switches to after its action button is pressed. |
+| `onAction` | `(toast: ToastItem) => void` | — | — | Replaces the default behavior of the action button. |
 
 ## Tips
 

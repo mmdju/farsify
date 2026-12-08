@@ -59,14 +59,14 @@ export function Examples() {
 | `accent` | `string` | `"#fafafa"` | — | Fill of the check on the active row; the tick itself is drawn in the background colour. |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | — | Diameter of the circles, width of the panel, icon size and row height. |
 | `className` | `string` | `""` | — | Extra class for the row that holds the two circles. |
-| `triggerLabel` | `string` | `"انتخاب فیلتر"` | — | برچسبِ دسترس‌پذیریِ دکمهٔ بازکننده. |
-| `menuLabel` | `string` | `"انتخاب فیلتر"` | — | برچسبِ دسترس‌پذیریِ فهرستِ باز. |
-| `surfaceColor` | `string` | `""` | — | پس‌زمینهٔ پنل و نشانگرِ کنار؛ خالی یعنی رنگِ تم. |
-| `textColor` | `string` | `""` | — | رنگِ متن و آیکن‌های پنل و نشانگر؛ خالی یعنی رنگِ تم. |
-| `radius` | `number` | `20` | — | شعاعِ گوشهٔ پنلِ باز به px. |
-| `gap` | `number` | `2` | — | فاصلهٔ بینِ ردیف‌ها به px. |
-| `ariaLabel` | `string` | `"فیلترها"` | — | برچسبِ دسترس‌پذیریِ کلِ گروه. |
-| `disabled` | `boolean` | `false` | — | غیرفعال‌کردنِ بازشدن و انتخاب. |
+| `triggerLabel` | `string` | `"انتخاب فیلتر"` | — | Accessible name of the button that opens the panel. |
+| `menuLabel` | `string` | `"انتخاب فیلتر"` | — | Accessible name of the open list. |
+| `surfaceColor` | `string` | `""` | — | Background of the panel and the icon circle beside it; empty keeps the theme color. |
+| `textColor` | `string` | `""` | — | Color of the text and icons in the panel and the circle; empty keeps the theme color. |
+| `radius` | `number` | `20` | — | Corner radius of the open panel in px. |
+| `gap` | `number` | `2` | — | Space between the rows in px. |
+| `ariaLabel` | `string` | `"فیلترها"` | — | Accessible name of the whole group. |
+| `disabled` | `boolean` | `false` | — | Blocks opening the panel and picking a filter. |
 
 ## Tips
 

@@ -73,13 +73,13 @@ const index = items.findIndex(
 | `onChange` | `(index: number) => void` | — | — | Returns the new index on every selection. |
 | `dotColor` | `string` | `var(--primary, currentColor)` | — | Dot color. Any CSS value is accepted; if your project has no `--brand`, it falls back to the text color. |
 | `className` | `string` | — | — | Outer class on the `ul`; set the column width from here. |
-| `dotSize` | `number` | `6` | — | قطرِ نقطهٔ نشانگر به px. |
-| `itemHeight` | `number` | `28` | — | حداقلِ ارتفاعِ هر ردیف به px. |
-| `gap` | `number` | `4` | — | فاصلهٔ بینِ ردیف‌ها به px. |
-| `radius` | `number` | `8` | — | شعاعِ گوشهٔ هر ردیف به px. |
-| `fontSize` | `number` | `14` | — | اندازهٔ متنِ ردیف‌ها و سرگروه به px. |
-| `width` | `number` | — | — | عرضِ فهرست به px؛ خالی یعنی به اندازهٔ محتوا. |
-| `ariaLabel` | `string` | — | — | برچسبِ دسترس‌پذیریِ فهرست. |
+| `dotSize` | `number` | `6` | — | Diameter of the indicator dot in px, snapped to device pixels. |
+| `itemHeight` | `number` | `28` | — | Minimum height of each row in px. |
+| `gap` | `number` | `4` | — | Space between rows in px. |
+| `radius` | `number` | `8` | — | Corner radius of each row in px. |
+| `fontSize` | `number` | `14` | — | Text size of the rows and group headings in px. |
+| `width` | `number` | — | — | Width of the list in px; when omitted it fits its content. |
+| `ariaLabel` | `string` | — | — | Accessible name of the list; the `aria-label` attribute is accepted as well. |
 
 ## Tips
 

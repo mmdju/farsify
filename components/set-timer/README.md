@@ -52,18 +52,18 @@ export function Examples() {
 | `autoPreview` | `boolean` | `false` | — | Site preview only — the timer opens the wheel, rolls it and runs, then cancels. Leave it off in normal use. |
 | `progressColor` | `string` | `"#ff9f0a"` | — | Color of the countdown ring, the pause face and the minute highlight. |
 | `surfaceColor` | `string` | `"#2c2c2c"` | — | The surface behind the whole timer; any CSS color works and the text flips to stay readable on it. |
-| `goColor` | `string` | `"#34c759"` | — | سبزِ دکمه‌های شروع و ادامه؛ روی سطحِ روشن خودش تیره‌تر می‌شود تا خوانا بماند. |
-| `minMinutes` | `number` | `1` | — | کمترین دقیقه‌ای که چرخ پیشنهاد می‌دهد. |
-| `maxMinutes` | `number` | `60` | — | بیشترین دقیقه‌ای که چرخ پیشنهاد می‌دهد. |
-| `defaultMinutes` | `number` | `5` | — | دقیقهٔ شروعِ چرخ و مقداری که پیش‌نمایشِ خودکار هر دور به آن برمی‌گردد. |
-| `labels` | `{ idle?: string; start?: string; pause?: string; resume?: string; cancel?: string; minute?: string; remaining?: string; paused?: string }` | `{ idle: "تایمر بذار", start: "شروع", pause: "توقف", resume: "ادامه", cancel: "لغو", minute: "دقیقه", remaining: "زمان باقی‌مانده {time}", paused: "، متوقف" }` | — | متنِ همهٔ چهره‌ها و متنِ دسترس‌پذیرِ شمارش؛ در `remaining` جای‌نگهدارِ `{time}` با زمانِ باقی‌مانده پر می‌شود. |
-| `ariaLabel` | `string` | `"تایمر"` | — | نامِ دسترس‌پذیرِ سطحِ تایمر. |
-| `onStart` | `() => void` | — | — | با فشردنِ شروع صدا زده می‌شود. |
-| `onPause` | `() => void` | — | — | وقتی شمارش متوقف می‌شود صدا زده می‌شود. |
-| `onResume` | `() => void` | — | — | وقتی شمارشِ متوقف دوباره ادامه پیدا می‌کند صدا زده می‌شود. |
-| `onCancel` | `() => void` | — | — | با فشردنِ لغو و برگشت به قرصِ اول صدا زده می‌شود. |
-| `onComplete` | `() => void` | — | — | وقتی شمارش به صفر می‌رسد صدا زده می‌شود؛ پیش‌نمایشِ خودکار آن را صدا نمی‌زند. |
-| `className` | `string` | — | — | کلاسِ اضافه برای سطحِ ریشه. |
+| `goColor` | `string` | `"#34c759"` | — | Green of the start and resume buttons; on a light surface it darkens so the label stays readable. |
+| `minMinutes` | `number` | `1` | — | Lowest minute the wheel offers; clamped to at least 1. |
+| `maxMinutes` | `number` | `60` | — | Highest minute the wheel offers; never below `minMinutes`. |
+| `defaultMinutes` | `number` | `5` | — | Minute the wheel opens on and the value the automatic preview resets to each round; clamped into range. |
+| `labels` | `{ idle?: string; start?: string; pause?: string; resume?: string; cancel?: string; minute?: string; remaining?: string; paused?: string }` | `{ idle: "تایمر بذار", start: "شروع", pause: "توقف", resume: "ادامه", cancel: "لغو", minute: "دقیقه", remaining: "زمان باقی‌مانده {time}", paused: "، متوقف" }` | — | Text of every face plus the accessible countdown text; `{time}` in `remaining` is filled with the time left. |
+| `ariaLabel` | `string` | `"تایمر"` | — | Accessible name of the timer surface. |
+| `onStart` | `() => void` | — | — | Called when start is pressed and the countdown begins. |
+| `onPause` | `() => void` | — | — | Called when a running countdown is paused. |
+| `onResume` | `() => void` | — | — | Called when a paused countdown continues. |
+| `onCancel` | `() => void` | — | — | Called when cancel is pressed and the surface returns to the compact pill. |
+| `onComplete` | `() => void` | — | — | Called when the countdown reaches zero; the automatic preview does not call it. |
+| `className` | `string` | — | — | Extra class for the root surface. |
 
 ## Tips
 

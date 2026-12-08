@@ -65,13 +65,13 @@ export function Examples() {
 | `onIndexChange` | `(index: number) => void` | — | — | Returns the card number on every change — dragging, buttons, the automatic return at the end. |
 | `ariaLabel` | `string` | — | — | Accessibility label for the card area — in both the deck and open states. |
 | `className` | `string` | — | — | Extra class on the component container. |
-| `previousLabel` | `string` | `"خاطرهٔ قبلی"` | — | برچسبِ دسترس‌پذیریِ دکمهٔ خاطرهٔ قبلی. |
-| `nextLabel` | `string` | `"خاطرهٔ بعدی"` | — | برچسبِ دسترس‌پذیریِ دکمهٔ خاطرهٔ بعدی. |
-| `closeLabel` | `string` | `"بستن و برگشتن به دِک"` | — | برچسبِ دسترس‌پذیریِ دکمهٔ بستن. |
-| `endLabel` | `string` | `"پایان و جمع‌کردنِ دِک"` | — | برچسبِ دسترس‌پذیریِ دکمهٔ پایان که دِک را جمع می‌کند. |
-| `cardRadius` | `number` | `12` | — | شعاعِ گوشهٔ قابِ کارت‌ها، پیکسل. |
-| `gap` | `number` | `10` | — | فاصلهٔ بین دکمه‌های گردِ پایین، پیکسل. |
-| `onOpenChange` | `(open: boolean) => void` | — | — | درخواستِ باز یا بسته‌شدن را برمی‌گرداند؛ با open کنترل می‌شود. |
+| `previousLabel` | `string` | `"خاطرهٔ قبلی"` | — | Accessible name of the previous-memory button, which is disabled on the first card. |
+| `nextLabel` | `string` | `"خاطرهٔ بعدی"` | — | Accessible name of the next-memory button; on the last card the same button becomes the end action. |
+| `closeLabel` | `string` | `"بستن و برگشتن به دِک"` | — | Accessible name of the close button, which folds the deck back to its stacked state. |
+| `endLabel` | `string` | `"پایان و جمع‌کردنِ دِک"` | — | Accessible name of the end button, the check that gathers the deck once the last card is reached. |
+| `cardRadius` | `number` | `12` | — | Corner radius of the card frames, in px; the open frame and the inner photo derive their radii from it. |
+| `gap` | `number` | `10` | — | Space between the round buttons under the card, in px. |
+| `onOpenChange` | `(open: boolean) => void` | — | — | Returns the open or close request as a boolean; pass `open` to control the deck from outside. |
 
 ## Tips
 

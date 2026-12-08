@@ -73,42 +73,42 @@
       "name": "previousLabel",
       "type": "string",
       "defaultValue": "\"خاطرهٔ قبلی\"",
-      "description": "برچسبِ دسترس‌پذیریِ دکمهٔ خاطرهٔ قبلی."
+      "description": "Accessible name of the previous-memory button, which is disabled on the first card."
     },
     {
       "name": "nextLabel",
       "type": "string",
       "defaultValue": "\"خاطرهٔ بعدی\"",
-      "description": "برچسبِ دسترس‌پذیریِ دکمهٔ خاطرهٔ بعدی."
+      "description": "Accessible name of the next-memory button; on the last card the same button becomes the end action."
     },
     {
       "name": "closeLabel",
       "type": "string",
       "defaultValue": "\"بستن و برگشتن به دِک\"",
-      "description": "برچسبِ دسترس‌پذیریِ دکمهٔ بستن."
+      "description": "Accessible name of the close button, which folds the deck back to its stacked state."
     },
     {
       "name": "endLabel",
       "type": "string",
       "defaultValue": "\"پایان و جمع‌کردنِ دِک\"",
-      "description": "برچسبِ دسترس‌پذیریِ دکمهٔ پایان که دِک را جمع می‌کند."
+      "description": "Accessible name of the end button, the check that gathers the deck once the last card is reached."
     },
     {
       "name": "cardRadius",
       "type": "number",
       "defaultValue": "12",
-      "description": "شعاعِ گوشهٔ قابِ کارت‌ها، پیکسل."
+      "description": "Corner radius of the card frames, in px; the open frame and the inner photo derive their radii from it."
     },
     {
       "name": "gap",
       "type": "number",
       "defaultValue": "10",
-      "description": "فاصلهٔ بین دکمه‌های گردِ پایین، پیکسل."
+      "description": "Space between the round buttons under the card, in px."
     },
     {
       "name": "onOpenChange",
       "type": "(open: boolean) => void",
-      "description": "درخواستِ باز یا بسته‌شدن را برمی‌گرداند؛ با open کنترل می‌شود."
+      "description": "Returns the open or close request as a boolean; pass `open` to control the deck from outside."
     }
   ],
   "tips": [

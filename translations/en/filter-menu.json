@@ -10,7 +10,15 @@
     "onChange": "Called with the id of the filter that was picked.",
     "accent": "Fill of the check on the active row; the tick itself is drawn in the background colour.",
     "size": "Diameter of the circles, width of the panel, icon size and row height.",
-    "className": "Extra class for the row that holds the two circles."
+    "className": "Extra class for the row that holds the two circles.",
+    "triggerLabel": "Accessible name of the button that opens the panel.",
+    "menuLabel": "Accessible name of the open list.",
+    "surfaceColor": "Background of the panel and the icon circle beside it; empty keeps the theme color.",
+    "textColor": "Color of the text and icons in the panel and the circle; empty keeps the theme color.",
+    "radius": "Corner radius of the open panel in px.",
+    "gap": "Space between the rows in px.",
+    "ariaLabel": "Accessible name of the whole group.",
+    "disabled": "Blocks opening the panel and picking a filter."
   },
   "tips": [
     "Labels are printed on one line inside a fixed-height row, so keep each filter label short; a long label is clipped rather than wrapped.",

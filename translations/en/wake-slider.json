@@ -24,7 +24,8 @@
     "showValue": "Show the value number next to the track.",
     "formatValue": "Formatting of the displayed number.",
     "disabled": "Disable the whole control.",
-    "ariaLabel": "Screen reader label."
+    "ariaLabel": "Screen reader label.",
+    "className": "Extra classes on the root element that holds the track and the value label."
   },
   "tips": [
     "Want a tall wave? Raise `reach` and `sensitivity` together — either one alone has little effect.",

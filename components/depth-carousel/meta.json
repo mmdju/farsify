@@ -141,7 +141,7 @@
       "name": "className",
       "type": "string",
       "defaultValue": "\"\"",
-      "description": "کلاس‌های اضافی روی ریشهٔ کاروسل."
+      "description": "Extra classes on the carousel root."
     }
   ],
   "tips": [

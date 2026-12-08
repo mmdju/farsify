@@ -72,15 +72,15 @@ import { TaskItem } from "@/components/farsify/task-list";
 | `accent` | `string` | `currentColor` | — | Fill color of the box. Any CSS value works; it defaults to the row's text color, so it changes with the theme. |
 | `checkColor` | `string` | `var(--background, #ffffff)` | — | Color of the check itself, on the filled box. It must contrast with `accent` — it defaults to the page color. |
 | `className` | `string` | — | — | Outer class on the `ul`; set the list width here. |
-| `heading` | `ReactNode` | — | — | عنوان اختیاری بالای فهرست؛ خالی بماند، چیزی رندر نمی‌شود. |
-| `labels` | `{ list?: string; done?: string; open?: string }` | `{ list: "فهرست کارها", done: "انجام شد", open: "باز شد" }` | — | متن نام دسترس‌پذیر فهرست و اعلام وضعیت انجام/باز شدن کار. |
-| `surfaceColor` | `string` | `""` | — | رنگ سطح پشت فهرست؛ خالی بماند شفاف و هم‌رنگ صفحه می‌ماند. |
-| `textColor` | `string` | `""` | — | رنگ نوشتهٔ کارها؛ خالی بماند رنگ تمِ خودِ ردیف می‌ماند. |
-| `rowColor` | `string` | `""` | — | رنگ کارت هر ردیف؛ خالی بماند رنگ تمِ خودِ ردیف می‌ماند. |
-| `radius` | `number` | — | — | شعاع گوشهٔ ردیف به پیکسل؛ ندهی از `size` پیروی می‌کند. |
-| `gap` | `number` | — | — | فاصلهٔ عمودی ردیف‌ها به پیکسل؛ ندهی از `size` پیروی می‌کند. |
-| `disabled` | `boolean` | `false` | — | همهٔ ردیف‌ها را کم‌رنگ و غیرقابل‌تیک می‌کند. |
-| `onTaskToggle` | `(task: Task, done: boolean) => void` | — | — | با هر تیک یا برداشتنِ تیک، همان کار و وضعیت تازه‌اش را می‌دهد. |
+| `heading` | `ReactNode` | — | — | Optional heading above the list; nothing is rendered when it is omitted. |
+| `labels` | `{ list?: string; done?: string; open?: string }` | `{ list: "فهرست کارها", done: "انجام شد", open: "باز شد" }` | — | Accessible name of the list and the done and open words announced after a row is toggled. |
+| `surfaceColor` | `string` | `""` | — | Background color behind the list; empty leaves it transparent on the page color. |
+| `textColor` | `string` | `""` | — | Color of the task labels; empty keeps the row's theme color. |
+| `rowColor` | `string` | `""` | — | Background color of each row card; empty keeps the row's theme color. |
+| `radius` | `number` | — | — | Row corner radius in px; falls back to the preset of `size`. |
+| `gap` | `number` | — | — | Vertical gap between the rows in px; falls back to the preset of `size`. |
+| `disabled` | `boolean` | `false` | — | Dims every row and makes it impossible to tick. |
+| `onTaskToggle` | `(task: Task, done: boolean) => void` | — | — | Called with the task and its new state on every tick or untick. |
 
 ## Tips
 

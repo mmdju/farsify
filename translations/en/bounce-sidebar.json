@@ -8,7 +8,14 @@
     "defaultValue": "Initial index in uncontrolled mode.",
     "onChange": "Returns the new index on every selection.",
     "dotColor": "Dot color. Any CSS value is accepted; if your project has no `--brand`, it falls back to the text color.",
-    "className": "Outer class on the `ul`; set the column width from here."
+    "className": "Outer class on the `ul`; set the column width from here.",
+    "dotSize": "Diameter of the indicator dot in px, snapped to device pixels.",
+    "itemHeight": "Minimum height of each row in px.",
+    "gap": "Space between rows in px.",
+    "radius": "Corner radius of each row in px.",
+    "fontSize": "Text size of the rows and group headings in px.",
+    "width": "Width of the list in px; when omitted it fits its content.",
+    "ariaLabel": "Accessible name of the list; the `aria-label` attribute is accepted as well."
   },
   "tips": [
     "The brand color sits on the dot only; headings are white and the same size as the rows so the hierarchy is built from weight, not from the accent color.",

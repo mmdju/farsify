@@ -75,7 +75,7 @@ export function VolumeLevel() {
 | `formatValue` | `(value: number) => string` | — | — | Formatting of the displayed number. |
 | `disabled` | `boolean` | `false` | — | Disable the whole control. |
 | `ariaLabel` | `string` | `"مقدار"` | — | Screen reader label. |
-| `className` | `string` | `""` | — | کلاس‌های اضافی روی ریشهٔ اسلایدر. |
+| `className` | `string` | `""` | — | Extra classes on the root element that holds the track and the value label. |
 
 ## Tips
 

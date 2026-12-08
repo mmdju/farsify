@@ -54,60 +54,60 @@
     {
       "name": "title",
       "type": "string",
-      "description": "سرتیترِ بالای گزینه‌ها؛ خالی یعنی بدونِ سرتیتر."
+      "description": "Optional heading above the options; empty renders no heading."
     },
     {
       "name": "surfaceColor",
       "type": "string",
       "defaultValue": "\"\"",
-      "description": "رنگِ سطحِ نوارِ کنارِ پیش‌نمایش؛ خالی یعنی رنگِ همان تم."
+      "description": "Color of the sidebar strip in the preview; empty uses the theme's own color."
     },
     {
       "name": "panelColor",
       "type": "string",
       "defaultValue": "\"\"",
-      "description": "رنگِ پنلِ پیش‌نمایش؛ خالی یعنی رنگِ همان تم."
+      "description": "Color of the preview panel; empty uses the theme's own color."
     },
     {
       "name": "borderColor",
       "type": "string",
       "defaultValue": "\"\"",
-      "description": "رنگِ خط‌های دورِ اجزای پیش‌نمایش؛ خالی یعنی رنگِ همان تم."
+      "description": "Color of the outlines around the preview elements; empty uses the theme's own color."
     },
     {
       "name": "textColor",
       "type": "string",
       "defaultValue": "\"\"",
-      "description": "رنگِ جوهرِ پررنگِ پیش‌نمایش؛ خالی یعنی رنگِ همان تم."
+      "description": "Color of the strong ink in the preview; empty uses the theme's own color."
     },
     {
       "name": "mutedColor",
       "type": "string",
       "defaultValue": "\"\"",
-      "description": "رنگِ بلوک‌های کم‌رنگِ پیش‌نمایش؛ خالی یعنی رنگِ همان تم."
+      "description": "Color of the dimmed blocks in the preview; empty uses the theme's own color."
     },
     {
       "name": "accentColor",
       "type": "string",
       "defaultValue": "\"\"",
-      "description": "رنگِ کاشی‌های پیش‌نمایش؛ خالی یعنی رنگِ همان تم."
+      "description": "Color of the tiles in the preview; empty uses the theme's own color."
     },
     {
       "name": "radius",
       "type": "number",
       "defaultValue": "12",
-      "description": "شعاعِ گوشهٔ کارت‌ها به px."
+      "description": "Card corner radius in px; the selection and focus rings are derived from it."
     },
     {
       "name": "itemSize",
       "type": "number",
-      "description": "عرضِ هر گزینه به px؛ خالی یعنی اندازهٔ پیش‌فرض."
+      "description": "Width of each option in px; empty keeps the default 160px card with a 4:3 ratio."
     },
     {
       "name": "ariaLabel",
       "type": "string",
       "defaultValue": "\"تم\"",
-      "description": "برچسبِ دسترس‌پذیریِ گروهِ گزینه‌ها."
+      "description": "Accessible name of the group of options."
     }
   ],
   "tips": [

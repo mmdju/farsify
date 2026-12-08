@@ -62,16 +62,16 @@ export function Examples() {
 | `autoPlayInterval` | `number` | `3500` | — | Milliseconds between auto-play steps, clamped to at least 500. |
 | `pauseOnHover` | `boolean` | `true` | — | Pause auto-play while the pointer is over the card. |
 | `onItemChange` | `(index: number \| null) => void` | — | — | Called with the open item's index whenever it changes, or `null` when everything is closed. |
-| `prevLabel` | `string` | `"قبلی"` | — | برچسبِ دسترس‌پذیریِ دکمهٔ قبلی. |
-| `nextLabel` | `string` | `"بعدی"` | — | برچسبِ دسترس‌پذیریِ دکمهٔ بعدی. |
-| `ariaLabel` | `string` | `"آکاردئونِ مراحلِ سفر"` | — | برچسبِ دسترس‌پذیریِ ناحیهٔ کارت. |
-| `staticImageAlt` | `string` | `"کمپ در غروبِ کوهستان"` | — | متنِ جایگزینِ تصویرِ پس‌زمینه. |
-| `surfaceColor` | `string` | `""` | — | رنگِ سطحِ کارت؛ خالی یعنی رنگِ تم. |
-| `textColor` | `string` | `""` | — | رنگِ متنِ کارت؛ خالی یعنی رنگِ تم. |
-| `accentColor` | `string` | `""` | — | رنگِ لهجه (دیسکِ علامتِ باز)؛ خالی یعنی رنگِ تم. |
-| `radius` | `number` | `36` | — | شعاعِ گوشهٔ بیرونیِ کارت و تصویر، پیکسل. |
-| `gap` | `number` | `10` | — | فاصلهٔ بین قرص‌ها، پیکسل. |
-| `showNavigation` | `boolean` | `true` | — | نوارِ قبلی/بعدی را نشان می‌دهد. |
+| `prevLabel` | `string` | `"قبلی"` | — | Accessible label of the previous button in the corner deck. |
+| `nextLabel` | `string` | `"بعدی"` | — | Accessible label of the next button in the corner deck. |
+| `ariaLabel` | `string` | `"آکاردئونِ مراحلِ سفر"` | — | Accessible name of the card's group region. |
+| `staticImageAlt` | `string` | `"کمپ در غروبِ کوهستان"` | — | Alternative text for the backdrop photo shown while no item is open. |
+| `surfaceColor` | `string` | `""` | — | Card surface color; when empty the theme surface is used. |
+| `textColor` | `string` | `""` | — | Text color of the card; when empty the theme text color is used. |
+| `accentColor` | `string` | `""` | — | Background of the icon disc on the open pill; when empty the theme accent is used. |
+| `radius` | `number` | `36` | — | Corner radius of the card and its photo in px; the inner pills scale down from it. |
+| `gap` | `number` | `10` | — | Space between the pills in px. |
+| `showNavigation` | `boolean` | `true` | — | Whether the prev/next deck and its counter appear in the bottom corner. |
 
 ## Tips
 

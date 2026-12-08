@@ -10,7 +10,17 @@
     "labels": "Show the Persian label (\"Dark\"/\"Light\") under each card; the label lights up when selected.",
     "disabled": "Dims the whole group and makes it ignore the pointer and the keyboard (`aria-disabled` is set too).",
     "itemClassName": "Extra class for each option's button — for example, to change the width of the cards.",
-    "className": "Extra class for the group container (it sits on `flex gap-5`)."
+    "className": "Extra class for the group container (it sits on `flex gap-5`).",
+    "title": "Optional heading above the options; empty renders no heading.",
+    "surfaceColor": "Color of the sidebar strip in the preview; empty uses the theme's own color.",
+    "panelColor": "Color of the preview panel; empty uses the theme's own color.",
+    "borderColor": "Color of the outlines around the preview elements; empty uses the theme's own color.",
+    "textColor": "Color of the strong ink in the preview; empty uses the theme's own color.",
+    "mutedColor": "Color of the dimmed blocks in the preview; empty uses the theme's own color.",
+    "accentColor": "Color of the tiles in the preview; empty uses the theme's own color.",
+    "radius": "Card corner radius in px; the selection and focus rings are derived from it.",
+    "itemSize": "Width of each option in px; empty keeps the default 160px card with a 4:3 ratio.",
+    "ariaLabel": "Accessible name of the group of options."
   },
   "tips": [
     "Besides clicking and the arrows, `Home` selects the first option and `End` the last — standard radiogroup behavior, which this component has too.",

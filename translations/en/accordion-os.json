@@ -12,7 +12,17 @@
     "autoPlay": "Whether the open item advances on its own.",
     "autoPlayInterval": "Milliseconds between auto-play steps, clamped to at least 500.",
     "pauseOnHover": "Pause auto-play while the pointer is over the card.",
-    "onItemChange": "Called with the open item's index whenever it changes, or `null` when everything is closed."
+    "onItemChange": "Called with the open item's index whenever it changes, or `null` when everything is closed.",
+    "prevLabel": "Accessible label of the previous button in the corner deck.",
+    "nextLabel": "Accessible label of the next button in the corner deck.",
+    "ariaLabel": "Accessible name of the card's group region.",
+    "staticImageAlt": "Alternative text for the backdrop photo shown while no item is open.",
+    "surfaceColor": "Card surface color; when empty the theme surface is used.",
+    "textColor": "Text color of the card; when empty the theme text color is used.",
+    "accentColor": "Background of the icon disc on the open pill; when empty the theme accent is used.",
+    "radius": "Corner radius of the card and its photo in px; the inner pills scale down from it.",
+    "gap": "Space between the pills in px.",
+    "showNavigation": "Whether the prev/next deck and its counter appear in the bottom corner."
   },
   "tips": [
     "Pills change size through real layout values, not scale transforms, so titles never stretch or squish and the card stays sharp on every frame.",

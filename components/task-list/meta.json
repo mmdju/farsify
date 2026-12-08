@@ -52,52 +52,52 @@
     {
       "name": "heading",
       "type": "ReactNode",
-      "description": "عنوان اختیاری بالای فهرست؛ خالی بماند، چیزی رندر نمی‌شود."
+      "description": "Optional heading above the list; nothing is rendered when it is omitted."
     },
     {
       "name": "labels",
       "type": "{ list?: string; done?: string; open?: string }",
       "defaultValue": "{ list: \"فهرست کارها\", done: \"انجام شد\", open: \"باز شد\" }",
-      "description": "متن نام دسترس‌پذیر فهرست و اعلام وضعیت انجام/باز شدن کار."
+      "description": "Accessible name of the list and the done and open words announced after a row is toggled."
     },
     {
       "name": "surfaceColor",
       "type": "string",
       "defaultValue": "\"\"",
-      "description": "رنگ سطح پشت فهرست؛ خالی بماند شفاف و هم‌رنگ صفحه می‌ماند."
+      "description": "Background color behind the list; empty leaves it transparent on the page color."
     },
     {
       "name": "textColor",
       "type": "string",
       "defaultValue": "\"\"",
-      "description": "رنگ نوشتهٔ کارها؛ خالی بماند رنگ تمِ خودِ ردیف می‌ماند."
+      "description": "Color of the task labels; empty keeps the row's theme color."
     },
     {
       "name": "rowColor",
       "type": "string",
       "defaultValue": "\"\"",
-      "description": "رنگ کارت هر ردیف؛ خالی بماند رنگ تمِ خودِ ردیف می‌ماند."
+      "description": "Background color of each row card; empty keeps the row's theme color."
     },
     {
       "name": "radius",
       "type": "number",
-      "description": "شعاع گوشهٔ ردیف به پیکسل؛ ندهی از `size` پیروی می‌کند."
+      "description": "Row corner radius in px; falls back to the preset of `size`."
     },
     {
       "name": "gap",
       "type": "number",
-      "description": "فاصلهٔ عمودی ردیف‌ها به پیکسل؛ ندهی از `size` پیروی می‌کند."
+      "description": "Vertical gap between the rows in px; falls back to the preset of `size`."
     },
     {
       "name": "disabled",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "همهٔ ردیف‌ها را کم‌رنگ و غیرقابل‌تیک می‌کند."
+      "description": "Dims every row and makes it impossible to tick."
     },
     {
       "name": "onTaskToggle",
       "type": "(task: Task, done: boolean) => void",
-      "description": "با هر تیک یا برداشتنِ تیک، همان کار و وضعیت تازه‌اش را می‌دهد."
+      "description": "Called with the task and its new state on every tick or untick."
     }
   ],
   "tips": [

@@ -10,7 +10,16 @@
     "textColor": "Digits, the caret and the focus ring.",
     "successColor": "The tick and the word beside it once the code verifies.",
     "className": "Extra class for the wrapper.",
-    "autoPreview": "Site preview only: it plays the interaction on its own. Leave it off in normal use."
+    "autoPreview": "Site preview only: it plays the interaction on its own. Leave it off in normal use.",
+    "radius": "Corner rounding of the cells; the newer name for `corner` and it wins when both are given.",
+    "slotSize": "Height of each cell in px; the cell width and the digit size scale from it.",
+    "gap": "Space between cells, in px.",
+    "successLabel": "Text next to the tick once the code is correct.",
+    "ariaLabel": "Accessible name of the field while typing; without it the field is named by its digit count.",
+    "successAriaLabel": "Accessible name of the field after the code is confirmed; it invites a tap for a new code.",
+    "disabled": "Turns off typing and interaction and dims the row.",
+    "autoFocus": "Focuses the field on first render.",
+    "onComplete": "Called with the accepted code; the automatic preview does not call it."
   },
   "tips": [
     "`answer` is a demonstration knob, not validation: no code is ever checked. Send the code yourself and render the same verified state for a real sign-in.",

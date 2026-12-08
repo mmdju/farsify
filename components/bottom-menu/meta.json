@@ -26,55 +26,55 @@
       "name": "mainNav",
       "type": "{ view: BottomMenuView; label: string; icon?: LucideIcon }[]",
       "defaultValue": "MAIN_NAV",
-      "description": "دکمه‌های نوار پایین به ترتیب؛ آیکنِ هر دکمه اختیاری است و پیش‌فرضِ همان پنل را می‌گیرد."
+      "description": "Buttons of the bottom bar in order; each icon is optional and falls back to the default icon of its panel."
     },
     {
       "name": "homeItems",
       "type": "{ text: string; icon?: LucideIcon }[]",
       "defaultValue": "HOME_ITEMS",
-      "description": "ردیف‌های پنلِ «افزودن»."
+      "description": "Rows of the add panel, each with optional icon."
     },
     {
       "name": "searchOptions",
       "type": "{ text: string; icon?: LucideIcon }[]",
       "defaultValue": "SEARCH_OPTIONS",
-      "description": "ردیف‌های پنلِ جستجو."
+      "description": "Quick filter buttons that sit under the search field."
     },
     {
       "name": "notificationTypes",
       "type": "string[]",
       "defaultValue": "NOTIFICATION_TYPES",
-      "description": "ردیف‌های پنلِ اعلان‌ها."
+      "description": "Category rows of the notifications panel."
     },
     {
       "name": "profileLinks",
       "type": "string[]",
       "defaultValue": "PROFILE_LINKS",
-      "description": "ردیف‌های پنلِ حساب من."
+      "description": "Links listed in the account panel above the logout button."
     },
     {
       "name": "themeOptions",
       "type": "{ key: BottomMenuTheme; text: string; icon?: LucideIcon }[]",
       "defaultValue": "THEME_OPTIONS",
-      "description": "گزینه‌های پنلِ پوسته."
+      "description": "Choices of the theme panel; `key` is the theme that row selects."
     },
     {
       "name": "searchPlaceholder",
       "type": "string",
       "defaultValue": "\"جستجو…\"",
-      "description": "متنِ راهنمای کادرِ جستجو."
+      "description": "Placeholder text of the search field."
     },
     {
       "name": "searchLabel",
       "type": "string",
       "defaultValue": "\"جستجو\"",
-      "description": "برچسبِ دسترس‌پذیریِ کادرِ جستجو."
+      "description": "Accessible name of the search field."
     },
     {
       "name": "logoutLabel",
       "type": "string",
       "defaultValue": "\"خروج\"",
-      "description": "متنِ دکمهٔ خروج."
+      "description": "Text of the logout button at the bottom of the account panel."
     },
     {
       "name": "view",
@@ -87,7 +87,7 @@
         "profile",
         "theme"
       ],
-      "description": "پنلِ باز؛ وقتی بدی دکمه‌ها خودشان وضعیت را عوض نمی‌کنند."
+      "description": "Controlled open panel; when passed, the bar buttons no longer change the panel on their own."
     },
     {
       "name": "defaultView",
@@ -101,12 +101,12 @@
         "profile",
         "theme"
       ],
-      "description": "پنلِ باز در اولین رندر."
+      "description": "Panel open on the first render in uncontrolled mode; the closed bar by default."
     },
     {
       "name": "onViewChange",
       "type": "(view: BottomMenuState) => void",
-      "description": "هر درخواستِ باز یا بسته‌شدنِ پنل را برمی‌گرداند."
+      "description": "Called with every request to open or close a panel, including an outside click or Escape."
     },
     {
       "name": "theme",
@@ -116,7 +116,7 @@
         "dark",
         "system"
       ],
-      "description": "پوستهٔ انتخابیِ controlled."
+      "description": "Controlled selected theme; pass it together with `onThemeChange`."
     },
     {
       "name": "defaultTheme",
@@ -127,54 +127,54 @@
         "dark",
         "system"
       ],
-      "description": "پوستهٔ انتخابی در اولین رندر."
+      "description": "Theme selected on the first render in uncontrolled mode; light by default."
     },
     {
       "name": "onThemeChange",
       "type": "(theme: BottomMenuTheme) => void",
-      "description": "پوستهٔ انتخاب‌شده توسط کاربر را برمی‌گرداند."
+      "description": "Called with the theme the user picks."
     },
     {
       "name": "surfaceColor",
       "type": "string",
       "defaultValue": "\"\"",
-      "description": "رنگِ سطحِ نوار و پنل‌ها؛ خالی یعنی رنگِ تم."
+      "description": "Background color of the bar and its panels; empty keeps the theme color."
     },
     {
       "name": "textColor",
       "type": "string",
       "defaultValue": "\"\"",
-      "description": "رنگِ متنِ نوار و پنل‌ها؛ خالی یعنی رنگِ تم."
+      "description": "Text color of the bar and its panels; empty keeps the theme color."
     },
     {
       "name": "mutedColor",
       "type": "string",
       "defaultValue": "\"\"",
-      "description": "رنگِ متن و آیکن‌های غیرفعال؛ خالی یعنی رنگِ تم."
+      "description": "Color of the inactive labels and icons; empty keeps the theme color."
     },
     {
       "name": "radius",
       "type": "number",
       "defaultValue": "18",
-      "description": "شعاعِ گوشهٔ نوار و پنل‌ها، پیکسل."
+      "description": "Corner radius of the bar and its panels in px."
     },
     {
       "name": "ariaLabel",
       "type": "string",
       "defaultValue": "\"منوی پایین\"",
-      "description": "برچسبِ دسترس‌پذیریِ کلِ منو."
+      "description": "Accessible name of the whole menu group."
     },
     {
       "name": "toolbarLabel",
       "type": "string",
       "defaultValue": "\"منوی پایین\"",
-      "description": "برچسبِ دسترس‌پذیریِ خودِ نوار."
+      "description": "Accessible name of the toolbar itself."
     },
     {
       "name": "className",
       "type": "string",
       "defaultValue": "\"\"",
-      "description": "کلاسِ اضافه برای ریشه."
+      "description": "Extra class for the root wrapper."
     }
   ],
   "tips": [

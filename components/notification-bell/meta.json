@@ -65,33 +65,33 @@
       "name": "badgeColor",
       "type": "string",
       "defaultValue": "\"\"",
-      "description": "رنگ دلخواه نشان؛ خالی بماند رنگِ `color` استفاده می‌شود."
+      "description": "Custom badge color; when empty the `color` preset is used."
     },
     {
       "name": "labels",
       "type": "{ idle?: string; unread?: string }",
       "defaultValue": "{ idle: \"اعلان‌ها\", unread: \"اعلان‌ها، {count} خوانده‌نشده\" }",
-      "description": "متن صفحه‌خوان؛ در متنِ خوانده‌نشده جای `{count}` عدد فارسی می‌نشیند."
+      "description": "Screen reader text; `{count}` in the unread text is replaced with the count in Persian digits."
     },
     {
       "name": "icon",
       "type": "ReactNode",
-      "description": "گلیف دلخواه جای زنگولهٔ پیش‌فرض؛ ندهی همان زنگوله می‌ماند."
+      "description": "Custom glyph in place of the default bell; leave it out to keep the bell."
     },
     {
       "name": "ringDuration",
       "type": "number",
-      "description": "مدت لرزش به میلی‌ثانیه؛ ندهی فنر طبیعیِ خودش می‌لرزد."
+      "description": "Length of the rattle in milliseconds; omit it to let the natural spring swing."
     },
     {
       "name": "ariaLabel",
       "type": "string",
-      "description": "نام دسترس‌پذیر دکمه؛ ندهی متنِ وضعیتِ پنهان نامش می‌ماند."
+      "description": "Accessible name of the button; without it the hidden status text names it."
     },
     {
       "name": "onClick",
       "type": "MouseEventHandler<HTMLButtonElement>",
-      "description": "با هر کلیک واقعی روی زنگوله صدا زده می‌شود."
+      "description": "Called on every real click on the bell."
     }
   ],
   "tips": [

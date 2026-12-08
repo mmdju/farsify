@@ -46,15 +46,15 @@ export function SixDigits() {
 | `successColor` | `string` | `"#22c55e"` | — | The tick and the word beside it once the code verifies. |
 | `className` | `string` | `—` | — | Extra class for the wrapper. |
 | `autoPreview` | `boolean` | `false` | — | Site preview only: it plays the interaction on its own. Leave it off in normal use. |
-| `radius` | `number` | — | — | گردیِ گوشهٔ خانه‌ها؛ نامِ تازهٔ `corner` و وقتی بیاید بر آن مقدم است. |
-| `slotSize` | `number` | `60` | — | بلندیِ هر خانه به پیکسل؛ عرض و اندازهٔ رقم‌ها هم با آن مقیاس می‌شوند. |
-| `gap` | `number` | `10` | — | فاصلهٔ خانه‌ها از هم، پیکسل. |
-| `successLabel` | `string` | `"تأیید شد"` | — | متنِ کنارِ تیک پس از کدِ درست. |
-| `ariaLabel` | `string` | — | — | نامِ دسترس‌پذیرِ فیلد هنگامِ تایپ؛ ندهی، «کد N رقمی» ساخته می‌شود. |
-| `successAriaLabel` | `string` | `"تأیید شد؛ بزن تا کد جدید بزنی"` | — | نامِ دسترس‌پذیرِ فیلد پس از تأییدِ کد. |
-| `disabled` | `boolean` | `false` | — | تایپ و تعامل را خاموش می‌کند و ردیف را کم‌رنگ نشان می‌دهد. |
-| `autoFocus` | `boolean` | `false` | — | فیلد را در اولین نمایش فوکوس می‌دهد. |
-| `onComplete` | `(code: string) => void` | — | — | با پذیرفته شدنِ کد صدا زده می‌شود و کد را برمی‌گرداند؛ پیش‌نمایشِ خودکار آن را صدا نمی‌زند. |
+| `radius` | `number` | — | — | Corner rounding of the cells; the newer name for `corner` and it wins when both are given. |
+| `slotSize` | `number` | `60` | — | Height of each cell in px; the cell width and the digit size scale from it. |
+| `gap` | `number` | `10` | — | Space between cells, in px. |
+| `successLabel` | `string` | `"تأیید شد"` | — | Text next to the tick once the code is correct. |
+| `ariaLabel` | `string` | — | — | Accessible name of the field while typing; without it the field is named by its digit count. |
+| `successAriaLabel` | `string` | `"تأیید شد؛ بزن تا کد جدید بزنی"` | — | Accessible name of the field after the code is confirmed; it invites a tap for a new code. |
+| `disabled` | `boolean` | `false` | — | Turns off typing and interaction and dims the row. |
+| `autoFocus` | `boolean` | `false` | — | Focuses the field on first render. |
+| `onComplete` | `(code: string) => void` | — | — | Called with the accepted code; the automatic preview does not call it. |
 
 ## Tips
 

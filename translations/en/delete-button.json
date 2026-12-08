@@ -8,7 +8,16 @@
     "autoPreview": "For the site preview only: it opens itself, confirms, and starts over. Leave it off in normal use.",
     "onConfirm": "When confirm is pressed; at the moment the check settles. Hand the actual deletion work to this.",
     "onCancel": "Called by the cross, a second click on the bin, or Escape.",
-    "className": "Extra class for the root box (whose width changes as it opens)."
+    "className": "Extra class for the root box (whose width changes as it opens).",
+    "idleLabel": "Accessible name of the bin button while the panel is closed.",
+    "confirmLabel": "Accessible name of the confirm circle.",
+    "cancelLabel": "Accessible name of the cancel circle.",
+    "doneLabel": "Text announced to screen readers once the deletion is confirmed.",
+    "canceledLabel": "Text announced to screen readers after the action is canceled.",
+    "size": "Width and height of the button in px; the panel and icons scale by the same ratio.",
+    "radius": "Corner radius of the button and the panel in px.",
+    "icon": "Custom glyph in place of the bin; when omitted the animated bin is kept.",
+    "ariaLabel": "Accessible name of the main button; when passed it replaces `idleLabel`."
   },
   "tips": [
     "This button is safer than a single-step button for an irreversible action: the first click only opens the panel and the decision is made with the second click.",

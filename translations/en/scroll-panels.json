@@ -11,7 +11,15 @@
     "panelHeight": "Height of the panel row.",
     "peak": "How many pixels the side panels open outward at their peak before returning.",
     "flipStart": "Where in the scroll progress the flip starts (0 to 1); a lower value means it turns over sooner.",
-    "innerRadius": "Maximum radius of the panels' inner corners while they collapse."
+    "innerRadius": "Maximum radius of the panels' inner corners while they collapse.",
+    "radius": "Corner radius of the panels' outer corners, in px.",
+    "gap": "Space between the panels, in px.",
+    "ariaLabel": "Accessible name of the region that holds the panels.",
+    "imageAlt": "Alt text of the panel image; empty marks it as decorative.",
+    "surfaceColor": "Background color of the whole scroll track; empty leaves it on the theme.",
+    "textColor": "Text color on the panel backs; empty uses each card's own `textColor`.",
+    "accentColor": "Color of the number and kicker row on the panel backs and of the progress bar.",
+    "showProgress": "Shows a thin scroll progress bar at the bottom of the sticky stage."
   },
   "tips": [
     "Choose a wide, landscape image; the trio crops it, so it's better to keep the subject in the middle.",

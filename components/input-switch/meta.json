@@ -85,45 +85,45 @@
     {
       "name": "suggestions",
       "type": "string[]",
-      "description": "متنِ پیشنهادهای چرخشی بدون آیکن؛ `options` که بیاید بر آن مقدم است و ندهی، دو پیشنهادِ پیش‌فرض می‌ماند."
+      "description": "Plain-text presets to cycle through, without icons; `options` wins over it, and with neither the two built-in presets remain."
     },
     {
       "name": "placeholder",
       "type": "string",
-      "description": "یک جای‌نگهدارِ ثابت به‌جای پیشنهادهای چرخشی؛ ندهی، همان چرخشِ همیشگی می‌ماند."
+      "description": "A fixed placeholder instead of the cycling presets; leave it out to keep the usual rotation."
     },
     {
       "name": "submitLabel",
       "type": "string",
       "defaultValue": "\"ارسال\"",
-      "description": "نامِ دسترس‌پذیرِ دکمهٔ فلش (دکمه متنی نشان نمی‌دهد)."
+      "description": "Accessible name of the arrow button, which shows no text of its own."
     },
     {
       "name": "cycleLabel",
       "type": "string",
       "defaultValue": "\"تغییر پیشنهاد\"",
-      "description": "پیشوندِ نامِ دسترس‌پذیرِ دکمهٔ چرخشِ پیشنهادها."
+      "description": "Prefix of the accessible name on the preset-cycle button, followed by the active preset."
     },
     {
       "name": "radius",
       "type": "number",
-      "description": "گردیِ گوشهٔ نوار، پیکسل؛ ندهی، کاملاً قرصی می‌ماند."
+      "description": "Corner rounding of the bar, in px; omit it to keep a fully pill shape."
     },
     {
       "name": "height",
       "type": "number",
-      "description": "ارتفاعِ نوار، پیکسل؛ ندهی، ارتفاعِ طبیعی (۴۸px) می‌ماند."
+      "description": "Height of the bar in px; omit it to keep the natural 48px height."
     },
     {
       "name": "disabled",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "چرخشِ پیشنهاد، تایپ و ارسال را خاموش و نوار را کم‌رنگ می‌کند."
+      "description": "Turns off cycling, typing and submitting, and dims the bar."
     },
     {
       "name": "ariaLabel",
       "type": "string",
-      "description": "نامِ دسترس‌پذیرِ فیلد؛ ندهی، متنِ پیشنهادِ فعال استفاده می‌شود."
+      "description": "Accessible name of the field; without it the active preset's text is used."
     }
   ],
   "tips": [

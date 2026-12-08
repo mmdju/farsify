@@ -9,7 +9,13 @@
     "size": "Button diameter in pixels; the bell, badge and badge font are all scaled from it.",
     "color": "Badge color; the same five default system colors.",
     "disabled": "Dimmed and unresponsive to the pointer.",
-    "className": "Extra class for the button itself."
+    "className": "Extra class for the button itself.",
+    "badgeColor": "Custom badge color; when empty the `color` preset is used.",
+    "labels": "Screen reader text; `{count}` in the unread text is replaced with the count in Persian digits.",
+    "icon": "Custom glyph in place of the default bell; leave it out to keep the bell.",
+    "ringDuration": "Length of the rattle in milliseconds; omit it to let the natural spring swing.",
+    "ariaLabel": "Accessible name of the button; without it the hidden status text names it.",
+    "onClick": "Called on every real click on the bell."
   },
   "tips": [
     "Pass `count` from your own data source; the bell rattles as soon as the number goes up, so no `ref` or manual method is needed.",

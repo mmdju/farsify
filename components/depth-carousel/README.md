@@ -90,7 +90,7 @@ export function Examples() {
 | `showControls` | `boolean` | `true` | — | The two arrows beside the scene. |
 | `showIndicators` | `boolean` | `true` | — | The dots at the bottom of the scene; the active dot stretches. |
 | `onChange` | `(index: number, item: { image: string; alt?: string }) => void` | `—` | — | Called when the active card changes. |
-| `className` | `string` | `""` | — | کلاس‌های اضافی روی ریشهٔ کاروسل. |
+| `className` | `string` | `""` | — | Extra classes on the carousel root. |
 
 ## Tips
 

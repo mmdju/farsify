@@ -46,41 +46,41 @@
       "name": "dotSize",
       "type": "number",
       "defaultValue": "6",
-      "description": "قطرِ نقطهٔ نشانگر به px."
+      "description": "Diameter of the indicator dot in px, snapped to device pixels."
     },
     {
       "name": "itemHeight",
       "type": "number",
       "defaultValue": "28",
-      "description": "حداقلِ ارتفاعِ هر ردیف به px."
+      "description": "Minimum height of each row in px."
     },
     {
       "name": "gap",
       "type": "number",
       "defaultValue": "4",
-      "description": "فاصلهٔ بینِ ردیف‌ها به px."
+      "description": "Space between rows in px."
     },
     {
       "name": "radius",
       "type": "number",
       "defaultValue": "8",
-      "description": "شعاعِ گوشهٔ هر ردیف به px."
+      "description": "Corner radius of each row in px."
     },
     {
       "name": "fontSize",
       "type": "number",
       "defaultValue": "14",
-      "description": "اندازهٔ متنِ ردیف‌ها و سرگروه به px."
+      "description": "Text size of the rows and group headings in px."
     },
     {
       "name": "width",
       "type": "number",
-      "description": "عرضِ فهرست به px؛ خالی یعنی به اندازهٔ محتوا."
+      "description": "Width of the list in px; when omitted it fits its content."
     },
     {
       "name": "ariaLabel",
       "type": "string",
-      "description": "برچسبِ دسترس‌پذیریِ فهرست."
+      "description": "Accessible name of the list; the `aria-label` attribute is accepted as well."
     }
   ],
   "tips": [

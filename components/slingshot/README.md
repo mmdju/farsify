@@ -53,13 +53,13 @@ export function HotShot() {
 | `ariaLabel` | `string` | `"توپ رو بکش و رها کن؛ با کلیدهای جهت‌دار نشونه بگیر و با کلید فاصله پرتش کن"` | — | Accessible name of the ball, for when the default Persian label does not fit the page. |
 | `className` | `string` | `—` | — | Extra class for the stage. |
 | `autoPreview` | `boolean` | `false` | — | Site preview only: it plays the interaction on its own. Leave it off in normal use. |
-| `labels` | `{ ball?: string }` | `{}` | — | برچسب‌های دسترس‌پذیر؛ فعلاً نامِ توپ. |
-| `socketSize` | `number` | `38` | — | شعاعِ حفره و کپسولِ کش به پیکسل. |
-| `ballSize` | `number` | `29` | — | شعاعِ توپ به پیکسل؛ اندازهٔ فیزیک و برخورد هم با آن مقیاس می‌خورد. |
-| `targetSize` | `number` | `28` | — | اندازهٔ نشانِ هدف داخلِ توپ به پیکسل. |
-| `targetIcon` | `ReactNode` | `ArrowUp` | — | نشانِ هدف داخلِ توپ؛ پیش‌فرض فلشِ رو به بالا. |
-| `disabled` | `boolean` | `false` | — | کشیدن، کیبورد و پیش‌نمایشِ خودکار را می‌بندد. |
-| `onLaunch` | `(launch: { power: number; angle: number }) => void` | — | — | هنگامِ رها شدن، قدرت (۰ تا ۱) و زاویهٔ پرتاب (درجه) را می‌دهد. |
+| `labels` | `{ ball?: string }` | `{}` | — | Accessible labels; currently only `ball`, the name of the ball. |
+| `socketSize` | `number` | `38` | — | Radius of the socket and of the stretched band, in px. |
+| `ballSize` | `number` | `29` | — | Radius of the ball in px; the physics and the edge collisions scale with it. |
+| `targetSize` | `number` | `28` | — | Size of the default arrow inside the ball, in px; ignored when `targetIcon` is set. |
+| `targetIcon` | `ReactNode` | `ArrowUp` | — | Mark drawn inside the ball; defaults to an up arrow. |
+| `disabled` | `boolean` | `false` | — | Blocks dragging, keyboard control and the automatic preview. |
+| `onLaunch` | `(launch: { power: number; angle: number }) => void` | — | — | Called on release with the pull strength from 0 to 1 and the launch angle in degrees. |
 
 ## Tips
 

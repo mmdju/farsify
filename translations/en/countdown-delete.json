@@ -10,7 +10,13 @@
     "softColor": "Background of the cancel pill while the countdown runs.",
     "onCountdownEnd": "Fires once when the countdown reaches zero, right before the button reverts to its delete state. Hand the actual deletion work to this.",
     "className": "Extra class for the root box.",
-    "autoPreview": "Site preview only — the button counts down to zero and returns by itself. Leave it off in normal use; `onCountdownEnd` never fires while it runs."
+    "autoPreview": "Site preview only — the button counts down to zero and returns by itself. Leave it off in normal use; `onCountdownEnd` never fires while it runs.",
+    "ariaLabel": "Accessible label of the delete pill; the cancel pill takes its own `cancelLabel`.",
+    "surfaceColor": "Soft surface of the cancel pill; when empty it uses `softColor`.",
+    "textColor": "Color of the text and icon on the red surface; when empty they are white.",
+    "radius": "Corner rounding of the pill in px; 999 gives the current full capsule.",
+    "size": "Base font size of both pills in px.",
+    "icon": "Icon of the undo button on the cancel pill; defaults to a mirrored `Undo2`."
   },
   "tips": [
     "This is a two-step delete: the first click only arms the countdown and every second of it stays cancelable — gentler than a confirm dialog for irreversible actions.",

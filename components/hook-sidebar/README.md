@@ -72,13 +72,13 @@ const index = items.findIndex((item) => item.href === pathname);
 | `color` | `string` | `var(--primary, currentColor)` | — | Color of the active line. Any CSS value works; if your project has no `--brand`, it falls back to the text color. |
 | `dashed` | `boolean` | `true` | — | Dashed line (default) or a solid line. |
 | `className` | `string` | — | — | Outer class on the `nav`; set the column width here. |
-| `cornerRadius` | `number` | `6` | — | شعاعِ گوشهٔ قلاب و اندازهٔ نشانگر به px. |
-| `itemHeight` | `number` | `32` | — | حداقلِ ارتفاعِ هر ردیف به px. |
-| `gap` | `number` | `2` | — | فاصلهٔ بینِ ردیف‌ها به px. |
-| `radius` | `number` | `8` | — | شعاعِ گوشهٔ هر ردیف به px. |
-| `fontSize` | `number` | `14` | — | اندازهٔ متنِ ردیف‌ها و سرتیتر به px. |
-| `width` | `number` | — | — | عرضِ ریل به px؛ خالی یعنی به اندازهٔ محتوا. |
-| `ariaLabel` | `string` | — | — | برچسبِ دسترس‌پذیریِ ناوبری؛ خالی یعنی از label استفاده شود. |
+| `cornerRadius` | `number` | `6` | — | Radius of the hook's bend, in px; the elbow that reaches into the row is sized from it. |
+| `itemHeight` | `number` | `32` | — | Minimum height of each row, in px. |
+| `gap` | `number` | `2` | — | Space between rows, in px. |
+| `radius` | `number` | `8` | — | Corner radius of each row, in px. |
+| `fontSize` | `number` | `14` | — | Font size of the rows and the heading, in px; the line height follows it. |
+| `width` | `number` | — | — | Width of the rail in px; leave it out to size the column to its content. |
+| `ariaLabel` | `string` | — | — | Accessible name for the navigation; leave it out to use `label`. |
 
 ## Tips
 

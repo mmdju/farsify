@@ -5,7 +5,19 @@
   "props": {
     "autoPreview": "Site preview only — the timer opens the wheel, rolls it and runs, then cancels. Leave it off in normal use.",
     "progressColor": "Color of the countdown ring, the pause face and the minute highlight.",
-    "surfaceColor": "The surface behind the whole timer; any CSS color works and the text flips to stay readable on it."
+    "surfaceColor": "The surface behind the whole timer; any CSS color works and the text flips to stay readable on it.",
+    "goColor": "Green of the start and resume buttons; on a light surface it darkens so the label stays readable.",
+    "minMinutes": "Lowest minute the wheel offers; clamped to at least 1.",
+    "maxMinutes": "Highest minute the wheel offers; never below `minMinutes`.",
+    "defaultMinutes": "Minute the wheel opens on and the value the automatic preview resets to each round; clamped into range.",
+    "labels": "Text of every face plus the accessible countdown text; `{time}` in `remaining` is filled with the time left.",
+    "ariaLabel": "Accessible name of the timer surface.",
+    "onStart": "Called when start is pressed and the countdown begins.",
+    "onPause": "Called when a running countdown is paused.",
+    "onResume": "Called when a paused countdown continues.",
+    "onCancel": "Called when cancel is pressed and the surface returns to the compact pill.",
+    "onComplete": "Called when the countdown reaches zero; the automatic preview does not call it.",
+    "className": "Extra class for the root surface."
   },
   "tips": [
     "The minutes wheel is `@ncdai/react-wheel-picker`; the component imports its stylesheet itself, so the package has to be installed in the project.",

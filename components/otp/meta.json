@@ -68,53 +68,53 @@
     {
       "name": "radius",
       "type": "number",
-      "description": "گردیِ گوشهٔ خانه‌ها؛ نامِ تازهٔ `corner` و وقتی بیاید بر آن مقدم است."
+      "description": "Corner rounding of the cells; the newer name for `corner` and it wins when both are given."
     },
     {
       "name": "slotSize",
       "type": "number",
       "defaultValue": "60",
-      "description": "بلندیِ هر خانه به پیکسل؛ عرض و اندازهٔ رقم‌ها هم با آن مقیاس می‌شوند."
+      "description": "Height of each cell in px; the cell width and the digit size scale from it."
     },
     {
       "name": "gap",
       "type": "number",
       "defaultValue": "10",
-      "description": "فاصلهٔ خانه‌ها از هم، پیکسل."
+      "description": "Space between cells, in px."
     },
     {
       "name": "successLabel",
       "type": "string",
       "defaultValue": "\"تأیید شد\"",
-      "description": "متنِ کنارِ تیک پس از کدِ درست."
+      "description": "Text next to the tick once the code is correct."
     },
     {
       "name": "ariaLabel",
       "type": "string",
-      "description": "نامِ دسترس‌پذیرِ فیلد هنگامِ تایپ؛ ندهی، «کد N رقمی» ساخته می‌شود."
+      "description": "Accessible name of the field while typing; without it the field is named by its digit count."
     },
     {
       "name": "successAriaLabel",
       "type": "string",
       "defaultValue": "\"تأیید شد؛ بزن تا کد جدید بزنی\"",
-      "description": "نامِ دسترس‌پذیرِ فیلد پس از تأییدِ کد."
+      "description": "Accessible name of the field after the code is confirmed; it invites a tap for a new code."
     },
     {
       "name": "disabled",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "تایپ و تعامل را خاموش می‌کند و ردیف را کم‌رنگ نشان می‌دهد."
+      "description": "Turns off typing and interaction and dims the row."
     },
     {
       "name": "autoFocus",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "فیلد را در اولین نمایش فوکوس می‌دهد."
+      "description": "Focuses the field on first render."
     },
     {
       "name": "onComplete",
       "type": "(code: string) => void",
-      "description": "با پذیرفته شدنِ کد صدا زده می‌شود و کد را برمی‌گرداند؛ پیش‌نمایشِ خودکار آن را صدا نمی‌زند."
+      "description": "Called with the accepted code; the automatic preview does not call it."
     }
   ],
   "tips": [

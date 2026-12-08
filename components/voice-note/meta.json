@@ -73,31 +73,31 @@
       "name": "labels",
       "type": "{ idle?: string; holdAria?: string; recordingAria?: string; play?: string; pause?: string; delete?: string; cancel?: string; cancelArmed?: string }",
       "defaultValue": "{}",
-      "description": "متن‌ها و نام‌های دسترس‌پذیر: راهنمای بی‌کاری، حالتِ ضبط، پخش/مکث، حذف و دو حالتِ لغو."
+      "description": "Replacement text and accessible names for the idle prompt and its hold instruction, the recording state, play and pause, delete, and both cancel hints."
     },
     {
       "name": "minDuration",
       "type": "number",
       "defaultValue": "500",
-      "description": "کوتاه‌ترین ضبطی که نگه داشته می‌شود، به میلی‌ثانیه."
+      "description": "Shortest take that is kept, in milliseconds; anything shorter is treated as a tap and dropped."
     },
     {
       "name": "maxDuration",
       "type": "number",
       "defaultValue": "30000",
-      "description": "بلندترین ضبط پیش از توقفِ خودکار، به میلی‌ثانیه."
+      "description": "Longest recording before it stops itself, in milliseconds."
     },
     {
       "name": "showTimer",
       "type": "boolean",
       "defaultValue": "true",
-      "description": "نمایشِ زمانِ ضبط و طولِ کلیپ."
+      "description": "Shows the recording time and the length of the clip."
     },
     {
       "name": "disabled",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "ضبط، پخش و جابه‌جاییِ کلیپ را می‌بندد."
+      "description": "Blocks recording, playback and scrubbing of the clip."
     }
   ],
   "tips": [

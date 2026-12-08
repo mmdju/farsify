@@ -72,61 +72,61 @@
       "name": "prevLabel",
       "type": "string",
       "defaultValue": "\"قبلی\"",
-      "description": "برچسبِ دسترس‌پذیریِ دکمهٔ قبلی."
+      "description": "Accessible label of the previous button in the corner deck."
     },
     {
       "name": "nextLabel",
       "type": "string",
       "defaultValue": "\"بعدی\"",
-      "description": "برچسبِ دسترس‌پذیریِ دکمهٔ بعدی."
+      "description": "Accessible label of the next button in the corner deck."
     },
     {
       "name": "ariaLabel",
       "type": "string",
       "defaultValue": "\"آکاردئونِ مراحلِ سفر\"",
-      "description": "برچسبِ دسترس‌پذیریِ ناحیهٔ کارت."
+      "description": "Accessible name of the card's group region."
     },
     {
       "name": "staticImageAlt",
       "type": "string",
       "defaultValue": "\"کمپ در غروبِ کوهستان\"",
-      "description": "متنِ جایگزینِ تصویرِ پس‌زمینه."
+      "description": "Alternative text for the backdrop photo shown while no item is open."
     },
     {
       "name": "surfaceColor",
       "type": "string",
       "defaultValue": "\"\"",
-      "description": "رنگِ سطحِ کارت؛ خالی یعنی رنگِ تم."
+      "description": "Card surface color; when empty the theme surface is used."
     },
     {
       "name": "textColor",
       "type": "string",
       "defaultValue": "\"\"",
-      "description": "رنگِ متنِ کارت؛ خالی یعنی رنگِ تم."
+      "description": "Text color of the card; when empty the theme text color is used."
     },
     {
       "name": "accentColor",
       "type": "string",
       "defaultValue": "\"\"",
-      "description": "رنگِ لهجه (دیسکِ علامتِ باز)؛ خالی یعنی رنگِ تم."
+      "description": "Background of the icon disc on the open pill; when empty the theme accent is used."
     },
     {
       "name": "radius",
       "type": "number",
       "defaultValue": "36",
-      "description": "شعاعِ گوشهٔ بیرونیِ کارت و تصویر، پیکسل."
+      "description": "Corner radius of the card and its photo in px; the inner pills scale down from it."
     },
     {
       "name": "gap",
       "type": "number",
       "defaultValue": "10",
-      "description": "فاصلهٔ بین قرص‌ها، پیکسل."
+      "description": "Space between the pills in px."
     },
     {
       "name": "showNavigation",
       "type": "boolean",
       "defaultValue": "true",
-      "description": "نوارِ قبلی/بعدی را نشان می‌دهد."
+      "description": "Whether the prev/next deck and its counter appear in the bottom corner."
     }
   ],
   "tips": [

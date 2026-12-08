@@ -6,7 +6,13 @@
     "books": "The shelf's books (`title`, `author`, `cloth`, `foil`, `blurb`, `content` and optional `height`/`width`/`label`); defaults to the component's own five books with Persian text.",
     "series": "Series name; the header of the right-hand pages and the foot of each back cover.",
     "count": "How many of the first books on the shelf are shown; without it all of them, and `0` also means all (not none).",
-    "autoOpen": "Open the first book automatically — for the site's auto preview."
+    "autoOpen": "Open the first book automatically — for the site's auto preview.",
+    "labels": "Shelf and page labels: accessible names for a spine and a book, the next and previous page buttons, plus the end-of-book heading and its closing hint.",
+    "colors": "Colors of the book itself: paper, ink, ink for strong text, the folded corner and the shelf wood; any key left out falls back to the component default.",
+    "shelfHeight": "Height of the shelf row in px.",
+    "onOpenChange": "Called with the open state whenever a book opens or closes, for syncing with outside state.",
+    "className": "Extra class on the root, whether it is the shelf or the reading table.",
+    "style": "Inline style for the root, applied after the color variables."
   },
   "tips": [
     "It has no dependencies — not even `motion`; everything is hand-rolled physics on requestAnimationFrame plus pure CSS: covers with a heavy-swing hinge equation, pages with folded-paper geometry (the fold is the perpendicular bisector of the line from the corner to the target).",

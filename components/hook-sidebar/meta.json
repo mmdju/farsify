@@ -57,41 +57,41 @@
       "name": "cornerRadius",
       "type": "number",
       "defaultValue": "6",
-      "description": "شعاعِ گوشهٔ قلاب و اندازهٔ نشانگر به px."
+      "description": "Radius of the hook's bend, in px; the elbow that reaches into the row is sized from it."
     },
     {
       "name": "itemHeight",
       "type": "number",
       "defaultValue": "32",
-      "description": "حداقلِ ارتفاعِ هر ردیف به px."
+      "description": "Minimum height of each row, in px."
     },
     {
       "name": "gap",
       "type": "number",
       "defaultValue": "2",
-      "description": "فاصلهٔ بینِ ردیف‌ها به px."
+      "description": "Space between rows, in px."
     },
     {
       "name": "radius",
       "type": "number",
       "defaultValue": "8",
-      "description": "شعاعِ گوشهٔ هر ردیف به px."
+      "description": "Corner radius of each row, in px."
     },
     {
       "name": "fontSize",
       "type": "number",
       "defaultValue": "14",
-      "description": "اندازهٔ متنِ ردیف‌ها و سرتیتر به px."
+      "description": "Font size of the rows and the heading, in px; the line height follows it."
     },
     {
       "name": "width",
       "type": "number",
-      "description": "عرضِ ریل به px؛ خالی یعنی به اندازهٔ محتوا."
+      "description": "Width of the rail in px; leave it out to size the column to its content."
     },
     {
       "name": "ariaLabel",
       "type": "string",
-      "description": "برچسبِ دسترس‌پذیریِ ناوبری؛ خالی یعنی از label استفاده شود."
+      "description": "Accessible name for the navigation; leave it out to use `label`."
     }
   ],
   "tips": [

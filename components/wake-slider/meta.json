@@ -141,7 +141,7 @@
       "name": "className",
       "type": "string",
       "defaultValue": "\"\"",
-      "description": "کلاس‌های اضافی روی ریشهٔ اسلایدر."
+      "description": "Extra classes on the root element that holds the track and the value label."
     }
   ],
   "tips": [

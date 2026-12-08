@@ -13,7 +13,16 @@
     "gap": "Spacing between the two bars at the divide line, in px.",
     "tallHeight": "Bar height in the normal state; the slim state is always 26px.",
     "ariaLabel": "Accessible label of the bar; by default it is composed from the two labels.",
-    "className": "Extra class on the component's container."
+    "className": "Extra class on the component's container.",
+    "min": "Lowest possible coffee share, in percent.",
+    "max": "Highest possible coffee share, in percent.",
+    "step": "Keyboard step per arrow press, in percent, rounded to at least 1; PageUp and PageDown move ten steps.",
+    "height": "Bar height in the normal state, in px; when set it overrides `tallHeight`.",
+    "radius": "Corner rounding of the bar in the normal state, in px; the slim state is always a full pill.",
+    "coffeeWordColor": "Color of the coffee word in its label; when empty the built-in color is kept.",
+    "milkWordColor": "Color of the milk word in its label; when empty the built-in color is kept.",
+    "showLabels": "Whether the word and percentage labels are shown on both sides.",
+    "disabled": "Turns off dragging and the keyboard and dims the bar."
   },
   "tips": [
     "The divide edge is only a visual guide and nothing sits on it; the whole bar is grabbable, even when one of the shares has become very slim.",

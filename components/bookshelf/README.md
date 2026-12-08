@@ -62,12 +62,12 @@ export function Examples() {
 | `series` | `string` | `"اتاقِ مطالعه"` | — | Series name; the header of the right-hand pages and the foot of each back cover. |
 | `count` | `number` | — | — | How many of the first books on the shelf are shown; without it all of them, and `0` also means all (not none). |
 | `autoOpen` | `boolean` | — | — | Open the first book automatically — for the site's auto preview. |
-| `labels` | `{ spine?: (title: string, author: string) => string; book?: (title: string, author: string) => string; nextPage?: string; prevPage?: string; end?: string; closeHint?: string }` | `{}` | — | برچسب‌های قفسه و صفحه: نامِ دسترس‌پذیرِ عطف و کتاب، دکمهٔ صفحهٔ بعد/قبل و دو خطِ پایانِ کتاب. |
-| `colors` | `{ paper?: string; ink?: string; inkStrong?: string; fold?: string; woodTop?: string; woodBottom?: string }` | `{}` | — | رنگ‌های خودِ کتاب — کاغذ، مرکب، تای گوشه و چوبِ قفسه؛ هر کلیدِ ناداده از مقدارِ پیش‌فرضِ کامپوننت می‌آید. |
-| `shelfHeight` | `number` | `400` | — | بلندیِ ردیفِ قفسه به پیکسل. |
-| `onOpenChange` | `(open: boolean) => void` | — | — | با باز و بسته شدنِ کتاب صدا زده می‌شود — برای همگام‌کردن با وضعیتِ بیرونی. |
-| `className` | `string` | `""` | — | کلاسِ اضافه روی ریشه — قفسه یا میزِ خواندن. |
-| `style` | `CSSProperties` | — | — | استایلِ درون‌خطیِ ریشه؛ بعد از متغیرهای رنگ اعمال می‌شود. |
+| `labels` | `{ spine?: (title: string, author: string) => string; book?: (title: string, author: string) => string; nextPage?: string; prevPage?: string; end?: string; closeHint?: string }` | `{}` | — | Shelf and page labels: accessible names for a spine and a book, the next and previous page buttons, plus the end-of-book heading and its closing hint. |
+| `colors` | `{ paper?: string; ink?: string; inkStrong?: string; fold?: string; woodTop?: string; woodBottom?: string }` | `{}` | — | Colors of the book itself: paper, ink, ink for strong text, the folded corner and the shelf wood; any key left out falls back to the component default. |
+| `shelfHeight` | `number` | `400` | — | Height of the shelf row in px. |
+| `onOpenChange` | `(open: boolean) => void` | — | — | Called with the open state whenever a book opens or closes, for syncing with outside state. |
+| `className` | `string` | `""` | — | Extra class on the root, whether it is the shelf or the reading table. |
+| `style` | `CSSProperties` | — | — | Inline style for the root, applied after the color variables. |
 
 ## Tips
 

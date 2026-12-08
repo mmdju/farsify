@@ -64,14 +64,14 @@ const boxRef = useRef<HTMLDivElement>(null);
 | `peak` | `number` | `48` | — | How many pixels the side panels open outward at their peak before returning. |
 | `flipStart` | `number` | `0.4` | — | Where in the scroll progress the flip starts (0 to 1); a lower value means it turns over sooner. |
 | `innerRadius` | `number` | `16` | — | Maximum radius of the panels' inner corners while they collapse. |
-| `radius` | `number` | `16` | — | شعاعِ گوشه‌های بیرونیِ پنل‌ها، پیکسل. |
-| `gap` | `number` | `0` | — | فاصلهٔ بین پنل‌ها، پیکسل. |
-| `ariaLabel` | `string` | `"پنل‌های اسکرولی"` | — | برچسبِ دسترس‌پذیریِ ناحیه. |
-| `imageAlt` | `string` | `""` | — | نامِ تصویر برای صفحه‌خوان؛ خالی یعنی تزئینی. |
-| `surfaceColor` | `string` | `""` | — | رنگِ پس‌زمینهٔ صحنه؛ خالی یعنی رنگِ تم. |
-| `textColor` | `string` | `""` | — | رنگِ متنِ روی کارت‌ها؛ خالی یعنی رنگِ هر کارت. |
-| `accentColor` | `string` | `""` | — | رنگِ ردیفِ شماره/کیکر و نوارِ پیشرفت. |
-| `showProgress` | `boolean` | `false` | — | نوارِ نازکِ پیشرفتِ اسکرول را نشان می‌دهد. |
+| `radius` | `number` | `16` | — | Corner radius of the panels' outer corners, in px. |
+| `gap` | `number` | `0` | — | Space between the panels, in px. |
+| `ariaLabel` | `string` | `"پنل‌های اسکرولی"` | — | Accessible name of the region that holds the panels. |
+| `imageAlt` | `string` | `""` | — | Alt text of the panel image; empty marks it as decorative. |
+| `surfaceColor` | `string` | `""` | — | Background color of the whole scroll track; empty leaves it on the theme. |
+| `textColor` | `string` | `""` | — | Text color on the panel backs; empty uses each card's own `textColor`. |
+| `accentColor` | `string` | `""` | — | Color of the number and kicker row on the panel backs and of the progress bar. |
+| `showProgress` | `boolean` | `false` | — | Shows a thin scroll progress bar at the bottom of the sticky stage. |
 
 ## Tips
 

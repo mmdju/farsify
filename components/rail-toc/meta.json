@@ -58,40 +58,40 @@
       "name": "activeColor",
       "type": "string",
       "defaultValue": "\"var(--foreground)\"",
-      "description": "رنگِ ردیف‌های رسیده و گره‌های ریل."
+      "description": "Color of the reached rows and the rail nodes."
     },
     {
       "name": "textColor",
       "type": "string",
       "defaultValue": "\"var(--muted-foreground)\"",
-      "description": "رنگِ ردیف‌هایی که هنوز نرسیده‌اند."
+      "description": "Color of rows the reader has not reached yet."
     },
     {
       "name": "width",
       "type": "number",
-      "description": "عرضِ فهرست به px؛ خالی یعنی به اندازهٔ محتوا."
+      "description": "Width of the list in px; leave it out to size it to its content."
     },
     {
       "name": "rowHeight",
       "type": "number",
       "defaultValue": "32",
-      "description": "حداقلِ ارتفاعِ هر ردیف به px."
+      "description": "Minimum height of each row, in px."
     },
     {
       "name": "onSelect",
       "type": "(item: RailTocItem, index: number) => void",
-      "description": "هنگامِ کلیک روی هر سرتیتر، همان آیتم و اندیسش را می‌دهد."
+      "description": "Gives the clicked heading and its index; scrolling to that section still happens inside the component."
     },
     {
       "name": "showTitle",
       "type": "boolean",
       "defaultValue": "true",
-      "description": "نمایشِ سرتیترِ بالای ریل."
+      "description": "Shows the heading above the rail."
     },
     {
       "name": "ariaLabel",
       "type": "string",
-      "description": "برچسبِ دسترس‌پذیریِ ناوبری؛ خالی یعنی از title استفاده شود."
+      "description": "Accessible name for the navigation; leave it out to use `title`."
     }
   ],
   "tips": [

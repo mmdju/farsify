@@ -83,7 +83,7 @@ export function Examples() {
 | `dim` | `number` | `0.55` | — | Dimming of the inactive tiles; the active tile is always at full brightness. |
 | `grayscale` | `boolean` | `false` | — | Keep the inactive tiles black and white and color the active one. |
 | `overlayColor` | `string` | `'#060010'` | — | Color of the veil over the inactive tiles; it goes to zero on the active tile. |
-| `className` | `string` | `""` | — | کلاس‌های اضافی روی ریشهٔ دیوار. |
+| `className` | `string` | `""` | — | Extra classes on the wall root. |
 
 ## Tips
 

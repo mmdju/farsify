@@ -10,7 +10,13 @@
     "autoPreview": "Site preview only — the collection walks list, card and pack by itself. Leave it off in normal use; a real interaction never fires while it runs.",
     "accentColor": "Accent of the active view tab; leave it empty to keep the theme's primary color.",
     "radius": "Corner radius of the card and pack images in pixels; the list thumbnails keep their own small radius.",
-    "showMeta": "Show the subtitle and year under each title, or keep only the title."
+    "showMeta": "Show the subtitle and year under each title, or keep only the title.",
+    "labels": "Text of the three view tabs, the accessible name of the switcher, and the unit word printed after the item count.",
+    "surfaceColor": "Background color of the block; when empty it stays transparent.",
+    "textColor": "Color of the title and the item names; when empty the theme text color is used.",
+    "columns": "Number of columns in the card view, rounded and clamped to at least 1.",
+    "aspectRatio": "Width-to-height ratio of the image in the card view; 1 keeps the current square.",
+    "gap": "Space between items in px; when omitted each view keeps its own spacing."
   },
   "tips": [
     "`image` accepts any `<img>` source — a remote URL, a local path or an inline SVG data URI; the built-in samples are inline gradients, so the component makes no external requests.",

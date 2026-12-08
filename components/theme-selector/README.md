@@ -88,16 +88,16 @@ export function Examples() {
 | `disabled` | `boolean` | `false` | — | Dims the whole group and makes it ignore the pointer and the keyboard (`aria-disabled` is set too). |
 | `itemClassName` | `string` | — | — | Extra class for each option's button — for example, to change the width of the cards. |
 | `className` | `string` | — | — | Extra class for the group container (it sits on `flex gap-5`). |
-| `title` | `string` | — | — | سرتیترِ بالای گزینه‌ها؛ خالی یعنی بدونِ سرتیتر. |
-| `surfaceColor` | `string` | `""` | — | رنگِ سطحِ نوارِ کنارِ پیش‌نمایش؛ خالی یعنی رنگِ همان تم. |
-| `panelColor` | `string` | `""` | — | رنگِ پنلِ پیش‌نمایش؛ خالی یعنی رنگِ همان تم. |
-| `borderColor` | `string` | `""` | — | رنگِ خط‌های دورِ اجزای پیش‌نمایش؛ خالی یعنی رنگِ همان تم. |
-| `textColor` | `string` | `""` | — | رنگِ جوهرِ پررنگِ پیش‌نمایش؛ خالی یعنی رنگِ همان تم. |
-| `mutedColor` | `string` | `""` | — | رنگِ بلوک‌های کم‌رنگِ پیش‌نمایش؛ خالی یعنی رنگِ همان تم. |
-| `accentColor` | `string` | `""` | — | رنگِ کاشی‌های پیش‌نمایش؛ خالی یعنی رنگِ همان تم. |
-| `radius` | `number` | `12` | — | شعاعِ گوشهٔ کارت‌ها به px. |
-| `itemSize` | `number` | — | — | عرضِ هر گزینه به px؛ خالی یعنی اندازهٔ پیش‌فرض. |
-| `ariaLabel` | `string` | `"تم"` | — | برچسبِ دسترس‌پذیریِ گروهِ گزینه‌ها. |
+| `title` | `string` | — | — | Optional heading above the options; empty renders no heading. |
+| `surfaceColor` | `string` | `""` | — | Color of the sidebar strip in the preview; empty uses the theme's own color. |
+| `panelColor` | `string` | `""` | — | Color of the preview panel; empty uses the theme's own color. |
+| `borderColor` | `string` | `""` | — | Color of the outlines around the preview elements; empty uses the theme's own color. |
+| `textColor` | `string` | `""` | — | Color of the strong ink in the preview; empty uses the theme's own color. |
+| `mutedColor` | `string` | `""` | — | Color of the dimmed blocks in the preview; empty uses the theme's own color. |
+| `accentColor` | `string` | `""` | — | Color of the tiles in the preview; empty uses the theme's own color. |
+| `radius` | `number` | `12` | — | Card corner radius in px; the selection and focus rings are derived from it. |
+| `itemSize` | `number` | — | — | Width of each option in px; empty keeps the default 160px card with a 4:3 ratio. |
+| `ariaLabel` | `string` | `"تم"` | — | Accessible name of the group of options. |
 
 ## Tips
 

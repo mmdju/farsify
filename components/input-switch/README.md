@@ -62,14 +62,14 @@ export function CustomPrompts() {
 | `textColor` | `string` | `#fafafa` | — | Typed text and the cycle chevrons. |
 | `placeholderColor` | `string` | `ترکیبِ خودکارِ متن و نوار` | — | Placeholder hint; an empty value derives a matte mix of the text and pill colors. |
 | `className` | `string` | — | — | Extra class for the root pill. |
-| `suggestions` | `string[]` | — | — | متنِ پیشنهادهای چرخشی بدون آیکن؛ `options` که بیاید بر آن مقدم است و ندهی، دو پیشنهادِ پیش‌فرض می‌ماند. |
-| `placeholder` | `string` | — | — | یک جای‌نگهدارِ ثابت به‌جای پیشنهادهای چرخشی؛ ندهی، همان چرخشِ همیشگی می‌ماند. |
-| `submitLabel` | `string` | `"ارسال"` | — | نامِ دسترس‌پذیرِ دکمهٔ فلش (دکمه متنی نشان نمی‌دهد). |
-| `cycleLabel` | `string` | `"تغییر پیشنهاد"` | — | پیشوندِ نامِ دسترس‌پذیرِ دکمهٔ چرخشِ پیشنهادها. |
-| `radius` | `number` | — | — | گردیِ گوشهٔ نوار، پیکسل؛ ندهی، کاملاً قرصی می‌ماند. |
-| `height` | `number` | — | — | ارتفاعِ نوار، پیکسل؛ ندهی، ارتفاعِ طبیعی (۴۸px) می‌ماند. |
-| `disabled` | `boolean` | `false` | — | چرخشِ پیشنهاد، تایپ و ارسال را خاموش و نوار را کم‌رنگ می‌کند. |
-| `ariaLabel` | `string` | — | — | نامِ دسترس‌پذیرِ فیلد؛ ندهی، متنِ پیشنهادِ فعال استفاده می‌شود. |
+| `suggestions` | `string[]` | — | — | Plain-text presets to cycle through, without icons; `options` wins over it, and with neither the two built-in presets remain. |
+| `placeholder` | `string` | — | — | A fixed placeholder instead of the cycling presets; leave it out to keep the usual rotation. |
+| `submitLabel` | `string` | `"ارسال"` | — | Accessible name of the arrow button, which shows no text of its own. |
+| `cycleLabel` | `string` | `"تغییر پیشنهاد"` | — | Prefix of the accessible name on the preset-cycle button, followed by the active preset. |
+| `radius` | `number` | — | — | Corner rounding of the bar, in px; omit it to keep a fully pill shape. |
+| `height` | `number` | — | — | Height of the bar in px; omit it to keep the natural 48px height. |
+| `disabled` | `boolean` | `false` | — | Turns off cycling, typing and submitting, and dims the bar. |
+| `ariaLabel` | `string` | — | — | Accessible name of the field; without it the active preset's text is used. |
 
 ## Tips
 

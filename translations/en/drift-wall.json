@@ -23,7 +23,8 @@
     "fade": "Width of the region where the edges fade (1 means no fade).",
     "dim": "Dimming of the inactive tiles; the active tile is always at full brightness.",
     "grayscale": "Keep the inactive tiles black and white and color the active one.",
-    "overlayColor": "Color of the veil over the inactive tiles; it goes to zero on the active tile."
+    "overlayColor": "Color of the veil over the inactive tiles; it goes to zero on the active tile.",
+    "className": "Extra classes on the wall root."
   },
   "tips": [
     "Zero dependencies: a self-contained rAF loop with exponential damping for the parallax and the columns' gentle stop.",

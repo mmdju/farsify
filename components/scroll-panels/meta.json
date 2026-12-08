@@ -64,49 +64,49 @@
       "name": "radius",
       "type": "number",
       "defaultValue": "16",
-      "description": "شعاعِ گوشه‌های بیرونیِ پنل‌ها، پیکسل."
+      "description": "Corner radius of the panels' outer corners, in px."
     },
     {
       "name": "gap",
       "type": "number",
       "defaultValue": "0",
-      "description": "فاصلهٔ بین پنل‌ها، پیکسل."
+      "description": "Space between the panels, in px."
     },
     {
       "name": "ariaLabel",
       "type": "string",
       "defaultValue": "\"پنل‌های اسکرولی\"",
-      "description": "برچسبِ دسترس‌پذیریِ ناحیه."
+      "description": "Accessible name of the region that holds the panels."
     },
     {
       "name": "imageAlt",
       "type": "string",
       "defaultValue": "\"\"",
-      "description": "نامِ تصویر برای صفحه‌خوان؛ خالی یعنی تزئینی."
+      "description": "Alt text of the panel image; empty marks it as decorative."
     },
     {
       "name": "surfaceColor",
       "type": "string",
       "defaultValue": "\"\"",
-      "description": "رنگِ پس‌زمینهٔ صحنه؛ خالی یعنی رنگِ تم."
+      "description": "Background color of the whole scroll track; empty leaves it on the theme."
     },
     {
       "name": "textColor",
       "type": "string",
       "defaultValue": "\"\"",
-      "description": "رنگِ متنِ روی کارت‌ها؛ خالی یعنی رنگِ هر کارت."
+      "description": "Text color on the panel backs; empty uses each card's own `textColor`."
     },
     {
       "name": "accentColor",
       "type": "string",
       "defaultValue": "\"\"",
-      "description": "رنگِ ردیفِ شماره/کیکر و نوارِ پیشرفت."
+      "description": "Color of the number and kicker row on the panel backs and of the progress bar."
     },
     {
       "name": "showProgress",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "نوارِ نازکِ پیشرفتِ اسکرول را نشان می‌دهد."
+      "description": "Shows a thin scroll progress bar at the bottom of the sticky stage."
     }
   ],
   "tips": [

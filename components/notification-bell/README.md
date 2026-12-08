@@ -63,12 +63,12 @@ export function Examples() {
 | `color` | `"red" \| "orange" \| "green" \| "blue" \| "violet"` (`red` · `orange` · `green` · `blue` · `violet`) | `"red"` | — | Badge color; the same five default system colors. |
 | `disabled` | `boolean` | `false` | — | Dimmed and unresponsive to the pointer. |
 | `className` | `string` | — | — | Extra class for the button itself. |
-| `badgeColor` | `string` | `""` | — | رنگ دلخواه نشان؛ خالی بماند رنگِ `color` استفاده می‌شود. |
-| `labels` | `{ idle?: string; unread?: string }` | `{ idle: "اعلان‌ها", unread: "اعلان‌ها، {count} خوانده‌نشده" }` | — | متن صفحه‌خوان؛ در متنِ خوانده‌نشده جای `{count}` عدد فارسی می‌نشیند. |
-| `icon` | `ReactNode` | — | — | گلیف دلخواه جای زنگولهٔ پیش‌فرض؛ ندهی همان زنگوله می‌ماند. |
-| `ringDuration` | `number` | — | — | مدت لرزش به میلی‌ثانیه؛ ندهی فنر طبیعیِ خودش می‌لرزد. |
-| `ariaLabel` | `string` | — | — | نام دسترس‌پذیر دکمه؛ ندهی متنِ وضعیتِ پنهان نامش می‌ماند. |
-| `onClick` | `MouseEventHandler<HTMLButtonElement>` | — | — | با هر کلیک واقعی روی زنگوله صدا زده می‌شود. |
+| `badgeColor` | `string` | `""` | — | Custom badge color; when empty the `color` preset is used. |
+| `labels` | `{ idle?: string; unread?: string }` | `{ idle: "اعلان‌ها", unread: "اعلان‌ها، {count} خوانده‌نشده" }` | — | Screen reader text; `{count}` in the unread text is replaced with the count in Persian digits. |
+| `icon` | `ReactNode` | — | — | Custom glyph in place of the default bell; leave it out to keep the bell. |
+| `ringDuration` | `number` | — | — | Length of the rattle in milliseconds; omit it to let the natural spring swing. |
+| `ariaLabel` | `string` | — | — | Accessible name of the button; without it the hidden status text names it. |
+| `onClick` | `MouseEventHandler<HTMLButtonElement>` | — | — | Called on every real click on the bell. |
 
 ## Tips
 

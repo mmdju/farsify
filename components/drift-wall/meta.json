@@ -141,7 +141,7 @@
       "name": "className",
       "type": "string",
       "defaultValue": "\"\"",
-      "description": "کلاس‌های اضافی روی ریشهٔ دیوار."
+      "description": "Extra classes on the wall root."
     }
   ],
   "tips": [

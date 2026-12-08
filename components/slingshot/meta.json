@@ -61,42 +61,42 @@
       "name": "labels",
       "type": "{ ball?: string }",
       "defaultValue": "{}",
-      "description": "برچسب‌های دسترس‌پذیر؛ فعلاً نامِ توپ."
+      "description": "Accessible labels; currently only `ball`, the name of the ball."
     },
     {
       "name": "socketSize",
       "type": "number",
       "defaultValue": "38",
-      "description": "شعاعِ حفره و کپسولِ کش به پیکسل."
+      "description": "Radius of the socket and of the stretched band, in px."
     },
     {
       "name": "ballSize",
       "type": "number",
       "defaultValue": "29",
-      "description": "شعاعِ توپ به پیکسل؛ اندازهٔ فیزیک و برخورد هم با آن مقیاس می‌خورد."
+      "description": "Radius of the ball in px; the physics and the edge collisions scale with it."
     },
     {
       "name": "targetSize",
       "type": "number",
       "defaultValue": "28",
-      "description": "اندازهٔ نشانِ هدف داخلِ توپ به پیکسل."
+      "description": "Size of the default arrow inside the ball, in px; ignored when `targetIcon` is set."
     },
     {
       "name": "targetIcon",
       "type": "ReactNode",
       "defaultValue": "ArrowUp",
-      "description": "نشانِ هدف داخلِ توپ؛ پیش‌فرض فلشِ رو به بالا."
+      "description": "Mark drawn inside the ball; defaults to an up arrow."
     },
     {
       "name": "disabled",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "کشیدن، کیبورد و پیش‌نمایشِ خودکار را می‌بندد."
+      "description": "Blocks dragging, keyboard control and the automatic preview."
     },
     {
       "name": "onLaunch",
       "type": "(launch: { power: number; angle: number }) => void",
-      "description": "هنگامِ رها شدن، قدرت (۰ تا ۱) و زاویهٔ پرتاب (درجه) را می‌دهد."
+      "description": "Called on release with the pull strength from 0 to 1 and the launch angle in degrees."
     }
   ],
   "tips": [

@@ -92,36 +92,36 @@
       "name": "toasts",
       "type": "ToastItem[]",
       "defaultValue": "POOL",
-      "description": "فهرستِ اعلان‌ها؛ پیش‌فرض همان پنج اعلانِ نمونه است."
+      "description": "The toast list, each `{ id?, type, title, body, actionLabel? }`; defaults to the five built-in samples that feed back in as items are dismissed."
     },
     {
       "name": "maxVisible",
       "type": "number",
       "defaultValue": "3",
-      "description": "چند اعلان هم‌زمان دیده شود."
+      "description": "How many toasts are shown at once."
     },
     {
       "name": "dismissLabel",
       "type": "string",
       "defaultValue": "\"بستن اعلان\"",
-      "description": "بخشِ ثابتِ برچسبِ دکمهٔ بستن؛ عنوانِ اعلان به آن اضافه می‌شود."
+      "description": "Fixed first part of the close button's label; the toast title is appended to it."
     },
     {
       "name": "actionDoneTitle",
       "type": "string",
       "defaultValue": "\"پرداخت انجام شد\"",
-      "description": "عنوانی که اعلان بعد از زدنِ دکمهٔ اقدام می‌گیرد."
+      "description": "Title the toast switches to after its action button is pressed."
     },
     {
       "name": "actionDoneBody",
       "type": "string",
       "defaultValue": "\"مبلغ از کارتت کم شد.\"",
-      "description": "متنی که اعلان بعد از زدنِ دکمهٔ اقدام می‌گیرد."
+      "description": "Body text the toast switches to after its action button is pressed."
     },
     {
       "name": "onAction",
       "type": "(toast: ToastItem) => void",
-      "description": "جای رفتارِ پیش‌فرضِ دکمهٔ اقدام را می‌گیرد."
+      "description": "Replaces the default behavior of the action button."
     }
   ],
   "tips": [

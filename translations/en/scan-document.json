@@ -7,7 +7,17 @@
     "labels": "Replacement text for any of the three states; the missing keys keep their Persian default.",
     "duration": "Length of the scan in milliseconds; the beam and the card flip are timed from it.",
     "onComplete": "Called once the scan ends, before the button falls back to its resting state.",
-    "className": "Extra class for the block that holds the card and the button."
+    "className": "Extra class for the block that holds the card and the button.",
+    "resetDelay": "How long the done text stays on the button before it returns to idle, in milliseconds.",
+    "scanColor": "Color of the scan beam and its glow; empty keeps the default orange.",
+    "paperColor": "Color of the paper on both faces of the card.",
+    "buttonColor": "Surface color of the button; empty keeps the theme color.",
+    "buttonTextColor": "Color of the button label and its icon; empty keeps the theme color.",
+    "icon": "Custom glyph for the button; when omitted the default scan icon is used.",
+    "ariaLabel": "Accessible name of the whole scene.",
+    "width": "Width of the paper card in px; the scan beam width scales with it.",
+    "height": "Height of the paper card in px; the travel of the beam is derived from it.",
+    "disabled": "Dims and disables the button and stops the automatic preview."
   },
   "tips": [
     "The card is decorative and hidden from assistive technology, so the status lives on the button label; give `labels` text that reads on its own.",

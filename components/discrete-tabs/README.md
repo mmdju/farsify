@@ -59,14 +59,14 @@ export function Examples() {
 | `accent` | `string` | `"#fafafa"` | — | Colour of the active pill's icon and label; the foreground token keeps it readable in both themes. |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | — | Icon size, padding and label size of every pill. |
 | `className` | `string` | `""` | — | Extra class for the row. |
-| `gap` | `number` | `16` | — | فاصلهٔ بینِ تب‌ها به px. |
-| `radius` | `number` | `25` | — | شعاعِ گوشهٔ هر تب به px. |
-| `surfaceColor` | `string` | `""` | — | پس‌زمینهٔ تب‌ها؛ خالی یعنی رنگِ تم. |
-| `textColor` | `string` | `""` | — | رنگِ متن و آیکنِ تبِ فعال؛ خالی یعنی accent. |
-| `idleColor` | `string` | `""` | — | رنگِ متن و آیکنِ تب‌های غیرفعال؛ خالی یعنی رنگِ تم. |
-| `fontSize` | `number` | — | — | اندازهٔ متنِ تب به px؛ خالی یعنی اندازهٔ size. |
-| `ariaLabel` | `string` | `"بخش‌ها"` | — | برچسبِ دسترس‌پذیریِ گروه. |
-| `disabled` | `boolean` | `false` | — | غیرفعال‌کردنِ همهٔ تب‌ها. |
+| `gap` | `number` | `16` | — | Space between the tabs in px. |
+| `radius` | `number` | `25` | — | Corner radius of each tab in px. |
+| `surfaceColor` | `string` | `""` | — | Background of the tabs; empty keeps the theme color. |
+| `textColor` | `string` | `""` | — | Color of the active tab's label and icon; empty uses the accent color. |
+| `idleColor` | `string` | `""` | — | Color of the inactive tabs' labels and icons; empty keeps the theme color. |
+| `fontSize` | `number` | — | — | Font size of the tab label in px; empty falls back to the label size of the `size` preset. |
+| `ariaLabel` | `string` | `"بخش‌ها"` | — | Accessible name of the group. |
+| `disabled` | `boolean` | `false` | — | Disables every tab and dims the row. |
 
 ## Tips
 

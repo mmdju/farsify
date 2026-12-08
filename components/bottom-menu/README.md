@@ -53,28 +53,28 @@ export function Examples() {
 | --- | --- | --- | --- | --- |
 | `autoPreview` | `boolean` | `false` | — | Site preview only — the toolbar tours its own panels and closes again. Leave it off in normal use. |
 | `accentColor` | `string` | `""` | — | Tint of the active icon and the picked theme row; mixed into the page, so any accent stays readable in both themes. |
-| `mainNav` | `{ view: BottomMenuView; label: string; icon?: LucideIcon }[]` | `MAIN_NAV` | — | دکمه‌های نوار پایین به ترتیب؛ آیکنِ هر دکمه اختیاری است و پیش‌فرضِ همان پنل را می‌گیرد. |
-| `homeItems` | `{ text: string; icon?: LucideIcon }[]` | `HOME_ITEMS` | — | ردیف‌های پنلِ «افزودن». |
-| `searchOptions` | `{ text: string; icon?: LucideIcon }[]` | `SEARCH_OPTIONS` | — | ردیف‌های پنلِ جستجو. |
-| `notificationTypes` | `string[]` | `NOTIFICATION_TYPES` | — | ردیف‌های پنلِ اعلان‌ها. |
-| `profileLinks` | `string[]` | `PROFILE_LINKS` | — | ردیف‌های پنلِ حساب من. |
-| `themeOptions` | `{ key: BottomMenuTheme; text: string; icon?: LucideIcon }[]` | `THEME_OPTIONS` | — | گزینه‌های پنلِ پوسته. |
-| `searchPlaceholder` | `string` | `"جستجو…"` | — | متنِ راهنمای کادرِ جستجو. |
-| `searchLabel` | `string` | `"جستجو"` | — | برچسبِ دسترس‌پذیریِ کادرِ جستجو. |
-| `logoutLabel` | `string` | `"خروج"` | — | متنِ دکمهٔ خروج. |
-| `view` | `BottomMenuState` (`default` · `home` · `search` · `notifications` · `profile` · `theme`) | — | — | پنلِ باز؛ وقتی بدی دکمه‌ها خودشان وضعیت را عوض نمی‌کنند. |
-| `defaultView` | `BottomMenuState` (`default` · `home` · `search` · `notifications` · `profile` · `theme`) | `"default"` | — | پنلِ باز در اولین رندر. |
-| `onViewChange` | `(view: BottomMenuState) => void` | — | — | هر درخواستِ باز یا بسته‌شدنِ پنل را برمی‌گرداند. |
-| `theme` | `BottomMenuTheme` (`light` · `dark` · `system`) | — | — | پوستهٔ انتخابیِ controlled. |
-| `defaultTheme` | `BottomMenuTheme` (`light` · `dark` · `system`) | `"light"` | — | پوستهٔ انتخابی در اولین رندر. |
-| `onThemeChange` | `(theme: BottomMenuTheme) => void` | — | — | پوستهٔ انتخاب‌شده توسط کاربر را برمی‌گرداند. |
-| `surfaceColor` | `string` | `""` | — | رنگِ سطحِ نوار و پنل‌ها؛ خالی یعنی رنگِ تم. |
-| `textColor` | `string` | `""` | — | رنگِ متنِ نوار و پنل‌ها؛ خالی یعنی رنگِ تم. |
-| `mutedColor` | `string` | `""` | — | رنگِ متن و آیکن‌های غیرفعال؛ خالی یعنی رنگِ تم. |
-| `radius` | `number` | `18` | — | شعاعِ گوشهٔ نوار و پنل‌ها، پیکسل. |
-| `ariaLabel` | `string` | `"منوی پایین"` | — | برچسبِ دسترس‌پذیریِ کلِ منو. |
-| `toolbarLabel` | `string` | `"منوی پایین"` | — | برچسبِ دسترس‌پذیریِ خودِ نوار. |
-| `className` | `string` | `""` | — | کلاسِ اضافه برای ریشه. |
+| `mainNav` | `{ view: BottomMenuView; label: string; icon?: LucideIcon }[]` | `MAIN_NAV` | — | Buttons of the bottom bar in order; each icon is optional and falls back to the default icon of its panel. |
+| `homeItems` | `{ text: string; icon?: LucideIcon }[]` | `HOME_ITEMS` | — | Rows of the add panel, each with optional icon. |
+| `searchOptions` | `{ text: string; icon?: LucideIcon }[]` | `SEARCH_OPTIONS` | — | Quick filter buttons that sit under the search field. |
+| `notificationTypes` | `string[]` | `NOTIFICATION_TYPES` | — | Category rows of the notifications panel. |
+| `profileLinks` | `string[]` | `PROFILE_LINKS` | — | Links listed in the account panel above the logout button. |
+| `themeOptions` | `{ key: BottomMenuTheme; text: string; icon?: LucideIcon }[]` | `THEME_OPTIONS` | — | Choices of the theme panel; `key` is the theme that row selects. |
+| `searchPlaceholder` | `string` | `"جستجو…"` | — | Placeholder text of the search field. |
+| `searchLabel` | `string` | `"جستجو"` | — | Accessible name of the search field. |
+| `logoutLabel` | `string` | `"خروج"` | — | Text of the logout button at the bottom of the account panel. |
+| `view` | `BottomMenuState` (`default` · `home` · `search` · `notifications` · `profile` · `theme`) | — | — | Controlled open panel; when passed, the bar buttons no longer change the panel on their own. |
+| `defaultView` | `BottomMenuState` (`default` · `home` · `search` · `notifications` · `profile` · `theme`) | `"default"` | — | Panel open on the first render in uncontrolled mode; the closed bar by default. |
+| `onViewChange` | `(view: BottomMenuState) => void` | — | — | Called with every request to open or close a panel, including an outside click or Escape. |
+| `theme` | `BottomMenuTheme` (`light` · `dark` · `system`) | — | — | Controlled selected theme; pass it together with `onThemeChange`. |
+| `defaultTheme` | `BottomMenuTheme` (`light` · `dark` · `system`) | `"light"` | — | Theme selected on the first render in uncontrolled mode; light by default. |
+| `onThemeChange` | `(theme: BottomMenuTheme) => void` | — | — | Called with the theme the user picks. |
+| `surfaceColor` | `string` | `""` | — | Background color of the bar and its panels; empty keeps the theme color. |
+| `textColor` | `string` | `""` | — | Text color of the bar and its panels; empty keeps the theme color. |
+| `mutedColor` | `string` | `""` | — | Color of the inactive labels and icons; empty keeps the theme color. |
+| `radius` | `number` | `18` | — | Corner radius of the bar and its panels in px. |
+| `ariaLabel` | `string` | `"منوی پایین"` | — | Accessible name of the whole menu group. |
+| `toolbarLabel` | `string` | `"منوی پایین"` | — | Accessible name of the toolbar itself. |
+| `className` | `string` | `""` | — | Extra class for the root wrapper. |
 
 ## Tips
 

@@ -12,7 +12,12 @@
     "waveColor": "The bars while recording and the recorded ones in the clip.",
     "accentColor": "The recording dot, and the mark once the take is armed for the throw.",
     "className": "Extra class for the wrapper.",
-    "autoPreview": "Site preview only: it plays the interaction on its own. Leave it off in normal use."
+    "autoPreview": "Site preview only: it plays the interaction on its own. Leave it off in normal use.",
+    "labels": "Replacement text and accessible names for the idle prompt and its hold instruction, the recording state, play and pause, delete, and both cancel hints.",
+    "minDuration": "Shortest take that is kept, in milliseconds; anything shorter is treated as a tap and dropped.",
+    "maxDuration": "Longest recording before it stops itself, in milliseconds.",
+    "showTimer": "Shows the recording time and the length of the clip.",
+    "disabled": "Blocks recording, playback and scrubbing of the clip."
   },
   "tips": [
     "The level is a stand-in shaped like speech, so the component never asks for a microphone; swap it for a real recorder when the audio has to exist.",

@@ -32,35 +32,35 @@
       "name": "labels",
       "type": "{ spine?: (title: string, author: string) => string; book?: (title: string, author: string) => string; nextPage?: string; prevPage?: string; end?: string; closeHint?: string }",
       "defaultValue": "{}",
-      "description": "برچسب‌های قفسه و صفحه: نامِ دسترس‌پذیرِ عطف و کتاب، دکمهٔ صفحهٔ بعد/قبل و دو خطِ پایانِ کتاب."
+      "description": "Shelf and page labels: accessible names for a spine and a book, the next and previous page buttons, plus the end-of-book heading and its closing hint."
     },
     {
       "name": "colors",
       "type": "{ paper?: string; ink?: string; inkStrong?: string; fold?: string; woodTop?: string; woodBottom?: string }",
       "defaultValue": "{}",
-      "description": "رنگ‌های خودِ کتاب — کاغذ، مرکب، تای گوشه و چوبِ قفسه؛ هر کلیدِ ناداده از مقدارِ پیش‌فرضِ کامپوننت می‌آید."
+      "description": "Colors of the book itself: paper, ink, ink for strong text, the folded corner and the shelf wood; any key left out falls back to the component default."
     },
     {
       "name": "shelfHeight",
       "type": "number",
       "defaultValue": "400",
-      "description": "بلندیِ ردیفِ قفسه به پیکسل."
+      "description": "Height of the shelf row in px."
     },
     {
       "name": "onOpenChange",
       "type": "(open: boolean) => void",
-      "description": "با باز و بسته شدنِ کتاب صدا زده می‌شود — برای همگام‌کردن با وضعیتِ بیرونی."
+      "description": "Called with the open state whenever a book opens or closes, for syncing with outside state."
     },
     {
       "name": "className",
       "type": "string",
       "defaultValue": "\"\"",
-      "description": "کلاسِ اضافه روی ریشه — قفسه یا میزِ خواندن."
+      "description": "Extra class on the root, whether it is the shelf or the reading table."
     },
     {
       "name": "style",
       "type": "CSSProperties",
-      "description": "استایلِ درون‌خطیِ ریشه؛ بعد از متغیرهای رنگ اعمال می‌شود."
+      "description": "Inline style for the root, applied after the color variables."
     }
   ],
   "tips": [

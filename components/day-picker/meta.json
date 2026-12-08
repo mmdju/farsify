@@ -49,30 +49,30 @@
       "name": "weekdayLabels",
       "type": "{ short?: string; name?: string }[]",
       "defaultValue": "[{ short: \"ش\", name: \"شنبه\" }, … تا جمعه]",
-      "description": "برچسبِ کوتاه و کاملِ روزهای هفته از شنبه تا جمعه؛ هر خانه با پیش‌فرضش قاطی می‌شود."
+      "description": "Short and full labels for the seven days from Saturday to Friday; each missing field falls back to the built-in name."
     },
     {
       "name": "frequencyLabels",
       "type": "Partial<Record<DayFrequency, string>>",
       "defaultValue": "{ daily: \"روزانه\", weekly: \"هفتگی\", monthly: \"ماهانه\", yearly: \"سالانه\" }",
-      "description": "متنِ چهار فاصلهٔ تکرار؛ هر کلید با پیش‌فرضش قاطی می‌شود."
+      "description": "Text of the four repeat frequencies; any key left out keeps its default."
     },
     {
       "name": "surfaceColor",
       "type": "string",
       "defaultValue": "\"\"",
-      "description": "سطحِ کارت؛ خالی بمانَد، سطحِ لهجهٔ تم می‌ماند."
+      "description": "Card surface; when empty the theme accent surface is used."
     },
     {
       "name": "textColor",
       "type": "string",
       "defaultValue": "\"\"",
-      "description": "رنگِ متنِ کارت؛ خالی بمانَد، رنگِ متنِ تم می‌ماند."
+      "description": "Text color of the card; when empty the theme text color is used."
     },
     {
       "name": "radius",
       "type": "number",
-      "description": "گردیِ گوشهٔ کارت و پنل‌های داخلی، پیکسل؛ ندهی، گردیِ تم (`rounded-3xl`) می‌ماند."
+      "description": "Corner rounding of the card and its inner panels in px; when omitted the theme rounding (`rounded-3xl`) is kept."
     },
     {
       "name": "size",
@@ -83,31 +83,31 @@
         "md",
         "lg"
       ],
-      "description": "عرض و اندازهٔ متنِ کارت."
+      "description": "Width and text size of the card."
     },
     {
       "name": "ariaLabel",
       "type": "string",
       "defaultValue": "\"تکرار\"",
-      "description": "نامِ دسترس‌پذیرِ کلِ گروه."
+      "description": "Accessible name of the whole group."
     },
     {
       "name": "openAriaLabel",
       "type": "string",
       "defaultValue": "\"انتخاب تکرار\"",
-      "description": "نامِ دسترس‌پذیرِ چیپی که منو را باز می‌کند."
+      "description": "Accessible name of the chip that opens the frequency menu."
     },
     {
       "name": "confirmAriaLabel",
       "type": "string",
       "defaultValue": "\"تأیید تکرار\"",
-      "description": "نامِ دسترس‌پذیرِ دکمهٔ تیک."
+      "description": "Accessible name of the check button that confirms the choice."
     },
     {
       "name": "disabled",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "همهٔ انتخاب‌ها را خاموش و کارت را کم‌رنگ می‌کند."
+      "description": "Turns off every selection and dims the card."
     }
   ],
   "tips": [

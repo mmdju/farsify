@@ -10,7 +10,14 @@
     "planeColor": "Color of the plane — the thing that moves up and down the rail. Any CSS value is accepted; omit it to take its own text color (the default behavior).",
     "title": "Title above the list. It also becomes the navigation's `aria-label`.",
     "aria-label": "Accessible name of the navigation; if passed, it replaces `title` and the visual title stays untouched.",
-    "className": "Extra class for the root; set the column width from here."
+    "className": "Extra class for the root; set the column width from here.",
+    "activeColor": "Color of the reached rows and the rail nodes.",
+    "textColor": "Color of rows the reader has not reached yet.",
+    "width": "Width of the list in px; leave it out to size it to its content.",
+    "rowHeight": "Minimum height of each row, in px.",
+    "onSelect": "Gives the clicked heading and its index; scrolling to that section still happens inside the component.",
+    "showTitle": "Shows the heading above the rail.",
+    "ariaLabel": "Accessible name for the navigation; leave it out to use `title`."
   },
   "tips": [
     "In right-to-left the rail sits by the right edge (the start side) and the indentation grows to the left; the mirroring happens on a decorative `-scale-x-100` layer, so do not flip any coordinates by hand — the list itself works in both directions with `dir`.",

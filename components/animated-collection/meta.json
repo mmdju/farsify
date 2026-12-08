@@ -61,37 +61,37 @@
       "name": "labels",
       "type": "{ list?: string; card?: string; pack?: string; viewSwitcher?: string; count?: string }",
       "defaultValue": "{}",
-      "description": "متنِ سه تبِ نما، نامِ دسترس‌پذیرِ سوییچ و واحدِ شمارش."
+      "description": "Text of the three view tabs, the accessible name of the switcher, and the unit word printed after the item count."
     },
     {
       "name": "surfaceColor",
       "type": "string",
       "defaultValue": "\"\"",
-      "description": "رنگِ پس‌زمینهٔ بلوک؛ خالی یعنی شفاف."
+      "description": "Background color of the block; when empty it stays transparent."
     },
     {
       "name": "textColor",
       "type": "string",
       "defaultValue": "\"\"",
-      "description": "رنگِ تیتر و نامِ اثرها؛ خالی یعنی رنگِ متنِ تم."
+      "description": "Color of the title and the item names; when empty the theme text color is used."
     },
     {
       "name": "columns",
       "type": "number",
       "defaultValue": "2",
-      "description": "تعدادِ ستون‌های نمای کارت."
+      "description": "Number of columns in the card view, rounded and clamped to at least 1."
     },
     {
       "name": "aspectRatio",
       "type": "number",
       "defaultValue": "1",
-      "description": "نسبتِ عرض به ارتفاعِ تصویر در نمای کارت؛ ۱ همان مربعِ فعلی."
+      "description": "Width-to-height ratio of the image in the card view; 1 keeps the current square."
     },
     {
       "name": "gap",
       "type": "number",
       "defaultValue": "—",
-      "description": "فاصلهٔ بینِ آیتم‌ها به پیکسل؛ نده تا فاصلهٔ خودِ هر نما بماند."
+      "description": "Space between items in px; when omitted each view keeps its own spacing."
     }
   ],
   "tips": [

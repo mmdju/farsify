@@ -9,7 +9,15 @@
     "onChange": "Called with the id of the pill that was picked.",
     "accent": "Colour of the active pill's icon and label; the foreground token keeps it readable in both themes.",
     "size": "Icon size, padding and label size of every pill.",
-    "className": "Extra class for the row."
+    "className": "Extra class for the row.",
+    "gap": "Space between the tabs in px.",
+    "radius": "Corner radius of each tab in px.",
+    "surfaceColor": "Background of the tabs; empty keeps the theme color.",
+    "textColor": "Color of the active tab's label and icon; empty uses the accent color.",
+    "idleColor": "Color of the inactive tabs' labels and icons; empty keeps the theme color.",
+    "fontSize": "Font size of the tab label in px; empty falls back to the label size of the `size` preset.",
+    "ariaLabel": "Accessible name of the group.",
+    "disabled": "Disables every tab and dims the row."
   },
   "tips": [
     "Labels appear only on the active pill, so give every tab a `title` and an `icon`; the title is also the button's accessible name for the collapsed pills.",

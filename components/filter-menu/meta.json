@@ -59,49 +59,49 @@
       "name": "triggerLabel",
       "type": "string",
       "defaultValue": "\"انتخاب فیلتر\"",
-      "description": "برچسبِ دسترس‌پذیریِ دکمهٔ بازکننده."
+      "description": "Accessible name of the button that opens the panel."
     },
     {
       "name": "menuLabel",
       "type": "string",
       "defaultValue": "\"انتخاب فیلتر\"",
-      "description": "برچسبِ دسترس‌پذیریِ فهرستِ باز."
+      "description": "Accessible name of the open list."
     },
     {
       "name": "surfaceColor",
       "type": "string",
       "defaultValue": "\"\"",
-      "description": "پس‌زمینهٔ پنل و نشانگرِ کنار؛ خالی یعنی رنگِ تم."
+      "description": "Background of the panel and the icon circle beside it; empty keeps the theme color."
     },
     {
       "name": "textColor",
       "type": "string",
       "defaultValue": "\"\"",
-      "description": "رنگِ متن و آیکن‌های پنل و نشانگر؛ خالی یعنی رنگِ تم."
+      "description": "Color of the text and icons in the panel and the circle; empty keeps the theme color."
     },
     {
       "name": "radius",
       "type": "number",
       "defaultValue": "20",
-      "description": "شعاعِ گوشهٔ پنلِ باز به px."
+      "description": "Corner radius of the open panel in px."
     },
     {
       "name": "gap",
       "type": "number",
       "defaultValue": "2",
-      "description": "فاصلهٔ بینِ ردیف‌ها به px."
+      "description": "Space between the rows in px."
     },
     {
       "name": "ariaLabel",
       "type": "string",
       "defaultValue": "\"فیلترها\"",
-      "description": "برچسبِ دسترس‌پذیریِ کلِ گروه."
+      "description": "Accessible name of the whole group."
     },
     {
       "name": "disabled",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "غیرفعال‌کردنِ بازشدن و انتخاب."
+      "description": "Blocks opening the panel and picking a filter."
     }
   ],
   "tips": [

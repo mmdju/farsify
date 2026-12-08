@@ -89,38 +89,38 @@
       "name": "errorLabel",
       "type": "string",
       "defaultValue": "\"ذخیره نشد\"",
-      "description": "متنِ دکمه وقتی `onSave` رد می‌شود."
+      "description": "Label shown when `onSave` rejects."
     },
     {
       "name": "errorColor",
       "type": "string",
       "defaultValue": "\"#e5484d\"",
-      "description": "رنگِ نشان در حالتِ خطا."
+      "description": "Badge color in the error state."
     },
     {
       "name": "icon",
       "type": "LucideIcon",
-      "description": "آیکنِ نشانِ موفقیت؛ ندهی، تیکِ پیش‌فرض می‌ماند."
+      "description": "Icon of the success badge; leave it out to keep the default tick."
     },
     {
       "name": "radius",
       "type": "number",
-      "description": "گردیِ گوشهٔ دکمه، پیکسل؛ ندهی، کاملاً قرصی می‌ماند."
+      "description": "Corner rounding of the button, in px; omit it to keep a fully pill shape."
     },
     {
       "name": "paddingX",
       "type": "number",
-      "description": "فاصلهٔ افقیِ داخلِ دکمه، پیکسل؛ ندهی، `px-8` می‌ماند."
+      "description": "Horizontal padding inside the button, in px; omit it to keep the `px-8` default."
     },
     {
       "name": "minWidth",
       "type": "number",
-      "description": "کمترین عرضِ دکمه، پیکسل؛ ندهی، `min-w-36` می‌ماند."
+      "description": "Minimum button width in px; omit it to keep the `min-w-36` default."
     },
     {
       "name": "onError",
       "type": "(error: unknown) => void",
-      "description": "با رد شدنِ `onSave` صدا زده می‌شود و دلیلِ خطا را می‌دهد."
+      "description": "Called with the rejection reason when `onSave` fails."
     }
   ],
   "tips": [

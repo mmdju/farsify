@@ -23,7 +23,8 @@
     "loop": "Go from the last card back to the first; turn it off so the carousel stops at both ends.",
     "showControls": "The two arrows beside the scene.",
     "showIndicators": "The dots at the bottom of the scene; the active dot stretches.",
-    "onChange": "Called when the active card changes."
+    "onChange": "Called when the active card changes.",
+    "className": "Extra classes on the carousel root."
   },
   "tips": [
     "Zero dependencies: even without gsap, the same numeric tween is rebuilt with an rAF loop and equivalent curves, adding no bundle weight.",

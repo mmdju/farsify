@@ -15,7 +15,14 @@
     "disabled": "Dims the button and blocks input.",
     "ariaLabel": "Accessible name, for when you do not want the visible label alone to name the button.",
     "className": "Extra class for the root wrapper.",
-    "autoPreview": "Site preview only — the button saves, shows the tick and repeats by itself. Leave it off in normal use; `onSave` never fires while it runs."
+    "autoPreview": "Site preview only — the button saves, shows the tick and repeats by itself. Leave it off in normal use; `onSave` never fires while it runs.",
+    "errorLabel": "Label shown when `onSave` rejects.",
+    "errorColor": "Badge color in the error state.",
+    "icon": "Icon of the success badge; leave it out to keep the default tick.",
+    "radius": "Corner rounding of the button, in px; omit it to keep a fully pill shape.",
+    "paddingX": "Horizontal padding inside the button, in px; omit it to keep the `px-8` default.",
+    "minWidth": "Minimum button width in px; omit it to keep the `min-w-36` default.",
+    "onError": "Called with the rejection reason when `onSave` fails."
   },
   "tips": [
     "Return a promise from `onSave` and the loading state lasts exactly as long as the request; the built-in timer is only a stand-in for prototypes.",
