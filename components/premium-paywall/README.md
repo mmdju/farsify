@@ -4,7 +4,7 @@ A support card that lets the reader pick what to pay: a segmented plan switch, a
 
 - **Category:** Showcase
 - **Interaction:** Drag / Click / Keyboard
-- **Dependencies:** `motion`
+- **Dependencies:** `clsx`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/premium-paywall](https://farsifyui.ir/components/premium-paywall)
 - **Install ID:** `premium-paywall`
 
@@ -53,22 +53,22 @@ export function Examples() {
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `plan` | `"annual" \| "lifetime"` | — | — | Controlled plan; pass it together with `onPlanChange`, otherwise the switch never moves. |
-| `defaultPlan` | `"annual" \| "lifetime"` | `"annual"` | — | Plan on the first render in uncontrolled mode. |
+| `plan` | `"annual" \| "lifetime"` (`annual` · `lifetime`) | — | — | Controlled plan; pass it together with `onPlanChange`, otherwise the switch never moves. |
+| `defaultPlan` | `"annual" \| "lifetime"` (`annual` · `lifetime`) | `'annual'` | — | Plan on the first render in uncontrolled mode. |
 | `step` | `number` | — | — | Controlled slider position, clamped into the caption range; pass it together with `onStepChange`. |
 | `defaultStep` | `number` | `2` | — | Slider position on the first render in uncontrolled mode. |
 | `annualPrices` | `number[]` | `[100000, 180000, 240000, 300000, 400000]` | — | Yearly amounts in Toman, one per slider step. |
 | `lifetimePrices` | `number[]` | `[260000, 440000, 600000, 760000, 1000000]` | — | One-time amounts in Toman, one per slider step. |
-| `captions` | `string[]` | `["با همین حمایت، خرج‌های اصلی سر جاش می‌مونه.", "کمک می‌کنی آروم و پیوسته بهتر بشیم.", "به‌روزرسانی‌های سنجیده رو ممکن می‌کنی.", "با حوصله و وسواس می‌سازیم؛ به لطف تو.", "چه حالی! داری کل مسیر رو حمایت می‌کنی."]` | — | One line shown under the price per slider step; its length is the number of steps. |
+| `captions` | `string[]` | `["This support keeps the essentials running.", "You help us improve steadily and calmly.", "You make considered updates possible.", "We build with care, thanks to you.", "Amazing — you are supporting the whole journey."]` | — | One line shown under the price per slider step; its length is the number of steps. |
 | `heading` | `ReactNode` | — | — | Card title; defaults to a two-line Persian heading. |
-| `ctaLabel` | `string` | `"با نسخهٔ ویژه ادامه بده"` | — | Text of the action button. |
-| `accent` | `string` | `"var(--primary)"` | — | Colour of the slider fill, the lit dots, the thumb core and the caption; defaults to the primary token. |
+| `ctaLabel` | `string` | `'Continue with Premium'` | — | Text of the action button. |
+| `accent` | `string` | `var(--primary)` | — | Color of the slider fill, the lit dots, the thumb core and the caption; defaults to the primary token. |
 | `radius` | `number` | `28` | — | Corner rounding of the card, pixels. |
 | `showCaptions` | `boolean` | `true` | — | Whether the line under the price is rendered. |
 | `onContinue` | `() => void` | — | — | Called when the action button is pressed. |
 | `onPlanChange` | `(plan: "annual" \| "lifetime") => void` | — | — | Called with the new plan whenever the switch changes. |
 | `onStepChange` | `(step: number) => void` | — | — | Called with the new slider position whenever it changes. |
-| `className` | `string` | `""` | — | Extra class for the root card. |
+| `className` | `string` | — | — | Extra class for the root card. |
 
 ## Tips
 

@@ -3,14 +3,16 @@
   "name": "Drift Wall",
   "description": "A wall of image-tile columns on a three-dimensional plane: each column drifts continuously up or down at its own speed, the plane tilts with the pointer, the edges fade into a radial mask, and the tile under the pointer comes forward at full color.",
   "category": "showcase",
-  "dependencies": [],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
   "interactionType": "Hover / Pointer / Auto",
   "interactionNotes": "The columns' drift is autonomous and constant; with `pauseOnHover` it stops as the pointer enters, and the column of the tile under the pointer always stops. Pointer movement tilts the plane with parallax, and the tile under the pointer comes forward by `lift`, out of the veil and into color. Tiles are focusable with Tab too.",
   "props": [
     {
       "name": "items",
       "type": "Array<{ image: string; title?: string; href?: string }>",
-      "defaultValue": "۱۵ عکسِ نمونه",
       "description": "The wall's tiles; columns are assigned by cycling `i % columns`. `title` is the tile's accessible label and `href` is the click destination (without an `href`, the tile stays a focusable button)."
     },
     {
@@ -82,7 +84,7 @@
     {
       "name": "direction",
       "type": "'up' | 'down'",
-      "defaultValue": "'up'",
+      "defaultValue": "up",
       "options": [
         "up",
         "down"
@@ -134,13 +136,12 @@
     {
       "name": "overlayColor",
       "type": "string",
-      "defaultValue": "'#060010'",
+      "defaultValue": "#060010",
       "description": "Color of the veil over the inactive tiles; it goes to zero on the active tile."
     },
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Extra classes on the wall root."
     }
   ],
@@ -151,7 +152,11 @@
     "Under `prefers-reduced-motion` the drift stops completely (tiles stay at their offset) and parallax is off; hover and focus still work."
   ],
   "hasCss": true,
-  "assets": [],
-  "lines": 401,
+  "assets": [
+    "/images/tile-1.jpg",
+    "/images/tile-2.jpg",
+    "/images/tile-3.jpg"
+  ],
+  "lines": 404,
   "version": 1
 }

@@ -4,7 +4,9 @@
   "description": "A card-style task list that fills in, checks off, strikes through, and gives a tiny shake as each task is completed; finished tasks also move to the bottom so open ones stay on top.",
   "category": "inputs",
   "dependencies": [
-    "motion"
+    "clsx",
+    "motion",
+    "tailwind-merge"
   ],
   "interactionType": "Click / Keyboard",
   "interactionNotes": "Click any row: the box fills, a check is drawn, the text is struck through, and the row takes a short shake; the text also dims. The checked row springs to the bottom of the list and returns along the same path when unchecked. Space and Enter work too, and Tab cycles through the rows. With `prefers-reduced-motion` the motion is removed, but the order of the stages remains.",
@@ -12,7 +14,6 @@
     {
       "name": "tasks",
       "type": "Task[]",
-      "defaultValue": "[{ id: \"a\", label: \"خرید نان\", done: true }]",
       "description": "The list in controlled mode. Each task is `{ id, label, done? }`; `id` is the key used for reordering."
     },
     {
@@ -29,19 +30,24 @@
     {
       "name": "size",
       "type": "\"sm\" | \"md\" | \"lg\"",
-      "defaultValue": "\"md\"",
+      "defaultValue": "md",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
       "description": "Row and font size; text comes from the project scale, not a raw number."
     },
     {
       "name": "accent",
       "type": "string",
-      "defaultValue": "currentColor",
+      "defaultValue": "var(--foreground)",
       "description": "Fill color of the box. Any CSS value works; it defaults to the row's text color, so it changes with the theme."
     },
     {
       "name": "checkColor",
       "type": "string",
-      "defaultValue": "var(--background, #ffffff)",
+      "defaultValue": "var(--background)",
       "description": "Color of the check itself, on the filled box. It must contrast with `accent` — it defaults to the page color."
     },
     {
@@ -57,25 +63,22 @@
     {
       "name": "labels",
       "type": "{ list?: string; done?: string; open?: string }",
-      "defaultValue": "{ list: \"فهرست کارها\", done: \"انجام شد\", open: \"باز شد\" }",
+      "defaultValue": "{ list: \"Tasks\", done: \"Completed\", open: \"Opened\" }",
       "description": "Accessible name of the list and the done and open words announced after a row is toggled."
     },
     {
       "name": "surfaceColor",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Background color behind the list; empty leaves it transparent on the page color."
     },
     {
       "name": "textColor",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Color of the task labels; empty keeps the row's theme color."
     },
     {
       "name": "rowColor",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Background color of each row card; empty keeps the row's theme color."
     },
     {
@@ -104,7 +107,7 @@
     "For a single row, export `TaskItem` directly — it has the same state machine, without reordering and without the `aria-live` announcement.",
     "`accent` is the box color and `checkColor` is the check color; the two play separate roles. With the defaults it is legible in both themes, so you do not need to pass anything.",
     "A finished task really does move to the bottom of the DOM, so the focus order matches what you see; if you want a fixed order, make the list controlled and sort it yourself.",
-    "The strike is drawn from the start side (from the right in right-to-left) and the row's shake is mirrored too; do not mirror anything by hand.",
+    "The strike is drawn from the start side (from the right in RTL) and the row's shake is mirrored too; do not mirror anything by hand.",
     "Each stage waits for the previous animation to finish rather than a timer, so the order stays correct under `prefers-reduced-motion` too, just without motion."
   ],
   "hasCss": false,

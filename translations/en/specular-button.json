@@ -27,8 +27,8 @@
     "onClick": "Click; on `<button>`.",
     "className": "Extra class for the button itself.",
     "style": "Inline style (applied after the color variables).",
-    "target": "Forwarded to the underlying link when `href` is used.",
-    "rel": "Forwarded to the underlying link when `href` is used."
+    "target": "Where the link opens (`_blank`, `_self`, …); only used when `href` is set. Pair `_blank` with `rel=\"noopener\"`.",
+    "rel": "Relationship of the link (for example `noopener noreferrer`); only used when `href` is set."
   },
   "tips": [
     "It looks best on a dark surface; for a light theme, make the glass and text dark (the demo's default does this).",

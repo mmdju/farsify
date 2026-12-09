@@ -27,7 +27,15 @@
     "Closing files the read card right there on the deck and, once it settles, quietly returns to the first card — so every time you open it the deck starts from the beginning.",
     "The \"next\" button is normal until a page remains, and only on the last card does it turn solid with a check: black means the end of the review, not the forward direction.",
     "The card throw has a threshold: more than a third of the frame or a velocity of 500px/s flips it; a half-hearted drag springs back.",
-    "Frame and button colors are `--mm-*` variables in `memories.css` tied to the site tokens — light/dark theme switches automatically; the photo gradients are deliberately fixed.",
+    "Frame and button colors are `--mm-*` variables in `memories.css` tied to the shadcn theme tokens — light/dark theme switches automatically; the photo gradients are deliberately fixed.",
     "Only `motion` is needed; the photos use local paths and a plain `img` so nothing is tied to next/image and domain configuration."
-  ]
+  ],
+  "defaults": {
+    "heading": "\"Memories\"",
+    "startLabel": "\"Start\"",
+    "previousLabel": "\"Previous memory\"",
+    "nextLabel": "\"Next memory\"",
+    "closeLabel": "\"Close and return to the deck\"",
+    "endLabel": "\"Finish and gather the deck\""
+  }
 }

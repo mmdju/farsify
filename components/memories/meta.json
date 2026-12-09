@@ -17,13 +17,13 @@
     {
       "name": "heading",
       "type": "string",
-      "defaultValue": "\"مرورِ خاطره‌ها\"",
+      "defaultValue": "Memories",
       "description": "Header of the deck state; in the open state it gives way to the current card's date."
     },
     {
       "name": "startLabel",
       "type": "string",
-      "defaultValue": "\"شروع\"",
+      "defaultValue": "Start",
       "description": "Text of the solid Start button."
     },
     {
@@ -72,25 +72,25 @@
     {
       "name": "previousLabel",
       "type": "string",
-      "defaultValue": "\"خاطرهٔ قبلی\"",
+      "defaultValue": "Previous memory",
       "description": "Accessible name of the previous-memory button, which is disabled on the first card."
     },
     {
       "name": "nextLabel",
       "type": "string",
-      "defaultValue": "\"خاطرهٔ بعدی\"",
+      "defaultValue": "Next memory",
       "description": "Accessible name of the next-memory button; on the last card the same button becomes the end action."
     },
     {
       "name": "closeLabel",
       "type": "string",
-      "defaultValue": "\"بستن و برگشتن به دِک\"",
+      "defaultValue": "Close and return to the deck",
       "description": "Accessible name of the close button, which folds the deck back to its stacked state."
     },
     {
       "name": "endLabel",
       "type": "string",
-      "defaultValue": "\"پایان و جمع‌کردنِ دِک\"",
+      "defaultValue": "Finish and gather the deck",
       "description": "Accessible name of the end button, the check that gathers the deck once the last card is reached."
     },
     {
@@ -116,11 +116,14 @@
     "Closing files the read card right there on the deck and, once it settles, quietly returns to the first card — so every time you open it the deck starts from the beginning.",
     "The \"next\" button is normal until a page remains, and only on the last card does it turn solid with a check: black means the end of the review, not the forward direction.",
     "The card throw has a threshold: more than a third of the frame or a velocity of 500px/s flips it; a half-hearted drag springs back.",
-    "Frame and button colors are `--mm-*` variables in `memories.css` tied to the site tokens — light/dark theme switches automatically; the photo gradients are deliberately fixed.",
+    "Frame and button colors are `--mm-*` variables in `memories.css` tied to the shadcn theme tokens — light/dark theme switches automatically; the photo gradients are deliberately fixed.",
     "Only `motion` is needed; the photos use local paths and a plain `img` so nothing is tied to next/image and domain configuration."
   ],
   "hasCss": true,
-  "assets": [],
+  "assets": [
+    "/photos/north.jpg",
+    "/photos/wedding.jpg"
+  ],
   "lines": 594,
   "version": 1
 }

@@ -35,6 +35,9 @@ import {
   type ReactNode,
 } from "react";
 
+const useIsomorphicLayoutEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 function padIndex(value: number) {
   return toFaDigits((value + 1).toString().padStart(2, "0"));
 }
@@ -164,7 +167,7 @@ export function TimelineTrack({
   const latest = useRef({ active: 0, count: items.length, direction: 1 });
   latest.current = { active, count: items.length, direction };
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const el = rootRef.current;
     if (!el) return;
     const read = () => {

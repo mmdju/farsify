@@ -4,8 +4,10 @@
   "description": "A repeat-interval picker: a compact card shows the current frequency, springs open into a row of daily, weekly, monthly and yearly options, and reveals a weekday row when the interval is weekly, so a schedule is two taps away.",
   "category": "inputs",
   "dependencies": [
+    "clsx",
+    "lucide-react",
     "motion",
-    "lucide-react"
+    "tailwind-merge"
   ],
   "interactionType": "Click / Keyboard",
   "interactionNotes": "Clicking the frequency chip opens the menu: the label blurs out, the four intervals spring in, and a check button replaces the chip. Picking an interval keeps the menu open, and choosing weekly drops a weekday row under it whose chips arrive one after another. The check closes the menu and hides the weekday row. Everything is a button, so Tab reaches each choice and the focus outline is visible. With `prefers-reduced-motion` the springs become instant and the weekday stagger is removed.",
@@ -19,7 +21,13 @@
     {
       "name": "defaultFrequency",
       "type": "\"daily\" | \"weekly\" | \"monthly\" | \"yearly\"",
-      "defaultValue": "\"daily\"",
+      "defaultValue": "daily",
+      "options": [
+        "daily",
+        "weekly",
+        "monthly",
+        "yearly"
+      ],
       "description": "Starting repeat interval."
     },
     {
@@ -31,42 +39,37 @@
       "name": "autoPreview",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "Site preview only — the picker opens, picks weekly and confirms by itself. Leave it off in normal use; a real `onChange` never fires while it runs."
+      "description": "Demo mode — the picker opens, picks weekly and confirms by itself. Leave it off in normal use; a real `onChange` never fires while it runs."
     },
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Extra class for the outer block."
     },
     {
       "name": "accentColor",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Accent of the confirm button and the selected chip; leave it empty to keep the theme's primary color."
     },
     {
       "name": "weekdayLabels",
       "type": "{ short?: string; name?: string }[]",
-      "defaultValue": "[{ short: \"ش\", name: \"شنبه\" }, … تا جمعه]",
       "description": "Short and full labels for the seven days from Saturday to Friday; each missing field falls back to the built-in name."
     },
     {
       "name": "frequencyLabels",
       "type": "Partial<Record<DayFrequency, string>>",
-      "defaultValue": "{ daily: \"روزانه\", weekly: \"هفتگی\", monthly: \"ماهانه\", yearly: \"سالانه\" }",
+      "defaultValue": "{ daily: \"Daily\", weekly: \"Weekly\", monthly: \"Monthly\", yearly: \"Yearly\" }",
       "description": "Text of the four repeat frequencies; any key left out keeps its default."
     },
     {
       "name": "surfaceColor",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Card surface; when empty the theme accent surface is used."
     },
     {
       "name": "textColor",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Text color of the card; when empty the theme text color is used."
     },
     {
@@ -77,7 +80,7 @@
     {
       "name": "size",
       "type": "\"sm\" | \"md\" | \"lg\"",
-      "defaultValue": "\"md\"",
+      "defaultValue": "md",
       "options": [
         "sm",
         "md",
@@ -88,19 +91,19 @@
     {
       "name": "ariaLabel",
       "type": "string",
-      "defaultValue": "\"تکرار\"",
+      "defaultValue": "Repeat",
       "description": "Accessible name of the whole group."
     },
     {
       "name": "openAriaLabel",
       "type": "string",
-      "defaultValue": "\"انتخاب تکرار\"",
+      "defaultValue": "Choose repeat",
       "description": "Accessible name of the chip that opens the frequency menu."
     },
     {
       "name": "confirmAriaLabel",
       "type": "string",
-      "defaultValue": "\"تأیید تکرار\"",
+      "defaultValue": "Confirm repeat",
       "description": "Accessible name of the check button that confirms the choice."
     },
     {
@@ -120,6 +123,6 @@
   ],
   "hasCss": false,
   "assets": [],
-  "lines": 435,
+  "lines": 436,
   "version": 1
 }

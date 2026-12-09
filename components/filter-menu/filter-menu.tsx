@@ -118,8 +118,10 @@ export default function FilterMenu({
 
   useEffect(() => {
     if (autoPreview) return;
-    if (open) listRef.current?.focus();
-    else if (wasOpen.current) triggerRef.current?.focus();
+    if (open) {
+      const first = listRef.current?.querySelector<HTMLButtonElement>("button");
+      (first ?? listRef.current)?.focus();
+    } else if (wasOpen.current) triggerRef.current?.focus();
     wasOpen.current = open;
   }, [open, autoPreview]);
 
@@ -182,7 +184,6 @@ export default function FilterMenu({
           <ul
             ref={listRef}
             tabIndex={-1}
-            role="listbox"
             aria-label={menuLabel}
             className="flex flex-col p-1 outline-none"
             style={{ gap: `${gap}px` }}
@@ -199,8 +200,7 @@ export default function FilterMenu({
                 >
                   <button
                     type="button"
-                    role="option"
-                    aria-selected={isSelected}
+                    aria-pressed={isSelected}
                     disabled={disabled}
                     onClick={() => pick(item.id)}
                     style={{ height: scale.row, color: textColor || undefined }}
@@ -233,7 +233,6 @@ export default function FilterMenu({
             ref={triggerRef}
             type="button"
             aria-label={triggerLabel}
-            aria-haspopup="listbox"
             disabled={disabled}
             onClick={() => {
               if (!disabled) setOpen(true);

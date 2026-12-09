@@ -26,8 +26,11 @@
     "Besides clicking and the arrows, `Home` selects the first option and `End` the last — standard radiogroup behavior, which this component has too.",
     "If you pass `value={null}` nothing is selected and all options stay reachable with Tab; it is made for the \"the user's theme is not known yet\" case.",
     "The previews are drawn with the `cqw` unit against a container query; the bigger the card, the bigger the drawing, without stretching — for larger cards just pass `itemClassName=\"w-56\"`.",
-    "The arrows are physical (`ArrowRight` is the next option), as per the default; the cards, however, lay out right-to-left in RTL, and the inner drawing keeps its default shape with `dir=\"ltr\"`.",
-    "The colors inside each `ThemeOption` are drawing data and stay as hex (intentionally); the component's own frame (card surface, label ink, focus ring) reads from the site tokens.",
+    "The arrows are physical (`ArrowRight` is the next option), as per the default; the cards, however, lay out RTL in RTL, and the inner drawing keeps its default shape with `dir=\"ltr\"`.",
+    "The colors inside each `ThemeOption` are drawing data and stay as hex (intentionally); the component's own frame (card surface, label ink, focus ring) reads from the shadcn theme tokens.",
     "With `prefers-reduced-motion` the transitions of the rings and labels are turned off; the selection moves instantly without motion."
-  ]
+  ],
+  "defaults": {
+    "ariaLabel": "\"Theme\""
+  }
 }

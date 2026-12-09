@@ -10,19 +10,17 @@
     {
       "name": "items",
       "type": "FolderEntry[]",
-      "defaultValue": "سه سندِ نمونه",
       "description": "What the folder holds, at most 6 entries. Each entry can be a string, `{ title, description }`, `{ image, title, alt }`, `{ content }`, or a React element."
     },
     {
       "name": "children",
       "type": "ReactNode",
-      "defaultValue": "undefined",
       "description": "Custom documents as children; each child becomes a paper (it takes precedence over `items`)."
     },
     {
       "name": "mode",
       "type": "'flap' | 'book'",
-      "defaultValue": "'flap'",
+      "defaultValue": "flap",
       "options": [
         "flap",
         "book"
@@ -32,7 +30,7 @@
     {
       "name": "variant",
       "type": "'solid' | 'glass' | 'matte'",
-      "defaultValue": "'solid'",
+      "defaultValue": "solid",
       "options": [
         "solid",
         "glass",
@@ -43,7 +41,7 @@
     {
       "name": "layout",
       "type": "'spread' | 'stack' | 'row'",
-      "defaultValue": "'spread'",
+      "defaultValue": "spread",
       "options": [
         "spread",
         "stack",
@@ -54,36 +52,35 @@
     {
       "name": "color",
       "type": "string",
-      "defaultValue": "تم‌آگاه (#232323)",
-      "description": "Color of the folder; shadows and the light/dark layers are derived from it. Omit it to stay in tune with the mono surface theme; the blue `#3b82f6` is only the accent of the dock's blue slot."
+      "defaultValue": "#232323",
+      "description": "Color of the folder; shadows and the light/dark layers are derived from it. The default is `#232323`; the blue `#3b82f6` is only the accent of the dock's blue slot."
     },
     {
       "name": "paperColor",
       "type": "string",
-      "defaultValue": "'#ffffff'",
+      "defaultValue": "#ffffff",
       "description": "Color of the papers."
     },
     {
       "name": "label",
       "type": "string",
-      "defaultValue": "undefined",
       "description": "Text of the tab label; the tab grows to fit the text."
     },
     {
       "name": "tabPosition",
       "type": "'left' | 'center' | 'right'",
-      "defaultValue": "'right'",
+      "defaultValue": "right",
       "options": [
         "left",
         "center",
         "right"
       ],
-      "description": "Where the tab sits on the top edge (in right-to-left layout, `right` is the start side)."
+      "description": "Where the tab sits on the top edge (in RTL layout, `right` is the start side)."
     },
     {
       "name": "openOn",
       "type": "'click' | 'hover'",
-      "defaultValue": "'click'",
+      "defaultValue": "click",
       "options": [
         "click",
         "hover"
@@ -93,7 +90,6 @@
     {
       "name": "open",
       "type": "boolean",
-      "defaultValue": "undefined",
       "description": "Controlled state; pass `onOpenChange` alongside it."
     },
     {
@@ -105,19 +101,16 @@
     {
       "name": "onOpenChange",
       "type": "(open: boolean) => void",
-      "defaultValue": "undefined",
       "description": "Called on every open or close."
     },
     {
       "name": "onItemClick",
       "type": "(item, index: number) => void",
-      "defaultValue": "undefined",
       "description": "On clicking a paper, when the folder is open or the paper has been taken out."
     },
     {
       "name": "onItemDrop",
       "type": "(item, index: number, inside: boolean) => void",
-      "defaultValue": "undefined",
       "description": "On releasing a dragged paper; `inside` says whether it landed inside the folder or outside."
     },
     {
@@ -183,7 +176,7 @@
     {
       "name": "theme",
       "type": "'dark' | 'light'",
-      "defaultValue": "'dark'",
+      "defaultValue": "dark",
       "options": [
         "dark",
         "light"
@@ -193,7 +186,6 @@
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "''",
       "description": "Extra class for the root."
     },
     {

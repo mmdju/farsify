@@ -29,6 +29,9 @@ import { createPortal } from "react-dom";
 
 import "./bookshelf.css";
 
+const useIsomorphicLayoutEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 export type Pt = { x: number; y: number };
 
 function tether(p: Pt, c: Pt, r: number): Pt {
@@ -270,7 +273,7 @@ export function Book({
     return () => observer.disconnect();
   }, []);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const host = boardEl.current?.parentElement;
     if (!host) return;
     const update = () => {
@@ -388,7 +391,7 @@ export function Book({
     boardFrame.current = requestAnimationFrame(step);
   };
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     shown.current = { front: "", back: "", left: "", right: "" };
     paintBoards();
   }, [wide]);
@@ -495,7 +498,7 @@ export function Book({
     setTurn(t);
   };
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (!turn) return;
     leaf.current.M = draw(turn, leaf.current.M);
     afterLayout.current?.();
@@ -1070,14 +1073,14 @@ export function Bookshelf({
     return () => clearTimeout(id);
   }, [autoOpen]);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const id = restoreFocus.current;
     if (!id || reading || flying) return;
     restoreFocus.current = null;
     slots.current.get(id)?.focus({ preventScroll: true });
   }, [reading, flying]);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (!flying) return;
     const { from } = flying;
     const { shrink } = fit(flying.book, localRect(from, flying.scale));

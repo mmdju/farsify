@@ -3,7 +3,10 @@
   "name": "Carousel",
   "description": "A motorized carousel with five transition effects (tilt, slide, scale, fade and cube), momentum dragging, autoplay with a progress bar and seamless loop — for text, images or any other content.",
   "category": "navigation",
-  "dependencies": [],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
   "interactionType": "Drag / Click / Keyboard / Mouse wheel",
   "interactionNotes": "Drag the cards and release: your finger's speed is measured and the card springs onto the nearest slide. The horizontal mouse wheel also turns the page, and the arrows/dots/bars give a direct jump. In RTL the engine is mirrored: \"next\" comes from the left and the strip of cards follows your finger. The keys are logical: the right arrow is always \"next\".",
   "props": [
@@ -51,7 +54,7 @@
     {
       "name": "effect",
       "type": "\"tilt\" | \"slide\" | \"scale\" | \"fade\" | \"cube\"",
-      "defaultValue": "\"tilt\"",
+      "defaultValue": "tilt",
       "options": [
         "tilt",
         "slide",
@@ -64,7 +67,7 @@
     {
       "name": "indicator",
       "type": "\"dots\" | \"bars\" | \"counter\" | \"none\"",
-      "defaultValue": "\"dots\"",
+      "defaultValue": "dots",
       "options": [
         "dots",
         "bars",
@@ -124,7 +127,11 @@
     {
       "name": "theme",
       "type": "\"dark\" | \"light\"",
-      "defaultValue": "\"dark\"",
+      "defaultValue": "dark",
+      "options": [
+        "dark",
+        "light"
+      ],
       "description": "Palette of the frame and the controls; it can also be changed from outside with `--carousel-*` variables."
     },
     {
@@ -135,7 +142,6 @@
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "''",
       "description": "Extra class for the root."
     },
     {
@@ -152,7 +158,10 @@
     "The round card (`round`) squares the width to the image ratio; for short text inside it, `compact` applies automatically and the description is hidden."
   ],
   "hasCss": true,
-  "assets": [],
-  "lines": 1008,
+  "assets": [
+    "/photos/one.jpg",
+    "/photos/two.jpg"
+  ],
+  "lines": 1010,
   "version": 1
 }

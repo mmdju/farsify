@@ -17,7 +17,7 @@
     "surfaceColor": "Row surface; follows the theme when omitted.",
     "textColor": "Row title color; follows the theme when omitted.",
     "onChange": "Reports the pinned ids after every change.",
-    "autoPreview": "Site preview only: pins two items, then unpins them."
+    "autoPreview": "Demo mode — pins two items, then unpins them."
   },
   "tips": [
     "Items start unpinned: the pinned section appears with the first click and disappears when the last item is unpinned.",
@@ -29,5 +29,9 @@
     "`pinColor` fills only the pin button and the icon ink follows the theme, so all four dock colors stay readable in both themes.",
     "`size`, `corner`, `gap` and `iconSize` build the row look; for a compact list use `sm` with a small gap.",
     "With `showHeadings={false}` the headings disappear and the list reads without sections."
-  ]
+  ],
+  "defaults": {
+    "pinnedLabel": "\"Pinned\"",
+    "allLabel": "\"All items\""
+  }
 }

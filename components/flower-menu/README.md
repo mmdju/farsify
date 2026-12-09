@@ -4,7 +4,7 @@ A button with a + icon whose icons bloom around it like petals; a second tap gat
 
 - **Category:** Navigation
 - **Interaction:** Click / Keyboard
-- **Dependencies:** `motion`, `lucide-react`
+- **Dependencies:** `clsx`, `lucide-react`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/flower-menu](https://farsifyui.ir/components/flower-menu)
 - **Install ID:** `flower-menu`
 
@@ -60,19 +60,19 @@ export function Examples() {
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `items` | `FlowerMenuItem[]` | `۱۰ آیکنِ پیش‌فرض با برچسبِ فارسی` | — | The menu items; each item has an `id`, a `label`, and an icon. The label goes to `aria-label` because the menu has no visible text. |
+| `items` | `FlowerMenuItem[]` | — | — | The menu items; each item has an `id`, a `label`, and an icon. The label goes to `aria-label` because the menu has no visible text. |
 | `open` | `boolean` | — | — | Controlled state; omit it to let the component keep its own state. |
 | `onOpenChange` | `(open: boolean) => void` | — | — | Called on every open or close. |
 | `radius` | `number` | `88` | — | Radius of the bloom circle in pixels — the distance from each petal's center to the center of the menu. |
 | `discSize` | `number` | `46` | — | Size of each petal. |
 | `centerSize` | `number` | `58` | — | Size of the center button. |
-| `accent` | `string` | `رنگِ سطحِ فام (#232323)` | — | Color of the center button; the petals stay neutral. Pass a hex or `rgb()` — the `+` icon's ink automatically turns dark or light to stay readable on any color. |
+| `accent` | `string` | — | — | Color of the center button; the petals stay neutral. Pass a hex or `rgb()` — the `+` icon's ink automatically turns dark or light to stay readable on any color. |
 | `stagger` | `number` | `35` | — | Staggered delay of each petal in milliseconds; closing uses the same step but reversed. |
 | `stiffness` | `number` | `300` | — | Stiffness of the opening spring — higher means snappier. |
 | `damping` | `number` | `15` | — | Spring damping; a lower value gives more bounce. |
 | `blurIn` | `number` | `4` | — | Blur of the petals before opening, in pixels; set it to zero for a sharp entrance. |
-| `autoPreview` | `boolean` | `false` | — | Site preview only — it runs an endless open/close cycle by itself. Keep it off in normal use. |
-| `ariaLabel` | `string` | `"باز و بسته‌کردن منو"` | — | Label of the center button for screen readers. |
+| `autoPreview` | `boolean` | `false` | — | Demo mode — it runs an endless open/close cycle by itself. Keep it off in normal use. |
+| `ariaLabel` | `string` | `'Open and close menu'` | — | Label of the center button for screen readers. |
 | `onSelect` | `(item: FlowerMenuItem) => void` | — | — | On selecting any petal (click or Enter) it returns the item and the menu closes itself; it is optional, and without it the menu just closes. |
 | `className` | `string` | — | — | Extra class for the menu frame. |
 

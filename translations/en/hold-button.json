@@ -22,7 +22,7 @@
     "glow": "Glow around the button while holding and when done.",
     "resetAfter": "How many milliseconds after confirming to return to idle; zero means never.",
     "disabled": "Dims and ignores input.",
-    "autoPreview": "Site preview only: it runs the full hold-and-release cycle itself so the fill and the springy pop can be seen.",
+    "autoPreview": "Demo mode — it runs the full hold-and-release cycle itself so the fill and the springy pop can be seen.",
     "onHold": "Called when the hold completes.",
     "onTap": "Called when the release came before 250 milliseconds (a tap).",
     "className": "Extra class for the root element."
@@ -34,5 +34,9 @@
     "In Persian the fill direction does not flip: `fillDirection=\"right\"` fills from the start edge of the sentence, which is what a Persian reader's eye expects; use \"up\" for tall and narrow buttons.",
     "The screen-reader text is generated automatically from `holdTime` (\"Hold for 2 seconds to confirm\") and announced with Persian digits; for actions other than delete, change `children` and `doneLabel` — you do not need to supply the assistive text by hand.",
     "With `prefers-reduced-motion` the ripple and pulse turn off and the fill is shown only by a change in opacity; the hold logic and timing stay untouched."
-  ]
+  ],
+  "defaults": {
+    "children": "\"Hold to delete\"",
+    "doneLabel": "\"Deleted\""
+  }
 }

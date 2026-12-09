@@ -24,7 +24,10 @@
     "For a single row, export `TaskItem` directly — it has the same state machine, without reordering and without the `aria-live` announcement.",
     "`accent` is the box color and `checkColor` is the check color; the two play separate roles. With the defaults it is legible in both themes, so you do not need to pass anything.",
     "A finished task really does move to the bottom of the DOM, so the focus order matches what you see; if you want a fixed order, make the list controlled and sort it yourself.",
-    "The strike is drawn from the start side (from the right in right-to-left) and the row's shake is mirrored too; do not mirror anything by hand.",
+    "The strike is drawn from the start side (from the right in RTL) and the row's shake is mirrored too; do not mirror anything by hand.",
     "Each stage waits for the previous animation to finish rather than a timer, so the order stays correct under `prefers-reduced-motion` too, just without motion."
-  ]
+  ],
+  "defaults": {
+    "labels": "{ list: \"Tasks\", done: \"Completed\", open: \"Opened\" }"
+  }
 }

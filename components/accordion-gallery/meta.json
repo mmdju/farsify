@@ -10,7 +10,6 @@
     {
       "name": "items",
       "type": "Array<{ image: string; label?: string; link?: string; alt?: string }>",
-      "defaultValue": "۵ عکسِ نمونه",
       "description": "The gallery images; each is center-cropped inside its frame. `label` is the open frame's caption, `link` is the click destination and `alt` is the alternative text."
     },
     {
@@ -22,25 +21,24 @@
     {
       "name": "activeIndex",
       "type": "number",
-      "defaultValue": "—",
       "description": "Controlled channel for external drivers (such as a desktop auto-tour). When you provide a value the active frame stays in sync, and when you don't the component stays uncontrolled and the user has direct control."
     },
     {
       "name": "accentColor",
       "type": "string",
-      "defaultValue": "'#ffffff'",
+      "defaultValue": "#ffffff",
       "description": "Color of the bar beside the label and the focus ring of the frames."
     },
     {
       "name": "overlayColor",
       "type": "string",
-      "defaultValue": "'#060010'",
+      "defaultValue": "#060010",
       "description": "Color of the dark veil over the images and the gradient beneath the label."
     },
     {
       "name": "textColor",
       "type": "string",
-      "defaultValue": "'#ffffff'",
+      "defaultValue": "#ffffff",
       "description": "Text color of the labels."
     },
     {
@@ -70,7 +68,7 @@
     {
       "name": "orientation",
       "type": "'horizontal' | 'vertical'",
-      "defaultValue": "'horizontal'",
+      "defaultValue": "horizontal",
       "options": [
         "horizontal",
         "vertical"
@@ -86,7 +84,7 @@
     {
       "name": "ease",
       "type": "string",
-      "defaultValue": "'power3.out'",
+      "defaultValue": "power3.out",
       "description": "Motion curve by gsap ease name (such as `power2.out` or `power3.inOut`); an unknown name falls back to the default."
     },
     {
@@ -110,7 +108,7 @@
     {
       "name": "trigger",
       "type": "'hover' | 'click'",
-      "defaultValue": "'hover'",
+      "defaultValue": "hover",
       "options": [
         "hover",
         "click"
@@ -132,7 +130,6 @@
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "''",
       "description": "Extra class for the root."
     }
   ],
@@ -144,7 +141,13 @@
     "On narrow mobile (under 520px) the row turns into a vertical tiled layout by itself and the 3D tilt is off — as the default."
   ],
   "hasCss": true,
-  "assets": [],
-  "lines": 259,
+  "assets": [
+    "/images/canyon.jpg",
+    "/images/ridge.jpg",
+    "/images/falls.jpg",
+    "/images/dusk.jpg",
+    "/images/skyline.jpg"
+  ],
+  "lines": 262,
   "version": 1
 }

@@ -78,22 +78,22 @@ export function VolumeControl() {
 | `bounce` | `number` | `0.5` | — | How much the return spring wobbles, 0 to 0.95. |
 | `jumpToClick` | `boolean` | `true` | — | A click on the track puts the value right there; off means it drags from the current value. |
 | `wheel` | `boolean` | `false` | — | Let the mouse wheel change the value (it captures scrolling over the track). |
-| `trackColor` | `string` | `'color-mix(in srgb, currentColor 18%, transparent)'` | — | Color of the empty groove. |
-| `rangeColor` | `string` | `'currentColor'` | — | Color of the fill; in the demo the default is the theme's mono and the variants add an accent. |
+| `trackColor` | `string` | `color-mix(in srgb, currentColor 18%, transparent)` | — | Color of the empty groove. |
+| `rangeColor` | `string` | `'currentColor'` | — | Color of the fill. The default is `currentColor`, so it follows the text color; pass a token or an accent color to override it. |
 | `iconColor` | `string` | `'currentColor'` | — | Color of the icons outside the track. |
 | `contentColor` | `string` | `'currentColor'` | — | Color of the number/icon/tick over the empty groove. |
 | `fillContentColor` | `string` | `'auto'` | — | Color of the content over the fill; `auto` picks opaque ink from the brightness of the fill color. |
 | `thumbColor` | `string` | `'#ffffff'` | — | Handle color. |
 | `disabled` | `boolean` | `false` | — | Turns interaction off and dims the whole slider. |
-| `ariaLabel` | `string` | `'لغزنده'` | — | Accessible name of the slider. |
+| `ariaLabel` | `string` | `'Slider'` | — | Accessible name of the slider. |
 | `dir` | `'ltr' \| 'rtl'` | — | — | Provide the direction manually; by default it is read from the computed `direction`. |
 | `ref` | `Ref<ElasticSliderHandle>` | — | — | Imperative handle with `bump(side)` — stretches the track past one end and springs it back without changing the value; for preview drivers and storytelling. |
-| `className` | `string` | `''` | — | Extra class for the root. |
+| `className` | `string` | — | — | Extra class for the root. |
 | `style` | `CSSProperties` | — | — | Inline style; it is applied after the color variables. |
 
 ## Tips
 
-- In right-to-left the track fills from the right; the left key means 'more'. The same convention holds in `wake-slider`.
+- In RTL the track fills from the right; the left key means 'more'. The same convention holds in `wake-slider`.
 - For a two-sided fill (like camera exposure), set `fillFrom` to the middle of the range and turn `thumb` on.
 - For an inside icon, take `thickness` to around 40px; otherwise the icons get clipped in a thin track.
 - With `ticks={[0]}` you show only the zero dot; a numeric `ticks` brings in every step.

@@ -4,7 +4,7 @@ A row whose hidden actions are revealed by swiping to the side; a full swipe per
 
 - **Category:** Buttons
 - **Interaction:** Drag / Keyboard
-- **Dependencies:** `motion`
+- **Dependencies:** `clsx`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/swipe-row](https://farsifyui.ir/components/swipe-row)
 - **Install ID:** `swipe-row`
 
@@ -72,15 +72,15 @@ export function TaskList() {
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `children` | `ReactNode` | — | — | The content of the row itself. |
-| `actions` | `SwipeAction[]` | `[{ id: "delete", label: "حذف" }]` | — | The actions that come out when you swipe. |
-| `actionColor` | `string` | `"#e5484d"` | — | Background of the action area. |
-| `drawerColor` | `string` | `"#3f3f46"` | — | Color of the drawer, beneath the row. |
-| `rowColor` | `string` | `"#27272a"` | — | Color of the row itself. |
-| `textColor` | `string` | `"#f5f5f5"` | — | Text color of the row. |
+| `actions` | `SwipeAction[]` | `[{ id: "delete", label: "Delete" }]` | — | The actions that come out when you swipe. |
+| `actionColor` | `string` | `'#e5484d'` | — | Background of the action area. |
+| `drawerColor` | `string` | `'#3a3a3a'` | — | Color of the drawer, beneath the row. |
+| `rowColor` | `string` | `'#232323'` | — | Color of the row itself. |
+| `textColor` | `string` | `'#fafafa'` | — | Text color of the row. |
 | `height` | `number` | `64` | — | Height of the row. |
 | `radius` | `number` | `16` | — | Corner radius. |
 | `actionWidth` | `number` | `80` | — | Width of each action. |
-| `direction` | `"left" \| "right"` (`left` · `right`) | `"left"` | — | The direction the row moves as it opens; the drawer comes out from the opposite edge. |
+| `direction` | `"left" \| "right"` (`left` · `right`) | `'left'` | — | The direction the row moves as it opens; the drawer comes out from the opposite edge. |
 | `snapBounce` | `number` | `0.2` | — | Spring bounce when it snaps into place. |
 | `resistance` | `number` | `0.55` | — | Resistance against over-dragging. |
 | `collapseMs` | `number` | `200` | — | Duration of the collapse after an action runs. |
@@ -89,13 +89,13 @@ export function TaskList() {
 | `disabled` | `boolean` | `false` | — | Disables dragging. |
 | `open` | `boolean` | — | — | Controlled open state. |
 | `onOpenChange` | `(open: boolean) => void` | — | — | Called when the row opens or closes. |
-| `onCommit` | `(action: SwipeAction) => void` | `—` | — | Called after the swipe completes; the moment the action is committed. |
-| `onAction` | `(action: SwipeAction) => void` | `—` | — | A simpler version of `onCommit`; for when only the result matters. |
+| `onCommit` | `(action: SwipeAction) => void` | — | — | Called after the swipe completes; the moment the action is committed. |
+| `onAction` | `(action: SwipeAction) => void` | — | — | A simpler version of `onCommit`; for when only the result matters. |
 | `autoPreview` | `boolean` | `false` | — | Rows open and close one after another by themselves; for a showcase card. |
 | `closeOnAction` | `boolean` | `true` | — | Whether the row closes itself after an action is chosen. |
 | `haptic` | `boolean` | `true` | — | A short vibration on touch devices at the moment the swipe commits. |
-| `label` | `string` | `"ردیف فهرست"` | — | The default row text, when you have not passed anything to `rows`. |
-| `className` | `string` | `""` | — | Extra class on the root. |
+| `label` | `string` | `'List row'` | — | The default row text, when you have not passed anything to `rows`. |
+| `className` | `string` | — | — | Extra class on the root. |
 | `style` | `CSSProperties` | `{}` | — | Inline style on the root. |
 
 ## Tips

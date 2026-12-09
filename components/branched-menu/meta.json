@@ -3,14 +3,16 @@
   "name": "Branched Menu",
   "description": "A nested menu whose sections open and close like tree branches, and a path line is drawn all the way to the selected option.",
   "category": "navigation",
-  "dependencies": [],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
   "interactionType": "Click / Keyboard",
   "interactionNotes": "Click a section's title to open or close its branches; whichever child is selected, a colored line is drawn from the trunk to that option and the indicator beside the title slides toward it. Section buttons have `aria-expanded` and closed children are out of the tab path, so it works correctly with the keyboard and screen readers too.",
   "props": [
     {
       "name": "items",
       "type": "BranchedMenuItem[]",
-      "defaultValue": "DEFAULT_ITEMS",
       "description": "The sections. Each section has a `label` and a list of children (`value`, `label`, `icon`), or is itself a leaf with a `value`."
     },
     {
@@ -22,7 +24,6 @@
     {
       "name": "defaultActive",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "The initial selected value. Leave it empty so the first child of the open section is selected."
     },
     {
@@ -38,7 +39,6 @@
     {
       "name": "sectionClassName",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Extra class for the section labels."
     },
     {
@@ -60,19 +60,19 @@
     {
       "name": "color",
       "type": "string",
-      "defaultValue": "\"#f5f5f5\"",
+      "defaultValue": "#fafafa",
       "description": "Ink color. The lines and the unstyled text are blends of this same color."
     },
     {
       "name": "accentColor",
       "type": "string",
-      "defaultValue": "\"#f5f5f5\"",
+      "defaultValue": "#fafafa",
       "description": "Color of the active line, the active label and the indicator."
     },
     {
       "name": "lineColor",
       "type": "string",
-      "defaultValue": "\"#3f3f46\"",
+      "defaultValue": "#3a3a3a",
       "description": "Color of the trunk and branches. It is a flat color so the connection points don't get darker."
     },
     {
@@ -133,7 +133,7 @@
       "name": "autoPreview",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "Site preview only: keeps the sections open and selects children one by one; every few steps a section actually folds and unfolds so the path line is drawn anew."
+      "description": "Demo mode — keeps the sections open and selects children one by one; every few steps a section actually folds and unfolds so the path line is drawn anew."
     },
     {
       "name": "className",
@@ -142,12 +142,12 @@
     }
   ],
   "tips": [
-    "You can also give the colors with a CSS variable: `accentColor=\"var(--color-brand)\"` so the active line matches your site's brand.",
+    "You can also give the colors with a CSS variable: `accentColor=\"var(--color-brand)\"` so the active line matches your brand.",
     "For a side menu, pass an array to `defaultOpen` so several sections are open at once.",
     "Each child's icon is a React element (`icon`), so pass your own project's icons directly — there is no external dependency."
   ],
   "hasCss": true,
   "assets": [],
-  "lines": 409,
+  "lines": 412,
   "version": 1
 }

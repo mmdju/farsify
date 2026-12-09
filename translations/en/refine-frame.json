@@ -25,5 +25,8 @@
     "The stage order is `queued → generating → refining → complete`, and each step has a fixed share of the stack in `TARGET`; jumping from `queued` to `complete` passes the whole pyramid at once, which is also useful on error and recovery.",
     "In `status=\"error\"` the image sits at `opacity: 0.28` with a blur so the content is visible but the \"failed\" scene comes across.",
     "With `prefers-reduced-motion` the jump happens directly (`rate = 1e9`) and the bands and shine turn off."
-  ]
+  ],
+  "defaults": {
+    "retryLabel": "\"Try again\""
+  }
 }

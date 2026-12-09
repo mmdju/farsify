@@ -20,7 +20,7 @@
     "pauseOnHover": "Moving the mouse in and out freezes the fuse until the next pointer exit.",
     "settle": "After the fuse, go back to the initial state or stay on the done face to be mounted again.",
     "disabled": "Dims the idle face and ignores presses; undoing mid-fuse still works.",
-    "autoPreview": "Site preview only: it alternately burns the fuse to the end and hits \"Undo\" mid-burn. Keep it off in normal use.",
+    "autoPreview": "Demo mode — it alternately burns the fuse to the end and hits \"Undo\" mid-burn. Keep it off in normal use.",
     "onCommit": "The main action — at the moment `commitOn` specifies.",
     "onUndo": "When undo or `Escape` takes the action back.",
     "onFuseEnd": "When the window closes without an undo.",
@@ -35,6 +35,11 @@
     "For an irreversible action, do not use `commitOn=\"fuseEnd\"`; instead wait inside `onCommit`: with `press`, the user has a way back until the last moment.",
     "`disabled` does not close undo mid-fuse — this is deliberate: whoever started the action must be able to cancel it.",
     "The fuse burns with WAAPI, not CSS; so `undoWindow` is the physics of the motion, not just display duration. Shortening it really shortens the undo window.",
-    "This component does not go right-to-left: the layout is centered and the fuse empties from the left as in the default. Only the texts are Persian."
-  ]
+    "This component is not mirrored for RTL: the layout is centered and the fuse empties from the left in both directions. Only the text is Persian."
+  ],
+  "defaults": {
+    "label": "\"Archive\"",
+    "undoLabel": "\"Undo\"",
+    "doneLabel": "\"Archived\""
+  }
 }

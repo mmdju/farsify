@@ -135,10 +135,10 @@ const SIZES: Record<Size, string> = {
 };
 
 const DEFAULT_ITEMS: GooeyNavItem[] = [
-  { label: "خانه", href: "#" },
-  { label: "محصولات", href: "#" },
-  { label: "درباره", href: "#" },
-  { label: "تماس", href: "#" },
+  { label: "خانه" },
+  { label: "محصولات" },
+  { label: "درباره" },
+  { label: "تماس" },
 ];
 
 const MAX_DROPS = 32;
@@ -1013,9 +1013,8 @@ export default function GooeyNav({
       }
       const shared = {
         className: "gooey-nav__link",
-        "aria-current": index === current ? ("page" as const) : undefined,
         onClick: (event: ReactMouseEvent) => {
-          if (!item.href || item.href === "#") event.preventDefault();
+          if (!item.href) event.preventDefault();
           select(index);
         },
       };
@@ -1027,11 +1026,19 @@ export default function GooeyNav({
           data-active={index === current ? "" : undefined}
         >
           {item.href ? (
-            <a href={item.href} {...shared}>
+            <a
+              href={item.href}
+              aria-current={index === current ? "page" : undefined}
+              {...shared}
+            >
               {content}
             </a>
           ) : (
-            <button type="button" {...shared}>
+            <button
+              type="button"
+              aria-current={index === current ? "true" : undefined}
+              {...shared}
+            >
               {content}
             </button>
           )}

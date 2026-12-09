@@ -28,13 +28,13 @@
     {
       "name": "leftLabel",
       "type": "string",
-      "defaultValue": "\"قهوه\"",
+      "defaultValue": "Coffee",
       "description": "Label of the left bar."
     },
     {
       "name": "rightLabel",
       "type": "string",
-      "defaultValue": "\"شیر\"",
+      "defaultValue": "Milk",
       "description": "Label of the right bar."
     },
     {
@@ -101,13 +101,11 @@
     {
       "name": "coffeeWordColor",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Color of the coffee word in its label; when empty the built-in color is kept."
     },
     {
       "name": "milkWordColor",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Color of the milk word in its label; when empty the built-in color is kept."
     },
     {
@@ -126,7 +124,7 @@
   "tips": [
     "The divide edge is only a visual guide and nothing sits on it; the whole bar is grabbable, even when one of the shares has become very slim.",
     "Each side's label first sits inside its bar and jumps above when there is no room — each side decides independently; one tightening says nothing about the other.",
-    "The geometry stays physical: coffee is on the left and dragging tracks the pointer 1:1; only the reading order of the labels is right-to-left (like \"Coffee 65%\").",
+    "The geometry stays physical: coffee is on the left and dragging tracks the pointer 1:1; only the reading order of the labels is RTL (like \"Coffee 65%\").",
     "The fill colors are deliberately desaturated and semi-transparent, and 'presence' works through opacity rather than brightness — because the fills are transparent, brightness would have done the opposite.",
     "Under `prefers-reduced-motion` all the springs become instant; dragging is already instant so it never lags behind the pointer.",
     "The color variables (`--cm-*`) are defined in `coffee-milk.css`; the dark theme is swapped by its own selector, and a `.light` island inside a dark page still works."

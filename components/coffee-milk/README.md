@@ -55,8 +55,8 @@ export function Examples() {
 | `defaultValue` | `number` | `65` | — | Initial coffee share as a percentage (1 to 99) in the uncontrolled state. |
 | `value` | `number` | — | — | Controlled value; when you provide it, dragging and the keyboard only call `onChange` and the value does not change on its own. |
 | `onChange` | `(leftValue: number) => void` | — | — | Returns the rounded coffee share on every change (drag or keyboard). |
-| `leftLabel` | `string` | `"قهوه"` | — | Label of the left bar. |
-| `rightLabel` | `string` | `"شیر"` | — | Label of the right bar. |
+| `leftLabel` | `string` | `'Coffee'` | — | Label of the left bar. |
+| `rightLabel` | `string` | `'Milk'` | — | Label of the right bar. |
 | `coffeeFill` | `string` | — | — | Fill color of the coffee bar; its label ink is the `--cm-coffee-word/num` CSS variables and is changed separately. |
 | `milkFill` | `string` | — | — | Fill color of the milk bar; its ink uses `--cm-milk-word/num`. |
 | `gap` | `number` | `12` | — | Spacing between the two bars at the divide line, in px. |
@@ -68,8 +68,8 @@ export function Examples() {
 | `step` | `number` | `1` | — | Keyboard step per arrow press, in percent, rounded to at least 1; PageUp and PageDown move ten steps. |
 | `height` | `number` | — | — | Bar height in the normal state, in px; when set it overrides `tallHeight`. |
 | `radius` | `number` | `16` | — | Corner rounding of the bar in the normal state, in px; the slim state is always a full pill. |
-| `coffeeWordColor` | `string` | `""` | — | Color of the coffee word in its label; when empty the built-in color is kept. |
-| `milkWordColor` | `string` | `""` | — | Color of the milk word in its label; when empty the built-in color is kept. |
+| `coffeeWordColor` | `string` | — | — | Color of the coffee word in its label; when empty the built-in color is kept. |
+| `milkWordColor` | `string` | — | — | Color of the milk word in its label; when empty the built-in color is kept. |
 | `showLabels` | `boolean` | `true` | — | Whether the word and percentage labels are shown on both sides. |
 | `disabled` | `boolean` | `false` | — | Turns off dragging and the keyboard and dims the bar. |
 
@@ -77,7 +77,7 @@ export function Examples() {
 
 - The divide edge is only a visual guide and nothing sits on it; the whole bar is grabbable, even when one of the shares has become very slim.
 - Each side's label first sits inside its bar and jumps above when there is no room — each side decides independently; one tightening says nothing about the other.
-- The geometry stays physical: coffee is on the left and dragging tracks the pointer 1:1; only the reading order of the labels is right-to-left (like "Coffee 65%").
+- The geometry stays physical: coffee is on the left and dragging tracks the pointer 1:1; only the reading order of the labels is RTL (like "Coffee 65%").
 - The fill colors are deliberately desaturated and semi-transparent, and 'presence' works through opacity rather than brightness — because the fills are transparent, brightness would have done the opposite.
 - Under `prefers-reduced-motion` all the springs become instant; dragging is already instant so it never lags behind the pointer.
 - The color variables (`--cm-*`) are defined in `coffee-milk.css`; the dark theme is swapped by its own selector, and a `.light` island inside a dark page still works.

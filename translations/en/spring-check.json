@@ -25,5 +25,8 @@
     "For todo lists, set `bounce` around 0.1 and `strikeLag` to zero; less motion is better.",
     "If you use a brand color, watch the contrast of `fillColor` and `checkColor`; otherwise the check won't be visible.",
     "With `strike=\"none\"` the text only dims; that is better for long labels."
-  ]
+  ],
+  "defaults": {
+    "label": "\"Done\""
+  }
 }

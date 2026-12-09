@@ -4,7 +4,9 @@
   "description": "A trash-can button that opens on click with the two options \"Confirm\" and \"Cancel\" unfolding beside it; the bin's lid flips up and, after deletion, a check settles in.",
   "category": "actions",
   "dependencies": [
-    "motion"
+    "clsx",
+    "motion",
+    "tailwind-merge"
   ],
   "interactionType": "Click / Keyboard",
   "interactionNotes": "Click the bin: its body shortens, its lid flips up, and the panel beside it opens with a stepped delay. Clicking the check confirms (the bin icon gives way to a check that lingers for a moment), the cross cancels (the bin gives a tiny \"no\" shake), and Escape triggers the same cancel. Clicking the bin itself again or pressing Escape both close the panel and return focus to the bin.",
@@ -12,20 +14,20 @@
     {
       "name": "accent",
       "type": "string",
-      "defaultValue": "\"#e5484d\"",
+      "defaultValue": "#e5484d",
       "description": "Color of the confirm check and the large check after deletion — the button's only touch of color."
     },
     {
       "name": "disabled",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "Dims the button and makes it inert; it neither opens nor has auto-preview."
+      "description": "Dims the button and makes it inert; it neither opens nor has auto-demo."
     },
     {
       "name": "autoPreview",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "For the site preview only: it opens itself, confirms, and starts over. Leave it off in normal use."
+      "description": "Demo mode: it opens itself, confirms, and starts over. Leave it off in normal use."
     },
     {
       "name": "onConfirm",
@@ -45,31 +47,31 @@
     {
       "name": "idleLabel",
       "type": "string",
-      "defaultValue": "\"حذف\"",
+      "defaultValue": "Delete",
       "description": "Accessible name of the bin button while the panel is closed."
     },
     {
       "name": "confirmLabel",
       "type": "string",
-      "defaultValue": "\"تأییدِ حذف\"",
+      "defaultValue": "Confirm delete",
       "description": "Accessible name of the confirm circle."
     },
     {
       "name": "cancelLabel",
       "type": "string",
-      "defaultValue": "\"انصراف\"",
+      "defaultValue": "Cancel",
       "description": "Accessible name of the cancel circle."
     },
     {
       "name": "doneLabel",
       "type": "string",
-      "defaultValue": "\"حذف شد\"",
+      "defaultValue": "Deleted",
       "description": "Text announced to screen readers once the deletion is confirmed."
     },
     {
       "name": "canceledLabel",
       "type": "string",
-      "defaultValue": "\"لغو شد\"",
+      "defaultValue": "Cancelled",
       "description": "Text announced to screen readers after the action is canceled."
     },
     {

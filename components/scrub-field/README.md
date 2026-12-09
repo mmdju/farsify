@@ -4,7 +4,7 @@ A numeric chip that increases and decreases by dragging horizontally and accepts
 
 - **Category:** Inputs
 - **Interaction:** Drag / Type / Keyboard
-- **Dependencies:** `motion`
+- **Dependencies:** `clsx`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/scrub-field](https://farsifyui.ir/components/scrub-field)
 - **Install ID:** `scrub-field`
 
@@ -74,14 +74,14 @@ export function Examples() {
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `label` | `string` | `"شعاع"` | — | Label next to the number. |
-| `suffix` | `string` | `"px"` | — | Unit next to the number; leave it empty to have none. |
+| `label` | `string` | `'Radius'` | — | Label next to the number. |
+| `suffix` | `string` | `'px'` | — | Unit next to the number; leave it empty to have none. |
 | `value` | `number` | — | — | Controlled value; pass it to control the value yourself. |
 | `defaultValue` | `number` | `24` | — | Initial value in uncontrolled mode. |
 | `min` | `number` | `0` | — | Minimum of the range. |
 | `max` | `number` | `100` | — | Maximum of the range. |
 | `step` | `number` | `1` | — | Size of each step; the number of decimal places comes from it too. |
-| `size` | `"sm" \| "md" \| "lg"` (`sm` · `md` · `lg`) | `"md"` | — | Height, font size, radius and the chip's width. |
+| `size` | `"sm" \| "md" \| "lg"` (`sm` · `md` · `lg`) | `'md'` | — | Height, font size, radius and the chip's width. |
 | `sensitivity` | `number` | `2` | — | How many pixels of dragging count as one `step`; a lower number means faster. |
 | `rubberReach` | `number` | `8` | — | How many percent of the range the spring can reach outside `min`/`max`. |
 | `returnDuration` | `number` | `300` | — | Duration of the return into the range after release. |
@@ -90,13 +90,13 @@ export function Examples() {
 | `showDelta` | `boolean` | `true` | — | The floating delta chip above the indicator. |
 | `showDirty` | `boolean` | `false` | — | A ring around the chip when the value differs from `defaultValue`. |
 | `showFill` | `boolean` | `true` | — | The colored fill that shows the size of the value. |
-| `accent` | `string` | `"#fafafa"` | — | Accent color — the value fill, the delta chip and the changed ring. |
-| `chipColor` | `string` | `"#232323"` | — | Chip background. |
+| `accent` | `string` | `'#fafafa'` | — | Accent color — the value fill, the delta chip and the changed ring. |
+| `chipColor` | `string` | `'#232323'` | — | Chip background. |
 | `disabled` | `boolean` | `false` | — | Dims it and ignores input. |
 | `onChange` | `(value: number) => void` | — | — | On every value change — even mid-drag. |
 | `onCommit` | `(value: number) => void` | — | — | Only when the drag has ended and the value actually changed. |
 | `autoPreview` | `boolean` | `false` | — | Automatic drag preview without interaction. |
-| `className` | `string` | `""` | — | Extra class for the root element. |
+| `className` | `string` | — | — | Extra class for the root element. |
 
 ## Tips
 

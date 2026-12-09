@@ -4,7 +4,7 @@ A pinboard of paper testimonials: pinned notes sway on a transparent wall, can b
 
 - **Category:** Showcase
 - **Interaction:** Drag / Click / Keyboard
-- **Dependencies:** none
+- **Dependencies:** `clsx`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/pinfold](https://farsifyui.ir/components/pinfold)
 - **Install ID:** `pinfold`
 
@@ -44,25 +44,25 @@ export function TidyBoard() {
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `notes` | `PinfoldNote[]` | `—` | — | Testimonials to pin; each one carries a quote and a name, with an optional role, company, image URL, link, paper colour and shape. |
-| `title` | `string` | `"دیوار چیزهای قشنگ"` | — | Headline on the pinned card at the top of the board. |
-| `subtitle` | `string` | `"هر یادداشت را بکش؛ هرجا رها کردی همان‌جا می‌ماند."` | — | Second line under the headline; an empty string leaves it out. |
+| `notes` | `PinfoldNote[]` | — | yes | Testimonials to pin; each one carries a quote and a name, with an optional role, company, image URL, link, paper color and shape. |
+| `title` | `string` | `'Wall of nice things'` | — | Headline on the pinned card at the top of the board. |
+| `subtitle` | `string` | `'Drag a note; it stays where you drop it.'` | — | Second line under the headline; an empty string leaves it out. |
 | `showHeading` | `boolean` | `true` | — | Draws the pinned headline card and gives the notes the room it took. |
-| `boardColor` | `string` | `"transparent"` | — | Surface of the board behind the notes; `transparent` leaves the page showing through. |
+| `boardColor` | `string` | `'transparent'` | — | Surface of the board behind the notes; `transparent` leaves the page showing through. |
 | `texture` | `boolean` | `false` | — | Fine dotted grain on the board surface. |
 | `columns` | `number` | `3` | — | Notes per row on a wide board; a narrow board caps it at two. |
 | `noteSize` | `number` | `240` | — | Side of a square note, px; tall and wide notes grow from it. |
 | `scatter` | `number` | `32` | — | How far a note drifts from the middle of its cell, 0 to 100. |
 | `tilt` | `number` | `6` | — | Largest resting tilt of a note, degrees; 0 lines the whole wall up. |
 | `seed` | `number` | `4` | — | Arrangement number: the same seed always rebuilds the same scatter. |
-| `pin` | `"pin" \| "tack" \| "tape" \| "none"` (`pin` · `tack` · `tape` · `none`) | `"pin"` | — | How the notes hang: a coloured push pin, a brass tack, a strip of tape, or nothing. |
+| `pin` | `"pin" \| "tack" \| "tape" \| "none"` (`pin` · `tack` · `tape` · `none`) | `'pin'` | — | How the notes hang: a colored push pin, a brass tack, a strip of tape, or nothing. |
 | `showTools` | `boolean` | `false` | — | Shows the board's own two pill buttons; off by default so the host keeps its own dock. |
-| `action` | `"shuffle" \| "tidy"` (`shuffle` · `tidy`) | `—` | — | Runs one tool once, together with a new `actionNonce`. |
+| `action` | `"shuffle" \| "tidy"` (`shuffle` · `tidy`) | — | — | Runs one tool once, together with a new `actionNonce`. |
 | `actionNonce` | `number` | `0` | — | Bump it to run `action` once; two clicks in a row both land. |
 | `breeze` | `boolean` | `true` | — | A slow sway per note, each on its own period, so the wall never moves as one. |
 | `height` | `number` | `640` | — | Height of the board, px; on a narrow board it is a minimum, not a cap. |
-| `ariaLabel` | `string` | `"دیوار یادداشت‌ها"` | — | Accessible name of the region. |
-| `className` | `string` | `''` | — | Extra class for the board. |
+| `ariaLabel` | `string` | `'Notes wall'` | — | Accessible name of the region. |
+| `className` | `string` | — | — | Extra class for the board. |
 
 ## Tips
 

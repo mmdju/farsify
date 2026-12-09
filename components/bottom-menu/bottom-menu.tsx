@@ -32,7 +32,7 @@ import {
   useState,
   type CSSProperties,
 } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   Bell,
   Camera,
@@ -48,6 +48,9 @@ import {
   UserPen,
   type LucideIcon,
 } from "lucide-react";
+
+const useIsomorphicLayoutEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 const AUTO_STEPS: BottomMenuView[] = [
   "home",
@@ -193,6 +196,7 @@ const BottomMenu = ({
   toolbarLabel = "منوی پایین",
   className = "",
 }: BottomMenuProps) => {
+  const reduce = useReducedMotion();
   const containerRef = useRef<HTMLDivElement>(null);
   const hiddenRef = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
@@ -258,7 +262,7 @@ const BottomMenu = ({
     };
   }, [autoPreview]);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const node = hiddenRef.current;
     if (!node) return;
     setSize({ width: node.offsetWidth, height: node.offsetHeight });
@@ -504,7 +508,7 @@ const BottomMenu = ({
               height: 0,
               width: 0,
             }}
-            transition={{ duration: 0.3, ease: [0.45, 0, 0.25, 1] }}
+            transition={{ duration: reduce ? 0 : 0.3, ease: [0.45, 0, 0.25, 1] }}
             style={{
               transformOrigin: "bottom center",
               borderRadius: radius,
@@ -516,10 +520,16 @@ const BottomMenu = ({
             <AnimatePresence initial={false} mode="popLayout">
               <motion.div
                 key={activeView}
-                initial={{ opacity: 0, scale: 0.96, filter: "blur(10px)" }}
-                animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-                exit={{ opacity: 0, scale: 0.95, filter: "blur(12px)" }}
-                transition={{ duration: 0.25, ease: [0.42, 0, 0.58, 1] }}
+                initial={
+                  reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96, filter: "blur(10px)" }
+                }
+                animate={
+                  reduce ? { opacity: 1 } : { opacity: 1, scale: 1, filter: "blur(0px)" }
+                }
+                exit={
+                  reduce ? { opacity: 0 } : { opacity: 0, scale: 0.95, filter: "blur(12px)" }
+                }
+                transition={{ duration: reduce ? 0 : 0.25, ease: [0.42, 0, 0.58, 1] }}
                 className="py-1"
               >
                 {content}

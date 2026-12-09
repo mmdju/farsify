@@ -4,7 +4,7 @@ Three toasts that always stay stacked, the newest in front with a sliver of the 
 
 - **Category:** Loaders & status
 - **Interaction:** Hover / Click / Keyboard
-- **Dependencies:** `motion`, `lucide-react`
+- **Dependencies:** `lucide-react`, `motion`
 - **Live preview:** [https://farsifyui.ir/components/toast-stack](https://farsifyui.ir/components/toast-stack)
 - **Install ID:** `toast-stack`
 
@@ -41,21 +41,21 @@ export function TightStack() {
 | `peek` | `number` | `14` | — | How far each toast behind the front one sits above it while the stack is closed, px. |
 | `gap` | `number` | `10` | — | Space between toasts once the list is open, px. |
 | `corner` | `number` | `20` | — | Corner radius of every toast, px. |
-| `surfaceColor` | `string` | `"#232323"` | — | Toast surface. |
-| `textColor` | `string` | `"#fafafa"` | — | Title, action label and the mix the border and buttons are built from. |
-| `bodyColor` | `string` | `"#a3a3a7"` | — | The line under the title, and the close icon. |
-| `successColor` | `string` | `"#22c55e"` | — | Icon of the success toasts. |
-| `infoColor` | `string` | `"#7aa7ff"` | — | Icon of the info toasts. |
-| `warningColor` | `string` | `"#f5b544"` | — | Icon of the warning toasts. |
-| `errorColor` | `string` | `"#e5484d"` | — | Icon of the error toasts. |
-| `ariaLabel` | `string` | `"اعلان‌ها"` | — | Accessible name of the region the stack lives in. |
-| `className` | `string` | `—` | — | Extra class for the frame. |
-| `autoPreview` | `boolean` | `false` | — | Site preview only: it plays the interaction on its own. Leave it off in normal use. |
-| `toasts` | `ToastItem[]` | `POOL` | — | The toast list, each `{ id?, type, title, body, actionLabel? }`; defaults to the five built-in samples that feed back in as items are dismissed. |
+| `surfaceColor` | `string` | `'#232323'` | — | Toast surface. |
+| `textColor` | `string` | `'#fafafa'` | — | Title, action label and the mix the border and buttons are built from. |
+| `bodyColor` | `string` | `'#a3a3a7'` | — | The line under the title, and the close icon. |
+| `successColor` | `string` | `'#22c55e'` | — | Icon of the success toasts. |
+| `infoColor` | `string` | `'#7aa7ff'` | — | Icon of the info toasts. |
+| `warningColor` | `string` | `'#f5b544'` | — | Icon of the warning toasts. |
+| `errorColor` | `string` | `'#e5484d'` | — | Icon of the error toasts. |
+| `ariaLabel` | `string` | `'Notifications'` | — | Accessible name of the region the stack lives in. |
+| `className` | `string` | — | — | Extra class for the frame. |
+| `autoPreview` | `boolean` | `false` | — | Demo mode — it plays the interaction on its own. Leave it off in normal use. |
+| `toasts` | `ToastItem[]` | — | — | The toast list, each `{ id?, type, title, body, actionLabel? }`; defaults to the five built-in samples that feed back in as items are dismissed. |
 | `maxVisible` | `number` | `3` | — | How many toasts are shown at once. |
-| `dismissLabel` | `string` | `"بستن اعلان"` | — | Fixed first part of the close button's label; the toast title is appended to it. |
-| `actionDoneTitle` | `string` | `"پرداخت انجام شد"` | — | Title the toast switches to after its action button is pressed. |
-| `actionDoneBody` | `string` | `"مبلغ از کارتت کم شد."` | — | Body text the toast switches to after its action button is pressed. |
+| `dismissLabel` | `string` | `'Dismiss notification'` | — | Fixed first part of the close button's label; the toast title is appended to it. |
+| `actionDoneTitle` | `string` | `'Payment complete'` | — | Title the toast switches to after its action button is pressed. |
+| `actionDoneBody` | `string` | `'The amount was charged to your card.'` | — | Body text the toast switches to after its action button is pressed. |
 | `onAction` | `(toast: ToastItem) => void` | — | — | Replaces the default behavior of the action button. |
 
 ## Tips

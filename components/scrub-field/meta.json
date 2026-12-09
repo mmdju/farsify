@@ -4,7 +4,9 @@
   "description": "A numeric chip that increases and decreases by dragging horizontally and accepts typed input; values are displayed with Persian digits.",
   "category": "inputs",
   "dependencies": [
-    "motion"
+    "clsx",
+    "motion",
+    "tailwind-merge"
   ],
   "interactionType": "Drag / Type / Keyboard",
   "interactionNotes": "Drag on the chip to change the number; outside the range, the chip tilts a little and springs back when you let go. `Shift` gives a coarse jump and `Alt` a fine adjustment. Click the number and type — both Persian and Latin digits are read. `ArrowUp`/`ArrowDown` move one step, `PageUp`/`PageDown` ten steps, and `Home`/`End` to either end of the range; `Escape` cancels mid-drag.",
@@ -12,13 +14,13 @@
     {
       "name": "label",
       "type": "string",
-      "defaultValue": "\"شعاع\"",
+      "defaultValue": "Radius",
       "description": "Label next to the number."
     },
     {
       "name": "suffix",
       "type": "string",
-      "defaultValue": "\"px\"",
+      "defaultValue": "px",
       "description": "Unit next to the number; leave it empty to have none."
     },
     {
@@ -53,7 +55,7 @@
     {
       "name": "size",
       "type": "\"sm\" | \"md\" | \"lg\"",
-      "defaultValue": "\"md\"",
+      "defaultValue": "md",
       "options": [
         "sm",
         "md",
@@ -112,13 +114,13 @@
     {
       "name": "accent",
       "type": "string",
-      "defaultValue": "\"#fafafa\"",
+      "defaultValue": "#fafafa",
       "description": "Accent color — the value fill, the delta chip and the changed ring."
     },
     {
       "name": "chipColor",
       "type": "string",
-      "defaultValue": "\"#232323\"",
+      "defaultValue": "#232323",
       "description": "Chip background."
     },
     {
@@ -146,7 +148,6 @@
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Extra class for the root element."
     }
   ],
@@ -159,6 +160,6 @@
   ],
   "hasCss": false,
   "assets": [],
-  "lines": 534,
+  "lines": 557,
   "version": 1
 }

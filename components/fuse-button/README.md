@@ -4,7 +4,7 @@ A button that lights a fuse with one press and gives you until it burns out to t
 
 - **Category:** Buttons
 - **Interaction:** Click / Keyboard
-- **Dependencies:** none
+- **Dependencies:** `clsx`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/fuse-button](https://farsifyui.ir/components/fuse-button)
 - **Install ID:** `fuse-button`
 
@@ -60,30 +60,30 @@ export function Examples() {
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `label` | `string` | `"بایگانی"` | — | Label of the idle state. |
-| `undoLabel` | `string` | `"بازگرداندن"` | — | Label of the armed state; until the fuse burns out the whole pill is the undo button. |
-| `doneLabel` | `string` | `"بایگانی شد"` | — | Shown on the final face with a check, and announced to screen readers when arming. |
-| `icon` | `ReactNode` | `undefined` | — | Idle icon; if omitted, the inline archive icon. |
-| `color` | `string` | `"#f5f5f5"` | — | Ink of the label and icon; the streaks and undertones are derived from it. |
-| `background` | `string` | `"#27272a"` | — | Surface of the pill. |
-| `fuseColor` | `string` | `"#f5a524"` | — | The glowing line or ring. |
-| `size` | `"sm" \| "md" \| "lg"` (`sm` · `md` · `lg`) | `"md"` | — | Height of 36, 44, or 52 pixels with matching type and icon. |
+| `label` | `string` | `'Archive'` | — | Label of the idle state. |
+| `undoLabel` | `string` | `'Undo'` | — | Label of the armed state; until the fuse burns out the whole pill is the undo button. |
+| `doneLabel` | `string` | `'Archived'` | — | Shown on the final face with a check, and announced to screen readers when arming. |
+| `icon` | `ReactNode` | — | — | Idle icon; if omitted, the inline archive icon. |
+| `color` | `string` | `'#fafafa'` | — | Ink of the label and icon; the streaks and undertones are derived from it. |
+| `background` | `string` | `'#232323'` | — | Surface of the pill. |
+| `fuseColor` | `string` | `'#f5a524'` | — | The glowing line or ring. |
+| `size` | `"sm" \| "md" \| "lg"` (`sm` · `md` · `lg`) | `'md'` | — | Height of 36, 44, or 52 pixels with matching type and icon. |
 | `radius` | `number` | `22` | — | Corner roundness, px; 22 is a full pill at the medium size. |
 | `undoWindow` | `number` | `4000` | — | How many milliseconds the fuse burns and undo is offered. |
-| `fuse` | `"outline" \| "bottom" \| "top"` (`outline` · `bottom` · `top`) | `"outline"` | — | The ring around the pill that burns clockwise, or a line on the bottom or top edge. |
+| `fuse` | `"outline" \| "bottom" \| "top"` (`outline` · `bottom` · `top`) | `'outline'` | — | The ring around the pill that burns clockwise, or a line on the bottom or top edge. |
 | `fuseThickness` | `number` | `1.5` | — | Thickness of the line or of the ring's stroke, px. |
 | `crossfadeMs` | `number` | `200` | — | Crossfade of the faces after a pointer press; the keyboard switches without a transition. |
-| `commitOn` | `"press" \| "fuseEnd"` (`press` · `fuseEnd`) | `"press"` | — | When `onCommit` is called: on press with undo as the way back, or only after the fuse ends. |
+| `commitOn` | `"press" \| "fuseEnd"` (`press` · `fuseEnd`) | `'press'` | — | When `onCommit` is called: on press with undo as the way back, or only after the fuse ends. |
 | `pauseOnHover` | `boolean` | `true` | — | Moving the mouse in and out freezes the fuse until the next pointer exit. |
-| `settle` | `"reset" \| "stay"` (`reset` · `stay`) | `"reset"` | — | After the fuse, go back to the initial state or stay on the done face to be mounted again. |
+| `settle` | `"reset" \| "stay"` (`reset` · `stay`) | `'reset'` | — | After the fuse, go back to the initial state or stay on the done face to be mounted again. |
 | `disabled` | `boolean` | `false` | — | Dims the idle face and ignores presses; undoing mid-fuse still works. |
-| `autoPreview` | `boolean` | `false` | — | Site preview only: it alternately burns the fuse to the end and hits "Undo" mid-burn. Keep it off in normal use. |
+| `autoPreview` | `boolean` | `false` | — | Demo mode — it alternately burns the fuse to the end and hits "Undo" mid-burn. Keep it off in normal use. |
 | `onCommit` | `(reason: "press" \| "fuseEnd") => void` | — | — | The main action — at the moment `commitOn` specifies. |
 | `onUndo` | `() => void` | — | — | When undo or `Escape` takes the action back. |
 | `onFuseEnd` | `() => void` | — | — | When the window closes without an undo. |
 | `onPhaseChange` | `(phase: "idle" \| "armed" \| "settled") => void` | — | — | On every phase change. |
-| `type` | `"button" \| "submit" \| "reset"` | `"button"` | — | Type of the idle button. |
-| `className` | `string` | `""` | — | Extra class for the pill. |
+| `type` | `"button" \| "submit" \| "reset"` (`button` · `submit` · `reset`) | `'button'` | — | Type of the idle button. |
+| `className` | `string` | — | — | Extra class for the pill. |
 
 ## Tips
 
@@ -93,5 +93,5 @@ export function Examples() {
 - For an irreversible action, do not use `commitOn="fuseEnd"`; instead wait inside `onCommit`: with `press`, the user has a way back until the last moment.
 - `disabled` does not close undo mid-fuse — this is deliberate: whoever started the action must be able to cancel it.
 - The fuse burns with WAAPI, not CSS; so `undoWindow` is the physics of the motion, not just display duration. Shortening it really shortens the undo window.
-- This component does not go right-to-left: the layout is centered and the fuse empties from the left as in the default. Only the texts are Persian.
+- This component is not mirrored for RTL: the layout is centered and the fuse empties from the left in both directions. Only the text is Persian.
 

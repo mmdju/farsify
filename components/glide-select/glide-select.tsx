@@ -10,6 +10,9 @@ import {
 
 import "./glide-select.css";
 
+const useIsomorphicLayoutEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 const SIZES = {
   sm: { chip: 28, row: 26, font: 12 },
   md: { chip: 32, row: 30, font: 13 },
@@ -160,7 +163,7 @@ export default function GlideSelect({
   const popOut = Math.round((popDuration * 2) / 3);
 
   const [rtl, setRtl] = useState(false);
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (rootRef.current) {
       setRtl(getComputedStyle(rootRef.current).direction === "rtl");
     }
@@ -171,7 +174,7 @@ export default function GlideSelect({
       : "left"
     : align;
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (phase !== "open") return;
     const el = menuRef.current;
     const root = rootRef.current;
@@ -199,7 +202,7 @@ export default function GlideSelect({
     }
   }, [phase]);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const p = pillRef.current;
     if (!p || phase !== "open") return;
     if (active === null) {

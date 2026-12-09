@@ -4,7 +4,9 @@
   "description": "A status glyph with five states — pending, running, done, failed, and cancelled — whose ring spins and finally lands on a check or a cross.",
   "category": "status",
   "dependencies": [
-    "motion"
+    "clsx",
+    "motion",
+    "tailwind-merge"
   ],
   "interactionType": "Status-driven / autonomous",
   "interactionNotes": "The component takes no input and is governed by `status`. In `pending` it shows eight static dashes; in `running`, if you pass `progress` the arc fills to that ratio, and otherwise a short arc travels around the ring. `done` draws the check, softly fills the circle, and strikes through the label; `failed` and `cancelled` draw a cross, and the cancelled label gets struck through.",
@@ -12,7 +14,7 @@
     {
       "name": "status",
       "type": "\"pending\" | \"running\" | \"done\" | \"failed\" | \"cancelled\"",
-      "defaultValue": "\"pending\"",
+      "defaultValue": "pending",
       "options": [
         "pending",
         "running",
@@ -35,19 +37,19 @@
     {
       "name": "color",
       "type": "string",
-      "defaultValue": "\"currentColor\"",
+      "defaultValue": "currentColor",
       "description": "The primary color of the ring and the marks."
     },
     {
       "name": "doneColor",
       "type": "string",
-      "defaultValue": "\"#22c55e\"",
+      "defaultValue": "#22c55e",
       "description": "The color of the completion check."
     },
     {
       "name": "errorColor",
       "type": "string",
-      "defaultValue": "\"#ef4444\"",
+      "defaultValue": "#ef4444",
       "description": "The color of the cross for failure and cancellation."
     },
     {
@@ -113,7 +115,6 @@
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Extra class for the root."
     },
     {
@@ -130,6 +131,6 @@
   ],
   "hasCss": true,
   "assets": [],
-  "lines": 249,
+  "lines": 252,
   "version": 1
 }

@@ -4,8 +4,8 @@
   "description": "Three toasts that always stay stacked, the newest in front with a sliver of the two behind it, fanning open into a list on hover and gathering back when the pointer leaves.",
   "category": "status",
   "dependencies": [
-    "motion",
-    "lucide-react"
+    "lucide-react",
+    "motion"
   ],
   "interactionType": "Hover / Click / Keyboard",
   "interactionNotes": "The three toasts sit centred in a frame the size of the open list: the newest in front, the two before it a step smaller and a peek higher, so only a sliver of each shows. Pointing at the frame fans them into a list on one spring; moving away gathers them back. Dismissing a toast slides it out and pulls the next item from the pool, a new one rising in at the front, so there are always three. The failed payment carries an action that turns it into the completed payment in place. Keyboard focus opens the stack and its buttons take focus; the two behind stay hidden from assistive technology until it opens. Under `prefers-reduced-motion` every move is instant.",
@@ -31,67 +31,65 @@
     {
       "name": "surfaceColor",
       "type": "string",
-      "defaultValue": "\"#232323\"",
+      "defaultValue": "#232323",
       "description": "Toast surface."
     },
     {
       "name": "textColor",
       "type": "string",
-      "defaultValue": "\"#fafafa\"",
+      "defaultValue": "#fafafa",
       "description": "Title, action label and the mix the border and buttons are built from."
     },
     {
       "name": "bodyColor",
       "type": "string",
-      "defaultValue": "\"#a3a3a7\"",
+      "defaultValue": "#a3a3a7",
       "description": "The line under the title, and the close icon."
     },
     {
       "name": "successColor",
       "type": "string",
-      "defaultValue": "\"#22c55e\"",
+      "defaultValue": "#22c55e",
       "description": "Icon of the success toasts."
     },
     {
       "name": "infoColor",
       "type": "string",
-      "defaultValue": "\"#7aa7ff\"",
+      "defaultValue": "#7aa7ff",
       "description": "Icon of the info toasts."
     },
     {
       "name": "warningColor",
       "type": "string",
-      "defaultValue": "\"#f5b544\"",
+      "defaultValue": "#f5b544",
       "description": "Icon of the warning toasts."
     },
     {
       "name": "errorColor",
       "type": "string",
-      "defaultValue": "\"#e5484d\"",
+      "defaultValue": "#e5484d",
       "description": "Icon of the error toasts."
     },
     {
       "name": "ariaLabel",
       "type": "string",
-      "defaultValue": "\"اعلان‌ها\"",
+      "defaultValue": "Notifications",
       "description": "Accessible name of the region the stack lives in."
     },
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "—",
       "description": "Extra class for the frame."
     },
     {
       "name": "autoPreview",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "Site preview only: it plays the interaction on its own. Leave it off in normal use."
+      "description": "Demo mode — it plays the interaction on its own. Leave it off in normal use."
     },
     {
       "name": "toasts",
       "type": "ToastItem[]",
-      "defaultValue": "POOL",
       "description": "The toast list, each `{ id?, type, title, body, actionLabel? }`; defaults to the five built-in samples that feed back in as items are dismissed."
     },
     {
@@ -103,19 +101,19 @@
     {
       "name": "dismissLabel",
       "type": "string",
-      "defaultValue": "\"بستن اعلان\"",
+      "defaultValue": "Dismiss notification",
       "description": "Fixed first part of the close button's label; the toast title is appended to it."
     },
     {
       "name": "actionDoneTitle",
       "type": "string",
-      "defaultValue": "\"پرداخت انجام شد\"",
+      "defaultValue": "Payment complete",
       "description": "Title the toast switches to after its action button is pressed."
     },
     {
       "name": "actionDoneBody",
       "type": "string",
-      "defaultValue": "\"مبلغ از کارتت کم شد.\"",
+      "defaultValue": "The amount was charged to your card.",
       "description": "Body text the toast switches to after its action button is pressed."
     },
     {
@@ -134,6 +132,6 @@
   ],
   "hasCss": true,
   "assets": [],
-  "lines": 325,
+  "lines": 328,
   "version": 1
 }

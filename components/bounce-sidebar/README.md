@@ -4,7 +4,7 @@ A navigation column whose selection indicator is a small dot; when the row chang
 
 - **Category:** Navigation
 - **Interaction:** Click / Keyboard
-- **Dependencies:** `motion`
+- **Dependencies:** `clsx`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/bounce-sidebar](https://farsifyui.ir/components/bounce-sidebar)
 - **Install ID:** `bounce-sidebar`
 
@@ -92,7 +92,7 @@ function SidebarFromRoute() {
 
 - The brand color sits on the dot only; headings are white and the same size as the rows so the hierarchy is built from weight, not from the accent color.
 - `next/link` is deliberately not imported — the shipped version has to compile in a project without Next too. If you want smooth navigation, supply `value` from the route.
-- The arc direction is read from the element's own `dir`: in right-to-left the dot jumps outward to the right and in left-to-right outward to the left — don't mirror anything by hand.
+- The arc direction is read from the element's own `dir`: in RTL the dot jumps outward to the right and in LTR outward to the left — don't mirror anything by hand.
 - Position is computed with DOM measurement and rounded to device pixel boundaries, so on a 1.25x display the dot isn't blurry or jittery.
-- For long lists a fixed height with `overflow-y-auto` is better than an endless column; the dot is measured inside that same frame.
+- For long lists a fixed height with `overflow-y-auto` is better than an endless column; the dot keeps its position inside that frame.
 

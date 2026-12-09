@@ -4,7 +4,7 @@ A status glyph with five states — pending, running, done, failed, and cancelle
 
 - **Category:** Loaders & status
 - **Interaction:** Status-driven / autonomous
-- **Dependencies:** `motion`
+- **Dependencies:** `clsx`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/status-mark](https://farsifyui.ir/components/status-mark)
 - **Install ID:** `status-mark`
 
@@ -60,12 +60,12 @@ export function Examples() {
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `status` | `"pending" \| "running" \| "done" \| "failed" \| "cancelled"` (`pending` · `running` · `done` · `failed` · `cancelled`) | `"pending"` | — | The current state; each of the five states has its own Persian text. |
+| `status` | `"pending" \| "running" \| "done" \| "failed" \| "cancelled"` (`pending` · `running` · `done` · `failed` · `cancelled`) | `'pending'` | — | The current state; each of the five states has its own Persian text. |
 | `progress` | `number` | — | — | Only meaningful in `running`; 0 to 1 or 0 to 100 (values above 1 are read as a percentage). |
 | `label` | `string` | — | — | The label next to the glyph; if omitted, only the glyph is shown. |
-| `color` | `string` | `"currentColor"` | — | The primary color of the ring and the marks. |
-| `doneColor` | `string` | `"#22c55e"` | — | The color of the completion check. |
-| `errorColor` | `string` | `"#ef4444"` | — | The color of the cross for failure and cancellation. |
+| `color` | `string` | `'currentColor'` | — | The primary color of the ring and the marks. |
+| `doneColor` | `string` | `'#22c55e'` | — | The color of the completion check. |
+| `errorColor` | `string` | `'#ef4444'` | — | The color of the cross for failure and cancellation. |
 | `size` | `number` | `20` | — | The glyph's edge length, in pixels; the gap between the glyph and the text is half of this. |
 | `strokeWidth` | `number` | `2` | — | Stroke thickness of the ring and the marks. |
 | `dashes` | `number` | `8` | — | The number of dashes in the idle state. |
@@ -76,7 +76,7 @@ export function Examples() {
 | `fillOpacity` | `number` | `0.06` | — | Intensity of the circle fill on completion. |
 | `strike` | `boolean` | `true` | — | Strike-through of the label in `done` and `cancelled`. |
 | `strikeDelay` | `number` | `60` | — | Delay of the strike-through, in milliseconds. |
-| `className` | `string` | `""` | — | Extra class for the root. |
+| `className` | `string` | — | — | Extra class for the root. |
 | `style` | `CSSProperties` | — | — | Inline style; it layers onto the component's variables. |
 
 ## Tips

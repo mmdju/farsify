@@ -87,7 +87,7 @@
     {
       "name": "axis",
       "type": "'vertical' | 'horizontal' | 'diagonal'",
-      "defaultValue": "'vertical'",
+      "defaultValue": "vertical",
       "options": [
         "vertical",
         "horizontal",
@@ -145,7 +145,6 @@
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "''",
       "description": "Extra class for the root."
     },
     {
@@ -162,7 +161,14 @@
     "If WebGL2 is unavailable, the stage stays silent — the default behaves the same way."
   ],
   "hasCss": true,
-  "assets": [],
+  "assets": [
+    "/images/peak.jpg",
+    "/images/forest.jpg",
+    "/images/beach.jpg",
+    "/images/night.jpg",
+    "/images/mist.jpg",
+    "/images/city.jpg"
+  ],
   "lines": 667,
   "version": 1
 }

@@ -31,5 +31,8 @@
     "Digits render as Persian and each one sits in a fixed-width 0.694em box; `tabular-nums` has no effect with the Peyda font, and these boxes are the only thing keeping the number from shaking while it turns.",
     "For a unit other than percent, change `unit` — `°`, `dB`, or an empty string. An empty string means just the number, and the number stays centered on its own.",
     "`onChangeEnd` is the right place to save to the server: it is not called on every drag frame, only once the spring has settled."
-  ]
+  ],
+  "defaults": {
+    "label": "\"Value\""
+  }
 }

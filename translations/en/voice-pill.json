@@ -30,8 +30,11 @@
     "className": "Extra class on the root."
   },
   "tips": [
-    "mic mode needs a real microphone and the browser will ask for permission; for a demo, simulated mode is hassle-free.",
+    "Mic mode needs a real microphone and the browser will ask for permission; for a demo, simulated mode is hassle-free.",
     "For a button that starts with one tap and ends with another, use toggle mode.",
     "If you turn off slide-to-cancel, the user can finish recording only by releasing."
-  ]
+  ],
+  "defaults": {
+    "ariaLabel": "\"Voice recording\""
+  }
 }

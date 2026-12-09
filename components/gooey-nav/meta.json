@@ -10,7 +10,7 @@
     {
       "name": "items",
       "type": "GooeyNavItem[]",
-      "defaultValue": "[\"خانه\", \"محصولات\", \"درباره\", \"تماس\"]",
+      "defaultValue": "[\"Home\", \"Products\", \"About\", \"Contact\"]",
       "description": "The items. Each item has a `label` and optionally `href` and `icon`; without `href` it renders as a button."
     },
     {
@@ -32,7 +32,7 @@
     {
       "name": "theme",
       "type": "\"dark\" | \"light\"",
-      "defaultValue": "\"dark\"",
+      "defaultValue": "dark",
       "options": [
         "dark",
         "light"
@@ -42,7 +42,6 @@
     {
       "name": "color",
       "type": "string",
-      "defaultValue": "تم‌آگاه (#fafafa / #27272a)",
       "description": "Color of the active pill. Pass a hex or `rgb()`; the text color inside is chosen automatically."
     },
     {
@@ -59,7 +58,7 @@
     {
       "name": "size",
       "type": "\"sm\" | \"md\" | \"lg\"",
-      "defaultValue": "\"md\"",
+      "defaultValue": "md",
       "options": [
         "sm",
         "md",
@@ -118,19 +117,18 @@
     {
       "name": "ariaLabel",
       "type": "string",
-      "defaultValue": "\"منو\"",
+      "defaultValue": "Menu",
       "description": "Accessible label of the bar for screen readers."
     },
     {
       "name": "autoPreview",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "Site preview only: it advances the active item itself. Keep it off in normal use."
+      "description": "Demo mode — it advances the active item itself. Keep it off in normal use."
     },
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "''",
       "description": "Extra class for the bar's root."
     },
     {
@@ -149,6 +147,6 @@
   ],
   "hasCss": true,
   "assets": [],
-  "lines": 1077,
+  "lines": 1084,
   "version": 1
 }

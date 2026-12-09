@@ -65,12 +65,12 @@ export function Examples() {
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `items` | `Array<{ image: string; text?: string; description?: string; alt?: string }>` | `۱۲ عکسِ نمونه` | — | The gallery images; `text` is the label under the card, `description` is the copy in the open state, and `alt` is the alternative text. Images are center-cropped, so an aspect ratio close to the card's gives the cleanest result. |
+| `items` | `Array<{ image: string; text?: string; description?: string; alt?: string }>` | — | — | The gallery images; `text` is the label under the card, `description` is the copy in the open state, and `alt` is the alternative text. Images are center-cropped, so an aspect ratio close to the card's gives the cleanest result. |
 | `bend` | `number` | `3` | — | Depth of the rail's arc; zero means a flat row. Negative bends the arc the other way. |
 | `textColor` | `string` | `'#ffffff'` | — | Color of the labels, the keyboard focus ring, and the placeholder for an image that is loading. |
 | `borderRadius` | `number` | `0.05` | — | Corner rounding of the cards relative to their shorter side (0 to 0.5). |
-| `font` | `string` | `'bold 30px Figtree'` | — | Label font as a full CSS shorthand. If it stays at the default, the typeface loads from Google Fonts; for Persian, pass your own font. |
-| `fontUrl` | `string` | `—` | — | URL of a custom font file or stylesheet; if you pass one, the default fetch is skipped and the family comes from here instead. |
+| `font` | `string` | `'bold 30px system-ui, sans-serif'` | — | Label font as a full CSS shorthand. The default uses the system font stack, so nothing is fetched from the network; for Persian, pass your own font. |
+| `fontUrl` | `string` | — | — | URL of a custom font file or stylesheet; when you pass one, the font family comes from here instead of `font`. |
 | `scrollSpeed` | `number` | `2` | — | Response multiplier for dragging and the mouse wheel. |
 | `scrollEase` | `number` | `0.05` | — | Springiness of the target chase (0.001 to 1); lower is softer and slower. |
 | `itemSize` | `number` | `1` | — | Card size multiplier relative to the scene height (0.2 to 2). |
@@ -85,9 +85,9 @@ export function Examples() {
 | `autoScroll` | `number` | `0` | — | Gentle automatic drift after 1.8 seconds of stillness; it stops on hover, drag, an open card, or keyboard focus. |
 | `openOnClick` | `boolean` | `true` | — | A click on a card opens it; turn it off so a click only activates the card. |
 | `intro` | `boolean` | `true` | — | Staggered entrance animation of the cards on first render. |
-| `onItemClick` | `(item: GalleryItem, index: number) => void` | `—` | — | Called when any card is clicked (before it opens). |
-| `onActiveChange` | `(index: number) => void` | `—` | — | Called when the active card changes (rotation, snap, or keyboard). |
-| `dpr` | `number` | `دستگاه` | — | Render pixel ratio; it defaults to the device's and is capped at 2. |
+| `onItemClick` | `(item: GalleryItem, index: number) => void` | — | — | Called when any card is clicked (before it opens). |
+| `onActiveChange` | `(index: number) => void` | — | — | Called when the active card changes (rotation, snap, or keyboard). |
+| `dpr` | `number` | — | — | Render pixel ratio; it defaults to the device's and is capped at 2. |
 
 ## Tips
 
@@ -95,5 +95,15 @@ export function Examples() {
 - If WebGL2 is unavailable the scene stays silent — that is the default behavior too; the accessibility labels for the keyboard are always there.
 - For a 'display row' gallery set `itemAspect` below 1 and `gap` high; for a wide grid, `itemAspect` above 1 with a low `bend`.
 - Under `prefers-reduced-motion` the intro becomes instant, the wave and drift are off, and snapping happens immediately; manual dragging is untouched.
-- The component's default font (Figtree) comes from Google Fonts; for Persian, pass your own font to `font` so no external request is made.
+- The labels sit under each card; `showTitles={false}` hides them when the images speak for themselves.
+
+## Demo images
+
+This component is shown with images on the website; those images are intentionally not part of this repository. Default paths used in the code and in the example above:
+
+- `/images/mountain.jpg`
+- `/images/forest.jpg`
+- `/images/falls.jpg`
+
+Point them at your own files, or pass your images through props.
 

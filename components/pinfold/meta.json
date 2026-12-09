@@ -3,26 +3,29 @@
   "name": "Pinfold",
   "description": "A pinboard of paper testimonials: pinned notes sway on a transparent wall, can be dragged anywhere and stay there, and the host can shuffle or tidy them from its own buttons.",
   "category": "showcase",
-  "dependencies": [],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
   "interactionType": "Drag / Click / Keyboard",
   "interactionNotes": "A note is grabbed with the pointer: the paper swings on a damped spring while it moves, keeps gliding when it is flung and settles where it is let go, clamped to the board. Hovering lifts a note, pressing one raises it above the pile, and every note is reachable with Tab, where the arrow keys nudge it by 16px (48 with Shift). Shuffling and tidying are host-driven: `showTools` puts the two pills on the board itself, or pass `action` with a new `actionNonce` to run them from outside. The calm sway pauses under prefers-reduced-motion.",
   "props": [
     {
       "name": "notes",
       "type": "PinfoldNote[]",
-      "defaultValue": "—",
-      "description": "Testimonials to pin; each one carries a quote and a name, with an optional role, company, image URL, link, paper colour and shape."
+      "required": true,
+      "description": "Testimonials to pin; each one carries a quote and a name, with an optional role, company, image URL, link, paper color and shape."
     },
     {
       "name": "title",
       "type": "string",
-      "defaultValue": "\"دیوار چیزهای قشنگ\"",
+      "defaultValue": "Wall of nice things",
       "description": "Headline on the pinned card at the top of the board."
     },
     {
       "name": "subtitle",
       "type": "string",
-      "defaultValue": "\"هر یادداشت را بکش؛ هرجا رها کردی همان‌جا می‌ماند.\"",
+      "defaultValue": "Drag a note; it stays where you drop it.",
       "description": "Second line under the headline; an empty string leaves it out."
     },
     {
@@ -34,7 +37,7 @@
     {
       "name": "boardColor",
       "type": "string",
-      "defaultValue": "\"transparent\"",
+      "defaultValue": "transparent",
       "description": "Surface of the board behind the notes; `transparent` leaves the page showing through."
     },
     {
@@ -76,14 +79,14 @@
     {
       "name": "pin",
       "type": "\"pin\" | \"tack\" | \"tape\" | \"none\"",
-      "defaultValue": "\"pin\"",
+      "defaultValue": "pin",
       "options": [
         "pin",
         "tack",
         "tape",
         "none"
       ],
-      "description": "How the notes hang: a coloured push pin, a brass tack, a strip of tape, or nothing."
+      "description": "How the notes hang: a colored push pin, a brass tack, a strip of tape, or nothing."
     },
     {
       "name": "showTools",
@@ -94,7 +97,6 @@
     {
       "name": "action",
       "type": "\"shuffle\" | \"tidy\"",
-      "defaultValue": "—",
       "options": [
         "shuffle",
         "tidy"
@@ -122,13 +124,12 @@
     {
       "name": "ariaLabel",
       "type": "string",
-      "defaultValue": "\"دیوار یادداشت‌ها\"",
+      "defaultValue": "Notes wall",
       "description": "Accessible name of the region."
     },
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "''",
       "description": "Extra class for the board."
     }
   ],

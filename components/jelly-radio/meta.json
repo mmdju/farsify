@@ -12,7 +12,7 @@
     {
       "name": "items",
       "type": "JellyRadioItem[]",
-      "defaultValue": "[\"خاموش\", \"کم\", \"متوسط\", \"زیاد\", \"بیشینه\"]",
+      "defaultValue": "[\"Off\", \"Low\", \"Medium\", \"High\", \"Max\"]",
       "description": "The options; you can pass strings, or objects with value, label, icon and disabled."
     },
     {
@@ -128,13 +128,12 @@
     {
       "name": "ariaLabel",
       "type": "string",
-      "defaultValue": "گزینه‌ها",
+      "defaultValue": "Options",
       "description": "Group label for screen readers; keep it close to the question's topic."
     },
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Extra class on the group root; for custom spacing or width."
     }
   ],
@@ -145,6 +144,6 @@
   ],
   "hasCss": true,
   "assets": [],
-  "lines": 342,
+  "lines": 345,
   "version": 1
 }

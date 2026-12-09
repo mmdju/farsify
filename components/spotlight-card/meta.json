@@ -15,7 +15,6 @@
     {
       "name": "spotlightColor",
       "type": "string",
-      "defaultValue": "undefined",
       "description": "Light color; any valid CSS color is accepted and its alpha is read too. It defaults to white on a dark card and near-black ink on a light card."
     },
     {
@@ -39,7 +38,7 @@
     {
       "name": "shape",
       "type": "\"circle\" | \"beam\"",
-      "defaultValue": "\"circle\"",
+      "defaultValue": "circle",
       "options": [
         "circle",
         "beam"
@@ -85,28 +84,26 @@
     {
       "name": "theme",
       "type": "\"dark\" | \"light\"",
-      "defaultValue": "\"dark\"",
+      "defaultValue": "dark",
+      "options": [
+        "dark",
+        "light"
+      ],
       "description": "Surface, border and light behavior for a dark or light page. You can also override the colors from outside with the `--spotlight-card-surface` and `--spotlight-card-border` variables."
     },
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Extra class for the card."
     },
     {
       "name": "style",
       "type": "CSSProperties",
       "description": "The card's inline style."
-    },
-    {
-      "name": "...rest",
-      "type": "HTMLAttributes<HTMLDivElement>",
-      "description": "The remaining div props — like `onClick`, `id` and `aria` — go straight to the card."
     }
   ],
   "tips": [
-    "This component **doesn't mirror in right-to-left and doesn't need to**: the light's position is the cursor's physical coordinates, which mean the same in RTL; Persian text inside the card lays itself out RTL automatically.",
+    "This component **doesn't mirror in RTL and doesn't need to**: the light's position is the cursor's physical coordinates, which mean the same in RTL; Persian text inside the card lays itself out RTL automatically.",
     "The magic of `proximity` is in rows: several adjacent cards with the same defaults share one light — one cursor wakes all the neighbors, like a storefront that lights up as you approach.",
     "`ambient` is for cards that can't be touched (mobile and non-interactive previews): the light wanders slowly on its own so the card doesn't look dead.",
     "On large, soft gradients, a little `grain` (0.3 to 0.4) kills the color banding; `softness` zero also gives a sharp disc, which with `grain` looks cinematic.",
@@ -114,7 +111,9 @@
     "The default light color is theme-aware: white on a dark card and dark ink on a light card; if you gave a custom color and it looks weak in a light theme, remember the light is multiplied by 0.28 on a white surface and appears softer."
   ],
   "hasCss": false,
-  "assets": [],
+  "assets": [
+    "/jadi-avatar.jpg"
+  ],
   "lines": 341,
   "version": 1
 }

@@ -1,7 +1,7 @@
 {
   "description": "A grayscale gallery that gains color under a follow spot: only within the light's radius do the photos show their true hue and their edges show their own accent color.",
   "interactionType": "Hover",
-  "interactionNotes": "The spotlight follows the pointer with an adjustable lag and, on exit, turns off over the \"fade out\" of a second or so. In \"card\" mode, instead of a global light, hovering each card colors only that card. The light coordinates are physical and need no mirroring in RTL; the texts lay out right-to-left by themselves.",
+  "interactionNotes": "The spotlight follows the pointer with an adjustable lag and, on exit, turns off over the \"fade out\" of a second or so. In \"card\" mode, instead of a global light, hovering each card colors only that card. The light coordinates are physical and need no mirroring in RTL; the texts lay out RTL by themselves.",
   "props": {
     "items": "The cards; each has `image` (required), `title`, `subtitle`, `accent` (the edge glow hue) and an optional `url`. Without them, six sample cards appear.",
     "columns": "The grid columns; combined with `minCardWidth`, and at a low width it reduces by itself.",

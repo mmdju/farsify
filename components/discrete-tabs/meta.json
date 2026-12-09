@@ -4,7 +4,9 @@
   "description": "A row of icon pills where the active one widens to reveal its label: the pills reflow with a spring while the label materialises out of a blur.",
   "category": "navigation",
   "dependencies": [
-    "motion"
+    "clsx",
+    "motion",
+    "tailwind-merge"
   ],
   "interactionType": "Click / Keyboard",
   "interactionNotes": "Clicking a pill makes it active: it grows, its label fades in from a blur, and the neighbouring pills slide over to make room with a spring. The first render shows the starting label without animation. Every pill is a real button, so Tab reaches them and Enter or Space activates them, with aria-pressed carrying the state. Under prefers-reduced-motion the pills take their new size instantly and the label appears without a blur.",
@@ -12,7 +14,6 @@
     {
       "name": "tabs",
       "type": "DiscreteTabsItem[]",
-      "defaultValue": "سه تبِ نمونه",
       "description": "The pills, in reading order; each entry has an `id`, a Persian `title` and an optional `icon` component."
     },
     {
@@ -33,19 +34,23 @@
     {
       "name": "accent",
       "type": "string",
-      "defaultValue": "\"#fafafa\"",
-      "description": "Colour of the active pill's icon and label; the foreground token keeps it readable in both themes."
+      "defaultValue": "#fafafa",
+      "description": "Color of the active pill's icon and label; the foreground token keeps it readable in both themes."
     },
     {
       "name": "size",
       "type": "\"sm\" | \"md\" | \"lg\"",
-      "defaultValue": "\"md\"",
+      "defaultValue": "md",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
       "description": "Icon size, padding and label size of every pill."
     },
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Extra class for the row."
     },
     {
@@ -63,19 +68,16 @@
     {
       "name": "surfaceColor",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Background of the tabs; empty keeps the theme color."
     },
     {
       "name": "textColor",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Color of the active tab's label and icon; empty uses the accent color."
     },
     {
       "name": "idleColor",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Color of the inactive tabs' labels and icons; empty keeps the theme color."
     },
     {
@@ -86,7 +88,7 @@
     {
       "name": "ariaLabel",
       "type": "string",
-      "defaultValue": "\"بخش‌ها\"",
+      "defaultValue": "Sections",
       "description": "Accessible name of the group."
     },
     {
@@ -99,9 +101,9 @@
   "tips": [
     "Labels appear only on the active pill, so give every tab a `title` and an `icon`; the title is also the button's accessible name for the collapsed pills.",
     "The row is a plain flex container, so in RTL the first tab sits on the right with no extra work — pass the tabs in reading order.",
-    "`accent` defaults to the foreground token rather than a fixed colour so the active label stays readable when the page switches themes.",
+    "`accent` defaults to the foreground token rather than a fixed color so the active label stays readable when the page switches themes.",
     "Widths animate through real layout values, not scale transforms, so the labels never stretch while the row reflows.",
-    "Under `prefers-reduced-motion` the row resizes instantly and the label skips the blur; the active state and the colour change stay."
+    "Under `prefers-reduced-motion` the row resizes instantly and the label skips the blur; the active state and the color change stay."
   ],
   "hasCss": false,
   "assets": [],

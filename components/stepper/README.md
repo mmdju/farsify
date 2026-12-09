@@ -4,7 +4,7 @@ Walk the user through steps one at a time; you can use numbers, dots, or bars as
 
 - **Category:** Inputs
 - **Interaction:** Click / Keyboard
-- **Dependencies:** none
+- **Dependencies:** `clsx`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/stepper](https://farsifyui.ir/components/stepper)
 - **Install ID:** `stepper`
 
@@ -57,27 +57,31 @@ export function ControlledSignup() {
 | `children` | `ReactNode` | — | — | The steps; each inside a `<Step>` with a `title`, a `description`, and an optional `icon`. |
 | `step` | `number` | — | — | If you want to own the current step yourself, pass this together with `onStepChange`; without it, the component starts from `initialStep`. |
 | `initialStep` | `number` | `1` | — | The step shown first. |
-| `onStepChange` | `(step: number) => void` | `() => {}` | — | Called every time the step changes. |
-| `onFinalStepCompleted` | `() => void` | `() => {}` | — | When the last step is passed. |
-| `indicator` | `"numbers" \| "dots" \| "bars"` (`numbers` · `dots` · `bars`) | `"numbers"` | — | The shape of the indicators in horizontal layout; vertical always uses numbers. |
-| `orientation` | `"horizontal" \| "vertical"` (`horizontal` · `vertical`) | `"horizontal"` | — | Indicators above the content or in a rail beside it; below 520 pixels the rail collapses on its own. |
-| `transition` | `"slide" \| "fade" \| "none"` (`slide` · `fade` · `none`) | `"slide"` | — | How content moves between steps; the height eases in every mode too. |
+| `onStepChange` | `(step: number) => void` | — | — | Called every time the step changes. |
+| `onFinalStepCompleted` | `() => void` | — | — | When the last step is passed. |
+| `indicator` | `"numbers" \| "dots" \| "bars"` (`numbers` · `dots` · `bars`) | `'numbers'` | — | The shape of the indicators in horizontal layout; vertical always uses numbers. |
+| `orientation` | `"horizontal" \| "vertical"` (`horizontal` · `vertical`) | `'horizontal'` | — | Indicators above the content or in a rail beside it; below 520 pixels the rail collapses on its own. |
+| `transition` | `"slide" \| "fade" \| "none"` (`slide` · `fade` · `none`) | `'slide'` | — | How content moves between steps; the height eases in every mode too. |
 | `linear` | `boolean` | `false` | — | Linear navigation: you can only go back to steps you have already reached. |
 | `disableStepIndicators` | `boolean` | `false` | — | Turns off clicking on the indicators. |
 | `renderStepIndicator` | `(props: StepIndicatorProps) => ReactNode` | — | — | Render your own custom indicator. |
 | `showFooter` | `boolean` | `true` | — | Whether the back/next buttons are shown. |
-| `backButtonText` | `string` | `"قبلی"` | — | Text of the back button; the default is Persian. |
-| `nextButtonText` | `string` | `"ادامه"` | — | Text of the next button. |
-| `completeButtonText` | `string` | `"پایان"` | — | Text of the next button on the final step. |
+| `backButtonText` | `string` | `'Back'` | — | Text of the back button; the default is Persian. |
+| `nextButtonText` | `string` | `'Continue'` | — | Text of the next button. |
+| `completeButtonText` | `string` | `'Finish'` | — | Text of the next button on the final step. |
 | `backButtonProps` | `ButtonHTMLAttributes` | `{}` | — | Extra props for the back button, such as `disabled`. |
 | `nextButtonProps` | `ButtonHTMLAttributes` | `{}` | — | Extra props for the next button. |
 | `completedContent` | `ReactNode` | — | — | Content that takes the place of the steps; if omitted, the buttons collapse and only the checks remain. |
-| `theme` | `"dark" \| "light"` | `"dark"` | — | Palette for the frame and controls; you can also override the colors from outside with the `--stepper-*` variables. |
+| `theme` | `"dark" \| "light"` (`dark` · `light`) | `'dark'` | — | Palette for the frame and controls; you can also override the colors from outside with the `--stepper-*` variables. |
 | `accentColor` | `string` | — | — | Color of completed steps, the progress bar, and the next button; the text color on top is derived automatically from the color's lightness. |
 | `frame` | `boolean` | `true` | — | The glass frame around the stepper. |
 | `radius` | `number` | `24` | — | Corner roundness of the frame, in pixels. |
 | `width` | `number \| string` | `440` | — | Maximum width of the stepper. |
-| `className` | `string` | `''` | — | Extra class for the root. |
+| `className` | `string` | — | — | Extra class for the root. |
+| `stepCircleContainerClassName` | `string` | — | — | Extra class on the stepper root, together with `className`. |
+| `stepContainerClassName` | `string` | — | — | Extra class on the step indicator row. |
+| `contentClassName` | `string` | — | — | Extra class on the step content area. |
+| `footerClassName` | `string` | — | — | Extra class on the footer and the back/next buttons. |
 | `style` | `CSSProperties` | — | — | Inline style for the root. |
 
 ## Tips

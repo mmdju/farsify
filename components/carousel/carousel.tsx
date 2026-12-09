@@ -693,7 +693,9 @@ export default function Carousel({
       step,
       sync: () => {
         const s = settingsRef.current;
-        s.sign = document.documentElement.dir === "rtl" ? -1 : 1;
+        const host = rootRef.current;
+        const direction = host ? getComputedStyle(host).direction : document.documentElement.dir;
+        s.sign = direction === "rtl" ? -1 : 1;
         if (!s.loop && s.count) {
           state.target = clamp(Math.round(state.target), 0, s.count - 1);
           state.p = clamp(state.p, -0.3, s.count - 0.7);

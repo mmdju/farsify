@@ -33,31 +33,31 @@
     {
       "name": "trackColor",
       "type": "string",
-      "defaultValue": "\"#27272a\"",
+      "defaultValue": "#232323",
       "description": "Background of the bar."
     },
     {
       "name": "thumbColor",
       "type": "string",
-      "defaultValue": "\"#fafafa\"",
+      "defaultValue": "#fafafa",
       "description": "Color of the glass thumb."
     },
     {
       "name": "textColor",
       "type": "string",
-      "defaultValue": "\"#fafafa\"",
+      "defaultValue": "#fafafa",
       "description": "Text color of inactive options."
     },
     {
       "name": "activeTextColor",
       "type": "string",
-      "defaultValue": "\"#18181b\"",
+      "defaultValue": "#0a0a0a",
       "description": "Text color of the one the thumb sits on."
     },
     {
       "name": "size",
       "type": "\"sm\" | \"md\" | \"lg\"",
-      "defaultValue": "\"md\"",
+      "defaultValue": "md",
       "options": [
         "sm",
         "md",
@@ -122,13 +122,12 @@
     {
       "name": "aria-label",
       "type": "string",
-      "defaultValue": "\"انتخابِ بخش\"",
+      "defaultValue": "Segment choice",
       "description": "Accessible name of the radio group."
     },
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Extra class for the root."
     }
   ],
@@ -140,6 +139,6 @@
   ],
   "hasCss": true,
   "assets": [],
-  "lines": 498,
+  "lines": 501,
   "version": 1
 }

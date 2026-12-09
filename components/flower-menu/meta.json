@@ -4,8 +4,10 @@
   "description": "A button with a + icon whose icons bloom around it like petals; a second tap gathers them back with the same calm.",
   "category": "navigation",
   "dependencies": [
+    "clsx",
+    "lucide-react",
     "motion",
-    "lucide-react"
+    "tailwind-merge"
   ],
   "interactionType": "Click / Keyboard",
   "interactionNotes": "Tapping the center button opens the petals one by one (each 35 milliseconds later than the previous) with a spring, each petal enters from a soft blur, and the `+` rotates into an X. A second tap closes the petals from last to first with a smooth transition. Space or Enter also opens and closes it, and on open, focus lands on the first petal so Tab reveals the rest; Escape closes it from anywhere and returns focus to the center button. A closed petal is kept out of the focus order and the accessibility tree with `inert`. Each petal is a real button; a click or Enter on it calls `onSelect` and closes the menu.",
@@ -13,7 +15,6 @@
     {
       "name": "items",
       "type": "FlowerMenuItem[]",
-      "defaultValue": "۱۰ آیکنِ پیش‌فرض با برچسبِ فارسی",
       "description": "The menu items; each item has an `id`, a `label`, and an icon. The label goes to `aria-label` because the menu has no visible text."
     },
     {
@@ -47,7 +48,6 @@
     {
       "name": "accent",
       "type": "string",
-      "defaultValue": "رنگِ سطحِ فام (#232323)",
       "description": "Color of the center button; the petals stay neutral. Pass a hex or `rgb()` — the `+` icon's ink automatically turns dark or light to stay readable on any color."
     },
     {
@@ -78,12 +78,12 @@
       "name": "autoPreview",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "Site preview only — it runs an endless open/close cycle by itself. Keep it off in normal use."
+      "description": "Demo mode — it runs an endless open/close cycle by itself. Keep it off in normal use."
     },
     {
       "name": "ariaLabel",
       "type": "string",
-      "defaultValue": "\"باز و بسته‌کردن منو\"",
+      "defaultValue": "Open and close menu",
       "description": "Label of the center button for screen readers."
     },
     {

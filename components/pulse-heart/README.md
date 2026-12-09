@@ -4,7 +4,7 @@ A like pill that beats on every press: the heart contracts, springs out of place
 
 - **Category:** Buttons
 - **Interaction:** Click / Touch / Keyboard
-- **Dependencies:** none
+- **Dependencies:** `clsx`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/pulse-heart](https://farsifyui.ir/components/pulse-heart)
 - **Install ID:** `pulse-heart`
 
@@ -64,22 +64,22 @@ export function Examples() {
 | `count` | `number` | `0` | — | The number shown; each press adds or subtracts one. Rendering uses Persian digits and a thousands separator. |
 | `onChange` | `(liked: boolean, count: number) => void` | — | — | Gives the new state and count on every press. |
 | `showCount` | `boolean` | `true` | — | Whether the count is shown; turning it off collapses the pill into a circle. |
-| `icon` | `"heart" \| "star" \| "thumb" \| ReactNode` (`heart` · `star` · `thumb`) | `"heart"` | — | Built-in glyph or any custom element. |
+| `icon` | `"heart" \| "star" \| "thumb" \| ReactNode` (`heart` · `star` · `thumb`) | `'heart'` | — | Built-in glyph or any custom element. |
 | `idleOutline` | `boolean` | `true` | — | Whether the idle icon is outlined; turning it off gives a dimmed solid version. |
 | `size` | `number` | `40` | — | Icon size, px; padding, gap and counter size derive from it. |
 | `corner` | `number` | `32` | — | Pill corner radius, px. |
-| `likedColor` | `string` | `"#ff4d6d"` | — | Color after liking, the hover tint and the focus ring. |
-| `idleColor` | `string` | `"#8b8b93"` | — | Color before liking. |
-| `pillColor` | `string` | `"#232326"` | — | Background of the pill that beats beneath the icon. |
-| `textColor` | `string` | `"#f5f5f5"` | — | Counter color. |
+| `likedColor` | `string` | `'#ff4d6d'` | — | Color after liking, the hover tint and the focus ring. |
+| `idleColor` | `string` | `'#8a8a8a'` | — | Color before liking. |
+| `pillColor` | `string` | `'#232323'` | — | Background of the pill that beats beneath the icon. |
+| `textColor` | `string` | `'#fafafa'` | — | Counter color. |
 | `duration` | `number` | `560` | — | Total beat duration, ms; the return always happens within 40% of it. |
 | `dotSize` | `number` | `0.3` | — | Ratio the icon shrinks to at the return moment. |
 | `overshoot` | `number` | `1.7` | — | How far it overshoots the target on the return; zero means no spring. |
 | `beat` | `number` | `3` | — | Percentage the pill shrinks by at the return moment. |
 | `rollDuration` | `number` | `350` | — | Duration of the changed digit's roll, ms. |
 | `disabled` | `boolean` | `false` | — | Dimmed and unresponsive to input. |
-| `label` | `string` | `"پسندیدن"` | — | Accessible name; the counter is appended to it. |
-| `className` | `string` | `""` | — | Extra class for the root. |
+| `label` | `string` | `'Like'` | — | Accessible name; the counter is appended to it. |
+| `className` | `string` | — | — | Extra class for the root. |
 
 ## Tips
 

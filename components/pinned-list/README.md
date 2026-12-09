@@ -73,21 +73,21 @@ export function CompactPins() {
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `items` | `PinnedListItem[]` | `—` | — | Items to render; `id` must be unique and is used as the React key. |
-| `className` | `string` | `—` | — | Extra class for the list wrapper, such as a max width. |
+| `items` | `PinnedListItem[]` | — | yes | Items to render; `id` must be unique and is used as the React key. |
+| `className` | `string` | — | — | Extra class for the list wrapper, such as a max width. |
 | `defaultPinnedIds` | `string[]` | `[]` | — | Ids that start in the pinned section. |
-| `pinnedLabel` | `string` | `"سنجاق‌شده‌ها"` | — | Heading above the pinned rows. |
-| `allLabel` | `string` | `"همهٔ موارد"` | — | Heading above the rest of the rows. |
+| `pinnedLabel` | `string` | `'Pinned'` | — | Heading above the pinned rows. |
+| `allLabel` | `string` | `'All items'` | — | Heading above the rest of the rows. |
 | `showHeadings` | `boolean` | `true` | — | Show both section headings. |
 | `corner` | `number` | `16` | — | Row corner radius, in pixels. |
 | `gap` | `number` | `6` | — | Space between rows, in pixels. |
 | `iconSize` | `number` | `44` | — | Width and height of the icon well, in pixels. |
-| `size` | `"sm" \| "md" \| "lg"` (`sm` · `md` · `lg`) | `"md"` | — | Row padding and text size. |
-| `pinColor` | `string` | `"var(--foreground)"` | — | Fill of the pin button while an item is pinned. |
-| `surfaceColor` | `string` | `theme` | — | Row surface; follows the theme when omitted. |
-| `textColor` | `string` | `theme` | — | Row title color; follows the theme when omitted. |
-| `onChange` | `(pinnedIds: string[]) => void` | `—` | — | Reports the pinned ids after every change. |
-| `autoPreview` | `boolean` | `false` | — | Site preview only: pins two items, then unpins them. |
+| `size` | `"sm" \| "md" \| "lg"` (`sm` · `md` · `lg`) | `'md'` | — | Row padding and text size. |
+| `pinColor` | `string` | `var(--foreground)` | — | Fill of the pin button while an item is pinned. |
+| `surfaceColor` | `string` | `'theme'` | — | Row surface; follows the theme when omitted. |
+| `textColor` | `string` | `'theme'` | — | Row title color; follows the theme when omitted. |
+| `onChange` | `(pinnedIds: string[]) => void` | — | — | Reports the pinned ids after every change. |
+| `autoPreview` | `boolean` | `false` | — | Demo mode — pins two items, then unpins them. |
 
 ## Tips
 

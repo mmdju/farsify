@@ -71,15 +71,15 @@ export function Examples() {
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `items` | `GooeyNavItem[]` | `["خانه", "محصولات", "درباره", "تماس"]` | — | The items. Each item has a `label` and optionally `href` and `icon`; without `href` it renders as a button. |
+| `items` | `GooeyNavItem[]` | `["Home", "Products", "About", "Contact"]` | — | The items. Each item has a `label` and optionally `href` and `icon`; without `href` it renders as a button. |
 | `initialActiveIndex` | `number` | `0` | — | Which item is selected initially. |
 | `activeIndex` | `number` | — | — | Controlled state; pass it with `onChange` to keep control of the selection yourself. |
 | `onChange` | `(index: number, item: GooeyNavItem) => void` | — | — | On every selection, returns the index and the item itself. |
-| `theme` | `"dark" \| "light"` (`dark` · `light`) | `"dark"` | — | Theme of the frame and text; the pill color is derived from its own luminance. |
-| `color` | `string` | `تم‌آگاه (#fafafa / #27272a)` | — | Color of the active pill. Pass a hex or `rgb()`; the text color inside is chosen automatically. |
+| `theme` | `"dark" \| "light"` (`dark` · `light`) | `'dark'` | — | Theme of the frame and text; the pill color is derived from its own luminance. |
+| `color` | `string` | — | — | Color of the active pill. Pass a hex or `rgb()`; the text color inside is chosen automatically. |
 | `activeTextColor` | `string` | — | — | Text color inside the pill. Omit it to have it derived from the luminance of `color`. |
 | `colors` | `string[]` | `[]` | — | Color of the droplets; they blend when they meet. Empty means the pill color itself. |
-| `size` | `"sm" \| "md" \| "lg"` (`sm` · `md` · `lg`) | `"md"` | — | Size of the pill and the type. |
+| `size` | `"sm" \| "md" \| "lg"` (`sm` · `md` · `lg`) | `'md'` | — | Size of the pill and the type. |
 | `frame` | `boolean` | `true` | — | The frosted glass frame around the bar. |
 | `animationTime` | `number` | `600` | — | Roughly how long the droplets take to reach the new item, milliseconds. |
 | `particleCount` | `number` | `15` | — | How many droplets the active pill breaks into on each selection. |
@@ -88,9 +88,9 @@ export function Examples() {
 | `gooeyness` | `number` | `0.5` | — | How readily droplets and pills merge, 0 to 1. |
 | `wobble` | `number` | `0.5` | — | How much the new pill wobbles while forming, 0 to 1. |
 | `hoverEffect` | `boolean` | `true` | — | Soft halo behind the item under the pointer. |
-| `ariaLabel` | `string` | `"منو"` | — | Accessible label of the bar for screen readers. |
-| `autoPreview` | `boolean` | `false` | — | Site preview only: it advances the active item itself. Keep it off in normal use. |
-| `className` | `string` | `''` | — | Extra class for the bar's root. |
+| `ariaLabel` | `string` | `'Menu'` | — | Accessible label of the bar for screen readers. |
+| `autoPreview` | `boolean` | `false` | — | Demo mode — it advances the active item itself. Keep it off in normal use. |
+| `className` | `string` | — | — | Extra class for the bar's root. |
 | `style` | `CSSProperties` | — | — | Inline style; it sits after the color variables. |
 
 ## Tips

@@ -17,6 +17,9 @@ import {
 
 import "./rubber-segment.css";
 
+const useIsomorphicLayoutEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 const SPRING_UI = { type: "spring" as const, duration: 0.3, bounce: 0 };
 const SPRING_MOMENTUM = { type: "spring" as const, duration: 0.4, bounce: 0.2 };
@@ -195,7 +198,7 @@ export default function RubberSegment({
 
   const listKey = list.map((item) => item.value).join("|");
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     rtl.current =
       !!trackRef.current &&
       getComputedStyle(trackRef.current).direction === "rtl";

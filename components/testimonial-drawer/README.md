@@ -1,10 +1,10 @@
 # Testimonial Drawer
 
-A wooden file drawer of testimonials: the card in front rises out of the drawer, the rest wait as coloured tabs, and every change slides on a short spring under a brass label plate and a working handle.
+A wooden file drawer of testimonials: the card in front rises out of the drawer, the rest wait as colored tabs, and every change slides on a short spring under a brass label plate and a working handle.
 
 - **Category:** Showcase
 - **Interaction:** Drag / Click / Keyboard / Auto
-- **Dependencies:** none
+- **Dependencies:** `clsx`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/testimonial-drawer](https://farsifyui.ir/components/testimonial-drawer)
 - **Install ID:** `testimonial-drawer`
 
@@ -62,20 +62,20 @@ export function DarkDrawer() {
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `items` | `DocketItem[]` | `—` | — | Testimonials in order; each one carries a name, a role and a quote, with an optional company, rating, image URL, link and tab label. |
-| `theme` | `"orchard" \| "atelier" \| "tidewater" \| "spice" \| "riviera" \| "sorbet" \| "graphite" \| "nocturne"` (`orchard` · `atelier` · `tidewater` · `spice` · `riviera` · `sorbet` · `graphite` · `nocturne`) | `"spice"` | — | Palette of the drawer, its plate and the cards; the ink of each card is picked from its own colour for contrast. |
-| `material` | `"oak" \| "walnut" \| "kraft" \| "steel" \| "theme"` (`oak` · `walnut` · `kraft` · `steel` · `theme`) | `"oak"` | — | Face of the drawer: oak, walnut, kraft board, steel, or the theme's own front colour. |
-| `cards` | `string[]` | — | — | Paper colours of the card stack, in order; replaces the theme's own card list while the drawer still comes from `theme`. |
-| `label` | `string` | `"پرونده"` | — | Main line on the label plate. |
-| `sublabel` | `string` | `"بازخورد مشتریان"` | — | Second line on the plate; it is dropped when the drawer face gets too short. |
+| `items` | `DocketItem[]` | — | yes | Testimonials in order; each one carries a name, a role and a quote, with an optional company, rating, image URL, link and tab label. |
+| `theme` | `"orchard" \| "atelier" \| "tidewater" \| "spice" \| "riviera" \| "sorbet" \| "graphite" \| "nocturne"` (`orchard` · `atelier` · `tidewater` · `spice` · `riviera` · `sorbet` · `graphite` · `nocturne`) | `'spice'` | — | Palette of the drawer, its plate and the cards; the ink of each card is picked from its own color for contrast. |
+| `material` | `"oak" \| "walnut" \| "kraft" \| "steel" \| "theme"` (`oak` · `walnut` · `kraft` · `steel` · `theme`) | `'oak'` | — | Face of the drawer: oak, walnut, kraft board, steel, or the theme's own front color. |
+| `cards` | `string[]` | — | — | Paper colors of the card stack, in order; replaces the theme's own card list while the drawer still comes from `theme`. |
+| `label` | `string` | `'Docket'` | — | Main line on the label plate. |
+| `sublabel` | `string` | `'Customer feedback'` | — | Second line on the plate; it is dropped when the drawer face gets too short. |
 | `autoplay` | `boolean` | `true` | — | Walks to the next testimonial on its own while the block is on screen. |
 | `interval` | `number` | `7` | — | Seconds between two automatic steps. |
 | `pauseOnHover` | `boolean` | `true` | — | Stops autoplay while the pointer is over the drawer. |
 | `startIndex` | `number` | `0` | — | Index of the card that starts in front, counted from zero. |
 | `height` | `number` | `560` | — | Height of the scene, px; the drawer face keeps a fifth of it. |
-| `background` | `string` | `"transparent"` | — | Surface behind the drawer; transparent lets the page show through, and a colour turns it into a plate. |
-| `ariaLabel` | `string` | `"نظر مشتریان"` | — | Accessible name of the region. |
-| `className` | `string` | `''` | — | Extra class for the root. |
+| `background` | `string` | `'transparent'` | — | Surface behind the drawer; transparent lets the page show through, and a color turns it into a plate. |
+| `ariaLabel` | `string` | `'Customer testimonials'` | — | Accessible name of the region. |
+| `className` | `string` | — | — | Extra class for the root. |
 
 ## Tips
 

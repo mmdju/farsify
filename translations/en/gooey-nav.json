@@ -21,7 +21,7 @@
     "wobble": "How much the new pill wobbles while forming, 0 to 1.",
     "hoverEffect": "Soft halo behind the item under the pointer.",
     "ariaLabel": "Accessible label of the bar for screen readers.",
-    "autoPreview": "Site preview only: it advances the active item itself. Keep it off in normal use.",
+    "autoPreview": "Demo mode — it advances the active item itself. Keep it off in normal use.",
     "className": "Extra class for the bar's root.",
     "style": "Inline style; it sits after the color variables."
   },
@@ -32,5 +32,9 @@
     "The active pill uses the luminance of `color` to choose white or dark text; if you pass a very light or very dark color and dislike the result, set `activeTextColor` explicitly.",
     "On touch devices `hoverEffect` has no effect; the halo only appears with a real pointer.",
     "The droplet motion is turned off under `prefers-reduced-motion` and the selection lands directly — value and accessibility stay untouched."
-  ]
+  ],
+  "defaults": {
+    "items": "[\"Home\", \"Products\", \"About\", \"Contact\"]",
+    "ariaLabel": "\"Menu\""
+  }
 }

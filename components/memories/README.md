@@ -55,8 +55,8 @@ export function Examples() {
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `cards` | `MemoriesCard[]` | — | — | The deck's cards (`label`, `date`, `src` and `alt` for screen readers); defaults to the component's own five memories with local photos. With a single card there are no back cards. |
-| `heading` | `string` | `"مرورِ خاطره‌ها"` | — | Header of the deck state; in the open state it gives way to the current card's date. |
-| `startLabel` | `string` | `"شروع"` | — | Text of the solid Start button. |
+| `heading` | `string` | `'Memories'` | — | Header of the deck state; in the open state it gives way to the current card's date. |
+| `startLabel` | `string` | `'Start'` | — | Text of the solid Start button. |
 | `spread` | `number` | `75` | — | Horizontal spread of the back cards' fan in the deck state, in px. |
 | `fanAngle` | `number` | `10` | — | Rotation angle of the back cards, in degrees; zero means a flat fan. |
 | `cardWidth` | `number` | `200` | — | Card width on the deck; its height is 1.2× and the open state is 1.48× the width — everything derives from this number. |
@@ -65,10 +65,10 @@ export function Examples() {
 | `onIndexChange` | `(index: number) => void` | — | — | Returns the card number on every change — dragging, buttons, the automatic return at the end. |
 | `ariaLabel` | `string` | — | — | Accessibility label for the card area — in both the deck and open states. |
 | `className` | `string` | — | — | Extra class on the component container. |
-| `previousLabel` | `string` | `"خاطرهٔ قبلی"` | — | Accessible name of the previous-memory button, which is disabled on the first card. |
-| `nextLabel` | `string` | `"خاطرهٔ بعدی"` | — | Accessible name of the next-memory button; on the last card the same button becomes the end action. |
-| `closeLabel` | `string` | `"بستن و برگشتن به دِک"` | — | Accessible name of the close button, which folds the deck back to its stacked state. |
-| `endLabel` | `string` | `"پایان و جمع‌کردنِ دِک"` | — | Accessible name of the end button, the check that gathers the deck once the last card is reached. |
+| `previousLabel` | `string` | `'Previous memory'` | — | Accessible name of the previous-memory button, which is disabled on the first card. |
+| `nextLabel` | `string` | `'Next memory'` | — | Accessible name of the next-memory button; on the last card the same button becomes the end action. |
+| `closeLabel` | `string` | `'Close and return to the deck'` | — | Accessible name of the close button, which folds the deck back to its stacked state. |
+| `endLabel` | `string` | `'Finish and gather the deck'` | — | Accessible name of the end button, the check that gathers the deck once the last card is reached. |
 | `cardRadius` | `number` | `12` | — | Corner radius of the card frames, in px; the open frame and the inner photo derive their radii from it. |
 | `gap` | `number` | `10` | — | Space between the round buttons under the card, in px. |
 | `onOpenChange` | `(open: boolean) => void` | — | — | Returns the open or close request as a boolean; pass `open` to control the deck from outside. |
@@ -79,6 +79,15 @@ export function Examples() {
 - Closing files the read card right there on the deck and, once it settles, quietly returns to the first card — so every time you open it the deck starts from the beginning.
 - The "next" button is normal until a page remains, and only on the last card does it turn solid with a check: black means the end of the review, not the forward direction.
 - The card throw has a threshold: more than a third of the frame or a velocity of 500px/s flips it; a half-hearted drag springs back.
-- Frame and button colors are `--mm-*` variables in `memories.css` tied to the site tokens — light/dark theme switches automatically; the photo gradients are deliberately fixed.
+- Frame and button colors are `--mm-*` variables in `memories.css` tied to the shadcn theme tokens — light/dark theme switches automatically; the photo gradients are deliberately fixed.
 - Only `motion` is needed; the photos use local paths and a plain `img` so nothing is tied to next/image and domain configuration.
+
+## Demo images
+
+This component is shown with images on the website; those images are intentionally not part of this repository. Default paths used in the code and in the example above:
+
+- `/photos/north.jpg`
+- `/photos/wedding.jpg`
+
+Point them at your own files, or pass your images through props.
 

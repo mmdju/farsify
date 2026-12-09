@@ -4,7 +4,9 @@
   "description": "A support card that lets the reader pick what to pay: a segmented plan switch, a price that rolls one digit at a time, and a detent slider that steps through five amounts with a caption that crossfades at every stop.",
   "category": "showcase",
   "dependencies": [
-    "motion"
+    "clsx",
+    "motion",
+    "tailwind-merge"
   ],
   "interactionType": "Drag / Click / Keyboard",
   "interactionNotes": "Drag anywhere on the slider track to step through the amounts: the thumb springs to the nearest detent, rubber-bands past the ends, and the fill and dots follow it while the price rolls digit by digit in the direction of the change. The segmented switch slides its pill to the other plan and the suffix swaps between a yearly and a one-time price. The slider is focusable: arrows step (in RTL the left arrow raises the amount), Home and End jump to the ends. Under prefers-reduced-motion every roll, blur and spring becomes an instant swap.",
@@ -12,12 +14,20 @@
     {
       "name": "plan",
       "type": "\"annual\" | \"lifetime\"",
+      "options": [
+        "annual",
+        "lifetime"
+      ],
       "description": "Controlled plan; pass it together with `onPlanChange`, otherwise the switch never moves."
     },
     {
       "name": "defaultPlan",
       "type": "\"annual\" | \"lifetime\"",
-      "defaultValue": "\"annual\"",
+      "defaultValue": "annual",
+      "options": [
+        "annual",
+        "lifetime"
+      ],
       "description": "Plan on the first render in uncontrolled mode."
     },
     {
@@ -46,7 +56,7 @@
     {
       "name": "captions",
       "type": "string[]",
-      "defaultValue": "[\"با همین حمایت، خرج‌های اصلی سر جاش می‌مونه.\", \"کمک می‌کنی آروم و پیوسته بهتر بشیم.\", \"به‌روزرسانی‌های سنجیده رو ممکن می‌کنی.\", \"با حوصله و وسواس می‌سازیم؛ به لطف تو.\", \"چه حالی! داری کل مسیر رو حمایت می‌کنی.\"]",
+      "defaultValue": "[\"This support keeps the essentials running.\", \"You help us improve steadily and calmly.\", \"You make considered updates possible.\", \"We build with care, thanks to you.\", \"Amazing — you are supporting the whole journey.\"]",
       "description": "One line shown under the price per slider step; its length is the number of steps."
     },
     {
@@ -57,14 +67,14 @@
     {
       "name": "ctaLabel",
       "type": "string",
-      "defaultValue": "\"با نسخهٔ ویژه ادامه بده\"",
+      "defaultValue": "Continue with Premium",
       "description": "Text of the action button."
     },
     {
       "name": "accent",
       "type": "string",
-      "defaultValue": "\"var(--primary)\"",
-      "description": "Colour of the slider fill, the lit dots, the thumb core and the caption; defaults to the primary token."
+      "defaultValue": "var(--primary)",
+      "description": "Color of the slider fill, the lit dots, the thumb core and the caption; defaults to the primary token."
     },
     {
       "name": "radius",
@@ -96,7 +106,6 @@
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Extra class for the root card."
     }
   ],
@@ -109,6 +118,6 @@
   ],
   "hasCss": false,
   "assets": [],
-  "lines": 496,
+  "lines": 498,
   "version": 1
 }

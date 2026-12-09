@@ -10,7 +10,6 @@
     {
       "name": "items",
       "type": "Array<{ image: string; text?: string; description?: string; alt?: string }>",
-      "defaultValue": "۱۲ عکسِ نمونه",
       "description": "The gallery images; `text` is the label under the card, `description` is the copy in the open state, and `alt` is the alternative text. Images are center-cropped, so an aspect ratio close to the card's gives the cleanest result."
     },
     {
@@ -22,7 +21,7 @@
     {
       "name": "textColor",
       "type": "string",
-      "defaultValue": "'#ffffff'",
+      "defaultValue": "#ffffff",
       "description": "Color of the labels, the keyboard focus ring, and the placeholder for an image that is loading."
     },
     {
@@ -34,14 +33,13 @@
     {
       "name": "font",
       "type": "string",
-      "defaultValue": "'bold 30px Figtree'",
-      "description": "Label font as a full CSS shorthand. If it stays at the default, the typeface loads from Google Fonts; for Persian, pass your own font."
+      "defaultValue": "bold 30px system-ui, sans-serif",
+      "description": "Label font as a full CSS shorthand. The default uses the system font stack, so nothing is fetched from the network; for Persian, pass your own font."
     },
     {
       "name": "fontUrl",
       "type": "string",
-      "defaultValue": "—",
-      "description": "URL of a custom font file or stylesheet; if you pass one, the default fetch is skipped and the family comes from here instead."
+      "description": "URL of a custom font file or stylesheet; when you pass one, the font family comes from here instead of `font`."
     },
     {
       "name": "scrollSpeed",
@@ -130,19 +128,16 @@
     {
       "name": "onItemClick",
       "type": "(item: GalleryItem, index: number) => void",
-      "defaultValue": "—",
       "description": "Called when any card is clicked (before it opens)."
     },
     {
       "name": "onActiveChange",
       "type": "(index: number) => void",
-      "defaultValue": "—",
       "description": "Called when the active card changes (rotation, snap, or keyboard)."
     },
     {
       "name": "dpr",
       "type": "number",
-      "defaultValue": "دستگاه",
       "description": "Render pixel ratio; it defaults to the device's and is capped at 2."
     }
   ],
@@ -151,10 +146,14 @@
     "If WebGL2 is unavailable the scene stays silent — that is the default behavior too; the accessibility labels for the keyboard are always there.",
     "For a 'display row' gallery set `itemAspect` below 1 and `gap` high; for a wide grid, `itemAspect` above 1 with a low `bend`.",
     "Under `prefers-reduced-motion` the intro becomes instant, the wave and drift are off, and snapping happens immediately; manual dragging is untouched.",
-    "The component's default font (Figtree) comes from Google Fonts; for Persian, pass your own font to `font` so no external request is made."
+    "The labels sit under each card; `showTitles={false}` hides them when the images speak for themselves."
   ],
   "hasCss": true,
-  "assets": [],
+  "assets": [
+    "/images/mountain.jpg",
+    "/images/forest.jpg",
+    "/images/falls.jpg"
+  ],
   "lines": 1251,
   "version": 1
 }

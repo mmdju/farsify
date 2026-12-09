@@ -31,5 +31,6 @@
     "Want the rear cards brighter? Lighten `tint` or lower `falloff`; the veil is applied with multiply, so a light color is nearly ineffective.",
     "For an aggressive 'depth showcase': lower `perspective` and raise `depth`; for a calm, legible rail these defaults are enough.",
     "Under `prefers-reduced-motion` transitions become instant and autoplay is off; manual dragging is untouched."
-  ]
+  ],
+  "defaults": {}
 }

@@ -5,7 +5,7 @@
   "category": "inputs",
   "dependencies": [],
   "interactionType": "Drag / Click / Keyboard / Mouse wheel",
-  "interactionNotes": "Drag or click on the track; the track thickens under your finger and, if you pull past either end, it stretches and then springs back. In right-to-left the track fills from the **right** and the arrow keys are mirrored too (left = more); in vertical mode it fills from the bottom. The mouse wheel (when `wheel` is on) and the Home/End keys can change the value as well.",
+  "interactionNotes": "Drag or click on the track; the track thickens under your finger and, if you pull past either end, it stretches and then springs back. In RTL the track fills from the **right** and the arrow keys are mirrored too (left = more); in vertical mode it fills from the bottom. The mouse wheel (when `wheel` is on) and the Home/End keys can change the value as well.",
   "props": [
     {
       "name": "value",
@@ -55,7 +55,7 @@
     {
       "name": "orientation",
       "type": "'horizontal' | 'vertical'",
-      "defaultValue": "'horizontal'",
+      "defaultValue": "horizontal",
       "options": [
         "horizontal",
         "vertical"
@@ -75,7 +75,7 @@
     {
       "name": "iconPlacement",
       "type": "'outside' | 'inside'",
-      "defaultValue": "'outside'",
+      "defaultValue": "outside",
       "options": [
         "outside",
         "inside"
@@ -85,7 +85,7 @@
     {
       "name": "valuePosition",
       "type": "'top' | 'bubble' | 'inside' | 'none'",
-      "defaultValue": "'top'",
+      "defaultValue": "top",
       "options": [
         "top",
         "bubble",
@@ -172,37 +172,37 @@
     {
       "name": "trackColor",
       "type": "string",
-      "defaultValue": "'color-mix(in srgb, currentColor 18%, transparent)'",
+      "defaultValue": "color-mix(in srgb, currentColor 18%, transparent)",
       "description": "Color of the empty groove."
     },
     {
       "name": "rangeColor",
       "type": "string",
-      "defaultValue": "'currentColor'",
-      "description": "Color of the fill; in the demo the default is the theme's mono and the variants add an accent."
+      "defaultValue": "currentColor",
+      "description": "Color of the fill. The default is `currentColor`, so it follows the text color; pass a token or an accent color to override it."
     },
     {
       "name": "iconColor",
       "type": "string",
-      "defaultValue": "'currentColor'",
+      "defaultValue": "currentColor",
       "description": "Color of the icons outside the track."
     },
     {
       "name": "contentColor",
       "type": "string",
-      "defaultValue": "'currentColor'",
+      "defaultValue": "currentColor",
       "description": "Color of the number/icon/tick over the empty groove."
     },
     {
       "name": "fillContentColor",
       "type": "string",
-      "defaultValue": "'auto'",
+      "defaultValue": "auto",
       "description": "Color of the content over the fill; `auto` picks opaque ink from the brightness of the fill color."
     },
     {
       "name": "thumbColor",
       "type": "string",
-      "defaultValue": "'#ffffff'",
+      "defaultValue": "#ffffff",
       "description": "Handle color."
     },
     {
@@ -214,7 +214,7 @@
     {
       "name": "ariaLabel",
       "type": "string",
-      "defaultValue": "'لغزنده'",
+      "defaultValue": "Slider",
       "description": "Accessible name of the slider."
     },
     {
@@ -230,7 +230,6 @@
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "''",
       "description": "Extra class for the root."
     },
     {
@@ -240,7 +239,7 @@
     }
   ],
   "tips": [
-    "In right-to-left the track fills from the right; the left key means 'more'. The same convention holds in `wake-slider`.",
+    "In RTL the track fills from the right; the left key means 'more'. The same convention holds in `wake-slider`.",
     "For a two-sided fill (like camera exposure), set `fillFrom` to the middle of the range and turn `thumb` on.",
     "For an inside icon, take `thickness` to around 40px; otherwise the icons get clipped in a thin track.",
     "With `ticks={[0]}` you show only the zero dot; a numeric `ticks` brings in every step.",

@@ -62,15 +62,15 @@ export function Examples() {
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `children` | `ReactNode` | `"Get Started"` | — | The button's label or content. |
+| `children` | `ReactNode` | `'Get Started'` | — | The button's label or content. |
 | `href` | `string` | — | — | If given, the button becomes a link (`<a>`); without it, a `<button>`. |
-| `size` | `"sm" \| "md" \| "lg"` (`sm` · `md` · `lg`) | `"md"` | — | Size; padding and font change together. |
+| `size` | `"sm" \| "md" \| "lg"` (`sm` · `md` · `lg`) | `'md'` | — | Size; padding and font change together. |
 | `radius` | `number` | `12` | — | Corner radius, pixels. Above half the height means a pill. |
 | `tint` | `string` | `var(--primary)` | — | The glass body color; any CSS color format. |
 | `tintOpacity` | `number` | `1` | — | Body color density, 0 to 1. Zero to put a gradient behind the button. |
 | `blur` | `number` | `0` | — | Blur behind the button, pixels. |
-| `textColor` | `string` | `#ffffff` | — | Label color; it also accepts `currentColor`. |
-| `lineColor` | `string` | `#ffffff` | — | Color of the light on the edge. |
+| `textColor` | `string` | `'#ffffff'` | — | Label color; it also accepts `currentColor`. |
+| `lineColor` | `string` | `'#ffffff'` | — | Color of the light on the edge. |
 | `baseColor` | `string` | `rgba(255,255,255,0.35)` | — | Color of the thin hairline that is always visible beneath the light. |
 | `intensity` | `number` | `1` | — | Brightness of the edge light. |
 | `idleIntensity` | `number` | `0.35` | — | How much light remains when the cursor is away, 0 to 1. |
@@ -84,10 +84,10 @@ export function Examples() {
 | `speed` | `number` | `0.35` | — | Speed of the automatic circling. |
 | `disabled` | `boolean` | `false` | — | Turns off the button and the light. |
 | `onClick` | `MouseEventHandler` | — | — | Click; on `<button>`. |
-| `className` | `string` | `''` | — | Extra class for the button itself. |
+| `className` | `string` | — | — | Extra class for the button itself. |
 | `style` | `CSSProperties` | — | — | Inline style (applied after the color variables). |
-| `target` | `string` | — | — | Forwarded to the underlying link when `href` is used. |
-| `rel` | `string` | — | — | Forwarded to the underlying link when `href` is used. |
+| `target` | `string` | — | — | Where the link opens (`_blank`, `_self`, …); only used when `href` is set. Pair `_blank` with `rel="noopener"`. |
+| `rel` | `string` | — | — | Relationship of the link (for example `noopener noreferrer`); only used when `href` is set. |
 
 ## Tips
 

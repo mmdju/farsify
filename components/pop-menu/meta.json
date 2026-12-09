@@ -4,7 +4,9 @@
   "description": "A tiny round button that opens on click and turns into a full menu; the background indicator springs between options and \"Exit\" closes the menu.",
   "category": "navigation",
   "dependencies": [
-    "motion"
+    "clsx",
+    "motion",
+    "tailwind-merge"
   ],
   "interactionType": "Click / Keyboard",
   "interactionNotes": "Press the round button: the frame springs open, the items arrive in a stagger and the spring indicator moves to the active option. Hovering any option makes the indicator follow it. The danger option (\"Exit\") is red and selecting it closes the menu. Escape or an outside click also closes it; Enter and Space both open it and select an option.",
@@ -38,7 +40,6 @@
     {
       "name": "defaultActiveId",
       "type": "string",
-      "defaultValue": "اولین گزینهٔ غیرِجداکننده",
       "description": "The first active option in uncontrolled mode."
     },
     {
@@ -84,7 +85,7 @@
     {
       "name": "ariaLabel",
       "type": "string",
-      "defaultValue": "\"منو\"",
+      "defaultValue": "Menu",
       "description": "Accessible name of the toggle button — it carries this label in both states."
     },
     {
@@ -96,7 +97,7 @@
   "tips": [
     "Icons can be any node; a simple svg with a 24 viewBox is enough — the component itself has no icon dependency.",
     "`danger` does not just turn red; selecting it also closes the menu — suitable for any one-way action such as exit and delete.",
-    "Anchor the button with `className=\"absolute ...\"` and the menu opens from that same point like a popover; the site preview does exactly this."
+    "Anchor the button with `className=\"absolute ...\"` and the menu opens from that same point like a popover; the live demo does exactly this."
   ],
   "hasCss": false,
   "assets": [],

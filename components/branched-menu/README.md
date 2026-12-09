@@ -4,7 +4,7 @@ A nested menu whose sections open and close like tree branches, and a path line 
 
 - **Category:** Navigation
 - **Interaction:** Click / Keyboard
-- **Dependencies:** none
+- **Dependencies:** `clsx`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/branched-menu](https://farsifyui.ir/components/branched-menu)
 - **Install ID:** `branched-menu`
 
@@ -65,18 +65,18 @@ export function DocsNav() {
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `items` | `BranchedMenuItem[]` | `DEFAULT_ITEMS` | — | The sections. Each section has a `label` and a list of children (`value`, `label`, `icon`), or is itself a leaf with a `value`. |
+| `items` | `BranchedMenuItem[]` | — | — | The sections. Each section has a `label` and a list of children (`value`, `label`, `icon`), or is itself a leaf with a `value`. |
 | `defaultOpen` | `number \| number[]` | `0` | — | Which sections are open at first. A negative number means none. |
-| `defaultActive` | `string` | `""` | — | The initial selected value. Leave it empty so the first child of the open section is selected. |
+| `defaultActive` | `string` | — | — | The initial selected value. Leave it empty so the first child of the open section is selected. |
 | `activeLabelColor` | `string` | — | — | Color of the active section's label; falls back to the accent color. |
 | `sectionFontSize` | `number` | — | — | Font size of the section labels in pixels. |
-| `sectionClassName` | `string` | `""` | — | Extra class for the section labels. |
+| `sectionClassName` | `string` | — | — | Extra class for the section labels. |
 | `dimInactiveSections` | `boolean` | `false` | — | Dim the sections that are not currently active. |
 | `onSelect` | `(value, item) => void` | — | — | Called when a child or a leaf is selected. |
 | `onToggle` | `(index, open) => void` | — | — | Called when a section opens or closes. |
-| `color` | `string` | `"#f5f5f5"` | — | Ink color. The lines and the unstyled text are blends of this same color. |
-| `accentColor` | `string` | `"#f5f5f5"` | — | Color of the active line, the active label and the indicator. |
-| `lineColor` | `string` | `"#3f3f46"` | — | Color of the trunk and branches. It is a flat color so the connection points don't get darker. |
+| `color` | `string` | `'#fafafa'` | — | Ink color. The lines and the unstyled text are blends of this same color. |
+| `accentColor` | `string` | `'#fafafa'` | — | Color of the active line, the active label and the indicator. |
+| `lineColor` | `string` | `'#3a3a3a'` | — | Color of the trunk and branches. It is a flat color so the connection points don't get darker. |
 | `width` | `number` | `240` | — | Maximum menu width; it shrinks to fit the content. |
 | `rowHeight` | `number` | `36` | — | Height of each child row. |
 | `indent` | `number` | `40` | — | Where the children start. The branches end a little before it. |
@@ -86,12 +86,12 @@ export function DocsNav() {
 | `fontSize` | `number` | `14` | — | Font size of the children; section titles are one pixel larger. |
 | `drawDuration` | `number` | `400` | — | Duration of drawing the active colored line, milliseconds. |
 | `foldDuration` | `number` | `300` | — | Duration of each section opening and closing, milliseconds. |
-| `autoPreview` | `boolean` | `false` | — | Site preview only: keeps the sections open and selects children one by one; every few steps a section actually folds and unfolds so the path line is drawn anew. |
+| `autoPreview` | `boolean` | `false` | — | Demo mode — keeps the sections open and selects children one by one; every few steps a section actually folds and unfolds so the path line is drawn anew. |
 | `className` | `string` | — | — | Extra class on the menu root. |
 
 ## Tips
 
-- You can also give the colors with a CSS variable: `accentColor="var(--color-brand)"` so the active line matches your site's brand.
+- You can also give the colors with a CSS variable: `accentColor="var(--color-brand)"` so the active line matches your brand.
 - For a side menu, pass an array to `defaultOpen` so several sections are open at once.
 - Each child's icon is a React element (`icon`), so pass your own project's icons directly — there is no external dependency.
 

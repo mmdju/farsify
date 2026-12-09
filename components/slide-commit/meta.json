@@ -4,7 +4,9 @@
   "description": "A button whose handle you must drag all the way to confirm; the result is shown with a spinner and then a success or rejection chip.",
   "category": "actions",
   "dependencies": [
-    "motion"
+    "clsx",
+    "motion",
+    "tailwind-merge"
   ],
   "interactionType": "Drag / Keyboard",
   "interactionNotes": "Drag the handle to the side. If you pull too little, it springs back and hits the home wall; if you reach the end, it confirms. With the keyboard: the right or up arrow moves forward (a tenth of the track per press) and `End` confirms directly; the left or down arrow moves back, and `Home` or `Escape` returns it to the start.",
@@ -12,19 +14,19 @@
     {
       "name": "label",
       "type": "ReactNode",
-      "defaultValue": "\"برای پرداخت بکش\"",
+      "defaultValue": "Slide to pay",
       "description": "The text in the middle of the chip; it clears as you drag."
     },
     {
       "name": "doneLabel",
       "type": "ReactNode",
-      "defaultValue": "\"پرداخت شد\"",
+      "defaultValue": "Paid",
       "description": "The text next to the check mark after confirmation."
     },
     {
       "name": "errorLabel",
       "type": "ReactNode",
-      "defaultValue": "\"پرداخت انجام نشد\"",
+      "defaultValue": "Payment failed",
       "description": "Replaces the hint text, in the danger color, after a rejection."
     },
     {
@@ -45,25 +47,25 @@
     {
       "name": "trackColor",
       "type": "string",
-      "defaultValue": "\"#232323\"",
+      "defaultValue": "#232323",
       "description": "The track behind the handle."
     },
     {
       "name": "handleColor",
       "type": "string",
-      "defaultValue": "\"#fafafa\"",
+      "defaultValue": "#fafafa",
       "description": "The handle and the fill it drags; its arrow color is chosen for legibility over it."
     },
     {
       "name": "successColor",
       "type": "string",
-      "defaultValue": "\"#22c55e\"",
+      "defaultValue": "#22c55e",
       "description": "The fill of the completed chip."
     },
     {
       "name": "dangerColor",
       "type": "string",
-      "defaultValue": "\"#e5484d\"",
+      "defaultValue": "#e5484d",
       "description": "The handle and error text color after a rejection."
     },
     {
@@ -118,7 +120,7 @@
       "name": "autoPreview",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "Site preview only: it drags the handle to the end with animation and releases it; the rubber stretch and the spring return follow the real path."
+      "description": "Demo mode — it drags the handle to the end with animation and releases it; the rubber stretch and the spring return follow the real path."
     },
     {
       "name": "icon",
@@ -128,7 +130,6 @@
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Extra class for the root element."
     }
   ],
@@ -136,7 +137,7 @@
     "If `onConfirm` returns a Promise, a spinner is shown — that's the right way to wire it to the network. If it fails, the handle shakes and returns, so the user knows it didn't work without your page showing a separate message.",
     "The spinner deliberately stays for at least 300 milliseconds. Without that, a fast response would make it skip a frame and vanish, and the user would never see \"in progress\".",
     "Labels are UI, not data — they are shown on the chip itself, exposed as `aria-label` and announced in the live region. So keep them Persian; only change them if you supply your own label.",
-    "Unlike most right-to-left components, **nothing here mirrors and nothing should**: all the geometry is physical and the arrow points the same way the handle moves. So the right key means \"forward\", exactly like the drag direction.",
+    "Unlike most RTL components, **nothing here mirrors and nothing should**: all the geometry is physical and the arrow points the same way the handle moves. So the right key means \"forward\", exactly like the drag direction.",
     "`holdMs={0}` keeps the completed chip until the component remounts — for when you show the result somewhere else."
   ],
   "hasCss": true,

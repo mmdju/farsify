@@ -4,10 +4,12 @@
   "description": "A slider built from slim bars; dragging sends a wave of height through them that traces the path of movement.",
   "category": "inputs",
   "dependencies": [
-    "motion"
+    "clsx",
+    "motion",
+    "tailwind-merge"
   ],
   "interactionType": "Drag / Click / Keyboard",
-  "interactionNotes": "Drag or click on the track; the bars next to the handle rise like a wave, and the faster you drag the taller they get. The handle lags behind the movement and then settles, so it has a sense of weight. The arrow keys work too and mirror in right-to-left.",
+  "interactionNotes": "Drag or click on the track; the bars next to the handle rise like a wave, and the faster you drag the taller they get. The handle lags behind the movement and then settles, so it has a sense of weight. The arrow keys work too and mirror in RTL.",
   "props": [
     {
       "name": "value",
@@ -70,13 +72,13 @@
     {
       "name": "fillColor",
       "type": "string",
-      "defaultValue": "\"#f5f5f5\"",
+      "defaultValue": "#fafafa",
       "description": "Color of the filled bars."
     },
     {
       "name": "trackColor",
       "type": "string",
-      "defaultValue": "\"#27272a\"",
+      "defaultValue": "#232323",
       "description": "Color of the empty bars."
     },
     {
@@ -134,13 +136,12 @@
     {
       "name": "ariaLabel",
       "type": "string",
-      "defaultValue": "\"مقدار\"",
+      "defaultValue": "Value",
       "description": "Screen reader label."
     },
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Extra classes on the root element that holds the track and the value label."
     }
   ],
@@ -151,6 +152,6 @@
   ],
   "hasCss": false,
   "assets": [],
-  "lines": 341,
+  "lines": 344,
   "version": 1
 }

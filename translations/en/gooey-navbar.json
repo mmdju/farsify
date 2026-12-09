@@ -16,7 +16,7 @@
     "cornerRadius": "Corner radius of the pills, clamped to half the pill height.",
     "gap": "Space between the pills at rest.",
     "neighborPush": "How far the gap opens around the hovered or active item, pixels.",
-    "anchorEdge": "Which edge stays put while the gaps push the bar wider. It is logical, so `start` means the right edge in a right-to-left page.",
+    "anchorEdge": "Which edge stays put while the gaps push the bar wider. It is logical, so `start` means the right edge in an RTL page.",
     "neckRatio": "Thickness of the liquid neck as a fraction of the pill height.",
     "stiffness": "Spring stiffness of the gaps; higher snaps faster.",
     "damping": "Spring damping; lower lets the gaps overshoot more.",
@@ -26,7 +26,7 @@
   "tips": [
     "Keep the labels short: each pill measures the rendered label plus `paddingX`, so a very long one makes a very wide pill.",
     "The labels are measured again once the web font finishes loading, which keeps the pills aligned when the project uses a custom Persian font.",
-    "Use `start` and `end` for `anchorEdge`, not left and right: the geometry is mirrored for right-to-left, so `start` pins the bar to the right edge.",
+    "Use `start` and `end` for `anchorEdge`, not left and right: the geometry is mirrored for RTL, so `start` pins the bar to the right edge.",
     "Pass `activeIndex` with `onSelect` to control the selection; without them the bar remembers the last click itself.",
     "Clicks call `preventDefault()`, so handle the destination in `onSelect` or swap the anchor for your router's link.",
     "Hover needs a real pointer; on touch the pill and its dot still mark the active item, but the liquid neck stays away."

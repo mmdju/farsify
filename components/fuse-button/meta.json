@@ -3,56 +3,58 @@
   "name": "Fuse Button",
   "description": "A button that lights a fuse with one press and gives you until it burns out to take it back; when the fuse runs out, the action is committed.",
   "category": "actions",
-  "dependencies": [],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
   "interactionType": "Click / Keyboard",
   "interactionNotes": "Press the button; a glowing ring around the pill starts burning and the label changes to \"Undo\". While the fuse burns, a click or `Escape` takes the action back. If you let the fuse finish, a check appears and the action is committed. With a mouse, keeping the pointer on the button freezes the fuse and it continues when the pointer leaves — the same default behavior.",
   "props": [
     {
       "name": "label",
       "type": "string",
-      "defaultValue": "\"بایگانی\"",
+      "defaultValue": "Archive",
       "description": "Label of the idle state."
     },
     {
       "name": "undoLabel",
       "type": "string",
-      "defaultValue": "\"بازگرداندن\"",
+      "defaultValue": "Undo",
       "description": "Label of the armed state; until the fuse burns out the whole pill is the undo button."
     },
     {
       "name": "doneLabel",
       "type": "string",
-      "defaultValue": "\"بایگانی شد\"",
+      "defaultValue": "Archived",
       "description": "Shown on the final face with a check, and announced to screen readers when arming."
     },
     {
       "name": "icon",
       "type": "ReactNode",
-      "defaultValue": "undefined",
       "description": "Idle icon; if omitted, the inline archive icon."
     },
     {
       "name": "color",
       "type": "string",
-      "defaultValue": "\"#f5f5f5\"",
+      "defaultValue": "#fafafa",
       "description": "Ink of the label and icon; the streaks and undertones are derived from it."
     },
     {
       "name": "background",
       "type": "string",
-      "defaultValue": "\"#27272a\"",
+      "defaultValue": "#232323",
       "description": "Surface of the pill."
     },
     {
       "name": "fuseColor",
       "type": "string",
-      "defaultValue": "\"#f5a524\"",
+      "defaultValue": "#f5a524",
       "description": "The glowing line or ring."
     },
     {
       "name": "size",
       "type": "\"sm\" | \"md\" | \"lg\"",
-      "defaultValue": "\"md\"",
+      "defaultValue": "md",
       "options": [
         "sm",
         "md",
@@ -75,7 +77,7 @@
     {
       "name": "fuse",
       "type": "\"outline\" | \"bottom\" | \"top\"",
-      "defaultValue": "\"outline\"",
+      "defaultValue": "outline",
       "options": [
         "outline",
         "bottom",
@@ -98,7 +100,7 @@
     {
       "name": "commitOn",
       "type": "\"press\" | \"fuseEnd\"",
-      "defaultValue": "\"press\"",
+      "defaultValue": "press",
       "options": [
         "press",
         "fuseEnd"
@@ -114,7 +116,7 @@
     {
       "name": "settle",
       "type": "\"reset\" | \"stay\"",
-      "defaultValue": "\"reset\"",
+      "defaultValue": "reset",
       "options": [
         "reset",
         "stay"
@@ -131,7 +133,7 @@
       "name": "autoPreview",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "Site preview only: it alternately burns the fuse to the end and hits \"Undo\" mid-burn. Keep it off in normal use."
+      "description": "Demo mode — it alternately burns the fuse to the end and hits \"Undo\" mid-burn. Keep it off in normal use."
     },
     {
       "name": "onCommit",
@@ -156,13 +158,17 @@
     {
       "name": "type",
       "type": "\"button\" | \"submit\" | \"reset\"",
-      "defaultValue": "\"button\"",
+      "defaultValue": "button",
+      "options": [
+        "button",
+        "submit",
+        "reset"
+      ],
       "description": "Type of the idle button."
     },
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Extra class for the pill."
     }
   ],
@@ -173,7 +179,7 @@
     "For an irreversible action, do not use `commitOn=\"fuseEnd\"`; instead wait inside `onCommit`: with `press`, the user has a way back until the last moment.",
     "`disabled` does not close undo mid-fuse — this is deliberate: whoever started the action must be able to cancel it.",
     "The fuse burns with WAAPI, not CSS; so `undoWindow` is the physics of the motion, not just display duration. Shortening it really shortens the undo window.",
-    "This component does not go right-to-left: the layout is centered and the fuse empties from the left as in the default. Only the texts are Persian."
+    "This component is not mirrored for RTL: the layout is centered and the fuse empties from the left in both directions. Only the text is Persian."
   ],
   "hasCss": true,
   "assets": [],

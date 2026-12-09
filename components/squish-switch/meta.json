@@ -51,13 +51,11 @@
     {
       "name": "thumbColor",
       "type": "string",
-      "defaultValue": "ترکیبِ دو رنگ نوار",
       "description": "Handle color in the off state. Leave it empty to build it from a mix of `trackOnColor` and `trackColor`."
     },
     {
       "name": "thumbOnColor",
       "type": "string",
-      "defaultValue": "همان trackColor",
       "description": "Handle color in the on state. Leave it empty to use `trackColor` itself."
     },
     {
@@ -125,6 +123,6 @@
   ],
   "hasCss": true,
   "assets": [],
-  "lines": 292,
+  "lines": 294,
   "version": 1
 }

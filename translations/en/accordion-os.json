@@ -30,5 +30,11 @@
     "Auto-play clamps `autoPlayInterval` to 500ms and pauses on hover; with `prefers-reduced-motion` every transition becomes an instant swap and auto-play turns off.",
     "Feed real photos through `items[].image`; the shipped defaults are inline SVG gradient data URIs, so the component renders before any asset loads.",
     "Under 640px the card stacks: pills go full-width and the nav deck keeps the bottom corner — check the counter's legibility over busy photos."
-  ]
+  ],
+  "defaults": {
+    "prevLabel": "\"Previous\"",
+    "nextLabel": "\"Next\"",
+    "ariaLabel": "\"Travel steps accordion\"",
+    "staticImageAlt": "\"Camp at mountain sunset\""
+  }
 }

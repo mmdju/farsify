@@ -35,6 +35,9 @@ import {
 
 import "./bell-toggle.css";
 
+const useIsomorphicLayoutEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 const SPRING_UI = { type: "spring" as const, duration: 0.3, bounce: 0 };
 const SEG_EASE = "cubic-bezier(0.77, 0, 0.175, 1)";
 const WARP = 0.6;
@@ -205,7 +208,7 @@ export default function BellToggle({
     ([v, a, b]: number[]) => `${Math.max(a, b) - (a + (b - a) * v)}px`,
   );
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const measure = () => {
       if (offRef.current) wOff.set(offRef.current.offsetWidth);
       if (onRef.current) wOn.set(onRef.current.offsetWidth);
@@ -250,7 +253,7 @@ export default function BellToggle({
     }
   };
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const pointer = (pending.current ?? "pointer") === "pointer" && !reduce;
     pending.current = null;
     spring.current?.stop();
@@ -260,7 +263,7 @@ export default function BellToggle({
     if (on && pointer) swing(ringAmplitude, ringPasses, ringDuration);
   }, [on]);
 
-  useLayoutEffect(() => () => spring.current?.stop(), []);
+  useIsomorphicLayoutEffect(() => () => spring.current?.stop(), []);
 
   useEffect(() => {
     const was = prevCount.current;

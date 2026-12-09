@@ -4,7 +4,7 @@ A "thinking" bar that announces its steps one by one and finally settles and cal
 
 - **Category:** Loaders & status
 - **Interaction:** Auto / Click to dismiss
-- **Dependencies:** `motion`
+- **Dependencies:** `clsx`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/thought-line](https://farsifyui.ir/components/thought-line)
 - **Install ID:** `thought-line`
 
@@ -64,14 +64,14 @@ export function AssistantStatus() {
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `label` | `string` | `"در حال فکر کردن…"` | — | The text shown while it is working. |
+| `label` | `string` | `'Thinking…'` | — | The text shown while it is working. |
 | `doneLabel` | `string` | — | — | The text shown after it finishes; empty means the last step stays. |
 | `renderLabel` | `(text, working) => ReactNode` | — | — | A full replacement for rendering the label. |
-| `glyph` | `ThoughtLineGlyph` (`sparkle` · `dot` · `none`) | `"sparkle"` | — | The marker next to the text. |
+| `glyph` | `ThoughtLineGlyph` (`sparkle` · `dot` · `none`) | `'sparkle'` | — | The marker next to the text. |
 | `steps` | `string[]` | — | — | The steps shown in order. |
 | `collapsible` | `boolean` | `true` | — | Collapse and expand on click. |
 | `collapseOnSettle` | `boolean` | `true` | — | Collapse by itself after finishing. |
-| `color` | `string` | `currentColor` | — | Text color. |
+| `color` | `string` | `'currentColor'` | — | Text color. |
 | `glyphColor` | `string` | — | — | Color of the marker; empty means the same as the text color. |
 | `fontSize` | `number` | `16` | — | Font size. |
 | `breathPeriod` | `number` | `1.6` | — | Breathing period of the marker, in seconds. |
@@ -83,9 +83,9 @@ export function AssistantStatus() {
 | `working` | `boolean` | `true` | — | Is it still working? |
 | `settleAfter` | `number` | `0` | — | Finish by itself after how many seconds; zero means manual. |
 | `elapsed` | `number` | — | — | Elapsed time; omit it to have it count on its own. |
-| `showTimer` | `boolean` | `false` | — | Show the elapsed time. |
+| `showTimer` | `boolean` | `true` | — | Show the elapsed time. |
 | `onSettle` | `(seconds: number) => void` | — | — | When it settles, with the total duration. |
-| `className` | `string` | `""` | — | Extra class on the component container. |
+| `className` | `string` | — | — | Extra class on the component container. |
 | `style` | `CSSProperties` | — | — | Inline styles for the component container. |
 
 ## Tips

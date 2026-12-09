@@ -4,7 +4,9 @@
   "description": "A round bell that carries the number of unread notifications; it rattles as the count goes up, the clapper lags behind and the badge digits roll like an odometer.",
   "category": "actions",
   "dependencies": [
-    "motion"
+    "clsx",
+    "motion",
+    "tailwind-merge"
   ],
   "interactionType": "Click / Keyboard",
   "interactionNotes": "It is a button, but its personality comes from the data, not from the click: every time `count` goes up the bell swings around its top hinge, the clapper lags behind on its own spring and the digits roll in the direction of the change. At `max` the badge becomes \"+\" and at zero it fades out completely. The click itself is normal button behavior (focus, hover, press) and `onClick` is free.",
@@ -24,7 +26,7 @@
     {
       "name": "variant",
       "type": "\"count\" | \"dot\"",
-      "defaultValue": "\"count\"",
+      "defaultValue": "count",
       "options": [
         "count",
         "dot"
@@ -40,7 +42,7 @@
     {
       "name": "color",
       "type": "\"red\" | \"orange\" | \"green\" | \"blue\" | \"violet\"",
-      "defaultValue": "\"red\"",
+      "defaultValue": "red",
       "options": [
         "red",
         "orange",
@@ -64,13 +66,12 @@
     {
       "name": "badgeColor",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Custom badge color; when empty the `color` preset is used."
     },
     {
       "name": "labels",
       "type": "{ idle?: string; unread?: string }",
-      "defaultValue": "{ idle: \"اعلان‌ها\", unread: \"اعلان‌ها، {count} خوانده‌نشده\" }",
+      "defaultValue": "{ idle: \"Notifications\", unread: \"Notifications, {count} unread\" }",
       "description": "Screen reader text; `{count}` in the unread text is replaced with the count in Persian digits."
     },
     {

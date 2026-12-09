@@ -26,6 +26,7 @@ function formatFa(value: number, decimals = 0) {
 
 import {
   useEffect,
+  useId,
   useRef,
   useState,
   type KeyboardEvent,
@@ -194,6 +195,7 @@ function SegmentedControl({
   onChange: (plan: Plan) => void;
   reduce: boolean;
 }) {
+  const uid = useId();
   const options: { key: Plan; label: string }[] = [
     { key: "annual", label: "سالانه" },
     { key: "lifetime", label: "یک‌باره" },
@@ -218,7 +220,7 @@ function SegmentedControl({
         >
           {plan === option.key && (
             <motion.span
-              layoutId="premium-paywall-pill"
+              layoutId={`premium-paywall-pill-${uid}`}
               transition={reduce ? { duration: 0 } : SNAPPY}
               className="absolute inset-0 rounded-full bg-accent"
               style={{ boxShadow: "0 3px 10px rgb(0 0 0 / 0.2)" }}

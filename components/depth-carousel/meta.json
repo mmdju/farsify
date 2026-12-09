@@ -10,7 +10,6 @@
     {
       "name": "items",
       "type": "Array<string | { image: string; alt?: string }>",
-      "defaultValue": "۶ عکسِ نمونه",
       "description": "The carousel images; a plain string works too. `alt` is the image's alternative text."
     },
     {
@@ -34,7 +33,7 @@
     {
       "name": "tint",
       "type": "string",
-      "defaultValue": "'#05060a'",
+      "defaultValue": "#05060a",
       "description": "Color of the veil that sits on the rear cards with mix-blend-mode: multiply and is stronger the further back it goes; it is zero on the front card."
     },
     {
@@ -58,7 +57,7 @@
     {
       "name": "tiltDirection",
       "type": "'right' | 'left'",
-      "defaultValue": "'right'",
+      "defaultValue": "right",
       "options": [
         "right",
         "left"
@@ -98,7 +97,7 @@
     {
       "name": "ease",
       "type": "string",
-      "defaultValue": "'power3.out'",
+      "defaultValue": "power3.out",
       "description": "Name of the gsap-style easing curve (such as `power3.out` or `power2.inOut`). An unknown name falls back to the default."
     },
     {
@@ -134,13 +133,11 @@
     {
       "name": "onChange",
       "type": "(index: number, item: { image: string; alt?: string }) => void",
-      "defaultValue": "—",
       "description": "Called when the active card changes."
     },
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Extra classes on the carousel root."
     }
   ],
@@ -151,7 +148,12 @@
     "Under `prefers-reduced-motion` transitions become instant and autoplay is off; manual dragging is untouched."
   ],
   "hasCss": true,
-  "assets": [],
+  "assets": [
+    "/images/peak.jpg",
+    "/images/forest.jpg",
+    "/images/lake.jpg",
+    "/images/desert.jpg"
+  ],
   "lines": 573,
   "version": 1
 }

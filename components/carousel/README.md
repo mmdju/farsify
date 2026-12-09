@@ -4,7 +4,7 @@ A motorized carousel with five transition effects (tilt, slide, scale, fade and 
 
 - **Category:** Navigation
 - **Interaction:** Drag / Click / Keyboard / Mouse wheel
-- **Dependencies:** none
+- **Dependencies:** `clsx`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/carousel](https://farsifyui.ir/components/carousel)
 - **Install ID:** `carousel`
 
@@ -58,8 +58,8 @@ export function Examples() {
 | `gap` | `number` | `16` | — | Spacing between the cards, pixels. |
 | `radius` | `number` | `12` | — | Corner radius of the cards. |
 | `frame` | `boolean` | `true` | — | Glass frame around the carousel. |
-| `effect` | `"tilt" \| "slide" \| "scale" \| "fade" \| "cube"` (`tilt` · `slide` · `scale` · `fade` · `cube`) | `"tilt"` | — | Transition effect between the cards; cube needs 3D perspective and shadow and provides them itself. |
-| `indicator` | `"dots" \| "bars" \| "counter" \| "none"` (`dots` · `bars` · `counter` · `none`) | `"dots"` | — | Indicator shape; with autoplay, bars fill so you know when the next one is. |
+| `effect` | `"tilt" \| "slide" \| "scale" \| "fade" \| "cube"` (`tilt` · `slide` · `scale` · `fade` · `cube`) | `'tilt'` | — | Transition effect between the cards; cube needs 3D perspective and shadow and provides them itself. |
+| `indicator` | `"dots" \| "bars" \| "counter" \| "none"` (`dots` · `bars` · `counter` · `none`) | `'dots'` | — | Indicator shape; with autoplay, bars fill so you know when the next one is. |
 | `arrows` | `boolean` | `false` | — | Previous/next arrow buttons — they mirror themselves in RTL. |
 | `autoplay` | `boolean` | `false` | — | Autoplay; it stops on hover (if pauseOnHover), focus, dragging, or when the tab is hidden. |
 | `autoplayDelay` | `number` | `3000` | — | Autoplay interval, milliseconds (minimum 600). |
@@ -68,9 +68,9 @@ export function Examples() {
 | `draggable` | `boolean` | `true` | — | Dragging with pointer/touch and the horizontal mouse wheel. |
 | `round` | `boolean` | `false` | — | Full-height round card — for avatars and badges. |
 | `initialIndex` | `number` | `0` | — | The first slide. |
-| `theme` | `"dark" \| "light"` | `"dark"` | — | Palette of the frame and the controls; it can also be changed from outside with `--carousel-*` variables. |
+| `theme` | `"dark" \| "light"` (`dark` · `light`) | `'dark'` | — | Palette of the frame and the controls; it can also be changed from outside with `--carousel-*` variables. |
 | `onChange` | `(index: number) => void` | — | — | Called on every arrival at a new slide. |
-| `className` | `string` | `''` | — | Extra class for the root. |
+| `className` | `string` | — | — | Extra class for the root. |
 | `style` | `CSSProperties` | — | — | Inline style of the root. |
 
 ## Tips
@@ -80,4 +80,13 @@ export function Examples() {
 - For a gallery row with a half-visible neighbor: `frame={false}` + `peek={64}` + `effect="scale"` — the blurred edge mask builds itself.
 - Pair autoplay with the bar indicator (`indicator="bars"`) so the user understands how many seconds are left to the next slide — the stories pattern.
 - The round card (`round`) squares the width to the image ratio; for short text inside it, `compact` applies automatically and the description is hidden.
+
+## Demo images
+
+This component is shown with images on the website; those images are intentionally not part of this repository. Default paths used in the code and in the example above:
+
+- `/photos/one.jpg`
+- `/photos/two.jpg`
+
+Point them at your own files, or pass your images through props.
 

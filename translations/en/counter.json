@@ -29,11 +29,11 @@
   },
   "tips": [
     "Persian digits need no manual conversion: they come from `Intl.NumberFormat` with the locale. Pass another locale (Arabic, English…) and the same component rolls with that script's digits.",
-    "For a countdown, raise `padding` a little so the digits can breathe inside their tile and set `fade: 0` so the edge is clipped — the site demo uses exactly this combination.",
+    "For a countdown, raise `padding` a little so the digits can breathe inside their tile and set `fade: 0` so the edge is clipped — the live demo uses exactly this combination.",
     "`stagger` sets the character of the display: zero means all digits roll at once; above 0.1 a stepped wave falls from the right of the number.",
     "On a weak phone, turn off `motionBlur` — the SVG filter only activates during a fast roll, but turning it off costs nothing.",
     "Under `prefers-reduced-motion` the rolls settle instantly and the new value is shown directly; the entrance animation does not play at all.",
-    "This component does not mirror for right-to-left, and that is intentional: a number is a left-to-right run. Put the unit and label outside it so they land in the right place in a Persian layout.",
+    "This component does not mirror for RTL, and that is intentional: a number is a LTR run. Put the unit and label outside it so they land in the right place in a Persian layout.",
     "Keep `tabular` on for tabular numeric columns; for a large single-number display turn it off so the width follows the digits smoothly."
   ]
 }

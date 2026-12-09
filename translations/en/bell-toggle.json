@@ -35,8 +35,12 @@
   "tips": [
     "The icon is the button's first child, so under `dir=\"rtl\"` it settles on the right on its own and the text on the left — exactly the intended layout, without `order`.",
     "In RTL the badge moves toward the text (left), because it is positioned with `inset-inline-end`; if you have placed it manually, in Persian it sticks to the icon's edge and overlaps it.",
-    "Supply `count` from your own data source (for example the number of unread notifications); in the site demo, so that the badge is visible in the on state, it has a manual slider and also an automatic timer.",
+    "Supply `count` from your own data source (for example the number of unread notifications). The live demo adds a manual slider and an automatic timer so the badge is visible in the on state.",
     "Reduce `ringAmplitude` and `ringPasses` if the button repeats in a busy list; a full five-pass shake grabs attention at first glance but across ten buttons it creates clutter.",
     "With `prefers-reduced-motion` the shake and waves are removed and the text crossfade is shortened; the on/off state is read from color and text."
-  ]
+  ],
+  "defaults": {
+    "offLabel": "\"Notify me\"",
+    "onLabel": "\"Notifying you\""
+  }
 }

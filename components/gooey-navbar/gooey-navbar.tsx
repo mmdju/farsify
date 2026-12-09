@@ -34,6 +34,9 @@ import {
   type MouseEvent,
 } from "react";
 
+const useIsomorphicLayoutEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 type Rect = { x: number; y: number; width: number; height: number };
 
 function round(value: number) {
@@ -171,7 +174,7 @@ export function GooeyNavbar({
   const activeIndex = controlledActiveIndex ?? internalActive;
   const pillHeight = fontSize + paddingY * 2;
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     let cancelled = false;
 
     const measure = () => {

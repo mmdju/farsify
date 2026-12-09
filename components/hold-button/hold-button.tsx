@@ -39,6 +39,9 @@ import { useReducedMotion } from "motion/react";
 
 import "./hold-button.css";
 
+const useIsomorphicLayoutEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 const TAP_MS = 250;
 const HIT_PAD = 10;
 const LINEAR = (t: number) => t;
@@ -251,7 +254,7 @@ export default function HoldButton({
     }
   };
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const button = buttonRef.current;
     if (!button) return undefined;
     const measure = () => {

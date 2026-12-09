@@ -3,7 +3,10 @@
   "name": "Bookshelf",
   "description": "A shelf of book spines; click one and the book flies onto the table, its cover opens with real physics, and the pages turn with real paper geometry. With Esc or a click outside, it goes back to the shelf.",
   "category": "showcase",
-  "dependencies": [],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
   "interactionType": "Click / Drag / Keyboard",
   "interactionNotes": "Go to the spine you want; it rises. Click it and it comes down from the shelf onto the table and its cover opens with a heavy swing on a hinge (you can also drag it up yourself and let go). Drag or click the pages from their outer half; a fast flick turns the page, a half-hearted one springs back. The arrows turn pages (right = next, in step with the page-turn direction of a Persian book) and Escape closes. Clicking outside the book or pressing Escape closes it and it flies back to its place on the shelf; on a wide screen, reaching the last page also closes it. Narrow viewports are single-page.",
   "props": [
@@ -15,7 +18,7 @@
     {
       "name": "series",
       "type": "string",
-      "defaultValue": "\"اتاقِ مطالعه\"",
+      "defaultValue": "Reading room",
       "description": "Series name; the header of the right-hand pages and the foot of each back cover."
     },
     {
@@ -26,7 +29,7 @@
     {
       "name": "autoOpen",
       "type": "boolean",
-      "description": "Open the first book automatically — for the site's auto preview."
+      "description": "Open the first book automatically — for the built-in demo."
     },
     {
       "name": "labels",
@@ -54,7 +57,6 @@
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Extra class on the root, whether it is the shelf or the reading table."
     },
     {
@@ -73,6 +75,6 @@
   ],
   "hasCss": true,
   "assets": [],
-  "lines": 1487,
+  "lines": 1490,
   "version": 1
 }

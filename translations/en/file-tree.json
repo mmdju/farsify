@@ -18,7 +18,7 @@
     "onSelect": "Called when a file is selected.",
     "surfaceColor": "Frame surface; follows the theme when omitted.",
     "textColor": "File name color; follows the theme when omitted.",
-    "autoPreview": "Site preview only: opens and closes the folders in order."
+    "autoPreview": "Demo mode — opens and closes the folders in order."
   },
   "tips": [
     "Folders start closed: pass folder ids through `defaultOpenIds`, or set `defaultOpen` on a single node.",

@@ -35,5 +35,8 @@
     "Turn the marker off if you already have a marker elsewhere and do not want two.",
     "Do not take `breathDepth` above 0.6: the text's opacity goes from 1 to `1 - depth`, and above that the line effectively disappears.",
     "If you build your own counter and rely on `tabular-nums`: it does not work on **Persian** digits. Peyda has matching glyphs for them. Put each digit in a fixed-width step."
-  ]
+  ],
+  "defaults": {
+    "label": "\"Thinking…\""
+  }
 }

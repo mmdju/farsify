@@ -32,5 +32,10 @@
     "For a light, low-contrast grid turn on `glow` and give `glowColor` your brand color — since the cells are tiny, the halo is the only thing you notice at first glance.",
     "The whole motion is in CSS, not in JavaScript; only the counter advances on a 100 ms timer. So dozens of loaders on one page carry no noticeable cost.",
     "The end time is announced from `performance.now()` rather than from ticking a count; if the browser sleeps the tab, the counter does not lag behind."
-  ]
+  ],
+  "defaults": {
+    "label": "\"Thinking\"",
+    "doneLabel": "\"Done in\"",
+    "errorLabel": "\"Failed after\""
+  }
 }

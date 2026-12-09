@@ -25,37 +25,37 @@
     {
       "name": "name",
       "type": "string",
-      "defaultValue": "\"نامِ تو\"",
+      "defaultValue": "Your name",
       "description": "Name on the tile — the default is a placeholder, not an invented person."
     },
     {
       "name": "title",
       "type": "string",
-      "defaultValue": "\"عنوانِ شغلی\"",
+      "defaultValue": "Job title",
       "description": "Below the name."
     },
     {
       "name": "handle",
       "type": "string",
-      "defaultValue": "\"username\"",
+      "defaultValue": "username",
       "description": "The handle in the footer (without @; it is added for you)."
     },
     {
       "name": "status",
       "type": "string",
-      "defaultValue": "\"آنلاین\"",
+      "defaultValue": "Online",
       "description": "Status text below the handle."
     },
     {
       "name": "statusColor",
       "type": "string",
-      "defaultValue": "\"#22c55e\"",
+      "defaultValue": "#22c55e",
       "description": "Color of the status indicator."
     },
     {
       "name": "contactText",
       "type": "string",
-      "defaultValue": "\"پیام\"",
+      "defaultValue": "Message",
       "description": "Text of the contact button."
     },
     {
@@ -77,7 +77,11 @@
     {
       "name": "theme",
       "type": "\"dark\" | \"light\"",
-      "defaultValue": "\"dark\"",
+      "defaultValue": "dark",
+      "options": [
+        "dark",
+        "light"
+      ],
       "description": "Frame and tile palette."
     },
     {
@@ -148,7 +152,6 @@
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "''",
       "description": "Extra class for the root."
     }
   ],
@@ -160,7 +163,10 @@
     "In the light theme the foil gets `invert(1) hue-rotate(180deg)` — pass the dark color pattern so it looks right in both themes."
   ],
   "hasCss": true,
-  "assets": [],
+  "assets": [
+    "/avatar.jpg",
+    "/holo-pattern.png"
+  ],
   "lines": 476,
   "version": 1
 }

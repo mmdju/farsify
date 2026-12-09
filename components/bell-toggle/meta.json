@@ -4,7 +4,9 @@
   "description": "A subscribe-to-updates button that rings the bell when switched on, sends out ripple rings and swaps its text with a crossfade; it also has a notification-count badge.",
   "category": "actions",
   "dependencies": [
-    "motion"
+    "clsx",
+    "motion",
+    "tailwind-merge"
   ],
   "interactionType": "Click / Keyboard",
   "interactionNotes": "Clicking or pressing `Space`/`Enter` toggles the state: the bell shakes several times, two ring waves radiate from each side, and the button text changes with a crossfade and a gradual reveal. The button widens or narrows to fit the new text, and the count badge is visible only in the on state.",
@@ -12,13 +14,13 @@
     {
       "name": "offLabel",
       "type": "string",
-      "defaultValue": "\"باخبرم کن\"",
+      "defaultValue": "Notify me",
       "description": "Text of the off state."
     },
     {
       "name": "onLabel",
       "type": "string",
-      "defaultValue": "\"باخبرت می‌کنم\"",
+      "defaultValue": "Notifying you",
       "description": "Text of the on state."
     },
     {
@@ -34,31 +36,31 @@
     {
       "name": "color",
       "type": "string",
-      "defaultValue": "\"#f5f5f5\"",
+      "defaultValue": "#fafafa",
       "description": "Text and icon color in the off state."
     },
     {
       "name": "background",
       "type": "string",
-      "defaultValue": "\"#27272a\"",
+      "defaultValue": "#232323",
       "description": "Button surface in the off state."
     },
     {
       "name": "onColor",
       "type": "string",
-      "defaultValue": "\"#18181b\"",
+      "defaultValue": "#0a0a0a",
       "description": "Text and icon color in the on state."
     },
     {
       "name": "onBackground",
       "type": "string",
-      "defaultValue": "\"#f5f5f5\"",
+      "defaultValue": "#fafafa",
       "description": "Button surface in the on state."
     },
     {
       "name": "size",
       "type": "\"sm\" | \"md\" | \"lg\"",
-      "defaultValue": "\"md\"",
+      "defaultValue": "md",
       "options": [
         "sm",
         "md",
@@ -129,13 +131,13 @@
     {
       "name": "badgeColor",
       "type": "string",
-      "defaultValue": "\"#ef4444\"",
+      "defaultValue": "#ef4444",
       "description": "Badge color."
     },
     {
       "name": "badgeTextColor",
       "type": "string",
-      "defaultValue": "\"#ffffff\"",
+      "defaultValue": "#ffffff",
       "description": "Badge number color."
     },
     {
@@ -175,19 +177,18 @@
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Extra class for the root."
     }
   ],
   "tips": [
     "The icon is the button's first child, so under `dir=\"rtl\"` it settles on the right on its own and the text on the left — exactly the intended layout, without `order`.",
     "In RTL the badge moves toward the text (left), because it is positioned with `inset-inline-end`; if you have placed it manually, in Persian it sticks to the icon's edge and overlaps it.",
-    "Supply `count` from your own data source (for example the number of unread notifications); in the site demo, so that the badge is visible in the on state, it has a manual slider and also an automatic timer.",
+    "Supply `count` from your own data source (for example the number of unread notifications). The live demo adds a manual slider and an automatic timer so the badge is visible in the on state.",
     "Reduce `ringAmplitude` and `ringPasses` if the button repeats in a busy list; a full five-pass shake grabs attention at first glance but across ten buttons it creates clutter.",
     "With `prefers-reduced-motion` the shake and waves are removed and the text crossfade is shortened; the on/off state is read from color and text."
   ],
   "hasCss": true,
   "assets": [],
-  "lines": 400,
+  "lines": 403,
   "version": 1
 }

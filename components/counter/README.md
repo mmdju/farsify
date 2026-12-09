@@ -77,11 +77,11 @@ export function Examples() {
 | --- | --- | --- | --- | --- |
 | `value` | `number` | `0` | — | The number shown; every change rolls the digits. |
 | `locale` | `string` | `'fa-IR'` | — | Locale for separators, symbols, and digits; it defaults to Persian and takes its digits from it — pass another locale and the same component rolls with that script's digits. |
-| `format` | `Intl.NumberFormatOptions` | `—` | — | Formatting options: currency, percent, unit, or compact notation. |
-| `decimals` | `number` | `—` | — | Fixed number of decimal places; omit it to keep the format's default. |
+| `format` | `Intl.NumberFormatOptions` | — | — | Formatting options: currency, percent, unit, or compact notation. |
+| `decimals` | `number` | — | — | Fixed number of decimal places; omit it to keep the format's default. |
 | `minDigits` | `number` | `1` | — | Minimum digits in the integer part — leading zeros of the number. |
-| `prefix` | `ReactNode` | `—` | — | Content before the number. |
-| `suffix` | `ReactNode` | `—` | — | Content after the number. |
+| `prefix` | `ReactNode` | — | — | Content before the number. |
+| `suffix` | `ReactNode` | — | — | Content after the number. |
 | `direction` | `'auto' \| 'up' \| 'down' \| 'shortest'` (`auto` · `up` · `down` · `shortest`) | `'auto'` | — | Roll direction; 'auto' goes up as the value grows and down as it shrinks. |
 | `duration` | `number` | `0.7` | — | Approximately the length of one roll, in seconds. |
 | `bounce` | `number` | `0.2` | — | How far the digits overshoot before settling, from 0 to 0.9. |
@@ -95,17 +95,17 @@ export function Examples() {
 | `gap` | `number` | `0` | — | Spacing between digits and symbols, px. |
 | `padding` | `number` | `0` | — | Extra height per digit, px — it also opens up the roll space. |
 | `tabular` | `boolean` | `true` | — | Equal widths for the digits; off means the width shifts smoothly between digits. |
-| `digitStyle` | `CSSProperties` | `—` | — | Style of each digit — for example tiling it with a background and rounding. |
-| `className` | `string` | `''` | — | Extra class for the root. |
-| `style` | `CSSProperties` | `—` | — | Inline style of the root. |
+| `digitStyle` | `CSSProperties` | — | — | Style of each digit — for example tiling it with a background and rounding. |
+| `className` | `string` | — | — | Extra class for the root. |
+| `style` | `CSSProperties` | — | — | Inline style of the root. |
 
 ## Tips
 
 - Persian digits need no manual conversion: they come from `Intl.NumberFormat` with the locale. Pass another locale (Arabic, English…) and the same component rolls with that script's digits.
-- For a countdown, raise `padding` a little so the digits can breathe inside their tile and set `fade: 0` so the edge is clipped — the site demo uses exactly this combination.
+- For a countdown, raise `padding` a little so the digits can breathe inside their tile and set `fade: 0` so the edge is clipped — the live demo uses exactly this combination.
 - `stagger` sets the character of the display: zero means all digits roll at once; above 0.1 a stepped wave falls from the right of the number.
 - On a weak phone, turn off `motionBlur` — the SVG filter only activates during a fast roll, but turning it off costs nothing.
 - Under `prefers-reduced-motion` the rolls settle instantly and the new value is shown directly; the entrance animation does not play at all.
-- This component does not mirror for right-to-left, and that is intentional: a number is a left-to-right run. Put the unit and label outside it so they land in the right place in a Persian layout.
+- This component does not mirror for RTL, and that is intentional: a number is a LTR run. Put the unit and label outside it so they land in the right place in a Persian layout.
 - Keep `tabular` on for tabular numeric columns; for a large single-number display turn it off so the width follows the digits smoothly.
 

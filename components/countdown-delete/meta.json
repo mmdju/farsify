@@ -4,8 +4,10 @@
   "description": "A destructive-action button that morphs from a red \"delete account\" pill into a soft \"cancel deletion\" pill with a live Persian-digit countdown, and reverts on its own when the countdown ends.",
   "category": "actions",
   "dependencies": [
+    "clsx",
+    "lucide-react",
     "motion",
-    "lucide-react"
+    "tailwind-merge"
   ],
   "interactionType": "Click",
   "interactionNotes": "Click the red pill: it morphs into a soft cancel pill with an undo icon and a ticking countdown. Clicking it again mid-countdown reverts to the delete pill. When the countdown reaches zero, onCountdownEnd fires once and the button returns to its delete state on its own after a short pause. Under prefers-reduced-motion every morph, pop and fade becomes an instant swap and only the countdown keeps ticking.",
@@ -13,13 +15,13 @@
     {
       "name": "deleteLabel",
       "type": "string",
-      "defaultValue": "\"حذف حساب کاربری\"",
+      "defaultValue": "Delete account",
       "description": "Label on the red pill before the countdown starts."
     },
     {
       "name": "cancelLabel",
       "type": "string",
-      "defaultValue": "\"لغو حذف\"",
+      "defaultValue": "Cancel deletion",
       "description": "Label shown between the countdown chip and the undo icon while the countdown runs."
     },
     {
@@ -31,13 +33,13 @@
     {
       "name": "deleteColor",
       "type": "string",
-      "defaultValue": "\"#e5484d\"",
+      "defaultValue": "#e5484d",
       "description": "Color of the delete pill, the undo circle, the countdown chip and the cancel label."
     },
     {
       "name": "softColor",
       "type": "string",
-      "defaultValue": "\"#fdecec\"",
+      "defaultValue": "#fdecec",
       "description": "Background of the cancel pill while the countdown runs."
     },
     {
@@ -49,7 +51,7 @@
       "name": "autoPreview",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "Site preview only — the button counts down to zero and returns by itself. Leave it off in normal use; `onCountdownEnd` never fires while it runs."
+      "description": "Demo mode — the button counts down to zero and returns by itself. Leave it off in normal use; `onCountdownEnd` never fires while it runs."
     },
     {
       "name": "className",
@@ -64,13 +66,11 @@
     {
       "name": "surfaceColor",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Soft surface of the cancel pill; when empty it uses `softColor`."
     },
     {
       "name": "textColor",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Color of the text and icon on the red surface; when empty they are white."
     },
     {
@@ -101,6 +101,6 @@
   ],
   "hasCss": false,
   "assets": [],
-  "lines": 336,
+  "lines": 337,
   "version": 1
 }

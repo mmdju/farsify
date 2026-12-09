@@ -39,7 +39,7 @@
     {
       "name": "axis",
       "type": "\"both\" | \"x\" | \"y\"",
-      "defaultValue": "\"both\"",
+      "defaultValue": "both",
       "options": [
         "both",
         "x",
@@ -85,13 +85,11 @@
     {
       "name": "wrapperClassName",
       "type": "string",
-      "defaultValue": "''",
       "description": "Class of the outer frame — the one that sits in the layout."
     },
     {
       "name": "innerClassName",
       "type": "string",
-      "defaultValue": "''",
       "description": "Class of the inner layer — the one that moves."
     },
     {

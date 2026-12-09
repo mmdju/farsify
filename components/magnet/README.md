@@ -61,15 +61,15 @@ export function Examples() {
 | `magnetStrength` | `number` | `2` | — | Pull strength; the offset is divided by this. 1 means it follows the pointer exactly, 3 means a third of the way. |
 | `maxOffset` | `number` | — | — | Cap on the offset from the original position, in pixels. Omitting it means no cap. |
 | `exclusive` | `boolean` | `true` | — | Only the closest magnet is pulled. Turn it off for adjacent groups so they build a field together. |
-| `axis` | `"both" \| "x" \| "y"` (`both` · `x` · `y`) | `"both"` | — | Pull axis. |
+| `axis` | `"both" \| "x" \| "y"` (`both` · `x` · `y`) | `'both'` | — | Pull axis. |
 | `tilt` | `number` | `0` | — | Maximum 3D tilt toward the pointer, in degrees. |
 | `scale` | `number` | `1` | — | Scale during the pull. |
 | `spring` | `MagnetSpring` | `{ stiffness: 170, damping: 16, mass: 1 }` | — | Spring parameters; more stiffness means a faster response, more damping means a calmer return. |
 | `disabled` | `boolean` | `false` | — | Turns the pull off entirely. |
 | `autoPreview` | `boolean` | `false` | — | When there is no pointer, a phantom pointer circles the element so the pull is visible in non-interactive previews too. A real pointer always takes precedence. |
 | `onActiveChange` | `(active: boolean) => void` | — | — | Reports entering and leaving the field. |
-| `wrapperClassName` | `string` | `''` | — | Class of the outer frame — the one that sits in the layout. |
-| `innerClassName` | `string` | `''` | — | Class of the inner layer — the one that moves. |
+| `wrapperClassName` | `string` | — | — | Class of the outer frame — the one that sits in the layout. |
+| `innerClassName` | `string` | — | — | Class of the inner layer — the one that moves. |
 | `style` | `CSSProperties` | — | — | Style of the outer frame (with normal HTML classes). |
 
 ## Tips

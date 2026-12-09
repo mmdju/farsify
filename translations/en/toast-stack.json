@@ -15,7 +15,7 @@
     "errorColor": "Icon of the error toasts.",
     "ariaLabel": "Accessible name of the region the stack lives in.",
     "className": "Extra class for the frame.",
-    "autoPreview": "Site preview only: it plays the interaction on its own. Leave it off in normal use.",
+    "autoPreview": "Demo mode — it plays the interaction on its own. Leave it off in normal use.",
     "toasts": "The toast list, each `{ id?, type, title, body, actionLabel? }`; defaults to the five built-in samples that feed back in as items are dismissed.",
     "maxVisible": "How many toasts are shown at once.",
     "dismissLabel": "Fixed first part of the close button's label; the toast title is appended to it.",
@@ -30,5 +30,11 @@
     "Border, the icon well and the buttons are mixed from `textColor` and `surfaceColor`, so a light palette needs no extra props: light surface, dark text, and the edges follow.",
     "Behind the front toast the other two are hidden from assistive technology and their buttons are off the tab order until the stack opens; the front toast is always reachable.",
     "Under `prefers-reduced-motion` every move is instant instead of sprung."
-  ]
+  ],
+  "defaults": {
+    "ariaLabel": "\"Notifications\"",
+    "dismissLabel": "\"Dismiss notification\"",
+    "actionDoneTitle": "\"Payment complete\"",
+    "actionDoneBody": "\"The amount was charged to your card.\""
+  }
 }

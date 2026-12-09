@@ -15,6 +15,9 @@ import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
+const useIsomorphicLayoutEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
@@ -386,7 +389,7 @@ export function NotionMentionLink({
     setBox({ left, top, width, dir: rtl ? "rtl" : "ltr" });
   }, [align, placement, previewWidth]);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (!open) {
       setBox(null);
       return;
@@ -394,7 +397,7 @@ export function NotionMentionLink({
     place();
   }, [open, place, status]);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (!open) return undefined;
     const card = cardRef.current;
     if (!card) return undefined;

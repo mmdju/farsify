@@ -25,6 +25,9 @@
     "Choose a wide, landscape image; the trio crops it, so it's better to keep the subject in the middle.",
     "To embed it in a scrollable box: pass that box as `containerRef`, set `paneHeight` to a fixed value, and shorten the track height with `className=\"h-…\"`.",
     "Keep the kicker short (a two-word phrase); a long one gets cut off with `truncate`.",
-    "Each panel's color is changed through the card's own props — the colors are content and don't mix with the site theme."
-  ]
+    "Each panel's color is changed through the card's own props — the colors are content and don't mix with the host theme."
+  ],
+  "defaults": {
+    "ariaLabel": "\"Scroll panels\""
+  }
 }

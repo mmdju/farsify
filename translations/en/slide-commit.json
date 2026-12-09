@@ -21,7 +21,7 @@
     "landingDip": "How much the track dips when the completed chip lands; zero turns it off.",
     "holdMs": "How long the completed chip stays before it collapses; zero means it stays until remount.",
     "disabled": "Dims it and ignores input.",
-    "autoPreview": "Site preview only: it drags the handle to the end with animation and releases it; the rubber stretch and the spring return follow the real path.",
+    "autoPreview": "Demo mode — it drags the handle to the end with animation and releases it; the rubber stretch and the spring return follow the real path.",
     "icon": "Replaces the arrow inside the handle.",
     "className": "Extra class for the root element."
   },
@@ -29,7 +29,12 @@
     "If `onConfirm` returns a Promise, a spinner is shown — that's the right way to wire it to the network. If it fails, the handle shakes and returns, so the user knows it didn't work without your page showing a separate message.",
     "The spinner deliberately stays for at least 300 milliseconds. Without that, a fast response would make it skip a frame and vanish, and the user would never see \"in progress\".",
     "Labels are UI, not data — they are shown on the chip itself, exposed as `aria-label` and announced in the live region. So keep them Persian; only change them if you supply your own label.",
-    "Unlike most right-to-left components, **nothing here mirrors and nothing should**: all the geometry is physical and the arrow points the same way the handle moves. So the right key means \"forward\", exactly like the drag direction.",
+    "Unlike most RTL components, **nothing here mirrors and nothing should**: all the geometry is physical and the arrow points the same way the handle moves. So the right key means \"forward\", exactly like the drag direction.",
     "`holdMs={0}` keeps the completed chip until the component remounts — for when you show the result somewhere else."
-  ]
+  ],
+  "defaults": {
+    "label": "\"Slide to pay\"",
+    "doneLabel": "\"Paid\"",
+    "errorLabel": "\"Payment failed\""
+  }
 }

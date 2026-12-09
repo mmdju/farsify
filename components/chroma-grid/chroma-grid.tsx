@@ -3,6 +3,9 @@
 import { useEffect, useLayoutEffect, useRef, type CSSProperties } from "react";
 import "./chroma-grid.css";
 
+const useIsomorphicLayoutEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 export interface ChromaItem {
   image: string;
   title?: string;
@@ -210,7 +213,7 @@ export const ChromaGrid = ({
     };
   }, []);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     placeRef.current?.();
   });
 

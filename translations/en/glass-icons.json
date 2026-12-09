@@ -32,7 +32,7 @@
     "It has no dependencies — the springs are written with raw rAF and the shader with raw WebGL2; where WebGL2 is unavailable it falls back to the DOM version on its own.",
     "True light refraction (liquid glass) is only visible in Chrome and Edge; Safari and Firefox show the same scene with blur and a shine map.",
     "For fully clear glass, set `plate` to `none` — then whatever is behind the component (image, gradient, card) gets bent and becomes meaningful; on a flat background nothing is visible.",
-    "For a dock, raise `columns` and lower `gap` — the `dock` preset in the demo does exactly this.",
-    "The geometry (card tilt, bulge direction) is deliberately not mirrored; in right-to-left only the texts become Persian and the motion physics stays the same."
+    "For a dock, raise `columns` and lower `gap` — the `dock` preset in the live preview does exactly this.",
+    "The geometry (card tilt, bulge direction) is deliberately not mirrored; in RTL only the texts become Persian and the motion physics stays the same."
   ]
 }

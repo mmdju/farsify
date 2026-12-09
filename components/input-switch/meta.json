@@ -4,8 +4,10 @@
   "description": "A pill-shaped prompt input whose small side button cycles through prompt presets, each bringing its own icon and a word-by-word animated Persian placeholder; the arrow button and Enter hand the typed value over.",
   "category": "inputs",
   "dependencies": [
+    "clsx",
+    "lucide-react",
     "motion",
-    "lucide-react"
+    "tailwind-merge"
   ],
   "interactionType": "Click / Keyboard",
   "interactionNotes": "Click the small circular button on the start side: the current icon blurs out and the next preset's icon blurs in, and the placeholder swaps with a word-by-word cascade. Typing hides the placeholder; clearing the field brings it back. Press Enter inside the input or click the end-side arrow to submit the typed value through onSubmit. Under prefers-reduced-motion the cascades, blurs and taps become instant swaps.",
@@ -13,7 +15,6 @@
     {
       "name": "options",
       "type": "InputSwitchOption[]",
-      "defaultValue": "۲ پیشنهادِ نمونه",
       "description": "Prompt presets to cycle through; each entry has a `text` and an optional lucide `icon`. Defaults to a search and an image-generation preset."
     },
     {
@@ -74,7 +75,6 @@
     {
       "name": "placeholderColor",
       "type": "string",
-      "defaultValue": "ترکیبِ خودکارِ متن و نوار",
       "description": "Placeholder hint; an empty value derives a matte mix of the text and pill colors."
     },
     {
@@ -95,13 +95,13 @@
     {
       "name": "submitLabel",
       "type": "string",
-      "defaultValue": "\"ارسال\"",
+      "defaultValue": "Send",
       "description": "Accessible name of the arrow button, which shows no text of its own."
     },
     {
       "name": "cycleLabel",
       "type": "string",
-      "defaultValue": "\"تغییر پیشنهاد\"",
+      "defaultValue": "Cycle suggestion",
       "description": "Prefix of the accessible name on the preset-cycle button, followed by the active preset."
     },
     {

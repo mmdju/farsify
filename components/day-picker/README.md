@@ -4,7 +4,7 @@ A repeat-interval picker: a compact card shows the current frequency, springs op
 
 - **Category:** Inputs
 - **Interaction:** Click / Keyboard
-- **Dependencies:** `motion`, `lucide-react`
+- **Dependencies:** `clsx`, `lucide-react`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/day-picker](https://farsifyui.ir/components/day-picker)
 - **Install ID:** `day-picker`
 
@@ -56,20 +56,20 @@ export function Examples() {
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `defaultDay` | `number` | `0` | — | Starting weekday, counted from Saturday (0) to Friday (6). |
-| `defaultFrequency` | `"daily" \| "weekly" \| "monthly" \| "yearly"` | `"daily"` | — | Starting repeat interval. |
+| `defaultFrequency` | `"daily" \| "weekly" \| "monthly" \| "yearly"` (`daily` · `weekly` · `monthly` · `yearly`) | `'daily'` | — | Starting repeat interval. |
 | `onChange` | `(value: { day: number; frequency: DayFrequency }) => void` | — | — | Runs on every interval or weekday pick with the whole current value. |
-| `autoPreview` | `boolean` | `false` | — | Site preview only — the picker opens, picks weekly and confirms by itself. Leave it off in normal use; a real `onChange` never fires while it runs. |
-| `className` | `string` | `""` | — | Extra class for the outer block. |
-| `accentColor` | `string` | `""` | — | Accent of the confirm button and the selected chip; leave it empty to keep the theme's primary color. |
-| `weekdayLabels` | `{ short?: string; name?: string }[]` | `[{ short: "ش", name: "شنبه" }, … تا جمعه]` | — | Short and full labels for the seven days from Saturday to Friday; each missing field falls back to the built-in name. |
-| `frequencyLabels` | `Partial<Record<DayFrequency, string>>` | `{ daily: "روزانه", weekly: "هفتگی", monthly: "ماهانه", yearly: "سالانه" }` | — | Text of the four repeat frequencies; any key left out keeps its default. |
-| `surfaceColor` | `string` | `""` | — | Card surface; when empty the theme accent surface is used. |
-| `textColor` | `string` | `""` | — | Text color of the card; when empty the theme text color is used. |
+| `autoPreview` | `boolean` | `false` | — | Demo mode — the picker opens, picks weekly and confirms by itself. Leave it off in normal use; a real `onChange` never fires while it runs. |
+| `className` | `string` | — | — | Extra class for the outer block. |
+| `accentColor` | `string` | — | — | Accent of the confirm button and the selected chip; leave it empty to keep the theme's primary color. |
+| `weekdayLabels` | `{ short?: string; name?: string }[]` | — | — | Short and full labels for the seven days from Saturday to Friday; each missing field falls back to the built-in name. |
+| `frequencyLabels` | `Partial<Record<DayFrequency, string>>` | `{ daily: "Daily", weekly: "Weekly", monthly: "Monthly", yearly: "Yearly" }` | — | Text of the four repeat frequencies; any key left out keeps its default. |
+| `surfaceColor` | `string` | — | — | Card surface; when empty the theme accent surface is used. |
+| `textColor` | `string` | — | — | Text color of the card; when empty the theme text color is used. |
 | `radius` | `number` | — | — | Corner rounding of the card and its inner panels in px; when omitted the theme rounding (`rounded-3xl`) is kept. |
-| `size` | `"sm" \| "md" \| "lg"` (`sm` · `md` · `lg`) | `"md"` | — | Width and text size of the card. |
-| `ariaLabel` | `string` | `"تکرار"` | — | Accessible name of the whole group. |
-| `openAriaLabel` | `string` | `"انتخاب تکرار"` | — | Accessible name of the chip that opens the frequency menu. |
-| `confirmAriaLabel` | `string` | `"تأیید تکرار"` | — | Accessible name of the check button that confirms the choice. |
+| `size` | `"sm" \| "md" \| "lg"` (`sm` · `md` · `lg`) | `'md'` | — | Width and text size of the card. |
+| `ariaLabel` | `string` | `'Repeat'` | — | Accessible name of the whole group. |
+| `openAriaLabel` | `string` | `'Choose repeat'` | — | Accessible name of the chip that opens the frequency menu. |
+| `confirmAriaLabel` | `string` | `'Confirm repeat'` | — | Accessible name of the check button that confirms the choice. |
 | `disabled` | `boolean` | `false` | — | Turns off every selection and dims the card. |
 
 ## Tips

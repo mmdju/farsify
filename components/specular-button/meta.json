@@ -10,7 +10,7 @@
     {
       "name": "children",
       "type": "ReactNode",
-      "defaultValue": "\"Get Started\"",
+      "defaultValue": "Get Started",
       "description": "The button's label or content."
     },
     {
@@ -21,7 +21,7 @@
     {
       "name": "size",
       "type": "\"sm\" | \"md\" | \"lg\"",
-      "defaultValue": "\"md\"",
+      "defaultValue": "md",
       "options": [
         "sm",
         "md",
@@ -145,7 +145,6 @@
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "''",
       "description": "Extra class for the button itself."
     },
     {
@@ -156,12 +155,12 @@
     {
       "name": "target",
       "type": "string",
-      "description": "Forwarded to the underlying link when `href` is used."
+      "description": "Where the link opens (`_blank`, `_self`, …); only used when `href` is set. Pair `_blank` with `rel=\"noopener\"`."
     },
     {
       "name": "rel",
       "type": "string",
-      "description": "Forwarded to the underlying link when `href` is used."
+      "description": "Relationship of the link (for example `noopener noreferrer`); only used when `href` is set."
     }
   ],
   "tips": [

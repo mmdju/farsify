@@ -10,6 +10,9 @@ import {
   type PointerEvent,
 } from "react";
 
+const useIsomorphicLayoutEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 export interface SloshGaugeProps {
   value?: number;
   defaultValue?: number;
@@ -218,13 +221,13 @@ export function SloshGauge({
     wake();
   };
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (value === undefined) return;
     if (grip.current && Math.round(sim.current.L) === value) return;
     setLevel(value, false);
   }, [value]);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     const sync = () => {
       reduce.current = mq.matches;

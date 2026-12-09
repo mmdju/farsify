@@ -44,6 +44,9 @@ import {
   useVelocity,
 } from "motion/react";
 
+const useIsomorphicLayoutEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 const SETTLE = 9.23;
 const FULL_SPEED = 320;
 const MIN_REACH = 1.5;
@@ -185,7 +188,7 @@ export default function WakeSlider({
   const schedule = useCallback(() => frame.render(run, false, true), [run]);
   useMotionValueEvent(head, "change", schedule);
   useMotionValueEvent(speed, "change", schedule);
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     paintRef.current(true);
   });
 

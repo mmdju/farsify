@@ -17,6 +17,9 @@ import {
 
 import "./spring-check.css";
 
+const useIsomorphicLayoutEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 export type StrikeSide = "left" | "center" | "right" | "none";
 
 export interface SpringCheckProps {
@@ -119,7 +122,7 @@ const SpringCheck: React.FC<SpringCheckProps> = ({
     if (ruleRef.current) ruleRef.current.style.transform = r.rule;
   };
   useMotionValueEvent(t, "change", write);
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     write(t.get());
   });
 

@@ -73,22 +73,22 @@ export function CompactFiles() {
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `elements` | `FileTreeElement[]` | `—` | — | Tree nodes to render; `id` must be unique and `name` is the visible label. |
-| `className` | `string` | `—` | — | Extra class for the root box. |
-| `highlightColor` | `string` | `"#22c55e"` | — | Base color for nodes marked `highlight`, mixed with the theme foreground to stay readable in both themes. |
+| `elements` | `FileTreeElement[]` | — | yes | Tree nodes to render; `id` must be unique and `name` is the visible label. |
+| `className` | `string` | — | — | Extra class for the root box. |
+| `highlightColor` | `string` | `'#22c55e'` | — | Base color for nodes marked `highlight`, mixed with the theme foreground to stay readable in both themes. |
 | `indentSize` | `number` | `24` | — | Horizontal indent per nesting level, in pixels. |
 | `rowPadding` | `number` | `8` | — | Padding inside each row, in pixels. |
 | `corner` | `number` | `12` | — | Corner radius of the root frame, in pixels. |
-| `size` | `"sm" \| "md" \| "lg"` (`sm` · `md` · `lg`) | `"md"` | — | Text and icon size of the rows. |
+| `size` | `"sm" \| "md" \| "lg"` (`sm` · `md` · `lg`) | `'md'` | — | Text and icon size of the rows. |
 | `showIcons` | `boolean` | `true` | — | Renders the file and folder icons. |
 | `showGuides` | `boolean` | `true` | — | Draw the vertical guide line for each nesting level. |
 | `defaultOpenIds` | `string[]` | `[]` | — | Folder ids that start expanded. |
-| `selectedId` | `string` | `—` | — | Id of the selected file; controlled mode. |
-| `defaultSelectedId` | `string` | `—` | — | File selected on first render, uncontrolled mode. |
-| `onSelect` | `(node: FileTreeElement) => void` | `—` | — | Called when a file is selected. |
-| `surfaceColor` | `string` | `theme` | — | Frame surface; follows the theme when omitted. |
-| `textColor` | `string` | `theme` | — | File name color; follows the theme when omitted. |
-| `autoPreview` | `boolean` | `false` | — | Site preview only: opens and closes the folders in order. |
+| `selectedId` | `string` | — | — | Id of the selected file; controlled mode. |
+| `defaultSelectedId` | `string` | — | — | File selected on first render, uncontrolled mode. |
+| `onSelect` | `(node: FileTreeElement) => void` | — | — | Called when a file is selected. |
+| `surfaceColor` | `string` | `'theme'` | — | Frame surface; follows the theme when omitted. |
+| `textColor` | `string` | `'theme'` | — | File name color; follows the theme when omitted. |
+| `autoPreview` | `boolean` | `false` | — | Demo mode — opens and closes the folders in order. |
 
 ## Tips
 

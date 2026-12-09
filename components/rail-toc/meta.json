@@ -4,7 +4,9 @@
   "description": "A page-contents list beside the page with a dotted rail and a paper plane that travels along it as you scroll: it glides forward, banks over subheadings, and turns around and comes back if you scroll up.",
   "category": "navigation",
   "dependencies": [
-    "motion"
+    "clsx",
+    "motion",
+    "tailwind-merge"
   ],
   "interactionType": "Scroll / Click / Keyboard",
   "interactionNotes": "As the page scrolls (or a container you pass via `containerRef`), the plane moves forward along the rail and the traversed portion fills in; any heading that reaches the sight line activates and highlights its row and also gets `aria-current`. Click any row to smoothly scroll the page to that heading; until your first scroll the plane stays on that row, because headings near the end do not come up to the top anchor. If you scroll back up, the plane turns at the rail's head and returns facing up — and with `prefers-reduced-motion` the travel and turn are removed and the plane moves without motion.",
@@ -41,13 +43,8 @@
     {
       "name": "title",
       "type": "string",
-      "defaultValue": "\"در این صفحه\"",
+      "defaultValue": "On this page",
       "description": "Title above the list. It also becomes the navigation's `aria-label`."
-    },
-    {
-      "name": "aria-label",
-      "type": "string",
-      "description": "Accessible name of the navigation; if passed, it replaces `title` and the visual title stays untouched."
     },
     {
       "name": "className",
@@ -57,13 +54,13 @@
     {
       "name": "activeColor",
       "type": "string",
-      "defaultValue": "\"var(--foreground)\"",
+      "defaultValue": "var(--foreground)",
       "description": "Color of the reached rows and the rail nodes."
     },
     {
       "name": "textColor",
       "type": "string",
-      "defaultValue": "\"var(--muted-foreground)\"",
+      "defaultValue": "var(--muted-foreground)",
       "description": "Color of rows the reader has not reached yet."
     },
     {
@@ -91,11 +88,11 @@
     {
       "name": "ariaLabel",
       "type": "string",
-      "description": "Accessible name for the navigation; leave it out to use `title`."
+      "description": "Accessible name for the navigation; leave it out to use `title`. The native `aria-label` attribute is accepted as well."
     }
   ],
   "tips": [
-    "In right-to-left the rail sits by the right edge (the start side) and the indentation grows to the left; the mirroring happens on a decorative `-scale-x-100` layer, so do not flip any coordinates by hand — the list itself works in both directions with `dir`.",
+    "In RTL the rail sits by the right edge (the start side) and the indentation grows to the left; the mirroring happens on a decorative `-scale-x-100` layer, so do not flip any coordinates by hand — the list itself works in both directions with `dir`.",
     "Each item's `id` must be the id of the real heading on the page; an item whose element cannot be found is ignored in the progress calculation and the plane does not stop on it.",
     "For a page that scrolls itself (not the window), pass `containerRef` and make sure the container has `position: relative` or whatever other geometric anchor you need; the calculation uses the list rows' `offsetTop` and does not care about the container's scroll.",
     "The component does not set the column width itself; pin it with `className=\"w-56\"` or whatever width fits your Persian text so long labels wrap safely.",

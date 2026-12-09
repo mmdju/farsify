@@ -4,7 +4,7 @@ A wall of image-tile columns on a three-dimensional plane: each column drifts co
 
 - **Category:** Showcase
 - **Interaction:** Hover / Pointer / Auto
-- **Dependencies:** none
+- **Dependencies:** `clsx`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/drift-wall](https://farsifyui.ir/components/drift-wall)
 - **Install ID:** `drift-wall`
 
@@ -62,7 +62,7 @@ export function Examples() {
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `items` | `Array<{ image: string; title?: string; href?: string }>` | `۱۵ عکسِ نمونه` | — | The wall's tiles; columns are assigned by cycling `i % columns`. `title` is the tile's accessible label and `href` is the click destination (without an `href`, the tile stays a focusable button). |
+| `items` | `Array<{ image: string; title?: string; href?: string }>` | — | — | The wall's tiles; columns are assigned by cycling `i % columns`. `title` is the tile's accessible label and `href` is the click destination (without an `href`, the tile stays a focusable button). |
 | `columns` | `number` | `5` | — | Number of wall columns. |
 | `tileWidth` | `number` | `200` | — | Width of each tile in pixels. |
 | `tileHeight` | `number` | `132` | — | Height of each tile in pixels (excluding the gap). |
@@ -83,7 +83,7 @@ export function Examples() {
 | `dim` | `number` | `0.55` | — | Dimming of the inactive tiles; the active tile is always at full brightness. |
 | `grayscale` | `boolean` | `false` | — | Keep the inactive tiles black and white and color the active one. |
 | `overlayColor` | `string` | `'#060010'` | — | Color of the veil over the inactive tiles; it goes to zero on the active tile. |
-| `className` | `string` | `""` | — | Extra classes on the wall root. |
+| `className` | `string` | — | — | Extra classes on the wall root. |
 
 ## Tips
 
@@ -91,4 +91,14 @@ export function Examples() {
 - Good for section backgrounds: turn `pauseOnHover` on so text over the wall stays readable, and lower `fade` so the edges fade more.
 - With `speed: 0` and `parallax` on, you get a static three-dimensional wall that only breathes with the pointer.
 - Under `prefers-reduced-motion` the drift stops completely (tiles stay at their offset) and parallax is off; hover and focus still work.
+
+## Demo images
+
+This component is shown with images on the website; those images are intentionally not part of this repository. Default paths used in the code and in the example above:
+
+- `/images/tile-1.jpg`
+- `/images/tile-2.jpg`
+- `/images/tile-3.jpg`
+
+Point them at your own files, or pass your images through props.
 

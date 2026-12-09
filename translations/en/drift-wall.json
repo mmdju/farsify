@@ -31,5 +31,6 @@
     "Good for section backgrounds: turn `pauseOnHover` on so text over the wall stays readable, and lower `fade` so the edges fade more.",
     "With `speed: 0` and `parallax` on, you get a static three-dimensional wall that only breathes with the pointer.",
     "Under `prefers-reduced-motion` the drift stops completely (tiles stay at their offset) and parallax is off; hover and focus still work."
-  ]
+  ],
+  "defaults": {}
 }

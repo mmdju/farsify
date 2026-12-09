@@ -4,7 +4,7 @@ A collection block whose items spring between a stacked list, a two-column card 
 
 - **Category:** Showcase
 - **Interaction:** Click / Keyboard
-- **Dependencies:** `motion`, `lucide-react`
+- **Dependencies:** `clsx`, `lucide-react`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/animated-collection](https://farsifyui.ir/components/animated-collection)
 - **Install ID:** `animated-collection`
 
@@ -56,20 +56,20 @@ export function Examples() {
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `title` | `string` | `"کالکشن من"` | — | The heading above the tab switcher. |
+| `title` | `string` | `'My collection'` | — | The heading above the tab switcher. |
 | `items` | `CollectionItem[]` | — | — | The collection items; each has `id`, `title`, `subtitle`, `idNumber` and `image` (any `<img>` source, such as a URL or an inline SVG data URI). Without them, two sample items appear. |
-| `defaultView` | `"list" \| "card" \| "pack"` | `"list"` | — | The view the collection starts in. |
-| `autoPreview` | `boolean` | `false` | — | Site preview only — the collection walks list, card and pack by itself. Leave it off in normal use; a real interaction never fires while it runs. |
-| `className` | `string` | `""` | — | Extra class for the outer block. |
-| `accentColor` | `string` | `""` | — | Accent of the active view tab; leave it empty to keep the theme's primary color. |
+| `defaultView` | `"list" \| "card" \| "pack"` (`list` · `card` · `pack`) | `'list'` | — | The view the collection starts in. |
+| `autoPreview` | `boolean` | `false` | — | Demo mode — the collection walks list, card and pack by itself. Leave it off in normal use; a real interaction never fires while it runs. |
+| `className` | `string` | — | — | Extra class for the outer block. |
+| `accentColor` | `string` | — | — | Accent of the active view tab; leave it empty to keep the theme's primary color. |
 | `radius` | `number` | `24` | — | Corner radius of the card and pack images in pixels; the list thumbnails keep their own small radius. |
 | `showMeta` | `boolean` | `true` | — | Show the subtitle and year under each title, or keep only the title. |
 | `labels` | `{ list?: string; card?: string; pack?: string; viewSwitcher?: string; count?: string }` | `{}` | — | Text of the three view tabs, the accessible name of the switcher, and the unit word printed after the item count. |
-| `surfaceColor` | `string` | `""` | — | Background color of the block; when empty it stays transparent. |
-| `textColor` | `string` | `""` | — | Color of the title and the item names; when empty the theme text color is used. |
+| `surfaceColor` | `string` | — | — | Background color of the block; when empty it stays transparent. |
+| `textColor` | `string` | — | — | Color of the title and the item names; when empty the theme text color is used. |
 | `columns` | `number` | `2` | — | Number of columns in the card view, rounded and clamped to at least 1. |
 | `aspectRatio` | `number` | `1` | — | Width-to-height ratio of the image in the card view; 1 keeps the current square. |
-| `gap` | `number` | `—` | — | Space between items in px; when omitted each view keeps its own spacing. |
+| `gap` | `number` | — | — | Space between items in px; when omitted each view keeps its own spacing. |
 
 ## Tips
 

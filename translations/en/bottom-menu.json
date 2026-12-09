@@ -3,7 +3,7 @@
   "interactionType": "Click / Outside click / Keyboard",
   "interactionNotes": "Click an icon to open its panel; click the same icon again, click anywhere outside or press Escape to close it. Picking another icon swaps the panel in place: the old content fades out with a blur while the panel's width and height spring to the new size, so the bar never jumps. Icons report `aria-expanded`, the theme choices use `aria-pressed`, and every control has a visible focus ring.",
   "props": {
-    "autoPreview": "Site preview only — the toolbar tours its own panels and closes again. Leave it off in normal use.",
+    "autoPreview": "Demo mode — the toolbar tours its own panels and closes again. Leave it off in normal use.",
     "accentColor": "Tint of the active icon and the picked theme row; mixed into the page, so any accent stays readable in both themes.",
     "mainNav": "Buttons of the bottom bar in order; each icon is optional and falls back to the default icon of its panel.",
     "homeItems": "Rows of the add panel, each with optional icon.",
@@ -33,7 +33,14 @@
     "Every panel is described at the top of the file as a plain array, so changing labels, icons or adding a sixth icon is a data edit rather than a JSX edit.",
     "The panel measures itself with a hidden copy of the content, so the size animation needs no measuring library and no explicit widths from you.",
     "Colors are shadcn tokens (`background`, `border`, `muted`, `accent`, `foreground`, `destructive`), so it follows the project's light and dark themes with no extra wiring.",
-    "The theme row only highlights the choice in its own state; connect it to your theme provider when you want the click to change the site.",
+    "The theme row only highlights the choice in its own state; connect it to your theme provider when you want the click to change the page theme.",
     "The panel closes on Escape as well as on an outside click, so the bar never traps the keyboard."
-  ]
+  ],
+  "defaults": {
+    "searchPlaceholder": "\"Search…\"",
+    "searchLabel": "\"Search\"",
+    "logoutLabel": "\"Log out\"",
+    "ariaLabel": "\"Bottom menu\"",
+    "toolbarLabel": "\"Bottom menu\""
+  }
 }

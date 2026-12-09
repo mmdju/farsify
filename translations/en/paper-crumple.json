@@ -41,11 +41,14 @@
     "autoPreview": "Automatic crumple preview without any interaction."
   },
   "tips": [
-    "This component **does not get RTL, and does not need to**: the 3D scene is symmetric; only the labels and screen-reader states are Persian.",
+    "This component is not mirrored for RTL and does not need to be: the 3D scene is symmetric; only the labels and screen-reader states are Persian.",
     "The front image comes from `src` and the back color from `paperColor` — inside the crumple folds the paper's back shows through the creases, so a back color that differs from the image makes the crumpling more legible.",
     "`releaseBehavior=\"creased\"` is great for \"notes that get worn\": keep `creaseStrength` low so it only creases a little more each time.",
     "With `releaseBehavior=\"stay\"` the paper stays crumpled until you change `resetKey` or the user presses `Escape` — for games and one-off effects.",
-    "This component is **the archive's only dynamic-import demo**: `three` is loaded with `next/dynamic` only on this page and the rest of the site stays free of it. If the page feels slow, lower `detail` — fold computation scales with it exponentially.",
+    "This is **the only component that pulls in `three`**, as a static import, so it ships with the component. If the page feels slow, lower `detail` — fold computation scales with it exponentially.",
     "Motion-sensitive users are not left out either: with `prefers-reduced-motion` the crumple and unfold become instant but the hold and drag logic stays intact, and if WebGL is unavailable it shows a plain image and calls `onError`."
-  ]
+  ],
+  "defaults": {
+    "alt": "\"An image you can crumple\""
+  }
 }

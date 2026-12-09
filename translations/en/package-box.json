@@ -22,11 +22,15 @@
     "paperClassName": "Extra class for the slip itself — for custom typography."
   },
   "tips": [
-    "This component is a physical object, not a layout: its rotation axes and face coordinates are not mirrored. The slip's text, however, is fully right-to-left and flips itself back with `text-start` and `justify-between`.",
+    "This component is a physical object, not a layout: its rotation axes and face coordinates are not mirrored. The slip's text, however, is fully RTL and flips itself back with `text-start` and `justify-between`.",
     "The scene height runs from 392px (closed) to 650px (open) in the design space. If you place it inside a short frame (card, panel), also pass `maxHeight` or the open box bursts out of the frame; `reserveSpace` also prevents the page from jumping.",
     "For the slip text, write digits in Persian and make numeric columns `tabular-fa` so they do not jitter when values change. Isolate Latin codes (such as SKU) with `tabular-en`.",
     "Do not make `box` too light or too dark: the shadow and lighting of each face derive from this color, and at both ends of the range the box looks flat. Earthy and brown cardboards give the best result.",
     "On mobile, the box's hover float and `whileTap` both depend on `prefers-reduced-motion`; nothing needs to be switched off by hand.",
     "The slip text sits inside `role=\"document\"` with an `aria-label` and stays `inert` until opened; if you put interactive content inside the slip, remove the hint button with `hint={false}` so you do not have two controls for one job."
-  ]
+  ],
+  "defaults": {
+    "openLabel": "\"Click to open\"",
+    "closeLabel": "\"Close\""
+  }
 }

@@ -10,43 +10,42 @@
     {
       "name": "children",
       "type": "ReactNode",
-      "defaultValue": "—",
       "description": "The card's content — usually a full-bleed image; the light sits on it with a blend mode."
     },
     {
       "name": "width",
       "type": "string",
-      "defaultValue": "'auto'",
+      "defaultValue": "auto",
       "description": "Width of the shell; any CSS value (such as `'300px'`)."
     },
     {
       "name": "height",
       "type": "string",
-      "defaultValue": "'auto'",
+      "defaultValue": "auto",
       "description": "Height of the shell; any CSS value."
     },
     {
       "name": "background",
       "type": "string",
-      "defaultValue": "'transparent'",
+      "defaultValue": "transparent",
       "description": "Background of the shell beneath the content."
     },
     {
       "name": "borderRadius",
       "type": "string",
-      "defaultValue": "'10px'",
+      "defaultValue": "10px",
       "description": "Corner roundness of the shell, the light, and the glowing rim."
     },
     {
       "name": "borderColor",
       "type": "string",
-      "defaultValue": "'transparent'",
+      "defaultValue": "transparent",
       "description": "Color of the shell's one-pixel border."
     },
     {
       "name": "glareColor",
       "type": "string",
-      "defaultValue": "'#ffffff'",
+      "defaultValue": "#ffffff",
       "description": "Color of the light band and the glowing rim."
     },
     {
@@ -76,7 +75,7 @@
     {
       "name": "variant",
       "type": "'streak' | 'twin' | 'sheen'",
-      "defaultValue": "'streak'",
+      "defaultValue": "streak",
       "options": [
         "streak",
         "twin",
@@ -87,7 +86,7 @@
     {
       "name": "blendMode",
       "type": "CSSProperties['mixBlendMode']",
-      "defaultValue": "'screen'",
+      "defaultValue": "screen",
       "description": "How the light blends with the content; `screen` glows on a dark image."
     },
     {
@@ -99,7 +98,7 @@
     {
       "name": "mode",
       "type": "'hover' | 'follow' | 'loop' | 'click'",
-      "defaultValue": "'hover'",
+      "defaultValue": "hover",
       "options": [
         "hover",
         "follow",
@@ -141,7 +140,6 @@
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Extra class on the root."
     },
     {
@@ -158,7 +156,9 @@
     "Under `prefers-reduced-motion` the sweeps are off entirely; keyboard focus still gives feedback."
   ],
   "hasCss": true,
-  "assets": [],
+  "assets": [
+    "/images/poster.jpg"
+  ],
   "lines": 338,
   "version": 1
 }

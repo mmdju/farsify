@@ -24,5 +24,8 @@
     "The color mesh is spread across seven fixed points of the frame: your three colors repeat by the map [0,1,2,0,1,2,1] — so with three good hues you see seven different spots.",
     "The default colors are theme-aware: a dark card with a golden glow and a light card with a purple glow (higher intensity and lower fill) — a matching light/dark pair.",
     "Don't set `letter-spacing` on the text inside the card and give Persian text a line height of at least 1.6; the light frame is independent of text direction and needs no mirroring."
-  ]
+  ],
+  "defaults": {
+    "colors": "[\"#c084fc\", \"#f472b6\", \"#38bdf8\"]"
+  }
 }

@@ -4,8 +4,8 @@
   "description": "A scan button that folds open a small paper card while it works: the card rises from the bottom, flips twice on its vertical axis and an orange beam sweeps across it, then the button reports the result and falls back to its resting state.",
   "category": "status",
   "dependencies": [
-    "motion",
-    "lucide-react"
+    "lucide-react",
+    "motion"
   ],
   "interactionType": "Click / Timed",
   "interactionNotes": "Clicking the button starts a run: the button locks itself, the card rises into place, flips twice and sweeps a glowing beam over both faces for the length of the scan, then the label switches to the done text and the whole thing resets after a short pause. Nothing else on the page is blocked. The button is a real button, so Tab reaches it and Enter or Space starts the run; while the run is going it is disabled and the label change is announced through a polite live region. Under prefers-reduced-motion the card appears without the flip or the transform, the scan is cut to under a second and the beam does not travel.",
@@ -14,12 +14,12 @@
       "name": "autoPreview",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "Site preview only - starts a full scan, lets it finish and its reset land, then starts again. Leave it off in normal use."
+      "description": "Demo mode — starts a full scan, lets it finish and its reset land, then starts again. Leave it off in normal use."
     },
     {
       "name": "labels",
       "type": "Partial<Record<ScanStatus, string>>",
-      "defaultValue": "{ idle: \"اسکن سند\", scanning: \"در حال اسکن\", done: \"انجام شد\" }",
+      "defaultValue": "{ idle: \"Scan document\", scanning: \"Scanning\", done: \"Done\" }",
       "description": "Replacement text for any of the three states; the missing keys keep their Persian default."
     },
     {
@@ -36,7 +36,6 @@
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Extra class for the block that holds the card and the button."
     },
     {
@@ -48,25 +47,22 @@
     {
       "name": "scanColor",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Color of the scan beam and its glow; empty keeps the default orange."
     },
     {
       "name": "paperColor",
       "type": "string",
-      "defaultValue": "\"#ffffff\"",
+      "defaultValue": "#ffffff",
       "description": "Color of the paper on both faces of the card."
     },
     {
       "name": "buttonColor",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Surface color of the button; empty keeps the theme color."
     },
     {
       "name": "buttonTextColor",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Color of the button label and its icon; empty keeps the theme color."
     },
     {
@@ -77,7 +73,7 @@
     {
       "name": "ariaLabel",
       "type": "string",
-      "defaultValue": "\"اسکنر سند\"",
+      "defaultValue": "Document scanner",
       "description": "Accessible name of the whole scene."
     },
     {

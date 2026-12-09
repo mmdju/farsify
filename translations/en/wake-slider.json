@@ -1,7 +1,7 @@
 {
   "description": "A slider built from slim bars; dragging sends a wave of height through them that traces the path of movement.",
   "interactionType": "Drag / Click / Keyboard",
-  "interactionNotes": "Drag or click on the track; the bars next to the handle rise like a wave, and the faster you drag the taller they get. The handle lags behind the movement and then settles, so it has a sense of weight. The arrow keys work too and mirror in right-to-left.",
+  "interactionNotes": "Drag or click on the track; the bars next to the handle rise like a wave, and the faster you drag the taller they get. The handle lags behind the movement and then settles, so it has a sense of weight. The arrow keys work too and mirror in RTL.",
   "props": {
     "value": "Controlled value. Leave it out to keep it internal.",
     "defaultValue": "Initial value when not controlled.",
@@ -31,5 +31,8 @@
     "Want a tall wave? Raise `reach` and `sensitivity` together — either one alone has little effect.",
     "For a \"heavier\" feel, bring `glide` down; for \"fast and nimble\", raise it.",
     "On mobile, 32 bars render together; if something gets slow, reduce `bars`."
-  ]
+  ],
+  "defaults": {
+    "ariaLabel": "\"Value\""
+  }
 }

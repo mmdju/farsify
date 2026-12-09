@@ -56,7 +56,7 @@ export function Examples() {
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `children` | `ReactNode` | `—` | — | The card's content — usually a full-bleed image; the light sits on it with a blend mode. |
+| `children` | `ReactNode` | — | — | The card's content — usually a full-bleed image; the light sits on it with a blend mode. |
 | `width` | `string` | `'auto'` | — | Width of the shell; any CSS value (such as `'300px'`). |
 | `height` | `string` | `'auto'` | — | Height of the shell; any CSS value. |
 | `background` | `string` | `'transparent'` | — | Background of the shell beneath the content. |
@@ -76,7 +76,7 @@ export function Examples() {
 | `playOnce` | `boolean` | `false` | — | In `mode: hover`, sweep only on entry and not on exit. |
 | `intro` | `boolean` | `false` | — | As soon as 40% of the frame is visible, do one welcome sweep (once per mount). |
 | `sweepLoop` | `boolean` | `false` | — | Repeat the light sweep endlessly; for a bento card preview. |
-| `className` | `string` | `""` | — | Extra class on the root. |
+| `className` | `string` | — | — | Extra class on the root. |
 | `style` | `CSSProperties` | `{}` | — | Inline style on the root; it merges with the card's own style. |
 
 ## Tips
@@ -85,4 +85,12 @@ export function Examples() {
 - For product cards, `mode: follow` with high `softness` feels like polished glass; for badges and small cards, `loop` with a long `interval` is calmer.
 - On a dark image `blendMode: screen` glows; on light content try `overlay` or `soft-light`.
 - Under `prefers-reduced-motion` the sweeps are off entirely; keyboard focus still gives feedback.
+
+## Demo images
+
+This component is shown with images on the website; those images are intentionally not part of this repository. Default paths used in the code and in the example above:
+
+- `/images/poster.jpg`
+
+Point them at your own files, or pass your images through props.
 

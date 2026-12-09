@@ -50,24 +50,24 @@ export function DocsMention() {
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `url` | `string` | `—` | — | Address the mention points to; a bare domain is given an https prefix. |
-| `endpoint` | `string` | `—` | — | Optional same-origin route that returns the metadata JSON for `?url=` and proxies images for `?asset=1&url=`. |
-| `metadata` | `NotionMentionLinkMetadata` | `—` | — | Card data to render without fetching; when set, it wins over anything loaded from the endpoint. |
-| `prefetch` | `"mount" \| "hover"` (`mount` · `hover`) | `"mount"` | — | When the endpoint is asked for metadata, if an endpoint is set. |
+| `url` | `string` | — | — | Address the mention points to; a bare domain is given an https prefix. |
+| `endpoint` | `string` | — | — | Optional same-origin route that returns the metadata JSON for `?url=` and proxies images for `?asset=1&url=`. |
+| `metadata` | `NotionMentionLinkMetadata` | — | — | Card data to render without fetching; when set, it wins over anything loaded from the endpoint. |
+| `prefetch` | `"mount" \| "hover"` (`mount` · `hover`) | `'mount'` | — | When the endpoint is asked for metadata, if an endpoint is set. |
 | `openDelay` | `number` | `180` | — | How long the pointer or focus rests on the link before the card opens, in milliseconds. |
 | `closeDelay` | `number` | `120` | — | How long the card waits after the pointer or focus leaves before closing, in milliseconds. |
 | `previewWidth` | `number` | `310` | — | Card width in pixels; it shrinks on narrow screens. |
 | `previewHeight` | `number` | `140` | — | Height of the card image in pixels; ignored when the metadata has no image. |
-| `align` | `"start" \| "end"` (`start` · `end`) | `"start"` | — | Edge of the link the card lines up with, in the reading direction. |
-| `placement` | `"auto" \| "top" \| "bottom"` (`auto` · `top` · `bottom`) | `"auto"` | — | Preferred side of the link for the card; `auto` flips to the side with room. |
+| `align` | `"start" \| "end"` (`start` · `end`) | `'start'` | — | Edge of the link the card lines up with, in the reading direction. |
+| `placement` | `"auto" \| "top" \| "bottom"` (`auto` · `top` · `bottom`) | `'auto'` | — | Preferred side of the link for the card; `auto` flips to the side with room. |
 | `showPreview` | `boolean` | `true` | — | Turn the hover card off and render only the inline mention. |
 | `showFavicon` | `boolean` | `true` | — | Show the site favicon next to the mention and in the card footer. |
 | `showSiteName` | `boolean` | `true` | — | Show the site name next to the title; hidden automatically when it equals the title. |
 | `underline` | `boolean` | `true` | — | Underline the link title. |
-| `onOpenChange` | `(open: boolean) => void` | `—` | — | Called whenever the card opens or closes. |
-| `invalidLabel` | `string` | `"یه آدرس معتبر بذار."` | — | Text shown in place of the mention when the URL is not a valid website address. |
-| `previewClassName` | `string` | `—` | — | Extra class for the card surface. |
-| `autoPreview` | `boolean` | `false` | — | Site preview only: opens the card, holds it for a moment and closes it. |
+| `onOpenChange` | `(open: boolean) => void` | — | — | Called whenever the card opens or closes. |
+| `invalidLabel` | `string` | `'Enter a valid address.'` | — | Text shown in place of the mention when the URL is not a valid website address. |
+| `previewClassName` | `string` | — | — | Extra class for the card surface. |
+| `autoPreview` | `boolean` | `false` | — | Demo mode — opens the card, holds it for a moment and closes it. |
 
 ## Tips
 

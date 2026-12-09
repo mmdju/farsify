@@ -39,19 +39,19 @@ export function SixDigits() {
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `length` | `number` (`4` · `6`) | `4` | — | How many cells: 4 or 6. Anything else is read as 6. |
-| `answer` | `string ("Accept" \| "Reject")` (`Accept` · `Reject`) | `"Accept"` | — | What a full row gets back. Anything other than `Reject` verifies it. |
+| `answer` | `string ("Accept" \| "Reject")` (`Accept` · `Reject`) | `'Accept'` | — | What a full row gets back. Anything other than `Reject` verifies it. |
 | `corner` | `number` | `12` | — | Corner radius of a cell, px, up to half the cell height; the verified capsule always wears a full pill. |
-| `surfaceColor` | `string` | `"#232323"` | — | Cell and capsule surface. |
-| `textColor` | `string` | `"#fafafa"` | — | Digits, the caret and the focus ring. |
-| `successColor` | `string` | `"#22c55e"` | — | The tick and the word beside it once the code verifies. |
-| `className` | `string` | `—` | — | Extra class for the wrapper. |
-| `autoPreview` | `boolean` | `false` | — | Site preview only: it plays the interaction on its own. Leave it off in normal use. |
+| `surfaceColor` | `string` | `'#232323'` | — | Cell and capsule surface. |
+| `textColor` | `string` | `'#fafafa'` | — | Digits, the caret and the focus ring. |
+| `successColor` | `string` | `'#22c55e'` | — | The tick and the word beside it once the code verifies. |
+| `className` | `string` | — | — | Extra class for the wrapper. |
+| `autoPreview` | `boolean` | `false` | — | Demo mode — it plays the interaction on its own. Leave it off in normal use. |
 | `radius` | `number` | — | — | Corner rounding of the cells; the newer name for `corner` and it wins when both are given. |
 | `slotSize` | `number` | `60` | — | Height of each cell in px; the cell width and the digit size scale from it. |
 | `gap` | `number` | `10` | — | Space between cells, in px. |
-| `successLabel` | `string` | `"تأیید شد"` | — | Text next to the tick once the code is correct. |
+| `successLabel` | `string` | `'Verified'` | — | Text next to the tick once the code is correct. |
 | `ariaLabel` | `string` | — | — | Accessible name of the field while typing; without it the field is named by its digit count. |
-| `successAriaLabel` | `string` | `"تأیید شد؛ بزن تا کد جدید بزنی"` | — | Accessible name of the field after the code is confirmed; it invites a tap for a new code. |
+| `successAriaLabel` | `string` | `'Verified; tap to enter a new code'` | — | Accessible name of the field after the code is confirmed; it invites a tap for a new code. |
 | `disabled` | `boolean` | `false` | — | Turns off typing and interaction and dims the row. |
 | `autoFocus` | `boolean` | `false` | — | Focuses the field on first render. |
 | `onComplete` | `(code: string) => void` | — | — | Called with the accepted code; the automatic preview does not call it. |

@@ -3,7 +3,7 @@
   "interactionType": "Click / Drag / Scroll / Keyboard",
   "interactionNotes": "Clicking the pill opens a minutes wheel: drag it, scroll it, or focus it and use the arrow keys, Page Up/Down, Home or End. Start drops the surface into a countdown whose border unwinds clockwise; the pause button swaps to resume with a short rolling label, and cancel returns to the pill. When the countdown reaches zero it goes back to the wheel. Focus follows the layer that stays active, and `prefers-reduced-motion` removes the springs, the label roll and the smooth wheel settle.",
   "props": {
-    "autoPreview": "Site preview only — the timer opens the wheel, rolls it and runs, then cancels. Leave it off in normal use.",
+    "autoPreview": "Demo mode — the timer opens the wheel, rolls it and runs, then cancels. Leave it off in normal use.",
     "progressColor": "Color of the countdown ring, the pause face and the minute highlight.",
     "surfaceColor": "The surface behind the whole timer; any CSS color works and the text flips to stay readable on it.",
     "goColor": "Green of the start and resume buttons; on a light surface it darkens so the label stays readable.",
@@ -25,5 +25,9 @@
     "The wheel loops infinitely and the minutes stay between 1 and 60; those bounds live in the file, not in props.",
     "Numbers are Persian digits through `toFaDigits`, including the countdown and the accessible label.",
     "Colors are fixed to the dark charcoal surface with an orange progress ring and a green start button, so the timer reads the same in light and dark themes."
-  ]
+  ],
+  "defaults": {
+    "labels": "{ idle: \"Set a timer\", start: \"Start\", pause: \"Pause\", resume: \"Resume\", cancel: \"Cancel\", minute: \"minute\", remaining: \"{time} left\", paused: \", paused\" }",
+    "ariaLabel": "\"Timer\""
+  }
 }

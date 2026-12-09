@@ -89,11 +89,11 @@ export function Examples() {
 | `inkColor` | `string` | — | — | Ink color for the title/description; defaults by theme (`#fafafa` / `#0a0a0a`). |
 | `accentColor` | `string` | — | — | Color of the action arrow; defaults to the ink color. The blue comes only from the variant doc. |
 | `backgroundColor` | `string` | — | — | Root background; transparent by default so the card surface shows through. |
-| `ariaLabel` | `string` | `'گالری تصاویر'` | — | Group label when a tile has no title. |
-| `openLabel` | `string` | `'باز کردن'` | — | Accessible-name prefix for the action arrow. |
+| `ariaLabel` | `string` | `'Image gallery'` | — | Group label when a tile has no title. |
+| `openLabel` | `string` | `'Open'` | — | Accessible-name prefix for the action arrow. |
 | `onActiveChange` | `(item, index) => void` | — | — | Fired every time a tile settles at the front. |
 | `onItemClick` | `(item, index) => void` | — | — | On the arrow or a click on the front tile; replaces opening `link`. |
-| `className` | `string` | `''` | — | Extra class for the root. |
+| `className` | `string` | — | — | Extra class for the root. |
 | `style` | `CSSProperties` | — | — | Inline style for the root. |
 
 ## Tips
@@ -104,4 +104,14 @@ export function Examples() {
 - Without WebGL2, a grid of the same images is shown instead of an empty canvas; the content and title are preserved.
 - Under `prefers-reduced-motion` the intro and autoplay are turned off; manual dragging and the keys still work.
 - For a lighter gallery, lower `count` and raise `tileSize`; for a dense mosaic, the reverse.
+
+## Demo images
+
+This component is shown with images on the website; those images are intentionally not part of this repository. Default paths used in the code and in the example above:
+
+- `/images/coast.jpg`
+- `/images/forest.jpg`
+- `/images/city.jpg`
+
+Point them at your own files, or pass your images through props.
 

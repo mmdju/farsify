@@ -53,13 +53,13 @@ export function CrumplableNote() {
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `src` | `string` | — | yes | URL of the image the paper is built from. Required; the remote image must allow CORS. |
-| `alt` | `string` | `""` | — | Alternative text for the image — used both for the fallback `<img>` and in the button's screen-reader label. |
-| `backSrc` | `string` | `""` | — | Image for the back of the paper. If omitted, the paper's back is `paperColor`. |
+| `alt` | `string` | `'An image you can crumple'` | — | Alternative text for the image — used both for the fallback `<img>` and in the button's screen-reader label. |
+| `backSrc` | `string` | — | — | Image for the back of the paper. If omitted, the paper's back is `paperColor`. |
 | `width` | `number` | `320` | — | Paper width, in pixels. Together with `height` it sets the paper's aspect ratio. |
 | `height` | `number` | `400` | — | Paper height, in pixels. |
 | `sceneHeight` | `number` | `560` | — | Total scene height, in pixels. |
-| `imageFit` | `"cover" \| "contain"` (`cover` · `contain`) | `"cover"` | — | How the image fits on the paper. |
-| `releaseBehavior` | `"stay" \| "restore" \| "creased"` (`stay` · `restore` · `creased`) | `"restore"` | — | What happens after release: stay crumpled, fully unfold, or unfold while keeping some creases. |
+| `imageFit` | `"cover" \| "contain"` (`cover` · `contain`) | `'cover'` | — | How the image fits on the paper. |
+| `releaseBehavior` | `"stay" \| "restore" \| "creased"` (`stay` · `restore` · `creased`) | `'restore'` | — | What happens after release: stay crumpled, fully unfold, or unfold while keeping some creases. |
 | `crumpleAmount` | `number` | `0.85` | — | How much it crumples, 0 to 1. Holding longer does not increase it — it is the fixed target of the spring. |
 | `crumpleDuration` | `number` | `0.55` | — | Crumple duration, in seconds. |
 | `releaseDuration` | `number` | `0.4` | — | Unfold duration after release, in seconds. |
@@ -67,7 +67,7 @@ export function CrumplableNote() {
 | `foldSharpness` | `number` | `0.6` | — | Crispness of the edges; 1 is like an ironed fold, 0 is soft and wavy. |
 | `wrinkleDepth` | `number` | `0.65` | — | Depth of the wrinkles; above 1 is exaggerated. |
 | `creaseStrength` | `number` | `0.18` | — | With `releaseBehavior="creased"`, how much of the crumpling stays in the paper. |
-| `paperColor` | `string` | `"#f4f0e8"` | — | Color of the paper's back and edges; the front is the image, so it is mostly visible inside the folds. |
+| `paperColor` | `string` | `'#f4f0e8'` | — | Color of the paper's back and edges; the front is the image, so it is mostly visible inside the folds. |
 | `roughness` | `number` | `0.92` | — | Surface roughness for lighting; 1 is fully matte. |
 | `paperTexture` | `number` | `0.08` | — | Intensity of the paper grain (fine bump). |
 | `lightIntensity` | `number` | `1.8` | — | Directional light intensity; zero means ambient light only. |
@@ -86,15 +86,23 @@ export function CrumplableNote() {
 | `onStateChange` | `(state) => void` | — | — | On every state transition: `flat` / `holding` / `crumpled` / `creased`. |
 | `onError` | `(error: Error) => void` | — | — | Called if WebGL is unavailable or the image fails to load; the component falls back to a plain image itself. |
 | `autoPreview` | `boolean` | `false` | — | Automatic crumple preview without any interaction. |
-| `className` | `string` | `""` | — | Extra class on the root. |
+| `className` | `string` | — | — | Extra class on the root. |
 | `style` | `CSSProperties` | `{}` | — | Inline styles on the root. |
 
 ## Tips
 
-- This component **does not get RTL, and does not need to**: the 3D scene is symmetric; only the labels and screen-reader states are Persian.
+- This component is not mirrored for RTL and does not need to be: the 3D scene is symmetric; only the labels and screen-reader states are Persian.
 - The front image comes from `src` and the back color from `paperColor` — inside the crumple folds the paper's back shows through the creases, so a back color that differs from the image makes the crumpling more legible.
 - `releaseBehavior="creased"` is great for "notes that get worn": keep `creaseStrength` low so it only creases a little more each time.
 - With `releaseBehavior="stay"` the paper stays crumpled until you change `resetKey` or the user presses `Escape` — for games and one-off effects.
-- This component is **the archive's only dynamic-import demo**: `three` is loaded with `next/dynamic` only on this page and the rest of the site stays free of it. If the page feels slow, lower `detail` — fold computation scales with it exponentially.
+- This is **the only component that pulls in `three`**, as a static import, so it ships with the component. If the page feels slow, lower `detail` — fold computation scales with it exponentially.
 - Motion-sensitive users are not left out either: with `prefers-reduced-motion` the crumple and unfold become instant but the hold and drag logic stays intact, and if WebGL is unavailable it shows a plain image and calls `onError`.
+
+## Demo images
+
+This component is shown with images on the website; those images are intentionally not part of this repository. Default paths used in the code and in the example above:
+
+- `/note.jpg`
+
+Point them at your own files, or pass your images through props.
 

@@ -22,7 +22,7 @@
     "disabled": "Disable the field and its typing.",
     "className": "Extra class for the root.",
     "inputClassName": "Extra class for the input.",
-    "autoPreview": "Site preview only: types an address, waits for its favicon, then clears it."
+    "autoPreview": "Demo mode — types an address, waits for its favicon, then clears it."
   },
   "tips": [
     "The default favicon comes from a third-party service; if it fails, two more sources and finally the domain's own `favicon.ico` are tried. Pass `faviconSrc` to skip both and serve icons from your own domain.",
@@ -33,5 +33,9 @@
     "`onDomainChange` fires after the same debounce, so you can store the domain without a call on every keystroke.",
     "`size`, `corner` and the three colors fit the field into a toolbar; all three colors follow the theme by default.",
     "With `disabled` the typing and the clear button are off; good for a form that is submitting."
-  ]
+  ],
+  "defaults": {
+    "placeholder": "\"Type a website address…\"",
+    "ariaLabel": "\"Website address search\""
+  }
 }

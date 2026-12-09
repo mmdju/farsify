@@ -74,8 +74,8 @@ export function Examples() {
 | `interactive` | `boolean` | `false` | — | Whether the user can change the level or it's read-only. |
 | `showValue` | `boolean` | `true` | — | Show the level number on the gauge itself. |
 | `disabled` | `boolean` | `false` | — | Disables dragging and the keyboard. |
-| `liquidColor` | `string` | `"#f5f5f5"` | — | Color of the liquid inside the tank. |
-| `glassColor` | `string` | `"#27272a"` | — | Glass color — that is, the empty tank background. |
+| `liquidColor` | `string` | `'#fafafa'` | — | Color of the liquid inside the tank. |
+| `glassColor` | `string` | `'#232323'` | — | Glass color — that is, the empty tank background. |
 | `width` | `number` | `88` | — | Gauge width, pixels. |
 | `height` | `number` | `180` | — | Gauge height, pixels. |
 | `radius` | `number` | `20` | — | Corner radius; it is itself constrained by the width and height. |
@@ -83,10 +83,10 @@ export function Examples() {
 | `viscosity` | `number` | `0.15` | — | Thickness of the liquid; the higher it is, the later it settles and the less it sloshes. Zero means immediately. |
 | `tilt` | `number` | `0.45` | — | How strongly the level tilts with movement velocity. |
 | `splash` | `number` | `0.42` | — | Velocity bounce coefficient when the level hits the top or bottom; higher means more splash. |
-| `unit` | `string` | `"٪"` | — | Display unit next to the number. |
-| `digits` | `"fa" \| "en"` (`fa` · `en`) | `"fa"` | — | Display digits on the gauge: Persian or Latin. |
-| `ariaLabel` | `string` | `"سطح مخزن"` | — | Screen reader label. |
-| `className` | `string` | `""` | — | Extra classes on the element itself. |
+| `unit` | `string` | `'%'` | — | Display unit next to the number. |
+| `digits` | `"fa" \| "en"` (`fa` · `en`) | `'fa'` | — | Display digits on the gauge: Persian or Latin. |
+| `ariaLabel` | `string` | `'Tank level'` | — | Screen reader label. |
+| `className` | `string` | — | — | Extra classes on the element itself. |
 
 ## Tips
 

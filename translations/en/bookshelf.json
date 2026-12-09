@@ -6,7 +6,7 @@
     "books": "The shelf's books (`title`, `author`, `cloth`, `foil`, `blurb`, `content` and optional `height`/`width`/`label`); defaults to the component's own five books with Persian text.",
     "series": "Series name; the header of the right-hand pages and the foot of each back cover.",
     "count": "How many of the first books on the shelf are shown; without it all of them, and `0` also means all (not none).",
-    "autoOpen": "Open the first book automatically — for the site's auto preview.",
+    "autoOpen": "Open the first book automatically — for the built-in demo.",
     "labels": "Shelf and page labels: accessible names for a spine and a book, the next and previous page buttons, plus the end-of-book heading and its closing hint.",
     "colors": "Colors of the book itself: paper, ink, ink for strong text, the folded corner and the shelf wood; any key left out falls back to the component default.",
     "shelfHeight": "Height of the shelf row in px.",
@@ -21,5 +21,8 @@
     "Each book's cover and spine are set with `cloth` and `foil`; the physical colors (cream paper, shelf wood) don't change with the theme but are variables `--bs-*` in `bookshelf.css` — it's a book, but its color is in your hands.",
     "On wide screens it expands as a two-page spread and on phones as single-page; the return to the shelf flies with `offset-path` and until it settles, its spine rotates into the row.",
     "With `prefers-reduced-motion` the book opens without animation and the flights are removed; the pages still turn."
-  ]
+  ],
+  "defaults": {
+    "series": "\"Reading room\""
+  }
 }

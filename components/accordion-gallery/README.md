@@ -76,9 +76,9 @@ export function Examples() {
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `items` | `Array<{ image: string; label?: string; link?: string; alt?: string }>` | `۵ عکسِ نمونه` | — | The gallery images; each is center-cropped inside its frame. `label` is the open frame's caption, `link` is the click destination and `alt` is the alternative text. |
+| `items` | `Array<{ image: string; label?: string; link?: string; alt?: string }>` | — | — | The gallery images; each is center-cropped inside its frame. `label` is the open frame's caption, `link` is the click destination and `alt` is the alternative text. |
 | `defaultIndex` | `number` | `2` | — | The frame that is open on the first render. It only affects that render; later changes have no effect — see `activeIndex` for live control. |
-| `activeIndex` | `number` | `—` | — | Controlled channel for external drivers (such as a desktop auto-tour). When you provide a value the active frame stays in sync, and when you don't the component stays uncontrolled and the user has direct control. |
+| `activeIndex` | `number` | — | — | Controlled channel for external drivers (such as a desktop auto-tour). When you provide a value the active frame stays in sync, and when you don't the component stays uncontrolled and the user has direct control. |
 | `accentColor` | `string` | `'#ffffff'` | — | Color of the bar beside the label and the focus ring of the frames. |
 | `overlayColor` | `string` | `'#060010'` | — | Color of the dark veil over the images and the gradient beneath the label. |
 | `textColor` | `string` | `'#ffffff'` | — | Text color of the labels. |
@@ -95,7 +95,7 @@ export function Examples() {
 | `trigger` | `'hover' \| 'click'` (`hover` · `click`) | `'hover'` | — | Whether a frame opens on pointer hover or on click. |
 | `showLabels` | `boolean` | `true` | — | Whether the open frame's label is shown. |
 | `grayscale` | `boolean` | `true` | — | Keep closed frames black and white so the open frame gains color. |
-| `className` | `string` | `''` | — | Extra class for the root. |
+| `className` | `string` | — | — | Extra class for the root. |
 
 ## Tips
 
@@ -104,4 +104,16 @@ export function Examples() {
 - Vertical orientation plus a high `expandRatio` works well for a column beside the page; the final height becomes 1.6 times `height`, so take the frame's placement into account.
 - The active frame at start with `defaultIndex`, and live driving with `activeIndex`; both are clamped when out of the list's range.
 - On narrow mobile (under 520px) the row turns into a vertical tiled layout by itself and the 3D tilt is off — as the default.
+
+## Demo images
+
+This component is shown with images on the website; those images are intentionally not part of this repository. Default paths used in the code and in the example above:
+
+- `/images/canyon.jpg`
+- `/images/ridge.jpg`
+- `/images/falls.jpg`
+- `/images/dusk.jpg`
+- `/images/skyline.jpg`
+
+Point them at your own files, or pass your images through props.
 

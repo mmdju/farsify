@@ -27,5 +27,6 @@
     "For frequently used switches, set `speed` around 70 so the motion is calmer; high speed is for switches the user \"plays\" with.",
     "If you set `stretch` to zero and `hoverScale` to 1, what's left is a clean ordinary switch — no stretching and no cursor reaction.",
     "You can also pass colors with a CSS variable: `trackOnColor=\"var(--color-brand)\"`."
-  ]
+  ],
+  "defaults": {}
 }

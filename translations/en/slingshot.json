@@ -10,7 +10,7 @@
     "markColor": "Color of the arrow inside the ball. Follows the theme unless set.",
     "ariaLabel": "Accessible name of the ball, for when the default Persian label does not fit the page.",
     "className": "Extra class for the stage.",
-    "autoPreview": "Site preview only: it plays the interaction on its own. Leave it off in normal use.",
+    "autoPreview": "Demo mode — it plays the interaction on its own. Leave it off in normal use.",
     "labels": "Accessible labels; currently only `ball`, the name of the ball.",
     "socketSize": "Radius of the socket and of the stretched band, in px.",
     "ballSize": "Radius of the ball in px; the physics and the edge collisions scale with it.",
@@ -25,5 +25,8 @@
     "The ball is a real focus target: arrow keys aim, Space or Enter throws, Escape puts the ball back. Keep `ariaLabel` short and in the page's language.",
     "Dust is drawn in `ballColor` and the band in `socketColor`, so both stay in tune when you flip the palette.",
     "Nothing is drawn outside the stage: the ball bounces off the stage edges, so a smaller one needs a softer throw to be playable."
-  ]
+  ],
+  "defaults": {
+    "ariaLabel": "\"Drag the ball and release; aim with the arrow keys and fire with Space\""
+  }
 }

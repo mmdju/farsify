@@ -53,13 +53,13 @@ export function GrayGallery() {
 | `dim` | `number` | `0.12` | — | Darkness behind the light. |
 | `glow` | `number` | `0.5` | — | The hue of the light that settles on the card under the spotlight. |
 | `borderGlow` | `number` | `1` | — | Glow of the card edges in their own hue. |
-| `reveal` | `"spotlight" \| "card"` (`spotlight` · `card`) | `"spotlight"` | — | A global light under the pointer, or each card coloring independently on hover. |
-| `aspectRatio` | `string` | `"3 / 2"` | — | Image ratio of the cards; such as "1 / 1" or "16 / 10". |
+| `reveal` | `"spotlight" \| "card"` (`spotlight` · `card`) | `'spotlight'` | — | A global light under the pointer, or each card coloring independently on hover. |
+| `aspectRatio` | `string` | `'3 / 2'` | — | Image ratio of the cards; such as "1 / 1" or "16 / 10". |
 | `cardRadius` | `number` | `22` | — | Corner radius of the cards. |
 | `showInfo` | `boolean` | `true` | — | The title and subtitle on the cards. |
 | `frame` | `boolean` | `false` | — | Glass frame around the grid. |
-| `theme` | `"dark" \| "light"` | `"dark"` | — | Palette of the frame and the tiles. |
-| `className` | `string` | `''` | — | Extra class for the root. |
+| `theme` | `"dark" \| "light"` (`dark` · `light`) | `'dark'` | — | Palette of the frame and the tiles. |
+| `className` | `string` | — | — | Extra class for the root. |
 
 ## Tips
 
@@ -68,4 +68,14 @@ export function GrayGallery() {
 - Halve `grayscale` so the gallery stays "colored by cool light" — it gives an appealing middle state that is neither black and white nor fully colored.
 - With a long `fadeOut`, the light's shutdown becomes drawn out and cinematic; with zero it is instant — for busy galleries instant is better.
 - It has no dependency and no permanent rAF loop: the light's falloff is a pre-built 13-stop gradient that only moves with two coordinate variables.
+
+## Demo images
+
+This component is shown with images on the website; those images are intentionally not part of this repository. Default paths used in the code and in the example above:
+
+- `/works/one.jpg`
+- `/works/two.jpg`
+- `/works/three.jpg`
+
+Point them at your own files, or pass your images through props.
 

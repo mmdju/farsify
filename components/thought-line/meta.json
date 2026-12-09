@@ -4,7 +4,9 @@
   "description": "A \"thinking\" bar that announces its steps one by one and finally settles and calms down.",
   "category": "status",
   "dependencies": [
-    "motion"
+    "clsx",
+    "motion",
+    "tailwind-merge"
   ],
   "interactionType": "Auto / Click to dismiss",
   "interactionNotes": "The line reveals the steps one by one, with a soft shimmer sliding over the current text. When it finishes, a thin colored line advances, the text fades slightly, and it takes on the done color. If collapsing is enabled, a click collapses and expands it.",
@@ -12,7 +14,7 @@
     {
       "name": "label",
       "type": "string",
-      "defaultValue": "\"در حال فکر کردن…\"",
+      "defaultValue": "Thinking…",
       "description": "The text shown while it is working."
     },
     {
@@ -28,7 +30,7 @@
     {
       "name": "glyph",
       "type": "ThoughtLineGlyph",
-      "defaultValue": "\"sparkle\"",
+      "defaultValue": "sparkle",
       "options": [
         "sparkle",
         "dot",
@@ -126,7 +128,7 @@
     {
       "name": "showTimer",
       "type": "boolean",
-      "defaultValue": "false",
+      "defaultValue": "true",
       "description": "Show the elapsed time."
     },
     {
@@ -137,7 +139,6 @@
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Extra class on the component container."
     },
     {
@@ -157,6 +158,6 @@
   ],
   "hasCss": true,
   "assets": [],
-  "lines": 489,
+  "lines": 492,
   "version": 1
 }

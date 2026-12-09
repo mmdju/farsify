@@ -4,7 +4,7 @@ A button that only fills while held; releasing early empties it, and the fill ed
 
 - **Category:** Buttons
 - **Interaction:** Hold / Keyboard / Touch
-- **Dependencies:** `motion`
+- **Dependencies:** `clsx`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/hold-button](https://farsifyui.ir/components/hold-button)
 - **Install ID:** `hold-button`
 
@@ -63,17 +63,17 @@ export function Examples() {
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `children` | `ReactNode` | `"برای حذف نگه دار"` | — | The button text in the normal state. |
-| `doneLabel` | `ReactNode` | `"حذف شد"` | — | The button text after the hold completes. |
+| `children` | `ReactNode` | `'Hold to delete'` | — | The button text in the normal state. |
+| `doneLabel` | `ReactNode` | `'Deleted'` | — | The button text after the hold completes. |
 | `icon` | `ReactNode` | — | — | Optional icon beside the normal text. |
 | `doneIcon` | `ReactNode` | — | — | Optional icon beside the done text. |
-| `backgroundColor` | `string` | `"#232323"` | — | Background of the button. |
-| `fillColor` | `string` | `"#fafafa"` | — | Color of the fill and the glow. |
-| `textColor` | `string` | `"#fafafa"` | — | Text color in the normal state. |
-| `fillTextColor` | `string` | `"#0a0a0a"` | — | Text color over the filled part. |
-| `size` | `"sm" \| "md" \| "lg"` (`sm` · `md` · `lg`) | `"md"` | — | Height and font size: 36 / 44 / 52 pixels. |
+| `backgroundColor` | `string` | `'#232323'` | — | Background of the button. |
+| `fillColor` | `string` | `'#fafafa'` | — | Color of the fill and the glow. |
+| `textColor` | `string` | `'#fafafa'` | — | Text color in the normal state. |
+| `fillTextColor` | `string` | `'#0a0a0a'` | — | Text color over the filled part. |
+| `size` | `"sm" \| "md" \| "lg"` (`sm` · `md` · `lg`) | `'md'` | — | Height and font size: 36 / 44 / 52 pixels. |
 | `radius` | `number` | `14` | — | Corner radius, pixels. |
-| `fillDirection` | `"right" \| "up"` (`right` · `up`) | `"right"` | — | Fill direction. In RTL, "right" is still the start edge and it does not flip. |
+| `fillDirection` | `"right" \| "up"` (`right` · `up`) | `'right'` | — | Fill direction. In RTL, "right" is still the start edge and it does not flip. |
 | `holdTime` | `number` | `2000` | — | How many milliseconds to hold for confirmation. |
 | `releaseTime` | `number` | `200` | — | Duration of emptying after release or when returning to idle. |
 | `pressScale` | `number` | `0.97` | — | Button scale while holding with the pointer. |
@@ -82,10 +82,10 @@ export function Examples() {
 | `glow` | `boolean` | `true` | — | Glow around the button while holding and when done. |
 | `resetAfter` | `number` | `1200` | — | How many milliseconds after confirming to return to idle; zero means never. |
 | `disabled` | `boolean` | `false` | — | Dims and ignores input. |
-| `autoPreview` | `boolean` | `false` | — | Site preview only: it runs the full hold-and-release cycle itself so the fill and the springy pop can be seen. |
+| `autoPreview` | `boolean` | `false` | — | Demo mode — it runs the full hold-and-release cycle itself so the fill and the springy pop can be seen. |
 | `onHold` | `() => void` | — | — | Called when the hold completes. |
 | `onTap` | `() => void` | — | — | Called when the release came before 250 milliseconds (a tap). |
-| `className` | `string` | `""` | — | Extra class for the root element. |
+| `className` | `string` | — | — | Extra class for the root element. |
 
 ## Tips
 

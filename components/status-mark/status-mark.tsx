@@ -34,6 +34,9 @@ import { animate, useMotionValue, useReducedMotion } from "motion/react";
 
 import "./status-mark.css";
 
+const useIsomorphicLayoutEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 const TEXT = {
   pending: "در انتظار",
   running: "در حال انجام",
@@ -130,7 +133,7 @@ export default function StatusMark({
     );
   };
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     writeDash();
     ringRef.current?.setAttribute(
       "stroke-dashoffset",

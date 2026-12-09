@@ -36,6 +36,9 @@ import {
   type RefObject,
 } from "react";
 
+const useIsomorphicLayoutEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 function pad2(value: number) {
   return toFaDigits(value.toString().padStart(2, "0"));
 }
@@ -124,7 +127,7 @@ function useOnScreen(ref: RefObject<Element | null>) {
 
 function useWidth(ref: RefObject<HTMLElement | null>) {
   const [width, setWidth] = useState(0);
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const element = ref.current;
     if (!element) return;
     const read = () => {

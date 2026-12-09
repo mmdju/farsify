@@ -35,5 +35,9 @@
     "Without WebGL2, a grid of the same images is shown instead of an empty canvas; the content and title are preserved.",
     "Under `prefers-reduced-motion` the intro and autoplay are turned off; manual dragging and the keys still work.",
     "For a lighter gallery, lower `count` and raise `tileSize`; for a dense mosaic, the reverse."
-  ]
+  ],
+  "defaults": {
+    "ariaLabel": "\"Image gallery\"",
+    "openLabel": "\"Open\""
+  }
 }

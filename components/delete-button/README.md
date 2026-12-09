@@ -4,7 +4,7 @@ A trash-can button that opens on click with the two options "Confirm" and "Cance
 
 - **Category:** Buttons
 - **Interaction:** Click / Keyboard
-- **Dependencies:** `motion`
+- **Dependencies:** `clsx`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/delete-button](https://farsifyui.ir/components/delete-button)
 - **Install ID:** `delete-button`
 
@@ -54,17 +54,17 @@ export function Examples() {
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `accent` | `string` | `"#e5484d"` | — | Color of the confirm check and the large check after deletion — the button's only touch of color. |
-| `disabled` | `boolean` | `false` | — | Dims the button and makes it inert; it neither opens nor has auto-preview. |
-| `autoPreview` | `boolean` | `false` | — | For the site preview only: it opens itself, confirms, and starts over. Leave it off in normal use. |
+| `accent` | `string` | `'#e5484d'` | — | Color of the confirm check and the large check after deletion — the button's only touch of color. |
+| `disabled` | `boolean` | `false` | — | Dims the button and makes it inert; it neither opens nor has auto-demo. |
+| `autoPreview` | `boolean` | `false` | — | Demo mode: it opens itself, confirms, and starts over. Leave it off in normal use. |
 | `onConfirm` | `() => void` | — | — | When confirm is pressed; at the moment the check settles. Hand the actual deletion work to this. |
 | `onCancel` | `() => void` | — | — | Called by the cross, a second click on the bin, or Escape. |
 | `className` | `string` | — | — | Extra class for the root box (whose width changes as it opens). |
-| `idleLabel` | `string` | `"حذف"` | — | Accessible name of the bin button while the panel is closed. |
-| `confirmLabel` | `string` | `"تأییدِ حذف"` | — | Accessible name of the confirm circle. |
-| `cancelLabel` | `string` | `"انصراف"` | — | Accessible name of the cancel circle. |
-| `doneLabel` | `string` | `"حذف شد"` | — | Text announced to screen readers once the deletion is confirmed. |
-| `canceledLabel` | `string` | `"لغو شد"` | — | Text announced to screen readers after the action is canceled. |
+| `idleLabel` | `string` | `'Delete'` | — | Accessible name of the bin button while the panel is closed. |
+| `confirmLabel` | `string` | `'Confirm delete'` | — | Accessible name of the confirm circle. |
+| `cancelLabel` | `string` | `'Cancel'` | — | Accessible name of the cancel circle. |
+| `doneLabel` | `string` | `'Deleted'` | — | Text announced to screen readers once the deletion is confirmed. |
+| `canceledLabel` | `string` | `'Cancelled'` | — | Text announced to screen readers after the action is canceled. |
 | `size` | `number` | `48` | — | Width and height of the button in px; the panel and icons scale by the same ratio. |
 | `radius` | `number` | `16` | — | Corner radius of the button and the panel in px. |
 | `icon` | `ReactNode` | — | — | Custom glyph in place of the bin; when omitted the animated bin is kept. |

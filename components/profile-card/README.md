@@ -48,16 +48,16 @@ export function SpeakerTile() {
 | `avatarUrl` | `string` | — | — | Portrait on the tile. |
 | `iconUrl` | `string` | — | — | Image for the hologram pattern; without it a soft gradient is used. |
 | `miniAvatarUrl` | `string` | — | — | Small round avatar next to the handle in the footer. |
-| `name` | `string` | `"نامِ تو"` | — | Name on the tile — the default is a placeholder, not an invented person. |
-| `title` | `string` | `"عنوانِ شغلی"` | — | Below the name. |
-| `handle` | `string` | `"username"` | — | The handle in the footer (without @; it is added for you). |
-| `status` | `string` | `"آنلاین"` | — | Status text below the handle. |
-| `statusColor` | `string` | `"#22c55e"` | — | Color of the status indicator. |
-| `contactText` | `string` | `"پیام"` | — | Text of the contact button. |
+| `name` | `string` | `'Your name'` | — | Name on the tile — the default is a placeholder, not an invented person. |
+| `title` | `string` | `'Job title'` | — | Below the name. |
+| `handle` | `string` | `'username'` | — | The handle in the footer (without @; it is added for you). |
+| `status` | `string` | `'Online'` | — | Status text below the handle. |
+| `statusColor` | `string` | `'#22c55e'` | — | Color of the status indicator. |
+| `contactText` | `string` | `'Message'` | — | Text of the contact button. |
 | `showUserInfo` | `boolean` | `true` | — | Whether the handle/status/contact footer is shown. |
 | `onContactClick` | `() => void` | — | — | Click of the contact button. |
 | `contactHref` | `string` | — | — | If passed, the contact button becomes a real link (new tab, `rel=noreferrer`). |
-| `theme` | `"dark" \| "light"` | `"dark"` | — | Frame and tile palette. |
+| `theme` | `"dark" \| "light"` (`dark` · `light`) | `'dark'` | — | Frame and tile palette. |
 | `backdropColor` | `string` | — | — | Background color of the tile; the hologram foil derives from how dark or light this color is. Omitting it means the theme tile. |
 | `radius` | `number` | `16` | — | Card corner radius. |
 | `holo` | `number` | `0.8` | — | Hologram layer intensity; 0 to 1. |
@@ -69,7 +69,7 @@ export function SpeakerTile() {
 | `mobileTiltSensitivity` | `number` | `5` | — | Gyroscope sensitivity. |
 | `intro` | `boolean` | `true` | — | The 1.4-second entry spring. |
 | `autoPreview` | `boolean` | `false` | — | Auto demo: an imaginary pointer slowly circles the card so tilt, glare and hologram are visible in non-interactive previews (bento/list). It turns off with `prefers-reduced-motion`. |
-| `className` | `string` | `''` | — | Extra class for the root. |
+| `className` | `string` | — | — | Extra class for the root. |
 
 ## Tips
 
@@ -78,4 +78,13 @@ export function SpeakerTile() {
 - The text defaults ("online"/"message") were made Persian; pass the Persian name and title from props and set the Persian line's `line-height` deliberately (1.25 for the name / 1.45 for the title — above the font ink).
 - On mobile you get two separate sensations: touching the card itself and — with `enableMobileTilt` — tilting the phone itself; the iOS permission pattern is automatic.
 - In the light theme the foil gets `invert(1) hue-rotate(180deg)` — pass the dark color pattern so it looks right in both themes.
+
+## Demo images
+
+This component is shown with images on the website; those images are intentionally not part of this repository. Default paths used in the code and in the example above:
+
+- `/avatar.jpg`
+- `/holo-pattern.png`
+
+Point them at your own files, or pass your images through props.
 

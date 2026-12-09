@@ -4,7 +4,9 @@
   "description": "A rotary dial with a comet tail: the arc fills by dragging, the indicator head leaves fading particles behind, and the number sits in the middle in fixed-width Persian digits.",
   "category": "inputs",
   "dependencies": [
-    "motion"
+    "clsx",
+    "motion",
+    "tailwind-merge"
   ],
   "interactionType": "Drag / Keyboard",
   "interactionNotes": "Press and drag around the circle to change the value; releasing with speed gives momentum, and a spring settles the value onto the nearest step with a slight bounce. In RTL zero is on the right and the value increases toward the left; in LTR it is the reverse. The arrow keys work too — in RTL `ArrowLeft` increases.",
@@ -40,11 +42,10 @@
     },
     {
       "name": "unit",
-      "type": "\"%\" | \"٪\" | \"°\" | \"dB\" | \"\"",
-      "defaultValue": "\"%\"",
+      "type": "\"%\" | \"°\" | \"dB\" | \"\"",
+      "defaultValue": "%",
       "options": [
         "%",
-        "٪",
         "°",
         "dB",
         ""
@@ -54,19 +55,19 @@
     {
       "name": "label",
       "type": "string",
-      "defaultValue": "\"مقدار\"",
+      "defaultValue": "Value",
       "description": "Accessible name of the dial."
     },
     {
       "name": "accent",
       "type": "string",
-      "defaultValue": "\"#f5f5f5\"",
+      "defaultValue": "#fafafa",
       "description": "Color of the filled arc."
     },
     {
       "name": "ink",
       "type": "string",
-      "defaultValue": "\"#fdfdfd\"",
+      "defaultValue": "#fafafa",
       "description": "Color of the centered number."
     },
     {
@@ -142,7 +143,6 @@
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Extra class for the root."
     }
   ],
@@ -154,6 +154,6 @@
   ],
   "hasCss": true,
   "assets": [],
-  "lines": 561,
+  "lines": 564,
   "version": 1
 }

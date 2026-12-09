@@ -36,6 +36,19 @@ import {
   type MotionStyle,
 } from "motion/react";
 
+let cursorHolds = 0;
+let savedCursor = "";
+function holdDragCursor() {
+  if (cursorHolds === 0) savedCursor = document.documentElement.style.cursor;
+  cursorHolds += 1;
+  document.documentElement.style.cursor = "ew-resize";
+}
+function releaseDragCursor() {
+  if (cursorHolds === 0) return;
+  cursorHolds -= 1;
+  if (cursorHolds === 0) document.documentElement.style.cursor = savedCursor;
+}
+
 export type ScrubFieldSize = "sm" | "md" | "lg";
 
 export interface ScrubFieldProps {
@@ -185,6 +198,7 @@ const ScrubField: React.FC<ScrubFieldProps> = ({
   const valueRef = useRef(value);
   const typingRef = useRef(false);
   const movedRef = useRef(false);
+  const cursorHeld = useRef(false);
   const endRef = useRef<(cancel?: boolean) => void>(() => {});
   const escRef = useRef<((e: KeyboardEvent) => void) | null>(null);
   const mounted = useRef(false);
@@ -338,7 +352,10 @@ const ScrubField: React.FC<ScrubFieldProps> = ({
       movedRef.current = true;
       g.x = e.clientX;
       setDragging(true);
-      document.documentElement.style.cursor = "ew-resize";
+      if (!cursorHeld.current) {
+        holdDragCursor();
+        cursorHeld.current = true;
+      }
     }
     const m = multiplierOf(e);
     if (m !== g.mult) {
@@ -361,7 +378,10 @@ const ScrubField: React.FC<ScrubFieldProps> = ({
     if (!g) return;
     drag.current = null;
     setDragging(false);
-    document.documentElement.style.cursor = "";
+    if (cursorHeld.current) {
+      releaseDragCursor();
+      cursorHeld.current = false;
+    }
     if (escRef.current) {
       window.removeEventListener("keydown", escRef.current);
       escRef.current = null;
@@ -436,7 +456,10 @@ const ScrubField: React.FC<ScrubFieldProps> = ({
 
   useEffect(
     () => () => {
-      document.documentElement.style.cursor = "";
+      if (cursorHeld.current) {
+        releaseDragCursor();
+        cursorHeld.current = false;
+      }
       if (escRef.current) window.removeEventListener("keydown", escRef.current);
     },
     [],

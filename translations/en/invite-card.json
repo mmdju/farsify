@@ -25,10 +25,17 @@
     "className": "Extra class for the outer container (it sits on a 375px width)."
   },
   "tips": [
-    "The card is always dark (`#1f2121`) and looks the same in both site themes — like a real ticket that does not change under light; the white sheen sits on that darkness with mix-blend-overlay.",
+    "The card is always dark (`#1f2121`) and looks the same in both light and dark themes — like a real ticket that does not change under light; the white sheen sits on that darkness with mix-blend-overlay.",
     "Tilt and sheen follow the mouse/pen, and holding a finger does the same on phones; vertical scrolling stays intact thanks to touch-action: pan-y — if the browser hands the gesture to scrolling, the card quietly returns to rest — but with Tab you get a fainter sheen and the focus ring.",
     "For your own branded ticket, usually `title`, `description`, `logo` and `image` are enough; `tilt`/`glow`/`stiffness`/`damping` give the default motion personality.",
     "Variant identities are distinguishable even at rest by corner roundness (classic 16, bold 6, energetic 10, calm 24).",
     "Under `prefers-reduced-motion` the card does not tilt, but the sheen remains on hover and focus — a holographic touch experience without motion."
-  ]
+  ],
+  "defaults": {
+    "imageAlt": "\"Card background photo\"",
+    "title": "\"Farsify\"",
+    "description": "\"Invitation\"",
+    "logoAlt": "\"Logo\"",
+    "ariaLabel": "\"Invitation card\""
+  }
 }

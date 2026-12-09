@@ -35,6 +35,9 @@ import { animate, useMotionValue, useReducedMotion } from "motion/react";
 
 import "./comet-dial.css";
 
+const useIsomorphicLayoutEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 const R = 80;
 const DEAD = 44;
 const K = 12;
@@ -473,7 +476,7 @@ export default function CometDial({
     wake();
   };
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const L = loop.current;
     L.text = "";
     L.valueText = "";

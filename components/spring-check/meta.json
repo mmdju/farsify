@@ -12,7 +12,7 @@
     {
       "name": "label",
       "type": "ReactNode",
-      "defaultValue": "\"انجام شد\"",
+      "defaultValue": "Done",
       "description": "The text next to the box; it can be any node, not just a string."
     },
     {
@@ -121,6 +121,6 @@
   ],
   "hasCss": true,
   "assets": [],
-  "lines": 232,
+  "lines": 235,
   "version": 1
 }

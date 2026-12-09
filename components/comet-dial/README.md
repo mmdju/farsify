@@ -4,7 +4,7 @@ A rotary dial with a comet tail: the arc fills by dragging, the indicator head l
 
 - **Category:** Inputs
 - **Interaction:** Drag / Keyboard
-- **Dependencies:** `motion`
+- **Dependencies:** `clsx`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/comet-dial](https://farsifyui.ir/components/comet-dial)
 - **Install ID:** `comet-dial`
 
@@ -65,10 +65,10 @@ export function Examples() {
 | `min` | `number` | `0` | — | Minimum value. |
 | `max` | `number` | `100` | — | Maximum value. |
 | `step` | `number` | `1` | — | Value step. |
-| `unit` | `"%" \| "٪" \| "°" \| "dB" \| ""` (`%` · `٪` · `°` · `dB` · ``) | `"%"` | — | The unit next to the number; an empty string means no unit. |
-| `label` | `string` | `"مقدار"` | — | Accessible name of the dial. |
-| `accent` | `string` | `"#f5f5f5"` | — | Color of the filled arc. |
-| `ink` | `string` | `"#fdfdfd"` | — | Color of the centered number. |
+| `unit` | `"%" \| "°" \| "dB" \| ""` (`%` · `°` · `dB` · ``) | `'%'` | — | The unit next to the number; an empty string means no unit. |
+| `label` | `string` | `'Value'` | — | Accessible name of the dial. |
+| `accent` | `string` | `'#fafafa'` | — | Color of the filled arc. |
+| `ink` | `string` | `'#fafafa'` | — | Color of the centered number. |
 | `size` | `number` | `250` | — | Dial side length, pixels. |
 | `sweep` | `number` | `320` | — | Arc extent, degrees. |
 | `thickness` | `number` | `5` | — | Rail thickness, pixels. |
@@ -81,7 +81,7 @@ export function Examples() {
 | `disabled` | `boolean` | `false` | — | Dimmed and unresponsive to input. |
 | `onChange` | `(value: number) => void` | — | — | Called on every change. |
 | `onChangeEnd` | `(value: number, detail: { velocity: number; bounce: number }) => void` | — | — | When the motion ends; it also reports velocity and bounce. |
-| `className` | `string` | `""` | — | Extra class for the root. |
+| `className` | `string` | — | — | Extra class for the root. |
 
 ## Tips
 

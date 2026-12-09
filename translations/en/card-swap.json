@@ -26,14 +26,14 @@
     "theme": "Palette of the tile, border and dimming; it can also be changed with `--swap-*` variables.",
     "onCardClick": "A click on any card (even the back ones).",
     "onChange": "On every swap of the front card.",
-    "className": "Extra class for the root.",
-    "customClass": "Extra class on the card container."
+    "className": "Extra class for the root."
   },
   "tips": [
     "The root fits itself into any box: `fit()` measures the container's width/height ratio and scales the whole stack — in a list card and bento it hosts with no configuration at all.",
     "The drag path builds the next card's entry direction: drag from below so the next card comes in from below — the same feel as a real stack of paper.",
     "Set `hoverSpread` to zero and raise `dim` for a quiet, deep stack; for a product showcase, a high `hoverSpread` and a negative `skewAmount` give a shelf feel.",
     "The stack opens up and to the right — the default look and not mirrored; the title on the card sits in Persian and RTL. If you ever want the stack to open to the left, make the sign of `cardDistance` negative rather than mirroring the whole engine.",
-    "With `children` and `<Card>` you build any content; `onCardClick` is called even for the back cards."
+    "With `children` and `<Card>` you build any content; `onCardClick` is called even for the back cards.",
+    "Each inner `<Card>` accepts `customClass`; put a card's extra classes there, not on `CardSwap`."
   ]
 }

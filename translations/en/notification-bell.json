@@ -24,5 +24,8 @@
     "The badge sits on the `inline-end` side — in Persian that means the top-left corner. If the `dir` prop on the parent changes, it mirrors itself.",
     "The remaining `<button>` props (such as `onClick` and `aria-label`) go straight to the button; for a custom label, replace the default screen-reader text with `aria-label`.",
     "With `prefers-reduced-motion` the rattle and rolling are removed: the badge appears and the digits jump in place, but the counting logic is untouched."
-  ]
+  ],
+  "defaults": {
+    "labels": "{ idle: \"Notifications\", unread: \"Notifications, {count} unread\" }"
+  }
 }

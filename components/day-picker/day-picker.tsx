@@ -24,7 +24,7 @@ function formatFa(value: number, decimals = 0) {
   );
 }
 
-import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Check, ChevronsUpDown } from "lucide-react";
 
@@ -113,6 +113,7 @@ export function DayPicker({
   autoPreview = false,
   className,
 }: DayPickerProps) {
+  const uid = useId();
   const reduceMotion = useReducedMotion();
   const transition = reduceMotion ? { duration: 0 } : spring;
   const days = week.map((item, index) => ({
@@ -264,7 +265,7 @@ export function DayPicker({
                 <motion.div
                   layout
                   transition={transition}
-                  layoutId="day-picker-options"
+                  layoutId={`day-picker-options-${uid}`}
                   className="absolute h-full w-full rounded-3xl bg-background"
                   style={radius !== undefined ? { borderRadius: radius } : undefined}
                 />
@@ -293,7 +294,7 @@ export function DayPicker({
                     >
                       {frequency === item.id && (
                         <motion.span
-                          layoutId="day-picker-selected"
+                          layoutId={`day-picker-selected-${uid}`}
                           transition={transition}
                           style={{
                             ...(accentColor
@@ -317,7 +318,7 @@ export function DayPicker({
                   key="confirm"
                   type="button"
                   disabled={disabled}
-                  layoutId="day-picker-button"
+                  layoutId={`day-picker-button-${uid}`}
                   onClick={() => {
                     if (disabled) return;
                     setIsDayRowOpen(false);
@@ -360,7 +361,7 @@ export function DayPicker({
               <motion.span
                 layout
                 transition={transition}
-                layoutId="day-picker-options"
+                layoutId={`day-picker-options-${uid}`}
                 className="absolute h-full w-full rounded-3xl bg-background"
                 style={radius !== undefined ? { borderRadius: radius } : undefined}
               />
@@ -373,7 +374,7 @@ export function DayPicker({
               <AnimatePresence initial={false}>
                 <motion.span
                   key="chevron"
-                  layoutId="day-picker-button"
+                  layoutId={`day-picker-button-${uid}`}
                   style={mutedStyle}
                   className="relative flex h-fit w-fit items-center justify-center px-3 pe-2 py-2.5 text-muted-foreground"
                 >
@@ -416,7 +417,7 @@ export function DayPicker({
                 <span className="relative z-10">{item.short}</span>
                 {index === day && (
                   <motion.span
-                    layoutId="day-picker-day"
+                    layoutId={`day-picker-day-${uid}`}
                     transition={transition}
                     style={radius !== undefined ? { borderRadius: radius } : undefined}
                     className="absolute inset-0 h-full w-full rounded-3xl bg-accent"

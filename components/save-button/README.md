@@ -4,7 +4,7 @@ A save button that owns its own state: a muted saving face with a spinning badge
 
 - **Category:** Buttons
 - **Interaction:** Click / Keyboard
-- **Dependencies:** `motion`, `lucide-react`
+- **Dependencies:** `clsx`, `lucide-react`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/save-button](https://farsifyui.ir/components/save-button)
 - **Install ID:** `save-button`
 
@@ -55,20 +55,20 @@ export function Examples() {
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `onSave` | `() => void \| Promise<void>` | — | — | Called when the button is pressed. Return a promise and the loading state lasts exactly until it settles; a rejection returns the button to idle. |
-| `idleLabel` | `string` | `"ذخیره"` | — | Label in the idle state. |
-| `loadingLabel` | `string` | `"در حال ذخیره"` | — | Label while the save is running. |
-| `successLabel` | `string` | `"ذخیره شد"` | — | Label after a successful save. |
+| `idleLabel` | `string` | `'Save'` | — | Label in the idle state. |
+| `loadingLabel` | `string` | `'Saving'` | — | Label while the save is running. |
+| `successLabel` | `string` | `'Saved'` | — | Label after a successful save. |
 | `loadingMs` | `number` | `1200` | — | How long the loading state lasts when `onSave` returns nothing. |
 | `successMs` | `number` | `2000` | — | How long the success state stays before the button returns to idle, milliseconds. |
-| `backgroundColor` | `string` | `"#232323"` | — | Button surface. |
-| `textColor` | `string` | `"#fafafa"` | — | Label and icon color. |
-| `successColor` | `string` | `"#22c55e"` | — | Badge color in the success state. |
+| `backgroundColor` | `string` | `'#232323'` | — | Button surface. |
+| `textColor` | `string` | `'#fafafa'` | — | Label and icon color. |
+| `successColor` | `string` | `'#22c55e'` | — | Badge color in the success state. |
 | `disabled` | `boolean` | `false` | — | Dims the button and blocks input. |
-| `autoPreview` | `boolean` | `false` | — | Site preview only — the button saves, shows the tick and repeats by itself. Leave it off in normal use; `onSave` never fires while it runs. |
+| `autoPreview` | `boolean` | `false` | — | Demo mode — the button saves, shows the tick and repeats by itself. Leave it off in normal use; `onSave` never fires while it runs. |
 | `ariaLabel` | `string` | — | — | Accessible name, for when you do not want the visible label alone to name the button. |
 | `className` | `string` | — | — | Extra class for the root wrapper. |
-| `errorLabel` | `string` | `"ذخیره نشد"` | — | Label shown when `onSave` rejects. |
-| `errorColor` | `string` | `"#e5484d"` | — | Badge color in the error state. |
+| `errorLabel` | `string` | `'Not saved'` | — | Label shown when `onSave` rejects. |
+| `errorColor` | `string` | `'#e5484d'` | — | Badge color in the error state. |
 | `icon` | `LucideIcon` | — | — | Icon of the success badge; leave it out to keep the default tick. |
 | `radius` | `number` | — | — | Corner rounding of the button, in px; omit it to keep a fully pill shape. |
 | `paddingX` | `number` | — | — | Horizontal padding inside the button, in px; omit it to keep the `px-8` default. |

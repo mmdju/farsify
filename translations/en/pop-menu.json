@@ -22,6 +22,9 @@
   "tips": [
     "Icons can be any node; a simple svg with a 24 viewBox is enough — the component itself has no icon dependency.",
     "`danger` does not just turn red; selecting it also closes the menu — suitable for any one-way action such as exit and delete.",
-    "Anchor the button with `className=\"absolute ...\"` and the menu opens from that same point like a popover; the site preview does exactly this."
-  ]
+    "Anchor the button with `className=\"absolute ...\"` and the menu opens from that same point like a popover; the live demo does exactly this."
+  ],
+  "defaults": {
+    "ariaLabel": "\"Menu\""
+  }
 }

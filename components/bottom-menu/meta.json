@@ -4,8 +4,10 @@
   "description": "A bottom toolbar where every icon owns a small panel above it: notes and capture shortcuts, a search field with quick filters, notification categories, account links, and a theme switch. Moving between icons morphs the panel's width and height while the old content blurs out and the new one sharpens in.",
   "category": "navigation",
   "dependencies": [
+    "clsx",
+    "lucide-react",
     "motion",
-    "lucide-react"
+    "tailwind-merge"
   ],
   "interactionType": "Click / Outside click / Keyboard",
   "interactionNotes": "Click an icon to open its panel; click the same icon again, click anywhere outside or press Escape to close it. Picking another icon swaps the panel in place: the old content fades out with a blur while the panel's width and height spring to the new size, so the bar never jumps. Icons report `aria-expanded`, the theme choices use `aria-pressed`, and every control has a visible focus ring.",
@@ -14,66 +16,59 @@
       "name": "autoPreview",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "Site preview only — the toolbar tours its own panels and closes again. Leave it off in normal use."
+      "description": "Demo mode — the toolbar tours its own panels and closes again. Leave it off in normal use."
     },
     {
       "name": "accentColor",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Tint of the active icon and the picked theme row; mixed into the page, so any accent stays readable in both themes."
     },
     {
       "name": "mainNav",
       "type": "{ view: BottomMenuView; label: string; icon?: LucideIcon }[]",
-      "defaultValue": "MAIN_NAV",
       "description": "Buttons of the bottom bar in order; each icon is optional and falls back to the default icon of its panel."
     },
     {
       "name": "homeItems",
       "type": "{ text: string; icon?: LucideIcon }[]",
-      "defaultValue": "HOME_ITEMS",
       "description": "Rows of the add panel, each with optional icon."
     },
     {
       "name": "searchOptions",
       "type": "{ text: string; icon?: LucideIcon }[]",
-      "defaultValue": "SEARCH_OPTIONS",
       "description": "Quick filter buttons that sit under the search field."
     },
     {
       "name": "notificationTypes",
       "type": "string[]",
-      "defaultValue": "NOTIFICATION_TYPES",
       "description": "Category rows of the notifications panel."
     },
     {
       "name": "profileLinks",
       "type": "string[]",
-      "defaultValue": "PROFILE_LINKS",
       "description": "Links listed in the account panel above the logout button."
     },
     {
       "name": "themeOptions",
       "type": "{ key: BottomMenuTheme; text: string; icon?: LucideIcon }[]",
-      "defaultValue": "THEME_OPTIONS",
       "description": "Choices of the theme panel; `key` is the theme that row selects."
     },
     {
       "name": "searchPlaceholder",
       "type": "string",
-      "defaultValue": "\"جستجو…\"",
+      "defaultValue": "Search…",
       "description": "Placeholder text of the search field."
     },
     {
       "name": "searchLabel",
       "type": "string",
-      "defaultValue": "\"جستجو\"",
+      "defaultValue": "Search",
       "description": "Accessible name of the search field."
     },
     {
       "name": "logoutLabel",
       "type": "string",
-      "defaultValue": "\"خروج\"",
+      "defaultValue": "Log out",
       "description": "Text of the logout button at the bottom of the account panel."
     },
     {
@@ -92,7 +87,7 @@
     {
       "name": "defaultView",
       "type": "BottomMenuState",
-      "defaultValue": "\"default\"",
+      "defaultValue": "default",
       "options": [
         "default",
         "home",
@@ -121,7 +116,7 @@
     {
       "name": "defaultTheme",
       "type": "BottomMenuTheme",
-      "defaultValue": "\"light\"",
+      "defaultValue": "light",
       "options": [
         "light",
         "dark",
@@ -137,19 +132,16 @@
     {
       "name": "surfaceColor",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Background color of the bar and its panels; empty keeps the theme color."
     },
     {
       "name": "textColor",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Text color of the bar and its panels; empty keeps the theme color."
     },
     {
       "name": "mutedColor",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Color of the inactive labels and icons; empty keeps the theme color."
     },
     {
@@ -161,19 +153,18 @@
     {
       "name": "ariaLabel",
       "type": "string",
-      "defaultValue": "\"منوی پایین\"",
+      "defaultValue": "Bottom menu",
       "description": "Accessible name of the whole menu group."
     },
     {
       "name": "toolbarLabel",
       "type": "string",
-      "defaultValue": "\"منوی پایین\"",
+      "defaultValue": "Bottom menu",
       "description": "Accessible name of the toolbar itself."
     },
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Extra class for the root wrapper."
     }
   ],
@@ -182,11 +173,11 @@
     "Every panel is described at the top of the file as a plain array, so changing labels, icons or adding a sixth icon is a data edit rather than a JSX edit.",
     "The panel measures itself with a hidden copy of the content, so the size animation needs no measuring library and no explicit widths from you.",
     "Colors are shadcn tokens (`background`, `border`, `muted`, `accent`, `foreground`, `destructive`), so it follows the project's light and dark themes with no extra wiring.",
-    "The theme row only highlights the choice in its own state; connect it to your theme provider when you want the click to change the site.",
+    "The theme row only highlights the choice in its own state; connect it to your theme provider when you want the click to change the page theme.",
     "The panel closes on Escape as well as on an outside click, so the bar never traps the keyboard."
   ],
   "hasCss": false,
   "assets": [],
-  "lines": 568,
+  "lines": 578,
   "version": 1
 }

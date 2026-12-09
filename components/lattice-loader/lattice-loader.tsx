@@ -34,6 +34,9 @@ import {
 
 import "./lattice-loader.css";
 
+const useIsomorphicLayoutEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 type LatticeGrid = 3 | 4;
 
 const PATTERNS: Record<
@@ -243,7 +246,7 @@ export function LatticeLoader({
     });
   };
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (elapsed != null) {
       paint(Math.round(elapsed * 10));
       return undefined;

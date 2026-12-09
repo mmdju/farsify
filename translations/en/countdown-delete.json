@@ -10,7 +10,7 @@
     "softColor": "Background of the cancel pill while the countdown runs.",
     "onCountdownEnd": "Fires once when the countdown reaches zero, right before the button reverts to its delete state. Hand the actual deletion work to this.",
     "className": "Extra class for the root box.",
-    "autoPreview": "Site preview only — the button counts down to zero and returns by itself. Leave it off in normal use; `onCountdownEnd` never fires while it runs.",
+    "autoPreview": "Demo mode — the button counts down to zero and returns by itself. Leave it off in normal use; `onCountdownEnd` never fires while it runs.",
     "ariaLabel": "Accessible label of the delete pill; the cancel pill takes its own `cancelLabel`.",
     "surfaceColor": "Soft surface of the cancel pill; when empty it uses `softColor`.",
     "textColor": "Color of the text and icon on the red surface; when empty they are white.",
@@ -24,5 +24,9 @@
     "Keep the countdown short (3 to 10 seconds): long waits read as the app being stuck.",
     "Match `deleteColor` to your danger token and pick a `softColor` that is a light tint of it, so the cancel state still whispers the same danger.",
     "Under `prefers-reduced-motion` the morph, the word cascade and the fades all become instant swaps; only the countdown itself keeps ticking."
-  ]
+  ],
+  "defaults": {
+    "deleteLabel": "\"Delete account\"",
+    "cancelLabel": "\"Cancel deletion\""
+  }
 }

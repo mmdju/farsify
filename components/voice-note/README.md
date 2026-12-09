@@ -50,12 +50,12 @@ export function DenseRecorder() {
 | `gain` | `number` | `60` | — | How tall a level draws, 0 to 100; at 0 the wave flattens to dots. |
 | `bounce` | `number` | `40` | — | How far the pill overshoots the width it opens and closes to, 0 to 100; 0 widens without a bounce. |
 | `corner` | `number` | `28` | — | Corner radius, px. The default is half the height, a full pill; the play disc follows the same curve. |
-| `surfaceColor` | `string` | `"#232323"` | — | Pill surface. |
-| `textColor` | `string` | `"#fafafa"` | — | Label, icons and the play disc, and the colour the pill's edge is mixed from. |
-| `waveColor` | `string` | `"#8f8f94"` | — | The bars while recording and the recorded ones in the clip. |
-| `accentColor` | `string` | `"#e5484d"` | — | The recording dot, and the mark once the take is armed for the throw. |
-| `className` | `string` | `—` | — | Extra class for the wrapper. |
-| `autoPreview` | `boolean` | `false` | — | Site preview only: it plays the interaction on its own. Leave it off in normal use. |
+| `surfaceColor` | `string` | `'#232323'` | — | Pill surface. |
+| `textColor` | `string` | `'#fafafa'` | — | Label, icons and the play disc, and the color the pill's edge is mixed from. |
+| `waveColor` | `string` | `'#8f8f94'` | — | The bars while recording and the recorded ones in the clip. |
+| `accentColor` | `string` | `'#e5484d'` | — | The recording dot, and the mark once the take is armed for the throw. |
+| `className` | `string` | — | — | Extra class for the wrapper. |
+| `autoPreview` | `boolean` | `false` | — | Demo mode — it plays the interaction on its own. Leave it off in normal use. |
 | `labels` | `{ idle?: string; holdAria?: string; recordingAria?: string; play?: string; pause?: string; delete?: string; cancel?: string; cancelArmed?: string }` | `{}` | — | Replacement text and accessible names for the idle prompt and its hold instruction, the recording state, play and pause, delete, and both cancel hints. |
 | `minDuration` | `number` | `500` | — | Shortest take that is kept, in milliseconds; anything shorter is treated as a tap and dropped. |
 | `maxDuration` | `number` | `30000` | — | Longest recording before it stops itself, in milliseconds. |

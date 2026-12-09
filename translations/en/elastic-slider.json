@@ -1,7 +1,7 @@
 {
   "description": "A slider that thickens under the pointer and, if you pull past either end, stretches like a rubber band and springs back.",
   "interactionType": "Drag / Click / Keyboard / Mouse wheel",
-  "interactionNotes": "Drag or click on the track; the track thickens under your finger and, if you pull past either end, it stretches and then springs back. In right-to-left the track fills from the **right** and the arrow keys are mirrored too (left = more); in vertical mode it fills from the bottom. The mouse wheel (when `wheel` is on) and the Home/End keys can change the value as well.",
+  "interactionNotes": "Drag or click on the track; the track thickens under your finger and, if you pull past either end, it stretches and then springs back. In RTL the track fills from the **right** and the arrow keys are mirrored too (left = more); in vertical mode it fills from the bottom. The mouse wheel (when `wheel` is on) and the Home/End keys can change the value as well.",
   "props": {
     "value": "Controlled value. Omit it for the value to be internal.",
     "defaultValue": "Starting value when it is not controlled.",
@@ -30,7 +30,7 @@
     "jumpToClick": "A click on the track puts the value right there; off means it drags from the current value.",
     "wheel": "Let the mouse wheel change the value (it captures scrolling over the track).",
     "trackColor": "Color of the empty groove.",
-    "rangeColor": "Color of the fill; in the demo the default is the theme's mono and the variants add an accent.",
+    "rangeColor": "Color of the fill. The default is `currentColor`, so it follows the text color; pass a token or an accent color to override it.",
     "iconColor": "Color of the icons outside the track.",
     "contentColor": "Color of the number/icon/tick over the empty groove.",
     "fillContentColor": "Color of the content over the fill; `auto` picks opaque ink from the brightness of the fill color.",
@@ -43,10 +43,13 @@
     "style": "Inline style; it is applied after the color variables."
   },
   "tips": [
-    "In right-to-left the track fills from the right; the left key means 'more'. The same convention holds in `wake-slider`.",
+    "In RTL the track fills from the right; the left key means 'more'. The same convention holds in `wake-slider`.",
     "For a two-sided fill (like camera exposure), set `fillFrom` to the middle of the range and turn `thumb` on.",
     "For an inside icon, take `thickness` to around 40px; otherwise the icons get clipped in a thin track.",
     "With `ticks={[0]}` you show only the zero dot; a numeric `ticks` brings in every step.",
     "If the mouse wheel should scroll the page, leave `wheel` off (the default)."
-  ]
+  ],
+  "defaults": {
+    "ariaLabel": "\"Slider\""
+  }
 }

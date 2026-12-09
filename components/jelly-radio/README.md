@@ -48,15 +48,15 @@ export function VolumeLevel() {
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `items` | `JellyRadioItem[]` | `["خاموش", "کم", "متوسط", "زیاد", "بیشینه"]` | — | The options; you can pass strings, or objects with value, label, icon and disabled. |
+| `items` | `JellyRadioItem[]` | `["Off", "Low", "Medium", "High", "Max"]` | — | The options; you can pass strings, or objects with value, label, icon and disabled. |
 | `value` | `string` | — | — | Controlled value. If you want uncontrolled, do not pass this and pass defaultValue instead. |
 | `defaultValue` | `string` | — | — | The selected option in uncontrolled mode; defaults to the first option. |
 | `onChange` | `(value: string, index: number) => void` | — | — | Returns the new option's value and index on every selection. |
-| `size` | `sm \| md \| lg` (`sm` · `md` · `lg`) | `md` | — | Chip size: sm 28, md 36 and lg 44 pixels. |
-| `chipColor` | `string` | `#232323` | — | Background color of the inactive chips. |
-| `activeColor` | `string` | `#fafafa` | — | Background color of the selected chip. |
-| `textColor` | `string` | `#fafafa` | — | Text color of the inactive chips; the same color is used when the pointer moves over them. |
-| `activeTextColor` | `string` | `#0a0a0a` | — | Text color of the selected chip. |
+| `size` | `sm \| md \| lg` (`sm` · `md` · `lg`) | `'md'` | — | Chip size: sm 28, md 36 and lg 44 pixels. |
+| `chipColor` | `string` | `'#232323'` | — | Background color of the inactive chips. |
+| `activeColor` | `string` | `'#fafafa'` | — | Background color of the selected chip. |
+| `textColor` | `string` | `'#fafafa'` | — | Text color of the inactive chips; the same color is used when the pointer moves over them. |
+| `activeTextColor` | `string` | `'#0a0a0a'` | — | Text color of the selected chip. |
 | `gap` | `number` | `8` | — | Spacing between chips, in pixels. |
 | `radius` | `number` | `18` | — | Corner radius of the chips; for a fully pill-shaped chip, pass half the height. |
 | `swell` | `number` | `0.2` | — | How much larger the active chip grows, relative to its own size. |
@@ -67,8 +67,8 @@ export function VolumeLevel() {
 | `stagger` | `number` | `22` | — | Time offset at which each neighbour starts moving, in milliseconds. |
 | `stiffness` | `number` | `580` | — | Spring stiffness; lower means softer and slower. |
 | `disabled` | `boolean` | `false` | — | Disables and dims the whole group. |
-| `ariaLabel` | `string` | `گزینه‌ها` | — | Group label for screen readers; keep it close to the question's topic. |
-| `className` | `string` | `""` | — | Extra class on the group root; for custom spacing or width. |
+| `ariaLabel` | `string` | `'Options'` | — | Group label for screen readers; keep it close to the question's topic. |
+| `className` | `string` | — | — | Extra class on the group root; for custom spacing or width. |
 
 ## Tips
 

@@ -15,13 +15,12 @@
     {
       "name": "items",
       "type": "PinnedListItem[]",
-      "defaultValue": "—",
+      "required": true,
       "description": "Items to render; `id` must be unique and is used as the React key."
     },
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "—",
       "description": "Extra class for the list wrapper, such as a max width."
     },
     {
@@ -33,13 +32,13 @@
     {
       "name": "pinnedLabel",
       "type": "string",
-      "defaultValue": "\"سنجاق‌شده‌ها\"",
+      "defaultValue": "Pinned",
       "description": "Heading above the pinned rows."
     },
     {
       "name": "allLabel",
       "type": "string",
-      "defaultValue": "\"همهٔ موارد\"",
+      "defaultValue": "All items",
       "description": "Heading above the rest of the rows."
     },
     {
@@ -69,7 +68,7 @@
     {
       "name": "size",
       "type": "\"sm\" | \"md\" | \"lg\"",
-      "defaultValue": "\"md\"",
+      "defaultValue": "md",
       "options": [
         "sm",
         "md",
@@ -80,7 +79,7 @@
     {
       "name": "pinColor",
       "type": "string",
-      "defaultValue": "\"var(--foreground)\"",
+      "defaultValue": "var(--foreground)",
       "description": "Fill of the pin button while an item is pinned."
     },
     {
@@ -98,14 +97,13 @@
     {
       "name": "onChange",
       "type": "(pinnedIds: string[]) => void",
-      "defaultValue": "—",
       "description": "Reports the pinned ids after every change."
     },
     {
       "name": "autoPreview",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "Site preview only: pins two items, then unpins them."
+      "description": "Demo mode — pins two items, then unpins them."
     }
   ],
   "tips": [

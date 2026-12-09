@@ -4,7 +4,7 @@ A photo-backed accordion styled like an OS launcher: the open item widens into a
 
 - **Category:** Showcase
 - **Interaction:** Auto-play / Click / Keyboard
-- **Dependencies:** `motion`
+- **Dependencies:** `clsx`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/accordion-os](https://farsifyui.ir/components/accordion-os)
 - **Install ID:** `accordion-os`
 
@@ -52,23 +52,23 @@ export function Examples() {
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `items` | `Array<{ id?: string \| number; title: string; badge?: string; claim: string; image: string; alt?: string }>` | `۵ آیتمِ نمونه` | — | The accordion entries; `title` is the pill label, `badge` is the small index shown on the open pill, `claim` is the line of copy revealed under the title, `image` is the full-bleed photo shown while the item is open and `alt` is its alternative text. |
-| `staticImage` | `string` | `پس‌زمینهٔ SVGِ نمونه` | — | The photo shown while every item is closed — the resting backdrop behind the title pills. |
+| `items` | `Array<{ id?: string \| number; title: string; badge?: string; claim: string; image: string; alt?: string }>` | — | — | The accordion entries; `title` is the pill label, `badge` is the small index shown on the open pill, `claim` is the line of copy revealed under the title, `image` is the full-bleed photo shown while the item is open and `alt` is its alternative text. |
+| `staticImage` | `string` | — | — | The photo shown while every item is closed — the resting backdrop behind the title pills. |
 | `defaultActiveIndex` | `number \| null` | `0` | — | The item open on the first render; pass `null` to start with everything closed. It only affects that render — later changes have no effect. |
-| `className` | `string` | `''` | — | Extra class for the root. |
+| `className` | `string` | — | — | Extra class for the root. |
 | `containerHeight` | `number \| string` | `520` | — | Height of the card in pixels, or any CSS height. |
 | `containerWidth` | `number \| string` | `840` | — | Width of the card in pixels, or any CSS width; the card never grows past its container. |
 | `autoPlay` | `boolean` | `true` | — | Whether the open item advances on its own. |
 | `autoPlayInterval` | `number` | `3500` | — | Milliseconds between auto-play steps, clamped to at least 500. |
 | `pauseOnHover` | `boolean` | `true` | — | Pause auto-play while the pointer is over the card. |
 | `onItemChange` | `(index: number \| null) => void` | — | — | Called with the open item's index whenever it changes, or `null` when everything is closed. |
-| `prevLabel` | `string` | `"قبلی"` | — | Accessible label of the previous button in the corner deck. |
-| `nextLabel` | `string` | `"بعدی"` | — | Accessible label of the next button in the corner deck. |
-| `ariaLabel` | `string` | `"آکاردئونِ مراحلِ سفر"` | — | Accessible name of the card's group region. |
-| `staticImageAlt` | `string` | `"کمپ در غروبِ کوهستان"` | — | Alternative text for the backdrop photo shown while no item is open. |
-| `surfaceColor` | `string` | `""` | — | Card surface color; when empty the theme surface is used. |
-| `textColor` | `string` | `""` | — | Text color of the card; when empty the theme text color is used. |
-| `accentColor` | `string` | `""` | — | Background of the icon disc on the open pill; when empty the theme accent is used. |
+| `prevLabel` | `string` | `'Previous'` | — | Accessible label of the previous button in the corner deck. |
+| `nextLabel` | `string` | `'Next'` | — | Accessible label of the next button in the corner deck. |
+| `ariaLabel` | `string` | `'Travel steps accordion'` | — | Accessible name of the card's group region. |
+| `staticImageAlt` | `string` | `'Camp at mountain sunset'` | — | Alternative text for the backdrop photo shown while no item is open. |
+| `surfaceColor` | `string` | — | — | Card surface color; when empty the theme surface is used. |
+| `textColor` | `string` | — | — | Text color of the card; when empty the theme text color is used. |
+| `accentColor` | `string` | — | — | Background of the icon disc on the open pill; when empty the theme accent is used. |
 | `radius` | `number` | `36` | — | Corner radius of the card and its photo in px; the inner pills scale down from it. |
 | `gap` | `number` | `10` | — | Space between the pills in px. |
 | `showNavigation` | `boolean` | `true` | — | Whether the prev/next deck and its counter appear in the bottom corner. |

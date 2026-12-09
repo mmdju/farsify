@@ -21,13 +21,13 @@
     {
       "name": "glowColor",
       "type": "string",
-      "defaultValue": "\"40 80 80\"",
+      "defaultValue": "40 80 80",
       "description": "Halo color in \"H S L\" form — such as \"40 80 80\". If you have a hex, convert it inline to this same form."
     },
     {
       "name": "backgroundColor",
       "type": "string",
-      "defaultValue": "\"#0a0a0a\"",
+      "defaultValue": "#0a0a0a",
       "description": "Card color. Its lightness sets the light-surface class and the border and shadow harmonize with it."
     },
     {
@@ -63,7 +63,7 @@
     {
       "name": "colors",
       "type": "string[]",
-      "defaultValue": "سه فام",
+      "defaultValue": "[\"#c084fc\", \"#f472b6\", \"#38bdf8\"]",
       "description": "The three colors of the edge mesh; they are spread across seven fixed points of the frame so the card border becomes multi-hue."
     },
     {
@@ -87,7 +87,6 @@
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Extra class for the card."
     }
   ],

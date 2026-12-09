@@ -35,5 +35,9 @@
     "With `dismiss` on an action, that one also collapses the row; without it, the drawer only closes.",
     "The texts are Persian and the rest of the behavior is the default — including the `direction` default, which brings the drawer out from the right.",
     "`onCommit` is called after the collapse animation finishes — if you change the list right there, the user will not see a jump."
-  ]
+  ],
+  "defaults": {
+    "actions": "[{ id: \"delete\", label: \"Delete\" }]",
+    "label": "\"List row\""
+  }
 }

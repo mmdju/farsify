@@ -4,7 +4,7 @@ A button that pulls like a slingshot; releasing flings the pad out of its seat a
 
 - **Category:** Buttons
 - **Interaction:** Drag and release / Keyboard
-- **Dependencies:** `motion`
+- **Dependencies:** `clsx`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/sling-button](https://farsifyui.ir/components/sling-button)
 - **Install ID:** `sling-button`
 
@@ -73,11 +73,11 @@ export function Examples() {
 | --- | --- | --- | --- | --- |
 | `children` | `ReactNode` | — | — | The content of the pad. Defaults to an up arrow. |
 | `onSend` | `() => void` | — | — | Called when releasing while armed, on a tap (if `tapSends` is on), and on Enter or Space. |
-| `padColor` | `string` | `"#f5f5f5"` | — | The fill of the pad. |
-| `iconColor` | `string` | `"#18181b"` | — | Color of the pad's content. |
-| `accentColor` | `string` | `"#f5f5f5"` | — | The power arc, the arming band and the launch point. |
-| `wellColor` | `string` | `"#27272a"` | — | The seat the pad rests on. |
-| `bandColor` | `string` | `"#52525b"` | — | The band before arming. |
+| `padColor` | `string` | `'#fafafa'` | — | The fill of the pad. |
+| `iconColor` | `string` | `'#0a0a0a'` | — | Color of the pad's content. |
+| `accentColor` | `string` | `'#fafafa'` | — | The power arc, the arming band and the launch point. |
+| `wellColor` | `string` | `'#232323'` | — | The seat the pad rests on. |
+| `bandColor` | `string` | `'#525252'` | — | The band before arming. |
 | `size` | `number` | `56` | — | Pad diameter, px. The seat, hit area and launch point scale with it too. |
 | `strokeWidth` | `number` | `3` | — | Thickness of the arc and band, px. The band gets thinner as it stretches. |
 | `armAt` | `number` | `48` | — | The distance at which the shot arms, px. |
@@ -87,12 +87,12 @@ export function Examples() {
 | `flight` | `number` | `120` | — | How far the leading point travels, px; the rest scatter around it. |
 | `particles` | `number` | `14` | — | Number of launch particles. Each gets a random angle, range, size, drift, speed and delay. 1 means a single dot, zero means none. |
 | `spread` | `number` | `60` | — | The cone the burst spreads within, in degrees, around the launch direction. |
-| `axis` | `"any" \| "horizontal" \| "vertical"` (`any` · `horizontal` · `vertical`) | `"any"` | — | Free dragging, or one axis with a little play on the other axis. |
+| `axis` | `"any" \| "horizontal" \| "vertical"` (`any` · `horizontal` · `vertical`) | `'any'` | — | Free dragging, or one axis with a little play on the other axis. |
 | `tapSends` | `boolean` | `true` | — | Whether a simple tap also sends; Enter always sends. |
 | `disabled` | `boolean` | `false` | — | Dims the pad and ignores input. |
-| `autoPreview` | `boolean` | `false` | — | Site preview only: it performs the pull, arm and release itself so the flight, the particles and the elastic return can be seen along the real path. |
-| `ariaLabel` | `string` | `"ارسال"` | — | Accessible name of the button. |
-| `className` | `string` | `""` | — | Extra class for the root. |
+| `autoPreview` | `boolean` | `false` | — | Demo mode — it performs the pull, arm and release itself so the flight, the particles and the elastic return can be seen along the real path. |
+| `ariaLabel` | `string` | `'Send'` | — | Accessible name of the button. |
+| `className` | `string` | — | — | Extra class for the root. |
 
 ## Tips
 
@@ -100,7 +100,7 @@ export function Examples() {
 - `armAt` and `maxPull` work together: the first says where it arms, the second caps the pull. If you bring `armAt` close to `maxPull`, the user has to pull all the way to fire.
 - For a "send" button, set `armAt` at least larger than `size` so the arming motion extends beyond the pad and stays visible.
 - Lower `recoil` (e.g. 0.05) for a dry, technical feel; raising it (near 0.3) makes the button more playful.
-- This component shows no feedback of its own; handle `onSend` and add your own message or state (the site demo does this with a "Sent" label).
+- This component shows no feedback of its own; handle `onSend` and add your own message or state (the live demo does this with a "Sent" label).
 - Turn on `disabled` while sending so the user doesn't launch again.
 - Set `particles` to zero if you want the pad to fly out without a burst; `spread` only matters when there are particles. `axis` only constrains the drag axis, not the launch — the launch is always along the drag direction.
 

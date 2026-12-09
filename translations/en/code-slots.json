@@ -34,7 +34,10 @@
     "Persian input is accepted too — both Persian and Arabic-Indic digit forms convert to the same Latin code. The `value` and `onChange` values are always Latin, because that is data, not display.",
     "Filled slots are distinguishable from empty ones but **cannot be skipped**: clicking any slot moves the caret to the first empty slot and no further.",
     "Set `cascade` to zero so all digits settle at once; raise it to make the stepped line more obvious. Above 40ms it feels slow on a six-digit code.",
-    "This component **does not mirror for right-to-left**, and that is intentional: its geometry is physical (the caret moves via `translateX` and a tap is mapped to a slot via `clientX`). Only the text and digits are Persian — the same rule as `jelly-radio`.",
+    "This component **does not mirror for RTL**, and that is intentional: its geometry is physical (the caret moves via `translateX` and a tap is mapped to a slot via `clientX`). Only the text and digits are Persian — the same rule as `jelly-radio`.",
     "To let the user know you rejected a wrong code, set `status` to `error` and **then yourself** return it to `idle` once the emptying finishes — at the end the component fires `onChange('')`, which is the signal that it is done."
-  ]
+  ],
+  "defaults": {
+    "ariaLabel": "\"One-time code\""
+  }
 }

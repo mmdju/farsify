@@ -4,7 +4,9 @@
   "description": "A photo-backed accordion styled like an OS launcher: the open item widens into a pill that reveals its numbered badge and a short line of copy, the closed items stay as slim title pills, and the photo crossfades behind — with a prev/next deck and counter in the corner, auto-play and full keyboard control.",
   "category": "showcase",
   "dependencies": [
-    "motion"
+    "clsx",
+    "motion",
+    "tailwind-merge"
   ],
   "interactionType": "Auto-play / Click / Keyboard",
   "interactionNotes": "Clicking a pill opens it and clicking it again closes it. The deck in the bottom corner steps backward and forward, and the window-level keys do the same: ArrowRight/ArrowDown/S forward, ArrowLeft/ArrowUp/W back, Escape closes everything, and the number keys 1–5 jump straight to an item (ignored beyond the list length). Auto-play advances on its own interval and pauses while the pointer is over the card.",
@@ -12,13 +14,11 @@
     {
       "name": "items",
       "type": "Array<{ id?: string | number; title: string; badge?: string; claim: string; image: string; alt?: string }>",
-      "defaultValue": "۵ آیتمِ نمونه",
       "description": "The accordion entries; `title` is the pill label, `badge` is the small index shown on the open pill, `claim` is the line of copy revealed under the title, `image` is the full-bleed photo shown while the item is open and `alt` is its alternative text."
     },
     {
       "name": "staticImage",
       "type": "string",
-      "defaultValue": "پس‌زمینهٔ SVGِ نمونه",
       "description": "The photo shown while every item is closed — the resting backdrop behind the title pills."
     },
     {
@@ -30,7 +30,6 @@
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "''",
       "description": "Extra class for the root."
     },
     {
@@ -71,43 +70,40 @@
     {
       "name": "prevLabel",
       "type": "string",
-      "defaultValue": "\"قبلی\"",
+      "defaultValue": "Previous",
       "description": "Accessible label of the previous button in the corner deck."
     },
     {
       "name": "nextLabel",
       "type": "string",
-      "defaultValue": "\"بعدی\"",
+      "defaultValue": "Next",
       "description": "Accessible label of the next button in the corner deck."
     },
     {
       "name": "ariaLabel",
       "type": "string",
-      "defaultValue": "\"آکاردئونِ مراحلِ سفر\"",
+      "defaultValue": "Travel steps accordion",
       "description": "Accessible name of the card's group region."
     },
     {
       "name": "staticImageAlt",
       "type": "string",
-      "defaultValue": "\"کمپ در غروبِ کوهستان\"",
+      "defaultValue": "Camp at mountain sunset",
       "description": "Alternative text for the backdrop photo shown while no item is open."
     },
     {
       "name": "surfaceColor",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Card surface color; when empty the theme surface is used."
     },
     {
       "name": "textColor",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Text color of the card; when empty the theme text color is used."
     },
     {
       "name": "accentColor",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Background of the icon disc on the open pill; when empty the theme accent is used."
     },
     {

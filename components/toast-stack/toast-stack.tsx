@@ -6,6 +6,9 @@ import { CircleCheck, CircleX, Info, TriangleAlert, X, type LucideIcon } from "l
 
 import "./toast-stack.css";
 
+const useIsomorphicLayoutEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 type Kind = "success" | "info" | "error" | "warning";
 type Toast = { id: number; kind: Kind; title: string; body: string; action?: string };
 
@@ -107,7 +110,7 @@ export function ToastStack({
   stackRef.current = stack;
 
   const lastKey = useRef(sourceKey);
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const current = stackRef.current;
     const changed = lastKey.current !== sourceKey;
     lastKey.current = sourceKey;

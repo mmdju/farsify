@@ -40,6 +40,9 @@ import {
 
 import "./thought-line.css";
 
+const useIsomorphicLayoutEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 export type ThoughtLineGlyph = "sparkle" | "dot" | "none" | ReactNode;
 
 export interface ThoughtLineProps {
@@ -290,7 +293,7 @@ export function ThoughtLineBase({
       }
     });
   };
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (elapsed != null) {
       paint(Math.round(elapsed * 10));
       return undefined;
@@ -306,7 +309,7 @@ export function ThoughtLineBase({
     return () => clearInterval(id);
   }, [isWorking, elapsed, settleAfter]);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const t = timerRef.current;
     const stack = stackRef.current;
     if (!t || !stack) return undefined;

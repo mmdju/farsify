@@ -36,6 +36,9 @@ import {
 
 import "./branched-menu.css";
 
+const useIsomorphicLayoutEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 export interface BranchedMenuChild {
   value: string;
   label: string;
@@ -153,7 +156,7 @@ export function BranchedMenuBase({
   const markerShown = activeSection >= 0 && open.has(activeSection);
 
   const placedOnce = useRef(false);
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const place = (glide: boolean) => {
       const m = markerRef.current;
       const el = heads.current[activeSection];

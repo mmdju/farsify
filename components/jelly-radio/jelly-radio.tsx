@@ -21,6 +21,9 @@ import {
 
 import "./jelly-radio.css";
 
+const useIsomorphicLayoutEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 export type JellyRadioItem =
   | string
   | {
@@ -227,7 +230,7 @@ const JellyRadio: React.FC<JellyRadioProps> = ({
     );
   };
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const settle = () => {
       measure();
       apply(applied.current, true);

@@ -4,7 +4,9 @@
   "description": "A three-dimensional cardboard box whose tape splits on click, its flaps fold open, and the order slip rises from inside and turns to face you.",
   "category": "showcase",
   "dependencies": [
-    "motion"
+    "clsx",
+    "motion",
+    "tailwind-merge"
   ],
   "interactionType": "Click / Hover / Keyboard",
   "interactionNotes": "Clicking the box or the button beneath it opens or closes it; closing replays the opening film in reverse — a mid-way click only reverses direction and nothing jumps. Escape also closes it. The button under the box is always available to screen readers (with `hint={false}` it only becomes invisible) and receives `aria-expanded`/`aria-controls`; the order slip stays `inert` until opened so focus cannot reach hidden content. With `prefers-reduced-motion`, the whole timeline reaches its destination in 10 milliseconds, so the state is correct but no motion plays.",
@@ -12,7 +14,6 @@
     {
       "name": "open",
       "type": "boolean",
-      "defaultValue": "undefined",
       "description": "Controlled open state; pass `onOpenChange` alongside it. Omit it to let the component manage itself."
     },
     {
@@ -24,7 +25,6 @@
     {
       "name": "onOpenChange",
       "type": "(open: boolean) => void",
-      "defaultValue": "undefined",
       "description": "Called on every open/close; with `open` you can make it controlled."
     },
     {
@@ -35,13 +35,11 @@
     {
       "name": "children",
       "type": "ReactNode",
-      "defaultValue": "undefined",
       "description": "Replaces the default slip; renders in the 240×340 design space (takes precedence over `slip`)."
     },
     {
       "name": "colors",
       "type": "PackageBoxColors",
-      "defaultValue": "مقوای طبیعی + مهرِ نارنجی",
       "description": "`{ box, tape, paper, ink, accent }`. Every face, shadow and cardboard texture derives from `box`; `accent` is the stamp color."
     },
     {
@@ -53,7 +51,6 @@
     {
       "name": "maxHeight",
       "type": "number",
-      "defaultValue": "undefined",
       "description": "Maximum scene height, in pixels. Pass it for short frames so the open box does not overflow the frame; omit it so only width constrains the scene."
     },
     {
@@ -65,13 +62,11 @@
     {
       "name": "label",
       "type": "ReactNode | false",
-      "defaultValue": "برچسبِ پیش‌فرض",
       "description": "Label on the front face; `false` removes it."
     },
     {
       "name": "symbols",
       "type": "ReactNode | false",
-      "defaultValue": "نشانه‌های پیش‌فرض",
       "description": "Shipping symbols (\"fragile\" and \"this side up\") on the side face; `false` removes them."
     },
     {
@@ -83,13 +78,13 @@
     {
       "name": "openLabel",
       "type": "string",
-      "defaultValue": "\"برای بازکردن کلیک کن\"",
+      "defaultValue": "Click to open",
       "description": "Button text in the closed state."
     },
     {
       "name": "closeLabel",
       "type": "string",
-      "defaultValue": "\"ببند\"",
+      "defaultValue": "Close",
       "description": "Button text in the open state."
     },
     {
@@ -110,7 +105,7 @@
     }
   ],
   "tips": [
-    "This component is a physical object, not a layout: its rotation axes and face coordinates are not mirrored. The slip's text, however, is fully right-to-left and flips itself back with `text-start` and `justify-between`.",
+    "This component is a physical object, not a layout: its rotation axes and face coordinates are not mirrored. The slip's text, however, is fully RTL and flips itself back with `text-start` and `justify-between`.",
     "The scene height runs from 392px (closed) to 650px (open) in the design space. If you place it inside a short frame (card, panel), also pass `maxHeight` or the open box bursts out of the frame; `reserveSpace` also prevents the page from jumping.",
     "For the slip text, write digits in Persian and make numeric columns `tabular-fa` so they do not jitter when values change. Isolate Latin codes (such as SKU) with `tabular-en`.",
     "Do not make `box` too light or too dark: the shadow and lighting of each face derive from this color, and at both ends of the range the box looks flat. Earthy and brown cardboards give the best result.",

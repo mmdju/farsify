@@ -4,7 +4,7 @@ A navigation column where a dashed line runs down from the top and snaps into th
 
 - **Category:** Navigation
 - **Interaction:** Click / Hover / Keyboard
-- **Dependencies:** `motion`
+- **Dependencies:** `clsx`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/hook-sidebar](https://farsifyui.ir/components/hook-sidebar)
 - **Install ID:** `hook-sidebar`
 
@@ -93,5 +93,5 @@ function SidebarFromRoute() {
 - `next/link` is deliberately not imported — the shipped version must compile in non-Next projects too. If you want soft navigation, feed `value` from the route.
 - The line position is measured from the DOM, so long text or a different font size won't break it; a `ResizeObserver` watches both the rows and the whole list.
 - In RTL the column comes in from the right and the hook turns to the left; don't mirror anything by hand.
-- For long lists a fixed height with `overflow-y-auto` is better than an endless column; the line is measured inside that frame.
+- For long lists a fixed height with `overflow-y-auto` is better than an endless column; the line is measured inside that frame, so it stays aligned with the active row.
 

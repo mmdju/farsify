@@ -32,5 +32,8 @@
     "The built-in icon sits inside a scalable SVG group and its stroke width comes from `--ph-stroke` (`1.5 × size / 24`). If you pass `icon` as a `ReactNode`, that element replaces the whole `<svg>` and the beat applies to the outer `<span>` — so match its stroke width to `size` yourself.",
     "With `prefers-reduced-motion`, both the beat and the roll turn off and the color changes with a soft transition; the count still updates immediately, so nothing is lost.",
     "This component **does not get RTL**, and that is deliberate: the layout is LTR-safe (`inline-flex` and `padding-inline-end` mirror themselves) and the beat axis is a symmetric scale around the center. Only the text and digits were made Persian — the same rule as `jelly-radio`."
-  ]
+  ],
+  "defaults": {
+    "label": "\"Like\""
+  }
 }

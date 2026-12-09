@@ -44,13 +44,13 @@
     {
       "name": "liquidColor",
       "type": "string",
-      "defaultValue": "\"#f5f5f5\"",
+      "defaultValue": "#fafafa",
       "description": "Color of the liquid inside the tank."
     },
     {
       "name": "glassColor",
       "type": "string",
-      "defaultValue": "\"#27272a\"",
+      "defaultValue": "#232323",
       "description": "Glass color — that is, the empty tank background."
     },
     {
@@ -98,13 +98,13 @@
     {
       "name": "unit",
       "type": "string",
-      "defaultValue": "\"٪\"",
+      "defaultValue": "%",
       "description": "Display unit next to the number."
     },
     {
       "name": "digits",
       "type": "\"fa\" | \"en\"",
-      "defaultValue": "\"fa\"",
+      "defaultValue": "fa",
       "options": [
         "fa",
         "en"
@@ -114,13 +114,12 @@
     {
       "name": "ariaLabel",
       "type": "string",
-      "defaultValue": "\"سطح مخزن\"",
+      "defaultValue": "Tank level",
       "description": "Screen reader label."
     },
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Extra classes on the element itself."
     }
   ],
@@ -134,6 +133,6 @@
   ],
   "hasCss": false,
   "assets": [],
-  "lines": 427,
+  "lines": 430,
   "version": 1
 }

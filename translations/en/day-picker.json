@@ -7,7 +7,7 @@
     "defaultFrequency": "Starting repeat interval.",
     "onChange": "Runs on every interval or weekday pick with the whole current value.",
     "className": "Extra class for the outer block.",
-    "autoPreview": "Site preview only — the picker opens, picks weekly and confirms by itself. Leave it off in normal use; a real `onChange` never fires while it runs.",
+    "autoPreview": "Demo mode — the picker opens, picks weekly and confirms by itself. Leave it off in normal use; a real `onChange` never fires while it runs.",
     "accentColor": "Accent of the confirm button and the selected chip; leave it empty to keep the theme's primary color.",
     "weekdayLabels": "Short and full labels for the seven days from Saturday to Friday; each missing field falls back to the built-in name.",
     "frequencyLabels": "Text of the four repeat frequencies; any key left out keeps its default.",
@@ -27,5 +27,11 @@
     "Use `onChange` to mirror the choice into your own state, a query string or a form field.",
     "The card is `max-w-xs` and fills the width it is given up to that; widen it with `className` when the surrounding layout is narrow.",
     "With `prefers-reduced-motion` the springs land instantly and the weekday row does not stagger."
-  ]
+  ],
+  "defaults": {
+    "frequencyLabels": "{ daily: \"Daily\", weekly: \"Weekly\", monthly: \"Monthly\", yearly: \"Yearly\" }",
+    "ariaLabel": "\"Repeat\"",
+    "openAriaLabel": "\"Choose repeat\"",
+    "confirmAriaLabel": "\"Confirm repeat\""
+  }
 }

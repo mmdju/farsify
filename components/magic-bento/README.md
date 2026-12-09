@@ -59,7 +59,7 @@ export function ProductBento() {
 | `rowHeight` | `number` | `200` | — | Height of each grid row, in pixels. |
 | `gap` | `number` | `12` | — | Spacing between cards. |
 | `radius` | `number` | `20` | — | Corner radius of the cards; the inner padding is derived from this number too. |
-| `theme` | `"dark" \| "light"` | `"dark"` | — | Overall palette; it can also be changed with the `--mb-*` variables. |
+| `theme` | `"dark" \| "light"` (`dark` · `light`) | `'dark'` | — | Overall palette; it can also be changed with the `--mb-*` variables. |
 | `glowColor` | `string` | — | — | Hue of the border glow and the accent of the visuals; omitting it means the theme ink. |
 | `textAutoHide` | `boolean` | `true` | — | Text fades out on pointer interaction so the visual can breathe. |
 | `enableBorderGlow` | `boolean` | `true` | — | Border glow as the light gets close. |
@@ -73,7 +73,7 @@ export function ProductBento() {
 | `intro` | `boolean` | `true` | — | Staggered entrance of the cards + an opening ripple when they come into view. |
 | `disableAnimations` | `boolean` | `false` | — | Turns motion off entirely (it also respects `prefers-reduced-motion`). |
 | `onItemClick` | `(item, index) => void` | — | — | Click on any card. |
-| `className` | `string` | `''` | — | Extra class for the root. |
+| `className` | `string` | — | — | Extra class for the root. |
 | `style` | `CSSProperties` | — | — | Inline style for the root. |
 
 ## Tips

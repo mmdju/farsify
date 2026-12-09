@@ -5,7 +5,7 @@
   "category": "showcase",
   "dependencies": [],
   "interactionType": "Hover / Click / Keyboard",
-  "interactionNotes": "Light near a card lights its border in the glow hue and casts a spotlight on the card itself; with tilt and magnetism the card under the pointer comes alive, and a click sends a ripple out from the click point and replays that card's inner animations. With the keyboard, Enter/Space fires the same click. The geometry is not mirrored: light and tilt are pointer physics, and the chart's time axis stays left-to-right on purpose (a chart convention).",
+  "interactionNotes": "Light near a card lights its border in the glow hue and casts a spotlight on the card itself; with tilt and magnetism the card under the pointer comes alive, and a click sends a ripple out from the click point and replays that card's inner animations. With the keyboard, Enter/Space fires the same click. The geometry is not mirrored: light and tilt are pointer physics, and the chart's time axis stays LTR on purpose (a chart convention).",
   "props": [
     {
       "name": "items",
@@ -39,7 +39,11 @@
     {
       "name": "theme",
       "type": "\"dark\" | \"light\"",
-      "defaultValue": "\"dark\"",
+      "defaultValue": "dark",
+      "options": [
+        "dark",
+        "light"
+      ],
       "description": "Overall palette; it can also be changed with the `--mb-*` variables."
     },
     {
@@ -121,7 +125,6 @@
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "''",
       "description": "Extra class for the root."
     },
     {

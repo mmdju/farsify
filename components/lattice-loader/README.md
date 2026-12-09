@@ -4,7 +4,7 @@ A grid of tiny cells that runs through preset patterns and finally settles into 
 
 - **Category:** Loaders & status
 - **Interaction:** State-driven / Autonomous
-- **Dependencies:** none
+- **Dependencies:** `clsx`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/lattice-loader](https://farsifyui.ir/components/lattice-loader)
 - **Install ID:** `lattice-loader`
 
@@ -76,26 +76,26 @@ export function Examples() {
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `label` | `string` | `"در حال فکر"` | — | Label for the working state. |
-| `doneLabel` | `string` | `"انجام شد در"` | — | The label that comes before the finish time. |
-| `errorLabel` | `string` | `"شکست پس از"` | — | The label that comes before the failure time. |
-| `status` | `"working" \| "done" \| "error"` (`working` · `done` · `error`) | `"working"` | — | The current status. |
-| `pattern` | `string \| LatticePattern` | `"orbit"` | — | Name of a preset pattern, or a custom pattern with a `cells` array. |
+| `label` | `string` | `'Thinking'` | — | Label for the working state. |
+| `doneLabel` | `string` | `'Done in'` | — | The label that comes before the finish time. |
+| `errorLabel` | `string` | `'Failed after'` | — | The label that comes before the failure time. |
+| `status` | `"working" \| "done" \| "error"` (`working` · `done` · `error`) | `'working'` | — | The current status. |
+| `pattern` | `string \| LatticePattern` | `'orbit'` | — | Name of a preset pattern, or a custom pattern with a `cells` array. |
 | `grid` | `number` (`3` · `4`) | `3` | — | Grid size; any value other than 4 is rounded to 3. |
-| `shape` | `"square" \| "round"` (`square` · `round`) | `"round"` | — | Shape of the cells. |
-| `color` | `string` | `"currentColor"` | — | Color of the cells in the working state. |
-| `doneColor` | `string` | `"#22c55e"` | — | Color of the finish mark. |
-| `errorColor` | `string` | `"#ef4444"` | — | Color of the failure mark. |
+| `shape` | `"square" \| "round"` (`square` · `round`) | `'round'` | — | Shape of the cells. |
+| `color` | `string` | `'currentColor'` | — | Color of the cells in the working state. |
+| `doneColor` | `string` | `'#22c55e'` | — | Color of the finish mark. |
+| `errorColor` | `string` | `'#ef4444'` | — | Color of the failure mark. |
 | `cellSize` | `number` | `6` | — | Side of each cell, in pixels. |
 | `gap` | `number` | `2` | — | Spacing between cells, in pixels. |
 | `fontSize` | `number` | `14` | — | Text size in pixels; the gap between grid and label is derived from it too. |
 | `step` | `number` | `90` | — | Duration of one unit, in milliseconds; the whole cycle = `loop × step × scale`. |
 | `idleOpacity` | `number` | `0.15` | — | Brightness of the cells that are off. |
 | `glow` | `boolean` | `true` | — | Glow halo behind the lit cells. |
-| `glowColor` | `string` | `""` | — | Halo color; empty means the same color as the cell. |
+| `glowColor` | `string` | — | — | Halo color; empty means the same color as the cell. |
 | `showTimer` | `boolean` | `true` | — | Whether the elapsed-time counter is shown. |
 | `elapsed` | `number` | — | — | Elapsed time in seconds; if provided, the internal counter is turned off. |
-| `className` | `string` | `""` | — | Extra class for the root. |
+| `className` | `string` | — | — | Extra class for the root. |
 | `style` | `CSSProperties` | — | — | Inline style; it rides on the component's variables. |
 
 ## Tips

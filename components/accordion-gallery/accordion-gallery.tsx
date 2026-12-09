@@ -46,11 +46,11 @@ const sampleShot = (h: number) =>
   `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1' y1='0' y2='1'%3E%3Cstop offset='0' stop-color='hsl(${h},14%,22%)'/%3E%3Cstop offset='1' stop-color='hsl(${h},16%,36%)'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='600' fill='url(%23g)'/%3E%3C/svg%3E`;
 
 const DEFAULT_ITEMS: AccordionGalleryItem[] = [
-  { image: sampleShot(210), label: "درّه", link: "#" },
-  { image: sampleShot(222), label: "یالِ کوه", link: "#" },
-  { image: sampleShot(200), label: "آبشار", link: "#" },
-  { image: sampleShot(232), label: "بندر", link: "#" },
-  { image: sampleShot(218), label: "خطِ آسمان", link: "#" },
+  { image: sampleShot(210), label: "درّه" },
+  { image: sampleShot(222), label: "یالِ کوه" },
+  { image: sampleShot(200), label: "آبشار" },
+  { image: sampleShot(232), label: "بندر" },
+  { image: sampleShot(218), label: "خطِ آسمان" },
 ];
 
 const EASE_MAP: Record<string, string> = {
@@ -142,12 +142,15 @@ const AccordionGallery = ({
   };
 
   const handleKeyDown = (i: number, e: ReactKeyboardEvent) => {
+    const rtl =
+      (e.key === "ArrowLeft" || e.key === "ArrowRight") &&
+      getComputedStyle(e.currentTarget).direction === "rtl";
     if (e.key === "ArrowRight" || e.key === "ArrowDown") {
       e.preventDefault();
-      setActive((i + 1) % count);
+      setActive((i + (rtl ? -1 : 1) + count) % count);
     } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
       e.preventDefault();
-      setActive((i - 1 + count) % count);
+      setActive((i - (rtl ? -1 : 1) + count) % count);
     } else if (e.key === "Enter" || e.key === " ") {
       if (!items[i]?.link) {
         e.preventDefault();

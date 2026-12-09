@@ -24,38 +24,34 @@
     {
       "name": "socketColor",
       "type": "string",
-      "defaultValue": "\"#2b2b2e\"",
       "description": "Color of the socket and of the band once it is stretched. Follows the theme unless set."
     },
     {
       "name": "ballColor",
       "type": "string",
-      "defaultValue": "\"#fafafa\"",
       "description": "Ball, and the dust the throw leaves behind. Follows the theme unless set."
     },
     {
       "name": "markColor",
       "type": "string",
-      "defaultValue": "\"#0a0a0a\"",
       "description": "Color of the arrow inside the ball. Follows the theme unless set."
     },
     {
       "name": "ariaLabel",
       "type": "string",
-      "defaultValue": "\"توپ رو بکش و رها کن؛ با کلیدهای جهت‌دار نشونه بگیر و با کلید فاصله پرتش کن\"",
+      "defaultValue": "Drag the ball and release; aim with the arrow keys and fire with Space",
       "description": "Accessible name of the ball, for when the default Persian label does not fit the page."
     },
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "—",
       "description": "Extra class for the stage."
     },
     {
       "name": "autoPreview",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "Site preview only: it plays the interaction on its own. Leave it off in normal use."
+      "description": "Demo mode — it plays the interaction on its own. Leave it off in normal use."
     },
     {
       "name": "labels",

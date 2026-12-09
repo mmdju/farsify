@@ -14,25 +14,22 @@
     {
       "name": "url",
       "type": "string",
-      "defaultValue": "—",
       "description": "Address the mention points to; a bare domain is given an https prefix."
     },
     {
       "name": "endpoint",
       "type": "string",
-      "defaultValue": "—",
       "description": "Optional same-origin route that returns the metadata JSON for `?url=` and proxies images for `?asset=1&url=`."
     },
     {
       "name": "metadata",
       "type": "NotionMentionLinkMetadata",
-      "defaultValue": "—",
       "description": "Card data to render without fetching; when set, it wins over anything loaded from the endpoint."
     },
     {
       "name": "prefetch",
       "type": "\"mount\" | \"hover\"",
-      "defaultValue": "\"mount\"",
+      "defaultValue": "mount",
       "options": [
         "mount",
         "hover"
@@ -66,7 +63,7 @@
     {
       "name": "align",
       "type": "\"start\" | \"end\"",
-      "defaultValue": "\"start\"",
+      "defaultValue": "start",
       "options": [
         "start",
         "end"
@@ -76,7 +73,7 @@
     {
       "name": "placement",
       "type": "\"auto\" | \"top\" | \"bottom\"",
-      "defaultValue": "\"auto\"",
+      "defaultValue": "auto",
       "options": [
         "auto",
         "top",
@@ -111,26 +108,24 @@
     {
       "name": "onOpenChange",
       "type": "(open: boolean) => void",
-      "defaultValue": "—",
       "description": "Called whenever the card opens or closes."
     },
     {
       "name": "invalidLabel",
       "type": "string",
-      "defaultValue": "\"یه آدرس معتبر بذار.\"",
+      "defaultValue": "Enter a valid address.",
       "description": "Text shown in place of the mention when the URL is not a valid website address."
     },
     {
       "name": "previewClassName",
       "type": "string",
-      "defaultValue": "—",
       "description": "Extra class for the card surface."
     },
     {
       "name": "autoPreview",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "Site preview only: opens the card, holds it for a moment and closes it."
+      "description": "Demo mode — opens the card, holds it for a moment and closes it."
     }
   ],
   "tips": [
@@ -145,6 +140,6 @@
   ],
   "hasCss": false,
   "assets": [],
-  "lines": 593,
+  "lines": 596,
   "version": 1
 }

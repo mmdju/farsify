@@ -69,7 +69,7 @@ export function Examples() {
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `items` | `Array<string \| { image: string; alt?: string }>` | `۶ عکسِ نمونه` | — | The carousel images; a plain string works too. `alt` is the image's alternative text. |
+| `items` | `Array<string \| { image: string; alt?: string }>` | — | — | The carousel images; a plain string works too. `alt` is the image's alternative text. |
 | `cardWidth` | `number` | `300` | — | Width of each card in pixels; a narrow scene scales itself down to fit. |
 | `cardHeight` | `number` | `380` | — | Height of each card in pixels. |
 | `radius` | `number` | `18` | — | Corner rounding radius of the cards. |
@@ -89,8 +89,8 @@ export function Examples() {
 | `loop` | `boolean` | `true` | — | Go from the last card back to the first; turn it off so the carousel stops at both ends. |
 | `showControls` | `boolean` | `true` | — | The two arrows beside the scene. |
 | `showIndicators` | `boolean` | `true` | — | The dots at the bottom of the scene; the active dot stretches. |
-| `onChange` | `(index: number, item: { image: string; alt?: string }) => void` | `—` | — | Called when the active card changes. |
-| `className` | `string` | `""` | — | Extra classes on the carousel root. |
+| `onChange` | `(index: number, item: { image: string; alt?: string }) => void` | — | — | Called when the active card changes. |
+| `className` | `string` | — | — | Extra classes on the carousel root. |
 
 ## Tips
 
@@ -98,4 +98,15 @@ export function Examples() {
 - Want the rear cards brighter? Lighten `tint` or lower `falloff`; the veil is applied with multiply, so a light color is nearly ineffective.
 - For an aggressive 'depth showcase': lower `perspective` and raise `depth`; for a calm, legible rail these defaults are enough.
 - Under `prefers-reduced-motion` transitions become instant and autoplay is off; manual dragging is untouched.
+
+## Demo images
+
+This component is shown with images on the website; those images are intentionally not part of this repository. Default paths used in the code and in the example above:
+
+- `/images/peak.jpg`
+- `/images/forest.jpg`
+- `/images/lake.jpg`
+- `/images/desert.jpg`
+
+Point them at your own files, or pass your images through props.
 

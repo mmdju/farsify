@@ -4,7 +4,7 @@ Two small cards, each showing a theme as a miniature preview of a browser window
 
 - **Category:** Inputs
 - **Interaction:** Click / Keyboard
-- **Dependencies:** none
+- **Dependencies:** `clsx`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/theme-selector](https://farsifyui.ir/components/theme-selector)
 - **Install ID:** `theme-selector`
 
@@ -80,31 +80,31 @@ export function Examples() {
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `themes` | `ThemeOption[]` | `DEFAULT_THEMES` | — | The theme options; each has a `value`, a label, and a six-color palette for painting the preview (sidebar/panel/border/strong/muted/tile). You can supply your own palette. |
+| `themes` | `ThemeOption[]` | — | — | The theme options; each has a `value`, a label, and a six-color palette for painting the preview (sidebar/panel/border/strong/muted/tile). You can supply your own palette. |
 | `value` | `string \| null` | — | — | Controlled value; `undefined` means the component holds its own state, and `null` means controlled with nothing selected (for example before the theme is known on the client). |
-| `defaultValue` | `string` | `themes[0].value` | — | The initially selected option in uncontrolled mode; if you do not pass it, the first option is selected. |
+| `defaultValue` | `string` | `'themes[0].value'` | — | The initially selected option in uncontrolled mode; if you do not pass it, the first option is selected. |
 | `onChange` | `(value: string) => void` | — | — | Called on every new selection; in controlled mode it is the only way to learn about the user's choice. |
 | `labels` | `boolean` | `true` | — | Show the Persian label ("Dark"/"Light") under each card; the label lights up when selected. |
 | `disabled` | `boolean` | `false` | — | Dims the whole group and makes it ignore the pointer and the keyboard (`aria-disabled` is set too). |
 | `itemClassName` | `string` | — | — | Extra class for each option's button — for example, to change the width of the cards. |
 | `className` | `string` | — | — | Extra class for the group container (it sits on `flex gap-5`). |
 | `title` | `string` | — | — | Optional heading above the options; empty renders no heading. |
-| `surfaceColor` | `string` | `""` | — | Color of the sidebar strip in the preview; empty uses the theme's own color. |
-| `panelColor` | `string` | `""` | — | Color of the preview panel; empty uses the theme's own color. |
-| `borderColor` | `string` | `""` | — | Color of the outlines around the preview elements; empty uses the theme's own color. |
-| `textColor` | `string` | `""` | — | Color of the strong ink in the preview; empty uses the theme's own color. |
-| `mutedColor` | `string` | `""` | — | Color of the dimmed blocks in the preview; empty uses the theme's own color. |
-| `accentColor` | `string` | `""` | — | Color of the tiles in the preview; empty uses the theme's own color. |
+| `surfaceColor` | `string` | — | — | Color of the sidebar strip in the preview; empty uses the theme's own color. |
+| `panelColor` | `string` | — | — | Color of the preview panel; empty uses the theme's own color. |
+| `borderColor` | `string` | — | — | Color of the outlines around the preview elements; empty uses the theme's own color. |
+| `textColor` | `string` | — | — | Color of the strong ink in the preview; empty uses the theme's own color. |
+| `mutedColor` | `string` | — | — | Color of the dimmed blocks in the preview; empty uses the theme's own color. |
+| `accentColor` | `string` | — | — | Color of the tiles in the preview; empty uses the theme's own color. |
 | `radius` | `number` | `12` | — | Card corner radius in px; the selection and focus rings are derived from it. |
 | `itemSize` | `number` | — | — | Width of each option in px; empty keeps the default 160px card with a 4:3 ratio. |
-| `ariaLabel` | `string` | `"تم"` | — | Accessible name of the group of options. |
+| `ariaLabel` | `string` | `'Theme'` | — | Accessible name of the group of options. |
 
 ## Tips
 
 - Besides clicking and the arrows, `Home` selects the first option and `End` the last — standard radiogroup behavior, which this component has too.
 - If you pass `value={null}` nothing is selected and all options stay reachable with Tab; it is made for the "the user's theme is not known yet" case.
 - The previews are drawn with the `cqw` unit against a container query; the bigger the card, the bigger the drawing, without stretching — for larger cards just pass `itemClassName="w-56"`.
-- The arrows are physical (`ArrowRight` is the next option), as per the default; the cards, however, lay out right-to-left in RTL, and the inner drawing keeps its default shape with `dir="ltr"`.
-- The colors inside each `ThemeOption` are drawing data and stay as hex (intentionally); the component's own frame (card surface, label ink, focus ring) reads from the site tokens.
+- The arrows are physical (`ArrowRight` is the next option), as per the default; the cards, however, lay out RTL in RTL, and the inner drawing keeps its default shape with `dir="ltr"`.
+- The colors inside each `ThemeOption` are drawing data and stay as hex (intentionally); the component's own frame (card surface, label ink, focus ring) reads from the shadcn theme tokens.
 - With `prefers-reduced-motion` the transitions of the rings and labels are turned off; the selection moves instantly without motion.
 

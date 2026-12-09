@@ -208,7 +208,7 @@ export default function AnimatedCollection({
 
           <LayoutGroup id={tabsId}>
             <div
-              role="tablist"
+              role="group"
               aria-label={labels?.viewSwitcher ?? "حالت نمایش کالکشن"}
               className="flex w-fit rounded-full bg-muted/70 p-1 shadow-[0_0_0_1px_rgb(0_0_0/.06)] dark:shadow-[0_0_0_1px_rgb(255_255_255/.08)]"
             >
@@ -408,8 +408,7 @@ function Tab({
   return (
     <button
       type="button"
-      role="tab"
-      aria-selected={active}
+      aria-pressed={active}
       onClick={onClick}
       style={active && accent ? { color: ink } : undefined}
       className={cn(

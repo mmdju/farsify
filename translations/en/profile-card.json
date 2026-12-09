@@ -35,5 +35,11 @@
     "The text defaults (\"online\"/\"message\") were made Persian; pass the Persian name and title from props and set the Persian line's `line-height` deliberately (1.25 for the name / 1.45 for the title — above the font ink).",
     "On mobile you get two separate sensations: touching the card itself and — with `enableMobileTilt` — tilting the phone itself; the iOS permission pattern is automatic.",
     "In the light theme the foil gets `invert(1) hue-rotate(180deg)` — pass the dark color pattern so it looks right in both themes."
-  ]
+  ],
+  "defaults": {
+    "name": "\"Your name\"",
+    "title": "\"Job title\"",
+    "status": "\"Online\"",
+    "contactText": "\"Message\""
+  }
 }

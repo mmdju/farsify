@@ -15,7 +15,7 @@
     {
       "name": "altText",
       "type": "string",
-      "defaultValue": "\"تصویرِ کارت\"",
+      "defaultValue": "Card image",
       "description": "Alt text for the image — when the card is interactive, it also goes into `aria-label`."
     },
     {
@@ -26,7 +26,6 @@
     {
       "name": "captionText",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "The text of the small caption that follows the pointer and skates off with the speed of movement."
     },
     {
@@ -83,25 +82,25 @@
     {
       "name": "containerWidth",
       "type": "number | string",
-      "defaultValue": "\"100%\"",
+      "defaultValue": "100%",
       "description": "Width of the area that reacts to the pointer."
     },
     {
       "name": "containerHeight",
       "type": "number | string",
-      "defaultValue": "\"300px\"",
+      "defaultValue": "300px",
       "description": "Height of that same area."
     },
     {
       "name": "imageWidth",
       "type": "number | string",
-      "defaultValue": "\"300px\"",
+      "defaultValue": "300px",
       "description": "Width of the card itself."
     },
     {
       "name": "imageHeight",
       "type": "number | string",
-      "defaultValue": "\"300px\"",
+      "defaultValue": "300px",
       "description": "Height of the card itself."
     },
     {
@@ -143,7 +142,7 @@
     {
       "name": "glareColor",
       "type": "string",
-      "defaultValue": "\"#ffffff\"",
+      "defaultValue": "#ffffff",
       "description": "Glare color."
     },
     {
@@ -161,7 +160,7 @@
     {
       "name": "axis",
       "type": "\"both\" | \"horizontal\" | \"vertical\"",
-      "defaultValue": "\"both\"",
+      "defaultValue": "both",
       "options": [
         "both",
         "horizontal",
@@ -208,22 +207,16 @@
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Extra class for the root."
     },
     {
       "name": "style",
       "type": "CSSProperties",
       "description": "Inline style for the root."
-    },
-    {
-      "name": "TiltedCardLayer",
-      "type": "component",
-      "description": "Wrap content in `<TiltedCardLayer depth={30}>` to float it above the card's surface; a larger `depth` is further forward, and a negative one is further back."
     }
   ],
   "tips": [
-    "Nothing about the geometry is mirrored: the tilt, the shadow direction, and the glare are pure physics and `dir` has no effect on them — the Persian text on the card and the follower caption render right-to-left automatically. Placing the meta and buttons on the cover is layout, not physics, and in the demo it is arranged with logical `start`/`end`.",
+    "Nothing about the geometry is mirrored: the tilt, the shadow direction, and the glare are pure physics and `dir` has no effect on them — the Persian text on the card and the follower caption render RTL automatically. Placing the meta and buttons on the cover is layout, not physics, and in the live preview it is arranged with logical `start`/`end`.",
     "Build the floating layer with `TiltedCardLayer`: `<TiltedCardLayer depth={28}>` comes forward as the card tilts and gives real 3D depth — a negative depth goes behind the image.",
     "The back of the card can be anything: a tracklist, a form, a QR code. Until you pass `backContent` the card is not interactive, and clickability is off for that reason.",
     "Accidental flips do not collide with text selection behind the card: dragging the pointer more than 6 pixels (a 6-pixel threshold) cancels the flip click.",
@@ -231,7 +224,9 @@
     "On mobile you have two ways to tilt: touch (highly responsive, as per the default) and the gyroscope, which also handles the iOS permission on the first touch."
   ],
   "hasCss": false,
-  "assets": [],
+  "assets": [
+    "/album.jpg"
+  ],
   "lines": 707,
   "version": 1
 }

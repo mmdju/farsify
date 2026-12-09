@@ -93,7 +93,7 @@
     {
       "name": "theme",
       "type": "'dark' | 'light'",
-      "defaultValue": "'dark'",
+      "defaultValue": "dark",
       "options": [
         "dark",
         "light"
@@ -118,13 +118,13 @@
     {
       "name": "ariaLabel",
       "type": "string",
-      "defaultValue": "'گالری تصاویر'",
+      "defaultValue": "Image gallery",
       "description": "Group label when a tile has no title."
     },
     {
       "name": "openLabel",
       "type": "string",
-      "defaultValue": "'باز کردن'",
+      "defaultValue": "Open",
       "description": "Accessible-name prefix for the action arrow."
     },
     {
@@ -140,7 +140,6 @@
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "''",
       "description": "Extra class for the root."
     },
     {
@@ -158,7 +157,11 @@
     "For a lighter gallery, lower `count` and raise `tileSize`; for a dense mosaic, the reverse."
   ],
   "hasCss": true,
-  "assets": [],
+  "assets": [
+    "/images/coast.jpg",
+    "/images/forest.jpg",
+    "/images/city.jpg"
+  ],
   "lines": 973,
   "version": 1
 }

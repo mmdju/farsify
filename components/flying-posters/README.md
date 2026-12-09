@@ -99,7 +99,7 @@ export function Examples() {
 | `drag` | `boolean` | `true` | — | Dragging with the pointer or finger spins the posters. |
 | `pageScroll` | `number` | `0` | — | The posters move along with the page's own scroll; the displacement multiplier. Zero means off. |
 | `onItemClick` | `(item, index) => void` | — | — | Called on a click or a short tap on a poster. |
-| `className` | `string` | `''` | — | Extra class for the root. |
+| `className` | `string` | — | — | Extra class for the root. |
 | `style` | `CSSProperties` | — | — | Inline style for the root. |
 
 ## Tips
@@ -109,4 +109,17 @@ export function Examples() {
 - Several columns with `columns` plus alternating columns (`alternate`) give a gallery-wall feel; for real portrait posters make `planeHeight` larger than `planeWidth`.
 - Under `prefers-reduced-motion` the drift and lean are off and the fade-in is instant; manual dragging stays available.
 - If WebGL2 is unavailable, the stage stays silent — the default behaves the same way.
+
+## Demo images
+
+This component is shown with images on the website; those images are intentionally not part of this repository. Default paths used in the code and in the example above:
+
+- `/images/peak.jpg`
+- `/images/forest.jpg`
+- `/images/beach.jpg`
+- `/images/night.jpg`
+- `/images/mist.jpg`
+- `/images/city.jpg`
+
+Point them at your own files, or pass your images through props.
 

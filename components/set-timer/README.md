@@ -4,7 +4,7 @@ A timer that morphs in place: a small pill opens a minutes wheel, the wheel roll
 
 - **Category:** Inputs
 - **Interaction:** Click / Drag / Scroll / Keyboard
-- **Dependencies:** `motion`, `@ncdai/react-wheel-picker`
+- **Dependencies:** `@ncdai/react-wheel-picker`, `clsx`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/set-timer](https://farsifyui.ir/components/set-timer)
 - **Install ID:** `set-timer`
 
@@ -49,15 +49,15 @@ export function Examples() {
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `autoPreview` | `boolean` | `false` | — | Site preview only — the timer opens the wheel, rolls it and runs, then cancels. Leave it off in normal use. |
-| `progressColor` | `string` | `"#ff9f0a"` | — | Color of the countdown ring, the pause face and the minute highlight. |
-| `surfaceColor` | `string` | `"#2c2c2c"` | — | The surface behind the whole timer; any CSS color works and the text flips to stay readable on it. |
-| `goColor` | `string` | `"#34c759"` | — | Green of the start and resume buttons; on a light surface it darkens so the label stays readable. |
+| `autoPreview` | `boolean` | `false` | — | Demo mode — the timer opens the wheel, rolls it and runs, then cancels. Leave it off in normal use. |
+| `progressColor` | `string` | `'#ff9f0a'` | — | Color of the countdown ring, the pause face and the minute highlight. |
+| `surfaceColor` | `string` | `'#2c2c2c'` | — | The surface behind the whole timer; any CSS color works and the text flips to stay readable on it. |
+| `goColor` | `string` | `'#34c759'` | — | Green of the start and resume buttons; on a light surface it darkens so the label stays readable. |
 | `minMinutes` | `number` | `1` | — | Lowest minute the wheel offers; clamped to at least 1. |
 | `maxMinutes` | `number` | `60` | — | Highest minute the wheel offers; never below `minMinutes`. |
 | `defaultMinutes` | `number` | `5` | — | Minute the wheel opens on and the value the automatic preview resets to each round; clamped into range. |
-| `labels` | `{ idle?: string; start?: string; pause?: string; resume?: string; cancel?: string; minute?: string; remaining?: string; paused?: string }` | `{ idle: "تایمر بذار", start: "شروع", pause: "توقف", resume: "ادامه", cancel: "لغو", minute: "دقیقه", remaining: "زمان باقی‌مانده {time}", paused: "، متوقف" }` | — | Text of every face plus the accessible countdown text; `{time}` in `remaining` is filled with the time left. |
-| `ariaLabel` | `string` | `"تایمر"` | — | Accessible name of the timer surface. |
+| `labels` | `{ idle?: string; start?: string; pause?: string; resume?: string; cancel?: string; minute?: string; remaining?: string; paused?: string }` | `{ idle: "Set a timer", start: "Start", pause: "Pause", resume: "Resume", cancel: "Cancel", minute: "minute", remaining: "{time} left", paused: ", paused" }` | — | Text of every face plus the accessible countdown text; `{time}` in `remaining` is filled with the time left. |
+| `ariaLabel` | `string` | `'Timer'` | — | Accessible name of the timer surface. |
 | `onStart` | `() => void` | — | — | Called when start is pressed and the countdown begins. |
 | `onPause` | `() => void` | — | — | Called when a running countdown is paused. |
 | `onResume` | `() => void` | — | — | Called when a paused countdown continues. |

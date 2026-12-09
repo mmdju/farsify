@@ -4,8 +4,10 @@
   "description": "A save button that owns its own state: a muted saving face with a spinning badge, then a green tick when the save lands, then back to idle.",
   "category": "actions",
   "dependencies": [
+    "clsx",
+    "lucide-react",
     "motion",
-    "lucide-react"
+    "tailwind-merge"
   ],
   "interactionType": "Click / Keyboard",
   "interactionNotes": "Clicking it, or pressing Enter or Space while it is focused, starts the save: the button becomes a muted, non-clickable surface, a badge with a spinner pops into its corner, and the label swaps word by word with a short blur. When the save resolves the badge turns green with a check and the label reads as saved; after `successMs` everything returns to idle. A rejected promise sends the button back to idle without a success flash. Under `prefers-reduced-motion` the label and the badge change instantly.",
@@ -18,19 +20,19 @@
     {
       "name": "idleLabel",
       "type": "string",
-      "defaultValue": "\"ذخیره\"",
+      "defaultValue": "Save",
       "description": "Label in the idle state."
     },
     {
       "name": "loadingLabel",
       "type": "string",
-      "defaultValue": "\"در حال ذخیره\"",
+      "defaultValue": "Saving",
       "description": "Label while the save is running."
     },
     {
       "name": "successLabel",
       "type": "string",
-      "defaultValue": "\"ذخیره شد\"",
+      "defaultValue": "Saved",
       "description": "Label after a successful save."
     },
     {
@@ -48,19 +50,19 @@
     {
       "name": "backgroundColor",
       "type": "string",
-      "defaultValue": "\"#232323\"",
+      "defaultValue": "#232323",
       "description": "Button surface."
     },
     {
       "name": "textColor",
       "type": "string",
-      "defaultValue": "\"#fafafa\"",
+      "defaultValue": "#fafafa",
       "description": "Label and icon color."
     },
     {
       "name": "successColor",
       "type": "string",
-      "defaultValue": "\"#22c55e\"",
+      "defaultValue": "#22c55e",
       "description": "Badge color in the success state."
     },
     {
@@ -73,7 +75,7 @@
       "name": "autoPreview",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "Site preview only — the button saves, shows the tick and repeats by itself. Leave it off in normal use; `onSave` never fires while it runs."
+      "description": "Demo mode — the button saves, shows the tick and repeats by itself. Leave it off in normal use; `onSave` never fires while it runs."
     },
     {
       "name": "ariaLabel",
@@ -88,13 +90,13 @@
     {
       "name": "errorLabel",
       "type": "string",
-      "defaultValue": "\"ذخیره نشد\"",
+      "defaultValue": "Not saved",
       "description": "Label shown when `onSave` rejects."
     },
     {
       "name": "errorColor",
       "type": "string",
-      "defaultValue": "\"#e5484d\"",
+      "defaultValue": "#e5484d",
       "description": "Badge color in the error state."
     },
     {

@@ -24,7 +24,7 @@ function formatFa(value: number, decimals = 0) {
   );
 }
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Undo2 } from "lucide-react";
 import {
   AnimatePresence,
@@ -77,6 +77,7 @@ export default function CountdownDelete({
   autoPreview = false,
   className,
 }: CountdownDeleteProps) {
+  const uid = useId();
   const soft = surfaceColor || softColor;
   const reduce = useReducedMotion();
   const total = Math.max(1, Math.round(countdown));
@@ -212,7 +213,7 @@ export default function CountdownDelete({
         {!isDeleting ? (
           <motion.button
             key="delete"
-            layoutId="countdown-delete-pill"
+            layoutId={`countdown-delete-pill-${uid}`}
             type="button"
             onClick={() => handleClick(true)}
             whileTap={reduce ? undefined : { scale: 0.95 }}
@@ -242,7 +243,7 @@ export default function CountdownDelete({
             transition={swapIn}
           >
             <motion.span
-              layoutId="countdown-delete-text"
+              layoutId={`countdown-delete-text-${uid}`}
               className="relative top-[-2px] flex gap-x-[0.3em]"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -255,7 +256,7 @@ export default function CountdownDelete({
         ) : (
           <motion.button
             key="cancel"
-            layoutId="countdown-delete-pill"
+            layoutId={`countdown-delete-pill-${uid}`}
             type="button"
             onClick={() => handleClick(false)}
             whileTap={reduce ? undefined : { scale: 0.95 }}
@@ -306,7 +307,7 @@ export default function CountdownDelete({
             </motion.div>
 
             <motion.span
-              layoutId="countdown-delete-text"
+              layoutId={`countdown-delete-text-${uid}`}
               className="relative flex gap-x-[0.3em] font-medium"
               style={{ color: deleteColor }}
               initial={{ opacity: 0 }}

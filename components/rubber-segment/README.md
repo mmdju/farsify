@@ -68,11 +68,11 @@ export function Examples() {
 | `value` | `string` | — | — | Controlled mode; pass it to own the value control. |
 | `defaultValue` | `string` | — | — | Initial value in uncontrolled mode; if omitted, the first option. |
 | `onChange` | `(value: string, index: number) => void` | — | — | Called on every settled change. |
-| `trackColor` | `string` | `"#27272a"` | — | Background of the bar. |
-| `thumbColor` | `string` | `"#fafafa"` | — | Color of the glass thumb. |
-| `textColor` | `string` | `"#fafafa"` | — | Text color of inactive options. |
-| `activeTextColor` | `string` | `"#18181b"` | — | Text color of the one the thumb sits on. |
-| `size` | `"sm" \| "md" \| "lg"` (`sm` · `md` · `lg`) | `"md"` | — | Bar and text size. |
+| `trackColor` | `string` | `'#232323'` | — | Background of the bar. |
+| `thumbColor` | `string` | `'#fafafa'` | — | Color of the glass thumb. |
+| `textColor` | `string` | `'#fafafa'` | — | Text color of inactive options. |
+| `activeTextColor` | `string` | `'#0a0a0a'` | — | Text color of the one the thumb sits on. |
+| `size` | `"sm" \| "md" \| "lg"` (`sm` · `md` · `lg`) | `'md'` | — | Bar and text size. |
 | `radius` | `number` | `10` | — | Corner rounding, in pixels. |
 | `inset` | `number` | `3` | — | Inner margin of the thumb from the bar's edge, in pixels. |
 | `equalSlots` | `boolean` | `true` | — | Equal width for all options. |
@@ -82,8 +82,8 @@ export function Examples() {
 | `glide` | `number` | `75` | — | Momentum glide on release, 0 to 100. |
 | `draggable` | `boolean` | `true` | — | Whether dragging the thumb across the bar is enabled. |
 | `disabled` | `boolean` | `false` | — | Dimmed and unresponsive to input. |
-| `aria-label` | `string` | `"انتخابِ بخش"` | — | Accessible name of the radio group. |
-| `className` | `string` | `""` | — | Extra class for the root. |
+| `aria-label` | `string` | `'Segment choice'` | — | Accessible name of the radio group. |
+| `className` | `string` | — | — | Extra class for the root. |
 
 ## Tips
 

@@ -15,7 +15,7 @@
     "disabled": "Dims the button and blocks input.",
     "ariaLabel": "Accessible name, for when you do not want the visible label alone to name the button.",
     "className": "Extra class for the root wrapper.",
-    "autoPreview": "Site preview only — the button saves, shows the tick and repeats by itself. Leave it off in normal use; `onSave` never fires while it runs.",
+    "autoPreview": "Demo mode — the button saves, shows the tick and repeats by itself. Leave it off in normal use; `onSave` never fires while it runs.",
     "errorLabel": "Label shown when `onSave` rejects.",
     "errorColor": "Badge color in the error state.",
     "icon": "Icon of the success badge; leave it out to keep the default tick.",
@@ -30,5 +30,11 @@
     "The labels animate word by word, never letter by letter: splitting Persian letters across elements breaks their joining.",
     "Colors default to the neutral dark pill; `backgroundColor` and `textColor` accept any CSS color, a theme variable included.",
     "The badge sits on the inline-end corner and its ring separates it from the page, so keep the badge inside the root wrapper when you restyle it."
-  ]
+  ],
+  "defaults": {
+    "idleLabel": "\"Save\"",
+    "loadingLabel": "\"Saving\"",
+    "successLabel": "\"Saved\"",
+    "errorLabel": "\"Not saved\""
+  }
 }

@@ -6,7 +6,7 @@
 
 **88 components** for Persian, right-to-left React interfaces.
 
-Every one is a single file you copy into your project and own from then on.
+Every one is a source file you copy into your project and own from then on — plus a CSS file when the component needs one.
 No package of our own to install, no build step, no link back to this site.
 
 [![License](https://img.shields.io/badge/license-FCL%201.0-0b0b0b?style=flat-square)](LICENSE.md)
@@ -18,7 +18,7 @@ No package of our own to install, no build step, no link back to this site.
 
 </div>
 
-![Component demos](assets/readme/hero.gif)
+![Component demos](assets/readme/hero.webp)
 
 ## What's included
 
@@ -36,14 +36,14 @@ No package of our own to install, no build step, no link back to this site.
 
 Each component has a folder in [`components/`](components/README.md) with its code and a short guide, plus a page on the site with live controls. The full list is in the [component index](components/README.md).
 
-![Components](assets/readme/components.png)
+![Components](assets/readme/components.webp)
 
 ## Why these components
 
 - **Right-to-left by default.** Layout, direction-aware icons and motion follow RTL. Nothing is flipped or mirrored afterwards.
 - **Persian typography that holds up.** No positive letter-spacing, no faded color on connected letters, line heights that leave room for descenders. These are the details that quietly break Persian text.
-- **One file per component.** Helper functions are inlined, so the file you copy has everything it needs.
-- **Nothing loaded from other domains.** No web font, image or script request at runtime.
+- **One source file per component.** Helper functions are inlined, so the file you copy has everything it needs; about half of the components also ship a CSS file next to it.
+- **Nothing loaded from other domains by default.** No web font, image or script request at runtime. The exceptions are `favicon-search`, which asks a public favicon provider for the address you type (pass `faviconSrc` to keep every request first-party), and `notion-mention-link`, which displays metadata images you pass in and only calls a network endpoint when you set one.
 
 ## Install
 
@@ -71,8 +71,8 @@ npx shadcn@latest add @farsify/magnet
 ### Requirements
 
 - React 19, tested with Next.js 15. Other React setups work as well.
-- Tailwind CSS v4 and the standard shadcn theme tokens: `background`, `foreground`, `muted`, `accent`, `card`, `border`, `primary`, `ring`. Any project created with `npx shadcn init` already has them.
-- Some components use `motion` or `lucide-react`; the shadcn CLI installs the declared dependencies for you, so there is nothing to add by hand.
+- Tailwind CSS v4 and the standard shadcn theme tokens: `background`, `foreground`, `muted`, `muted-foreground`, `accent`, `card`, `border`, `primary`, `destructive`, `ring`. Any project created with `npx shadcn init` already has them.
+- Some components use `motion`, `lucide-react`, `three` or `@ncdai/react-wheel-picker`, and the inlined helper uses `clsx` and `tailwind-merge`; the shadcn CLI installs the declared dependencies for you, so there is nothing to add by hand. Each component README lists its own set.
 - Components that need CSS bring their own prefixed variables. None of them refer to the Farsify site.
 
 > **Demo images:** a few components (galleries, photo cards) need pictures. The site uses its own photos; this repository ships none. Each affected component's README lists the default paths, so you can point them at your own images or pass them in as props.
@@ -83,7 +83,7 @@ npx shadcn@latest add @farsify/magnet
 components/
   README.md            index, grouped by category
   <slug>/
-    <slug>.tsx         component source (single file, no internal comments)
+    <slug>.tsx         component source (single file, no explanatory comments; lint directives may remain)
     <slug>.css         only when the component needs CSS
     meta.json          machine-readable metadata: category, props, dependencies, tips
     README.md          install command, usage example, props table
@@ -91,7 +91,7 @@ translations/en/       English copy used to generate the pages above
 assets/readme/         images used by this file
 ```
 
-The site repository is the source of truth, and this repository is generated from it. What you see here is exactly what `shadcn add` gives you. Documentation is in English; the live site is in Persian.
+The component code is generated from the site repository; the English copy in `translations/en/` is maintained here and is the source for the generated READMEs and `meta.json` files. What you see here is exactly what `shadcn add` gives you. Documentation is in English; the live site is in Persian. The components keep Persian labels as their defaults (the library is RTL-first), and the props tables show an English equivalent for reference — pass your own strings through props whenever you need another language.
 
 ## Contributing
 
@@ -99,4 +99,4 @@ New components, fixes and bug reports are all welcome. Read [`CONTRIBUTING.md`](
 
 ## License
 
-[Farsify Components License (FCL) v1.0](LICENSE.md). Free for personal, educational and commercial use. You can build and sell products with the components, closed-source or not, without attribution. Selling or redistributing the components themselves — alone, as a kit, or through a marketplace — is not allowed. The Farsify name and logo are not covered by the license.
+[Farsify Components License (FCL) v1.0](LICENSE.md). Free for personal, educational and commercial use. You can build and sell products with the components, closed-source or not, without credit in the final product. When a copy of the source travels with a product, keep the copyright notice and a copy of the license with it. Selling or redistributing the components themselves — alone, as a kit, or through a marketplace — is not allowed. The Farsify name, logo and the documentation images in `assets/readme/` are not licensed for reuse in other projects.

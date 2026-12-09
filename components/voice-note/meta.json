@@ -36,38 +36,37 @@
     {
       "name": "surfaceColor",
       "type": "string",
-      "defaultValue": "\"#232323\"",
+      "defaultValue": "#232323",
       "description": "Pill surface."
     },
     {
       "name": "textColor",
       "type": "string",
-      "defaultValue": "\"#fafafa\"",
-      "description": "Label, icons and the play disc, and the colour the pill's edge is mixed from."
+      "defaultValue": "#fafafa",
+      "description": "Label, icons and the play disc, and the color the pill's edge is mixed from."
     },
     {
       "name": "waveColor",
       "type": "string",
-      "defaultValue": "\"#8f8f94\"",
+      "defaultValue": "#8f8f94",
       "description": "The bars while recording and the recorded ones in the clip."
     },
     {
       "name": "accentColor",
       "type": "string",
-      "defaultValue": "\"#e5484d\"",
+      "defaultValue": "#e5484d",
       "description": "The recording dot, and the mark once the take is armed for the throw."
     },
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "—",
       "description": "Extra class for the wrapper."
     },
     {
       "name": "autoPreview",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "Site preview only: it plays the interaction on its own. Leave it off in normal use."
+      "description": "Demo mode — it plays the interaction on its own. Leave it off in normal use."
     },
     {
       "name": "labels",

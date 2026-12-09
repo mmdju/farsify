@@ -3,7 +3,7 @@
   "interactionType": "Click / Hover / Keyboard",
   "interactionNotes": "Clicking a pennant unfolds it and folds the open one back; with `openOn: hover` the pointer does the same by itself. The card content is pinned to the edge that stays put, so the growing card reveals it instead of sliding it, and the quote mark, rule and stars arrive in a short sequence. Each pennant is a tab: Tab reaches the strip, the arrow keys move in reading order (left is forward in RTL) and Home/End jump to the ends. Autoplay advances on an interval, pauses on hover and only starts while the strip is on screen. Under prefers-reduced-motion the swap is instant and autoplay never starts.",
   "props": {
-    "items": "Testimonials in the strip, in reading order; each one carries a quote and a name, with an optional role, rating, photo URL, link and its own paper colour.",
+    "items": "Testimonials in the strip, in reading order; each one carries a quote and a name, with an optional role, rating, photo URL, link and its own paper color.",
     "startAt": "Which testimonial is open first, counted from 1; it is clamped to the list.",
     "openOn": "Whether a pennant opens on click or as soon as the pointer enters it.",
     "autoplay": "Moves to the next pennant on its own while the strip is on screen.",
@@ -34,11 +34,14 @@
   },
   "tips": [
     "Keep the strip to three to six testimonials: every closed pennant takes `tabWidth + gap`, and the open card only gets what is left of the width.",
-    "`startAt` is one-based. In a right-to-left page the first item sits at the right edge and the strip opens with it.",
+    "`startAt` is one-based. In an RTL page the first item sits at the right edge and the strip opens with it.",
     "`inset` is the vertical breathing room around the pennants, not the card padding; set it to 0 for a flush strip where every card fills the frame.",
     "On a narrow screen the row ignores `ratio` and uses `height`, the pennants shrink to fit, and a pennant narrower than 28px drops its round face.",
     "Each item carries its own `color` and `textColor`, so the card and its closed pennant always match; without them the strip walks a warm default set (gold, terracotta, olive, blush, cream, sage) chosen so every pair stays readable.",
     "Quotes are clamped to six lines and the card height is fixed, so keep them near 120 characters or raise `height`.",
     "Under `prefers-reduced-motion` the unfold is instant, autoplay never starts and the content does not drift; the arrow keys still work."
-  ]
+  ],
+  "defaults": {
+    "ariaLabel": "\"Customer testimonials\""
+  }
 }

@@ -31,5 +31,9 @@
     "Hand the submitted value to `onSubmit`; both the arrow button and the Enter key deliver it, and the value stays internal so you do not manage state.",
     "Icons come from lucide-react through the `options` prop — pass your own per preset or leave one out to fall back to the sparkles.",
     "Under `prefers-reduced-motion` the cascades, blurs and taps become instant swaps; the cycling and submitting logic stays intact."
-  ]
+  ],
+  "defaults": {
+    "submitLabel": "\"Send\"",
+    "cycleLabel": "\"Cycle suggestion\""
+  }
 }

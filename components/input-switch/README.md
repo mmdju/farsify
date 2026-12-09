@@ -4,7 +4,7 @@ A pill-shaped prompt input whose small side button cycles through prompt presets
 
 - **Category:** Inputs
 - **Interaction:** Click / Keyboard
-- **Dependencies:** `motion`, `lucide-react`
+- **Dependencies:** `clsx`, `lucide-react`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/input-switch](https://farsifyui.ir/components/input-switch)
 - **Install ID:** `input-switch`
 
@@ -49,23 +49,23 @@ export function CustomPrompts() {
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `options` | `InputSwitchOption[]` | `۲ پیشنهادِ نمونه` | — | Prompt presets to cycle through; each entry has a `text` and an optional lucide `icon`. Defaults to a search and an image-generation preset. |
+| `options` | `InputSwitchOption[]` | — | — | Prompt presets to cycle through; each entry has a `text` and an optional lucide `icon`. Defaults to a search and an image-generation preset. |
 | `defaultOption` | `number` | `0` | — | Which preset starts active; clamped into range. |
 | `activeOption` | `number` | — | — | Controlled preset index; without it the bar keeps its own state and `defaultOption` is just the starting point. |
 | `onOptionChange` | `(index: number) => void` | — | — | Called with the next preset index when the side button is pressed. |
 | `value` | `string` | — | — | Controlled typed value; without it the input keeps its own text. |
 | `onChange` | `(value: string) => void` | — | — | Called with the typed text on every keystroke. |
 | `onSubmit` | `(value: string) => void` | — | — | Called with the typed value when Enter is pressed inside the input or the end-side arrow is clicked. |
-| `pillColor` | `string` | `#232323` | — | The pill surface. |
-| `buttonColor` | `string` | `#3a3a3a` | — | The two round buttons: the preset cycler and submit. |
-| `buttonTextColor` | `string` | `#fafafa` | — | Icons inside the round buttons. |
-| `textColor` | `string` | `#fafafa` | — | Typed text and the cycle chevrons. |
-| `placeholderColor` | `string` | `ترکیبِ خودکارِ متن و نوار` | — | Placeholder hint; an empty value derives a matte mix of the text and pill colors. |
+| `pillColor` | `string` | `'#232323'` | — | The pill surface. |
+| `buttonColor` | `string` | `'#3a3a3a'` | — | The two round buttons: the preset cycler and submit. |
+| `buttonTextColor` | `string` | `'#fafafa'` | — | Icons inside the round buttons. |
+| `textColor` | `string` | `'#fafafa'` | — | Typed text and the cycle chevrons. |
+| `placeholderColor` | `string` | — | — | Placeholder hint; an empty value derives a matte mix of the text and pill colors. |
 | `className` | `string` | — | — | Extra class for the root pill. |
 | `suggestions` | `string[]` | — | — | Plain-text presets to cycle through, without icons; `options` wins over it, and with neither the two built-in presets remain. |
 | `placeholder` | `string` | — | — | A fixed placeholder instead of the cycling presets; leave it out to keep the usual rotation. |
-| `submitLabel` | `string` | `"ارسال"` | — | Accessible name of the arrow button, which shows no text of its own. |
-| `cycleLabel` | `string` | `"تغییر پیشنهاد"` | — | Prefix of the accessible name on the preset-cycle button, followed by the active preset. |
+| `submitLabel` | `string` | `'Send'` | — | Accessible name of the arrow button, which shows no text of its own. |
+| `cycleLabel` | `string` | `'Cycle suggestion'` | — | Prefix of the accessible name on the preset-cycle button, followed by the active preset. |
 | `radius` | `number` | — | — | Corner rounding of the bar, in px; omit it to keep a fully pill shape. |
 | `height` | `number` | — | — | Height of the bar in px; omit it to keep the natural 48px height. |
 | `disabled` | `boolean` | `false` | — | Turns off cycling, typing and submitting, and dims the bar. |

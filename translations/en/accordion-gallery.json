@@ -30,5 +30,6 @@
     "Vertical orientation plus a high `expandRatio` works well for a column beside the page; the final height becomes 1.6 times `height`, so take the frame's placement into account.",
     "The active frame at start with `defaultIndex`, and live driving with `activeIndex`; both are clamped when out of the list's range.",
     "On narrow mobile (under 520px) the row turns into a vertical tiled layout by itself and the 3D tilt is off — as the default."
-  ]
+  ],
+  "defaults": {}
 }

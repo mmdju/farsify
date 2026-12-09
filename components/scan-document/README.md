@@ -4,7 +4,7 @@ A scan button that folds open a small paper card while it works: the card rises 
 
 - **Category:** Loaders & status
 - **Interaction:** Click / Timed
-- **Dependencies:** `motion`, `lucide-react`
+- **Dependencies:** `lucide-react`, `motion`
 - **Live preview:** [https://farsifyui.ir/components/scan-document](https://farsifyui.ir/components/scan-document)
 - **Install ID:** `scan-document`
 
@@ -53,18 +53,18 @@ export function Examples() {
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `autoPreview` | `boolean` | `false` | — | Site preview only - starts a full scan, lets it finish and its reset land, then starts again. Leave it off in normal use. |
-| `labels` | `Partial<Record<ScanStatus, string>>` | `{ idle: "اسکن سند", scanning: "در حال اسکن", done: "انجام شد" }` | — | Replacement text for any of the three states; the missing keys keep their Persian default. |
+| `autoPreview` | `boolean` | `false` | — | Demo mode — starts a full scan, lets it finish and its reset land, then starts again. Leave it off in normal use. |
+| `labels` | `Partial<Record<ScanStatus, string>>` | `{ idle: "Scan document", scanning: "Scanning", done: "Done" }` | — | Replacement text for any of the three states; the missing keys keep their Persian default. |
 | `duration` | `number` | `5000` | — | Length of the scan in milliseconds; the beam and the card flip are timed from it. |
 | `onComplete` | `() => void` | — | — | Called once the scan ends, before the button falls back to its resting state. |
-| `className` | `string` | `""` | — | Extra class for the block that holds the card and the button. |
+| `className` | `string` | — | — | Extra class for the block that holds the card and the button. |
 | `resetDelay` | `number` | `1100` | — | How long the done text stays on the button before it returns to idle, in milliseconds. |
-| `scanColor` | `string` | `""` | — | Color of the scan beam and its glow; empty keeps the default orange. |
-| `paperColor` | `string` | `"#ffffff"` | — | Color of the paper on both faces of the card. |
-| `buttonColor` | `string` | `""` | — | Surface color of the button; empty keeps the theme color. |
-| `buttonTextColor` | `string` | `""` | — | Color of the button label and its icon; empty keeps the theme color. |
+| `scanColor` | `string` | — | — | Color of the scan beam and its glow; empty keeps the default orange. |
+| `paperColor` | `string` | `'#ffffff'` | — | Color of the paper on both faces of the card. |
+| `buttonColor` | `string` | — | — | Surface color of the button; empty keeps the theme color. |
+| `buttonTextColor` | `string` | — | — | Color of the button label and its icon; empty keeps the theme color. |
 | `icon` | `ReactNode` | — | — | Custom glyph for the button; when omitted the default scan icon is used. |
-| `ariaLabel` | `string` | `"اسکنر سند"` | — | Accessible name of the whole scene. |
+| `ariaLabel` | `string` | `'Document scanner'` | — | Accessible name of the whole scene. |
 | `width` | `number` | `110` | — | Width of the paper card in px; the scan beam width scales with it. |
 | `height` | `number` | `150` | — | Height of the paper card in px; the travel of the beam is derived from it. |
 | `disabled` | `boolean` | `false` | — | Dims and disables the button and stops the automatic preview. |

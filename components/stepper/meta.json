@@ -3,7 +3,10 @@
   "name": "Stepper",
   "description": "Walk the user through steps one at a time; you can use numbers, dots, or bars as indicators, lay the flow out horizontally or vertically, and swap each step's content with a smooth transition.",
   "category": "inputs",
-  "dependencies": [],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
   "interactionType": "Click / Keyboard",
   "interactionNotes": "Clicking any indicator takes you straight to that step; in linear mode only the steps you have already reached are open. The back/next buttons mirror themselves in RTL, and on the last step the button becomes \"Finish\". The panel height also eases open between steps.",
   "props": [
@@ -26,19 +29,17 @@
     {
       "name": "onStepChange",
       "type": "(step: number) => void",
-      "defaultValue": "() => {}",
       "description": "Called every time the step changes."
     },
     {
       "name": "onFinalStepCompleted",
       "type": "() => void",
-      "defaultValue": "() => {}",
       "description": "When the last step is passed."
     },
     {
       "name": "indicator",
       "type": "\"numbers\" | \"dots\" | \"bars\"",
-      "defaultValue": "\"numbers\"",
+      "defaultValue": "numbers",
       "options": [
         "numbers",
         "dots",
@@ -49,7 +50,7 @@
     {
       "name": "orientation",
       "type": "\"horizontal\" | \"vertical\"",
-      "defaultValue": "\"horizontal\"",
+      "defaultValue": "horizontal",
       "options": [
         "horizontal",
         "vertical"
@@ -59,7 +60,7 @@
     {
       "name": "transition",
       "type": "\"slide\" | \"fade\" | \"none\"",
-      "defaultValue": "\"slide\"",
+      "defaultValue": "slide",
       "options": [
         "slide",
         "fade",
@@ -93,19 +94,19 @@
     {
       "name": "backButtonText",
       "type": "string",
-      "defaultValue": "\"قبلی\"",
+      "defaultValue": "Back",
       "description": "Text of the back button; the default is Persian."
     },
     {
       "name": "nextButtonText",
       "type": "string",
-      "defaultValue": "\"ادامه\"",
+      "defaultValue": "Continue",
       "description": "Text of the next button."
     },
     {
       "name": "completeButtonText",
       "type": "string",
-      "defaultValue": "\"پایان\"",
+      "defaultValue": "Finish",
       "description": "Text of the next button on the final step."
     },
     {
@@ -128,7 +129,11 @@
     {
       "name": "theme",
       "type": "\"dark\" | \"light\"",
-      "defaultValue": "\"dark\"",
+      "defaultValue": "dark",
+      "options": [
+        "dark",
+        "light"
+      ],
       "description": "Palette for the frame and controls; you can also override the colors from outside with the `--stepper-*` variables."
     },
     {
@@ -157,8 +162,27 @@
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "''",
       "description": "Extra class for the root."
+    },
+    {
+      "name": "stepCircleContainerClassName",
+      "type": "string",
+      "description": "Extra class on the stepper root, together with `className`."
+    },
+    {
+      "name": "stepContainerClassName",
+      "type": "string",
+      "description": "Extra class on the step indicator row."
+    },
+    {
+      "name": "contentClassName",
+      "type": "string",
+      "description": "Extra class on the step content area."
+    },
+    {
+      "name": "footerClassName",
+      "type": "string",
+      "description": "Extra class on the footer and the back/next buttons."
     },
     {
       "name": "style",
@@ -174,6 +198,6 @@
   ],
   "hasCss": true,
   "assets": [],
-  "lines": 654,
+  "lines": 656,
   "version": 1
 }

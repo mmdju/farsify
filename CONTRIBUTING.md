@@ -4,7 +4,7 @@ Thanks for being here. This repository is the home of the Farsify component sour
 
 ## What this repository is
 
-- **Is:** each component's source as a single file, its optional CSS, metadata (`meta.json`) and a short component guide.
+- **Is:** each component's source file (plus its CSS when needed), metadata (`meta.json`) and a short component guide.
 - **Is not:** the website, its shell, brand fonts, demo images or internal tooling. Components depend on none of those.
 
 ## Before you start
@@ -52,9 +52,9 @@ Write `meta.json` in exactly this shape:
 }
 ```
 
-Categories: `inputs`, `actions`, `navigation`, `status`, `showcase`. All documentation is in English.
+Categories: `inputs`, `actions`, `navigation`, `status`, `showcase`. All documentation is in English. Usage examples keep Persian sample text and Persian comments because the components target Persian interfaces; the prose around them is English.
 
-English copy lives in `translations/en/<slug>.json` and is what generates each component page and `meta.json`. When you add or change a component, add the matching translation file with `description`, `interactionType`, `interactionNotes`, one entry per prop in `props`, and the same number of `tips` in the same order. The check script fails when a translation is missing, misaligned with `meta.json`, or contains non-English text.
+English copy lives in `translations/en/<slug>.json` and is what generates each component page and `meta.json`. When you add or change a component, add the matching translation file with `description`, `interactionType`, `interactionNotes`, one entry per prop in `props`, the same number of `tips` in the same order, and — when the registry default is Persian — an English `defaults` entry for that prop. The check script fails when a translation is missing, misaligned with `meta.json`, or contains non-English text.
 
 ## Credit on the site
 
@@ -80,12 +80,12 @@ These are not negotiable; the shipped code must respect them:
    - `leading` never below `1.4`.
    - Display numbers go through `formatFa` / `toFaDigits`.
 3. **shadcn tokens only.** No dependency on our website palette: `background`, `foreground`, `muted`, `muted-foreground`, `accent`, `card`, `border`, `primary`, `ring`. Raw hex in Tailwind classes (`bg-[#123456]`) is not allowed; component-specific variables use a prefix.
-4. **No external requests.** No font, image, script or API is loaded from another domain at runtime.
-5. **No demo images in the repository.** If a component needs images, accept them through props or a relative path and document it in the README.
+4. **No external requests by default.** No font, image, script or API is loaded from another domain at runtime. Two documented exceptions: `favicon-search` asks a public favicon provider for the address the user types (`faviconSrc` keeps it first-party), and `notion-mention-link` displays metadata images supplied through props and only calls a network endpoint when one is configured.
+5. **No demo images in the repository.** If a component needs images, accept them through props or a relative path; the exporter lists those paths under a "Demo images" heading in the component README.
 6. **Self-contained.** The shipped file must not import `@/lib/utils` or any internal file; helper functions (`cn`, `formatFa`, `toFaDigits`, `groupNumber`) are inlined. `"use client"`, when needed, must be the first statement.
 7. **Accessibility.** Correct roles and `aria-label`s, keyboard support, a visible focus state and respect for `prefers-reduced-motion`.
-8. **Minimal dependencies.** New packages only after discussion. Allowed: `motion`, `lucide-react`, `clsx`, `tailwind-merge` (and `three` strictly loaded dynamically).
-9. **No internal comments.** Shipped files are published without comments; put design notes in `meta.json` or the README.
+8. **Minimal dependencies.** New packages only after discussion. Allowed: `motion`, `lucide-react`, `clsx`, `tailwind-merge`, `@ncdai/react-wheel-picker`, and `three` only where it is genuinely needed (the site loads those components dynamically, so the page itself stays light).
+9. **No explanatory comments.** Shipped files are published without notes; compiler and linter directives (`eslint-disable`, `@ts-expect-error`) may remain. Put design notes in `meta.json` or the README.
 
 ## Try it locally
 
@@ -115,7 +115,9 @@ node scripts/check.mjs
 The script validates folder structure, `meta.json` completeness, unique slugs,
 component counts in both READMEs, the component index, the absence of site-only tokens
 and raw hex in component code, the Persian typography traps (positive tracking and alpha
-text colors), and that every component has an English translation that matches it.
+text colors), the dependency allowlist, explanatory comments in shipped files, and that
+every component has an English translation that matches it (including English defaults for
+Persian prop defaults).
 
 CI runs one more step this script cannot do without a dependency: it parses every
 `components/*/*.tsx` with esbuild, so a file with invalid TSX syntax fails before review.
@@ -127,3 +129,9 @@ Then follow the checklist in the pull request template — themes, mobile width,
 ## Review flow
 
 Your PR is reviewed as a proposal. If accepted, the code is added to the project's main source (the site repository) and this repository is regenerated from it. That is why final formatting may differ slightly: it guarantees that what users get with `shadcn add` is always exactly what they saw on the site.
+
+By opening a pull request you agree that your contribution is licensed under the [Farsify Components License (FCL) v1.0](LICENSE.md), the same license as the rest of this repository.
+
+## Maintainer notes
+
+The repository's social preview image lives at `assets/readme/social-preview.png`; upload it once in **Settings → Social preview** on GitHub. It is not referenced by any document.

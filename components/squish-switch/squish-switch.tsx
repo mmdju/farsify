@@ -21,6 +21,9 @@ import {
 
 import "./squish-switch.css";
 
+const useIsomorphicLayoutEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value));
 
@@ -127,7 +130,7 @@ export default function SquishSwitch({
     ([v, h]: number[]) => h / stretchOf(v),
   );
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const el = trackRef.current;
     if (!el) return;
     rtlRef.current = getComputedStyle(el).direction === "rtl";
@@ -211,7 +214,6 @@ export default function SquishSwitch({
     } catch {
     }
     if (cancelled) commit(g.onAtPress);
-    /* No drag = plain tap = flip the switch. */
     else if (!g.moved) commit(!onRef.current);
     skipClick.current = true;
     setTimeout(() => {

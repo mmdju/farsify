@@ -22,7 +22,7 @@
     {
       "name": "answer",
       "type": "string (\"Accept\" | \"Reject\")",
-      "defaultValue": "\"Accept\"",
+      "defaultValue": "Accept",
       "options": [
         "Accept",
         "Reject"
@@ -38,32 +38,31 @@
     {
       "name": "surfaceColor",
       "type": "string",
-      "defaultValue": "\"#232323\"",
+      "defaultValue": "#232323",
       "description": "Cell and capsule surface."
     },
     {
       "name": "textColor",
       "type": "string",
-      "defaultValue": "\"#fafafa\"",
+      "defaultValue": "#fafafa",
       "description": "Digits, the caret and the focus ring."
     },
     {
       "name": "successColor",
       "type": "string",
-      "defaultValue": "\"#22c55e\"",
+      "defaultValue": "#22c55e",
       "description": "The tick and the word beside it once the code verifies."
     },
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "—",
       "description": "Extra class for the wrapper."
     },
     {
       "name": "autoPreview",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "Site preview only: it plays the interaction on its own. Leave it off in normal use."
+      "description": "Demo mode — it plays the interaction on its own. Leave it off in normal use."
     },
     {
       "name": "radius",
@@ -85,7 +84,7 @@
     {
       "name": "successLabel",
       "type": "string",
-      "defaultValue": "\"تأیید شد\"",
+      "defaultValue": "Verified",
       "description": "Text next to the tick once the code is correct."
     },
     {
@@ -96,7 +95,7 @@
     {
       "name": "successAriaLabel",
       "type": "string",
-      "defaultValue": "\"تأیید شد؛ بزن تا کد جدید بزنی\"",
+      "defaultValue": "Verified; tap to enter a new code",
       "description": "Accessible name of the field after the code is confirmed; it invites a tap for a new code."
     },
     {

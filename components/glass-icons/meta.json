@@ -3,7 +3,10 @@
   "name": "Glass Icons",
   "description": "A grid of glass icons that refract the color behind them; for docks, app grids, and social links.",
   "category": "showcase",
-  "dependencies": [],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
   "interactionType": "Hover / Click / Keyboard",
   "interactionNotes": "On hover the glass lifts or presses in with a spring, the colored card behind it drifts gently with the cursor, and the glass edge catches light; a click presses it too. Tab focus shows the same hover state. `prefers-reduced-motion` makes all of this instant.",
   "props": [
@@ -70,7 +73,7 @@
     {
       "name": "tint",
       "type": "string",
-      "defaultValue": "'#dfdfdf'",
+      "defaultValue": "#dfdfdf",
       "description": "The glass's own color."
     },
     {
@@ -82,13 +85,12 @@
     {
       "name": "iconColor",
       "type": "string",
-      "defaultValue": "-",
       "description": "Icon color on the glass. The default is white; on clear glass in a light theme it becomes near-black."
     },
     {
       "name": "plate",
       "type": "'tilt' | 'offset' | 'circle' | 'none'",
-      "defaultValue": "'tilt'",
+      "defaultValue": "tilt",
       "description": "Shape of the colored layer behind the glass: tilted card, offset card, circle, or none — which makes the glass fully clear."
     },
     {
@@ -106,7 +108,7 @@
     {
       "name": "hover",
       "type": "'lift' | 'float' | 'press' | 'none'",
-      "defaultValue": "'press'",
+      "defaultValue": "press",
       "description": "Hover animation: `lift` raises the glass and tilts the card, `float` only raises it, `press` presses it in."
     },
     {
@@ -118,7 +120,7 @@
     {
       "name": "labels",
       "type": "'hover' | 'always' | 'none'",
-      "defaultValue": "'hover'",
+      "defaultValue": "hover",
       "description": "When the label under the icon appears."
     },
     {
@@ -130,13 +132,12 @@
     {
       "name": "theme",
       "type": "'dark' | 'light'",
-      "defaultValue": "'dark'",
+      "defaultValue": "dark",
       "description": "Color of the labels and the glass edge."
     },
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "''",
       "description": "Extra class for the main container."
     },
     {
@@ -154,8 +155,8 @@
     "It has no dependencies — the springs are written with raw rAF and the shader with raw WebGL2; where WebGL2 is unavailable it falls back to the DOM version on its own.",
     "True light refraction (liquid glass) is only visible in Chrome and Edge; Safari and Firefox show the same scene with blur and a shine map.",
     "For fully clear glass, set `plate` to `none` — then whatever is behind the component (image, gradient, card) gets bent and becomes meaningful; on a flat background nothing is visible.",
-    "For a dock, raise `columns` and lower `gap` — the `dock` preset in the demo does exactly this.",
-    "The geometry (card tilt, bulge direction) is deliberately not mirrored; in right-to-left only the texts become Persian and the motion physics stays the same."
+    "For a dock, raise `columns` and lower `gap` — the `dock` preset in the live preview does exactly this.",
+    "The geometry (card tilt, bulge direction) is deliberately not mirrored; in RTL only the texts become Persian and the motion physics stays the same."
   ],
   "hasCss": true,
   "assets": [],

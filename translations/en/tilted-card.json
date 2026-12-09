@@ -37,15 +37,17 @@
     "intro": "When the card first comes into view, it springs up and settles into place.",
     "introDelay": "How many milliseconds to wait before entering — for staggering a row of cards.",
     "className": "Extra class for the root.",
-    "style": "Inline style for the root.",
-    "TiltedCardLayer": "Wrap content in `<TiltedCardLayer depth={30}>` to float it above the card's surface; a larger `depth` is further forward, and a negative one is further back."
+    "style": "Inline style for the root."
   },
   "tips": [
-    "Nothing about the geometry is mirrored: the tilt, the shadow direction, and the glare are pure physics and `dir` has no effect on them — the Persian text on the card and the follower caption render right-to-left automatically. Placing the meta and buttons on the cover is layout, not physics, and in the demo it is arranged with logical `start`/`end`.",
+    "Nothing about the geometry is mirrored: the tilt, the shadow direction, and the glare are pure physics and `dir` has no effect on them — the Persian text on the card and the follower caption render RTL automatically. Placing the meta and buttons on the cover is layout, not physics, and in the live preview it is arranged with logical `start`/`end`.",
     "Build the floating layer with `TiltedCardLayer`: `<TiltedCardLayer depth={28}>` comes forward as the card tilts and gives real 3D depth — a negative depth goes behind the image.",
     "The back of the card can be anything: a tracklist, a form, a QR code. Until you pass `backContent` the card is not interactive, and clickability is off for that reason.",
     "Accidental flips do not collide with text selection behind the card: dragging the pointer more than 6 pixels (a 6-pixel threshold) cancels the flip click.",
     "For a row of cards, stagger `introDelay` (like the default `index * 110`) so the cards come up one by one.",
     "On mobile you have two ways to tilt: touch (highly responsive, as per the default) and the gyroscope, which also handles the iOS permission on the first touch."
-  ]
+  ],
+  "defaults": {
+    "altText": "\"Card image\""
+  }
 }

@@ -15,19 +15,18 @@
     {
       "name": "elements",
       "type": "FileTreeElement[]",
-      "defaultValue": "—",
+      "required": true,
       "description": "Tree nodes to render; `id` must be unique and `name` is the visible label."
     },
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "—",
       "description": "Extra class for the root box."
     },
     {
       "name": "highlightColor",
       "type": "string",
-      "defaultValue": "\"#22c55e\"",
+      "defaultValue": "#22c55e",
       "description": "Base color for nodes marked `highlight`, mixed with the theme foreground to stay readable in both themes."
     },
     {
@@ -51,7 +50,7 @@
     {
       "name": "size",
       "type": "\"sm\" | \"md\" | \"lg\"",
-      "defaultValue": "\"md\"",
+      "defaultValue": "md",
       "options": [
         "sm",
         "md",
@@ -80,19 +79,16 @@
     {
       "name": "selectedId",
       "type": "string",
-      "defaultValue": "—",
       "description": "Id of the selected file; controlled mode."
     },
     {
       "name": "defaultSelectedId",
       "type": "string",
-      "defaultValue": "—",
       "description": "File selected on first render, uncontrolled mode."
     },
     {
       "name": "onSelect",
       "type": "(node: FileTreeElement) => void",
-      "defaultValue": "—",
       "description": "Called when a file is selected."
     },
     {
@@ -111,7 +107,7 @@
       "name": "autoPreview",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "Site preview only: opens and closes the folders in order."
+      "description": "Demo mode — opens and closes the folders in order."
     }
   ],
   "tips": [

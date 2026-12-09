@@ -4,8 +4,10 @@
   "description": "A 3D referral card that tilts toward the pointer with a holographic sheen following it; a black-and-white photo in the middle, a badge up top and a ticket number at the bottom — like a cinema ticket.",
   "category": "showcase",
   "dependencies": [
+    "clsx",
+    "lucide-react",
     "motion",
-    "lucide-react"
+    "tailwind-merge"
   ],
   "interactionType": "Hover / Touch hold / Focus",
   "interactionNotes": "As the mouse moves over the card, it tilts on a 3D spring and the holographic sheen shines exactly under the pointer; on mouse leave it springs back to rest. On phones, holding a finger does the same job as hover — the card tilts and glints under the finger — and it returns on release, while vertical page scrolling stays intact. If the second logo is a link, Tab lights a fainter sheen and the link gets its focus ring. The auto demo (if enabled) turns off on the first hover or finger hold and hands control to the user. Under `prefers-reduced-motion` the tilt and lift are turned off but the sheen remains. The tilt is physical geometry and is not mirrored in RTL.",
@@ -13,25 +15,24 @@
     {
       "name": "image",
       "type": "string",
-      "defaultValue": "\"/carousel-4.webp\"",
       "description": "The card's center photo; it is stretched with object-cover into a 3:4 frame and stays black-and-white with low contrast (so the sheen reads as holographic on top)."
     },
     {
       "name": "imageAlt",
       "type": "string",
-      "defaultValue": "\"عکسِ پس‌زمینهٔ کارت\"",
+      "defaultValue": "Card background photo",
       "description": "Alt text for the photo."
     },
     {
       "name": "title",
       "type": "string",
-      "defaultValue": "\"فارسیفای\"",
+      "defaultValue": "Farsify",
       "description": "Label of the bottom row (right side in RTL). If it grows wider than the card, it is clipped silently."
     },
     {
       "name": "description",
       "type": "string",
-      "defaultValue": "\"دعوت‌نامه\"",
+      "defaultValue": "Invitation",
       "description": "Caption beside the title in the bottom row — muted in color and set heavier."
     },
     {
@@ -42,13 +43,12 @@
     {
       "name": "logoAlt",
       "type": "string",
-      "defaultValue": "\"نشان\"",
+      "defaultValue": "Logo",
       "description": "Alt text for the badge, when `logo` is an image URL."
     },
     {
       "name": "secondLogo",
       "type": "CardLogo",
-      "defaultValue": "«۶۷»",
       "description": "The other corner of the top row — usually the ticket number (`67`) or a second badge; it follows the same `logo` rule, so a plain string is text, not an image."
     },
     {
@@ -116,7 +116,7 @@
     {
       "name": "ariaLabel",
       "type": "string",
-      "defaultValue": "\"کارتِ دعوت\"",
+      "defaultValue": "Invitation card",
       "description": "Accessible label for the card itself."
     },
     {
@@ -126,14 +126,17 @@
     }
   ],
   "tips": [
-    "The card is always dark (`#1f2121`) and looks the same in both site themes — like a real ticket that does not change under light; the white sheen sits on that darkness with mix-blend-overlay.",
+    "The card is always dark (`#1f2121`) and looks the same in both light and dark themes — like a real ticket that does not change under light; the white sheen sits on that darkness with mix-blend-overlay.",
     "Tilt and sheen follow the mouse/pen, and holding a finger does the same on phones; vertical scrolling stays intact thanks to touch-action: pan-y — if the browser hands the gesture to scrolling, the card quietly returns to rest — but with Tab you get a fainter sheen and the focus ring.",
     "For your own branded ticket, usually `title`, `description`, `logo` and `image` are enough; `tilt`/`glow`/`stiffness`/`damping` give the default motion personality.",
     "Variant identities are distinguishable even at rest by corner roundness (classic 16, bold 6, energetic 10, calm 24).",
     "Under `prefers-reduced-motion` the card does not tilt, but the sheen remains on hover and focus — a holographic touch experience without motion."
   ],
   "hasCss": false,
-  "assets": [],
+  "assets": [
+    "/images/invite.jpg",
+    "/partner.png"
+  ],
   "lines": 371,
   "version": 1
 }

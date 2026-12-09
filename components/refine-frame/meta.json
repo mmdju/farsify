@@ -10,7 +10,7 @@
     {
       "name": "status",
       "type": "\"queued\" | \"generating\" | \"refining\" | \"complete\" | \"error\"",
-      "defaultValue": "\"generating\"",
+      "defaultValue": "generating",
       "options": [
         "queued",
         "generating",
@@ -28,7 +28,7 @@
     {
       "name": "aspectRatio",
       "type": "string",
-      "defaultValue": "\"4 / 3\"",
+      "defaultValue": "4 / 3",
       "description": "Frame aspect ratio, in CSS form."
     },
     {
@@ -46,13 +46,13 @@
     {
       "name": "background",
       "type": "string",
-      "defaultValue": "\"#27272a\"",
+      "defaultValue": "#232323",
       "description": "Background of the frame and of the status pill (the pill lays the same color, dimmed, over the image)."
     },
     {
       "name": "color",
       "type": "string",
-      "defaultValue": "\"#f5f5f5\"",
+      "defaultValue": "#fafafa",
       "description": "Ink color: the text and icon of the status pill, and the glowing sweep."
     },
     {
@@ -87,7 +87,7 @@
     {
       "name": "retryLabel",
       "type": "string",
-      "defaultValue": "\"تلاش مجدد\"",
+      "defaultValue": "Try again",
       "description": "Text of the retry button."
     },
     {
@@ -98,7 +98,6 @@
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Extra class for the root."
     }
   ],
@@ -110,7 +109,11 @@
     "With `prefers-reduced-motion` the jump happens directly (`rate = 1e9`) and the bands and shine turn off."
   ],
   "hasCss": true,
-  "assets": [],
+  "assets": [
+    "/my-image.jpg",
+    "/hero.jpg",
+    "/failed.jpg"
+  ],
   "lines": 456,
   "version": 1
 }

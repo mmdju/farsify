@@ -3,14 +3,16 @@
   "name": "Gooey Navbar",
   "description": "A liquid navigation bar: the active item sits in a solid pill, and a gap opens around whichever item you hover or select while the two pills bend into a curved neck, so the bar reads as a single drop of liquid being stretched.",
   "category": "navigation",
-  "dependencies": [],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
   "interactionType": "Click / Hover / Keyboard",
   "interactionNotes": "Hovering or selecting an item opens a gap around it and the neighbouring pills reach towards each other with a curved neck. The gaps are spring driven, so they overshoot a little and settle back. Every item is a real link: a click calls `onSelect` and, by default, prevents the browser from following `href`. Tab reaches each item and shows a focus outline. With `prefers-reduced-motion`, the gaps jump straight to their place instead of springing.",
   "props": [
     {
       "name": "items",
       "type": "NavItem[]",
-      "defaultValue": "DEFAULT_NAV_ITEMS",
       "description": "The links. Each item has a `label`, a `link` and an optional fixed `width`; without a width the pill measures the rendered label plus `paddingX`."
     },
     {
@@ -32,19 +34,19 @@
     {
       "name": "pillColor",
       "type": "string",
-      "defaultValue": "\"#fafafa\"",
+      "defaultValue": "#fafafa",
       "description": "Fill of the pills and of the liquid neck between them."
     },
     {
       "name": "textColor",
       "type": "string",
-      "defaultValue": "\"rgb(35, 35, 35)\"",
+      "defaultValue": "rgb(35, 35, 35)",
       "description": "Label color, and the color of the active dot."
     },
     {
       "name": "hoverTextColor",
       "type": "string",
-      "defaultValue": "\"rgb(0, 0, 0)\"",
+      "defaultValue": "rgb(0, 0, 0)",
       "description": "Label color of the item under the pointer."
     },
     {
@@ -86,8 +88,13 @@
     {
       "name": "anchorEdge",
       "type": "\"start\" | \"center\" | \"end\"",
-      "defaultValue": "\"center\"",
-      "description": "Which edge stays put while the gaps push the bar wider. It is logical, so `start` means the right edge in a right-to-left page."
+      "defaultValue": "center",
+      "options": [
+        "start",
+        "center",
+        "end"
+      ],
+      "description": "Which edge stays put while the gaps push the bar wider. It is logical, so `start` means the right edge in an RTL page."
     },
     {
       "name": "neckRatio",
@@ -116,20 +123,19 @@
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Extra class for the root box."
     }
   ],
   "tips": [
     "Keep the labels short: each pill measures the rendered label plus `paddingX`, so a very long one makes a very wide pill.",
     "The labels are measured again once the web font finishes loading, which keeps the pills aligned when the project uses a custom Persian font.",
-    "Use `start` and `end` for `anchorEdge`, not left and right: the geometry is mirrored for right-to-left, so `start` pins the bar to the right edge.",
+    "Use `start` and `end` for `anchorEdge`, not left and right: the geometry is mirrored for RTL, so `start` pins the bar to the right edge.",
     "Pass `activeIndex` with `onSelect` to control the selection; without them the bar remembers the last click itself.",
     "Clicks call `preventDefault()`, so handle the destination in `onSelect` or swap the anchor for your router's link.",
     "Hover needs a real pointer; on touch the pill and its dot still mark the active item, but the liquid neck stays away."
   ],
   "hasCss": false,
   "assets": [],
-  "lines": 482,
+  "lines": 485,
   "version": 1
 }

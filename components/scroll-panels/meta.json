@@ -4,7 +4,9 @@
   "description": "Three panels that together complete a single image; on scroll they open slightly, flip, and the text behind each panel is revealed.",
   "category": "showcase",
   "dependencies": [
-    "motion"
+    "clsx",
+    "motion",
+    "tailwind-merge"
   ],
   "interactionType": "Scroll",
   "interactionNotes": "The further you scroll, the further it goes: first the side panels open outward and the whole trio shrinks a little, then the panels flip one by one and the text on their backs appears, and finally the whole group moves up slightly. Scrolling back reverses everything — the motion is entirely in your hands.",
@@ -17,7 +19,6 @@
     {
       "name": "imageSrc",
       "type": "string",
-      "defaultValue": "منظرهٔ کوهستان",
       "description": "The shared image of the three panels — a wide image looks best. If omitted, the online default is kept."
     },
     {
@@ -33,13 +34,13 @@
     {
       "name": "paneHeight",
       "type": "string",
-      "defaultValue": "\"100vh\"",
+      "defaultValue": "100vh",
       "description": "Height of the sticky stage. For embedding inside a box, give a fixed value, not a percentage."
     },
     {
       "name": "panelHeight",
       "type": "string",
-      "defaultValue": "\"min(420px,56vh)\"",
+      "defaultValue": "min(420px,56vh)",
       "description": "Height of the panel row."
     },
     {
@@ -75,31 +76,27 @@
     {
       "name": "ariaLabel",
       "type": "string",
-      "defaultValue": "\"پنل‌های اسکرولی\"",
+      "defaultValue": "Scroll panels",
       "description": "Accessible name of the region that holds the panels."
     },
     {
       "name": "imageAlt",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Alt text of the panel image; empty marks it as decorative."
     },
     {
       "name": "surfaceColor",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Background color of the whole scroll track; empty leaves it on the theme."
     },
     {
       "name": "textColor",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Text color on the panel backs; empty uses each card's own `textColor`."
     },
     {
       "name": "accentColor",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Color of the number and kicker row on the panel backs and of the progress bar."
     },
     {
@@ -113,10 +110,12 @@
     "Choose a wide, landscape image; the trio crops it, so it's better to keep the subject in the middle.",
     "To embed it in a scrollable box: pass that box as `containerRef`, set `paneHeight` to a fixed value, and shorten the track height with `className=\"h-…\"`.",
     "Keep the kicker short (a two-word phrase); a long one gets cut off with `truncate`.",
-    "Each panel's color is changed through the card's own props — the colors are content and don't mix with the site theme."
+    "Each panel's color is changed through the card's own props — the colors are content and don't mix with the host theme."
   ],
   "hasCss": false,
-  "assets": [],
+  "assets": [
+    "/my-landscape.jpg"
+  ],
   "lines": 472,
   "version": 1
 }

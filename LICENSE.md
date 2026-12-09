@@ -31,12 +31,15 @@ are one part and which has its own independent functionality is allowed.
 ## 3. Copyright notice
 
 Where this license permits a copy of the Components to travel with a product,
-keep the copyright notice above and a copy of this license with it. This never
-grants a right to redistribute the Components on their own.
+keep the copyright notice above and a copy of this license with it. This is a
+distribution requirement, not a request for credit in your product's interface.
+This never grants a right to redistribute the Components on their own.
 
 The Farsify name, logo, visual identity and the site's proprietary assets are
-not covered by this license. Using them must not suggest that Farsify is
-affiliated with, endorses or supports your project.
+not covered by this license. The documentation images under `assets/readme/` in
+the public repository are published to display that repository and are not
+licensed for reuse in other projects. Using them must not suggest that Farsify
+is affiliated with, endorses or supports your project.
 
 ## 4. Third-party resources
 

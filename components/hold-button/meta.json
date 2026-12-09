@@ -4,7 +4,9 @@
   "description": "A button that only fills while held; releasing early empties it, and the fill edge advances with a water ripple.",
   "category": "actions",
   "dependencies": [
-    "motion"
+    "clsx",
+    "motion",
+    "tailwind-merge"
   ],
   "interactionType": "Hold / Keyboard / Touch",
   "interactionNotes": "Hold the button so it fills from one edge; releasing before it finishes empties it with the same ease, and a release under 250 milliseconds counts as a tap. Space and Enter also start holding, and Escape cancels. The pointer leaving or the window being hidden also cancels, so nothing is half-confirmed. After completion the label fades/blurs to \"Deleted\" and, if `resetAfter` is positive, the button returns to idle.",
@@ -12,13 +14,13 @@
     {
       "name": "children",
       "type": "ReactNode",
-      "defaultValue": "\"برای حذف نگه دار\"",
+      "defaultValue": "Hold to delete",
       "description": "The button text in the normal state."
     },
     {
       "name": "doneLabel",
       "type": "ReactNode",
-      "defaultValue": "\"حذف شد\"",
+      "defaultValue": "Deleted",
       "description": "The button text after the hold completes."
     },
     {
@@ -34,31 +36,31 @@
     {
       "name": "backgroundColor",
       "type": "string",
-      "defaultValue": "\"#232323\"",
+      "defaultValue": "#232323",
       "description": "Background of the button."
     },
     {
       "name": "fillColor",
       "type": "string",
-      "defaultValue": "\"#fafafa\"",
+      "defaultValue": "#fafafa",
       "description": "Color of the fill and the glow."
     },
     {
       "name": "textColor",
       "type": "string",
-      "defaultValue": "\"#fafafa\"",
+      "defaultValue": "#fafafa",
       "description": "Text color in the normal state."
     },
     {
       "name": "fillTextColor",
       "type": "string",
-      "defaultValue": "\"#0a0a0a\"",
+      "defaultValue": "#0a0a0a",
       "description": "Text color over the filled part."
     },
     {
       "name": "size",
       "type": "\"sm\" | \"md\" | \"lg\"",
-      "defaultValue": "\"md\"",
+      "defaultValue": "md",
       "options": [
         "sm",
         "md",
@@ -75,7 +77,7 @@
     {
       "name": "fillDirection",
       "type": "\"right\" | \"up\"",
-      "defaultValue": "\"right\"",
+      "defaultValue": "right",
       "options": [
         "right",
         "up"
@@ -134,7 +136,7 @@
       "name": "autoPreview",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "Site preview only: it runs the full hold-and-release cycle itself so the fill and the springy pop can be seen."
+      "description": "Demo mode — it runs the full hold-and-release cycle itself so the fill and the springy pop can be seen."
     },
     {
       "name": "onHold",
@@ -149,7 +151,6 @@
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Extra class for the root element."
     }
   ],
@@ -163,6 +164,6 @@
   ],
   "hasCss": true,
   "assets": [],
-  "lines": 399,
+  "lines": 402,
   "version": 1
 }

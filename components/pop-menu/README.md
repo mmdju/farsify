@@ -4,7 +4,7 @@ A tiny round button that opens on click and turns into a full menu; the backgrou
 
 - **Category:** Navigation
 - **Interaction:** Click / Keyboard
-- **Dependencies:** `motion`
+- **Dependencies:** `clsx`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/pop-menu](https://farsifyui.ir/components/pop-menu)
 - **Install ID:** `pop-menu`
 
@@ -72,7 +72,7 @@ export function Examples() {
 | `defaultOpen` | `boolean` | `false` | — | Initial state in uncontrolled mode. |
 | `onOpenChange` | `(open: boolean) => void` | — | — | Called on every open or close. |
 | `activeId` | `string` | — | — | Controlled active option — determines where the spring indicator sits. |
-| `defaultActiveId` | `string` | `اولین گزینهٔ غیرِجداکننده` | — | The first active option in uncontrolled mode. |
+| `defaultActiveId` | `string` | — | — | The first active option in uncontrolled mode. |
 | `onSelect` | `(id: string) => void` | — | — | Returns the id of any selected option. |
 | `width` | `number` | `220` | — | Width of the open menu; the closed button is always a 40-pixel square. |
 | `stiffness` | `number` | `380` | — | Stiffness of the frame's opening spring — the same default shape. |
@@ -80,12 +80,12 @@ export function Examples() {
 | `indicatorStiffness` | `number` | `520` | — | Stiffness of the indicator's spring — the speed of the jump between options. |
 | `accent` | `string` | — | — | Color of the indicator bar beside the active option; if omitted, the theme ink remains. For a brand color, pass e.g. `var(--color-brand)`. |
 | `disabled` | `boolean` | `false` | — | Dims it and makes it unresponsive to pointer and keyboard. |
-| `ariaLabel` | `string` | `"منو"` | — | Accessible name of the toggle button — it carries this label in both states. |
+| `ariaLabel` | `string` | `'Menu'` | — | Accessible name of the toggle button — it carries this label in both states. |
 | `className` | `string` | — | — | Class of the 40-pixel container — e.g. `absolute` to anchor it to a corner of a frame. |
 
 ## Tips
 
 - Icons can be any node; a simple svg with a 24 viewBox is enough — the component itself has no icon dependency.
 - `danger` does not just turn red; selecting it also closes the menu — suitable for any one-way action such as exit and delete.
-- Anchor the button with `className="absolute ..."` and the menu opens from that same point like a popover; the site preview does exactly this.
+- Anchor the button with `className="absolute ..."` and the menu opens from that same point like a popover; the live demo does exactly this.
 

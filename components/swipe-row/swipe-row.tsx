@@ -44,6 +44,9 @@ import {
   useTransform,
 } from "motion/react";
 
+const useIsomorphicLayoutEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 const HYST = 10;
 const FLICK = 110;
 const DECEL = 0.998;
@@ -301,7 +304,7 @@ export default function SwipeRow({
     return ex <= C ? D + (ex - D) / c : knee + unrubber(ex - C, W, c);
   };
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const el = root.current;
     if (!el) return undefined;
     w.current = el.offsetWidth || w.current;

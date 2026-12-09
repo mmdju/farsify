@@ -3,32 +3,35 @@
   "name": "Lattice Loader",
   "description": "A grid of tiny cells that runs through preset patterns and finally settles into a check or a cross, with a label and an elapsed-time counter.",
   "category": "status",
-  "dependencies": [],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
   "interactionType": "State-driven / Autonomous",
   "interactionNotes": "The component takes no input and is driven by `status`. In \"working\" the cells light up one by one with pattern-induced delay and the counter ticks in tenths of a second; moving to \"done\" or \"error\" stops the grid, fades the runner layer and the end mark (check or cross) settles in with a slight scale-up while the label swaps with a fade and blur removal.",
   "props": [
     {
       "name": "label",
       "type": "string",
-      "defaultValue": "\"در حال فکر\"",
+      "defaultValue": "Thinking",
       "description": "Label for the working state."
     },
     {
       "name": "doneLabel",
       "type": "string",
-      "defaultValue": "\"انجام شد در\"",
+      "defaultValue": "Done in",
       "description": "The label that comes before the finish time."
     },
     {
       "name": "errorLabel",
       "type": "string",
-      "defaultValue": "\"شکست پس از\"",
+      "defaultValue": "Failed after",
       "description": "The label that comes before the failure time."
     },
     {
       "name": "status",
       "type": "\"working\" | \"done\" | \"error\"",
-      "defaultValue": "\"working\"",
+      "defaultValue": "working",
       "options": [
         "working",
         "done",
@@ -39,7 +42,7 @@
     {
       "name": "pattern",
       "type": "string | LatticePattern",
-      "defaultValue": "\"orbit\"",
+      "defaultValue": "orbit",
       "description": "Name of a preset pattern, or a custom pattern with a `cells` array."
     },
     {
@@ -55,7 +58,7 @@
     {
       "name": "shape",
       "type": "\"square\" | \"round\"",
-      "defaultValue": "\"round\"",
+      "defaultValue": "round",
       "options": [
         "square",
         "round"
@@ -65,19 +68,19 @@
     {
       "name": "color",
       "type": "string",
-      "defaultValue": "\"currentColor\"",
+      "defaultValue": "currentColor",
       "description": "Color of the cells in the working state."
     },
     {
       "name": "doneColor",
       "type": "string",
-      "defaultValue": "\"#22c55e\"",
+      "defaultValue": "#22c55e",
       "description": "Color of the finish mark."
     },
     {
       "name": "errorColor",
       "type": "string",
-      "defaultValue": "\"#ef4444\"",
+      "defaultValue": "#ef4444",
       "description": "Color of the failure mark."
     },
     {
@@ -119,7 +122,6 @@
     {
       "name": "glowColor",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Halo color; empty means the same color as the cell."
     },
     {
@@ -136,7 +138,6 @@
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Extra class for the root."
     },
     {
@@ -155,6 +156,6 @@
   ],
   "hasCss": true,
   "assets": [],
-  "lines": 334,
+  "lines": 337,
   "version": 1
 }

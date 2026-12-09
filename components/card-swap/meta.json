@@ -3,7 +3,10 @@
   "name": "Card Swap",
   "description": "A stack of 3D cards that changes with drag, click or autoplay: the front card jumps away, the rest shift with a five-axis spring, and a dimming halo builds depth.",
   "category": "showcase",
-  "dependencies": [],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
   "interactionType": "Drag / Click / Keyboard",
   "interactionNotes": "Drag the front card and release: the throw path determines the next card's entry direction and its tilt. Clicking the back cards brings them to the front, and the arrows/arrow keys switch too. On hover the stack opens slightly and the back cards look blurrier. The geometry is not mirrored: the stack opens up and to the right and dragging is finger physics; the keys are logical (right/down = next).",
   "props": [
@@ -128,7 +131,11 @@
     {
       "name": "theme",
       "type": "\"dark\" | \"light\"",
-      "defaultValue": "\"dark\"",
+      "defaultValue": "dark",
+      "options": [
+        "dark",
+        "light"
+      ],
       "description": "Palette of the tile, border and dimming; it can also be changed with `--swap-*` variables."
     },
     {
@@ -144,13 +151,7 @@
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "''",
       "description": "Extra class for the root."
-    },
-    {
-      "name": "customClass",
-      "type": "string",
-      "description": "Extra class on the card container."
     }
   ],
   "tips": [
@@ -158,10 +159,15 @@
     "The drag path builds the next card's entry direction: drag from below so the next card comes in from below — the same feel as a real stack of paper.",
     "Set `hoverSpread` to zero and raise `dim` for a quiet, deep stack; for a product showcase, a high `hoverSpread` and a negative `skewAmount` give a shelf feel.",
     "The stack opens up and to the right — the default look and not mirrored; the title on the card sits in Persian and RTL. If you ever want the stack to open to the left, make the sign of `cardDistance` negative rather than mirroring the whole engine.",
-    "With `children` and `<Card>` you build any content; `onCardClick` is called even for the back cards."
+    "With `children` and `<Card>` you build any content; `onCardClick` is called even for the back cards.",
+    "Each inner `<Card>` accepts `customClass`; put a card's extra classes there, not on `CardSwap`."
   ],
   "hasCss": true,
-  "assets": [],
+  "assets": [
+    "/photos/mist.jpg",
+    "/photos/fjord.jpg",
+    "/photos/camp.jpg"
+  ],
   "lines": 1068,
   "version": 1
 }

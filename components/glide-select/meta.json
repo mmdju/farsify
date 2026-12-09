@@ -31,7 +31,7 @@
     {
       "name": "placeholder",
       "type": "string",
-      "defaultValue": "\"انتخاب کن…\"",
+      "defaultValue": "Select…",
       "description": "Text shown when nothing is selected."
     },
     {
@@ -43,31 +43,31 @@
     {
       "name": "accentColor",
       "type": "string",
-      "defaultValue": "\"#f5f5f5\"",
+      "defaultValue": "#fafafa",
       "description": "Color of the check on the selected option."
     },
     {
       "name": "surfaceColor",
       "type": "string",
-      "defaultValue": "\"#27272a\"",
+      "defaultValue": "#232323",
       "description": "Background of the menu."
     },
     {
       "name": "highlightColor",
       "type": "string",
-      "defaultValue": "\"#3f3f46\"",
+      "defaultValue": "#3a3a3a",
       "description": "Color of the raised pill."
     },
     {
       "name": "textColor",
       "type": "string",
-      "defaultValue": "\"#f5f5f5\"",
+      "defaultValue": "#fafafa",
       "description": "Text color of the button and the options."
     },
     {
       "name": "size",
       "type": "\"sm\" | \"md\" | \"lg\"",
-      "defaultValue": "\"md\"",
+      "defaultValue": "md",
       "options": [
         "sm",
         "md",
@@ -90,7 +90,7 @@
     {
       "name": "placement",
       "type": "\"top\" | \"bottom\"",
-      "defaultValue": "\"bottom\"",
+      "defaultValue": "bottom",
       "options": [
         "top",
         "bottom"
@@ -100,7 +100,7 @@
     {
       "name": "align",
       "type": "\"left\" | \"right\"",
-      "defaultValue": "\"left\"",
+      "defaultValue": "left",
       "options": [
         "left",
         "right"
@@ -135,29 +135,28 @@
       "name": "autoPreview",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "Site preview only: it opens the menu, glides the pill to the next option, and selects it — all through the real open/glide/select path."
+      "description": "Demo mode — it opens the menu, glides the pill to the next option, and selects it — all through the real open/glide/select path."
     },
     {
       "name": "ariaLabel",
       "type": "string",
-      "defaultValue": "\"انتخاب\"",
+      "defaultValue": "Select",
       "description": "Accessible name of the button."
     },
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Extra class for the root."
     }
   ],
   "tips": [
-    "`tag` holds a short note, not the name: in the file-template demo, `label` stays the Latin \"PNG\" and `tag` is \"without quality loss\". The two sit in separate elements and `tag` lives in an isolated left-to-right domain, so it does not mix with Persian text.",
+    "`tag` holds a short note, not the name: in the file-template demo, `label` stays the Latin \"PNG\" and `tag` is \"without quality loss\". The two sit in separate elements and `tag` lives in an isolated LTR domain, so it does not mix with Persian text.",
     "Do not think of `align` physically: under `dir=\"rtl\"` the value `left` means \"stick to the start edge\", which is the right side. The component mirrors it itself, so you do not need to change anything by hand.",
     "For a list with more than eight options, make `menuWidth` larger and do not pass `tag`; tight rows get crowded with a tag next to the name.",
     "The motion is not only `motion` — most of the opening and closing is CSS keyframes, so it has no noticeable cost even across dozens of selectors on one page."
   ],
   "hasCss": true,
   "assets": [],
-  "lines": 503,
+  "lines": 506,
   "version": 1
 }

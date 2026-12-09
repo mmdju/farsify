@@ -4,8 +4,10 @@
   "description": "A timer that morphs in place: a small pill opens a minutes wheel, the wheel rolls into a running countdown whose border drains with the remaining time, and it can be paused or cancelled without leaving the same surface.",
   "category": "inputs",
   "dependencies": [
+    "@ncdai/react-wheel-picker",
+    "clsx",
     "motion",
-    "@ncdai/react-wheel-picker"
+    "tailwind-merge"
   ],
   "interactionType": "Click / Drag / Scroll / Keyboard",
   "interactionNotes": "Clicking the pill opens a minutes wheel: drag it, scroll it, or focus it and use the arrow keys, Page Up/Down, Home or End. Start drops the surface into a countdown whose border unwinds clockwise; the pause button swaps to resume with a short rolling label, and cancel returns to the pill. When the countdown reaches zero it goes back to the wheel. Focus follows the layer that stays active, and `prefers-reduced-motion` removes the springs, the label roll and the smooth wheel settle.",
@@ -14,24 +16,24 @@
       "name": "autoPreview",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "Site preview only — the timer opens the wheel, rolls it and runs, then cancels. Leave it off in normal use."
+      "description": "Demo mode — the timer opens the wheel, rolls it and runs, then cancels. Leave it off in normal use."
     },
     {
       "name": "progressColor",
       "type": "string",
-      "defaultValue": "\"#ff9f0a\"",
+      "defaultValue": "#ff9f0a",
       "description": "Color of the countdown ring, the pause face and the minute highlight."
     },
     {
       "name": "surfaceColor",
       "type": "string",
-      "defaultValue": "\"#2c2c2c\"",
+      "defaultValue": "#2c2c2c",
       "description": "The surface behind the whole timer; any CSS color works and the text flips to stay readable on it."
     },
     {
       "name": "goColor",
       "type": "string",
-      "defaultValue": "\"#34c759\"",
+      "defaultValue": "#34c759",
       "description": "Green of the start and resume buttons; on a light surface it darkens so the label stays readable."
     },
     {
@@ -55,13 +57,13 @@
     {
       "name": "labels",
       "type": "{ idle?: string; start?: string; pause?: string; resume?: string; cancel?: string; minute?: string; remaining?: string; paused?: string }",
-      "defaultValue": "{ idle: \"تایمر بذار\", start: \"شروع\", pause: \"توقف\", resume: \"ادامه\", cancel: \"لغو\", minute: \"دقیقه\", remaining: \"زمان باقی‌مانده {time}\", paused: \"، متوقف\" }",
+      "defaultValue": "{ idle: \"Set a timer\", start: \"Start\", pause: \"Pause\", resume: \"Resume\", cancel: \"Cancel\", minute: \"minute\", remaining: \"{time} left\", paused: \", paused\" }",
       "description": "Text of every face plus the accessible countdown text; `{time}` in `remaining` is filled with the time left."
     },
     {
       "name": "ariaLabel",
       "type": "string",
-      "defaultValue": "\"تایمر\"",
+      "defaultValue": "Timer",
       "description": "Accessible name of the timer surface."
     },
     {

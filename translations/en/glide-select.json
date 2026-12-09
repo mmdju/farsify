@@ -22,14 +22,18 @@
     "glideDuration": "Duration of the pill gliding between options, milliseconds.",
     "rememberPosition": "When the pointer leaves the list, the active position is kept.",
     "disabled": "Dimmed and unresponsive to input.",
-    "autoPreview": "Site preview only: it opens the menu, glides the pill to the next option, and selects it — all through the real open/glide/select path.",
+    "autoPreview": "Demo mode — it opens the menu, glides the pill to the next option, and selects it — all through the real open/glide/select path.",
     "ariaLabel": "Accessible name of the button.",
     "className": "Extra class for the root."
   },
   "tips": [
-    "`tag` holds a short note, not the name: in the file-template demo, `label` stays the Latin \"PNG\" and `tag` is \"without quality loss\". The two sit in separate elements and `tag` lives in an isolated left-to-right domain, so it does not mix with Persian text.",
+    "`tag` holds a short note, not the name: in the file-template demo, `label` stays the Latin \"PNG\" and `tag` is \"without quality loss\". The two sit in separate elements and `tag` lives in an isolated LTR domain, so it does not mix with Persian text.",
     "Do not think of `align` physically: under `dir=\"rtl\"` the value `left` means \"stick to the start edge\", which is the right side. The component mirrors it itself, so you do not need to change anything by hand.",
     "For a list with more than eight options, make `menuWidth` larger and do not pass `tag`; tight rows get crowded with a tag next to the name.",
     "The motion is not only `motion` — most of the opening and closing is CSS keyframes, so it has no noticeable cost even across dozens of selectors on one page."
-  ]
+  ],
+  "defaults": {
+    "placeholder": "\"Select…\"",
+    "ariaLabel": "\"Select\""
+  }
 }

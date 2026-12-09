@@ -3,38 +3,41 @@
   "name": "Voice Pill",
   "description": "A voice-recording button that opens like a messaging app: you hold it, it shows a waveform, and you slide aside to cancel.",
   "category": "actions",
-  "dependencies": [],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
   "interactionType": "Hold / Drag / Keyboard",
   "interactionNotes": "Hold the button to start recording; the timer and waveform open right there. If you drag your finger toward cancel, the color and text warn you, and releasing in that state cancels the recording instead of sending it. With a keyboard, Space starts and Escape cancels.",
   "props": [
     {
       "name": "accentColor",
       "type": "string",
-      "defaultValue": "\"#fafafa\"",
+      "defaultValue": "#fafafa",
       "description": "Accent color of the recording state."
     },
     {
       "name": "iconColor",
       "type": "string",
-      "defaultValue": "\"#a3a3a3\"",
+      "defaultValue": "#a3a3a3",
       "description": "Color of the microphone icon at rest."
     },
     {
       "name": "background",
       "type": "string",
-      "defaultValue": "\"#232323\"",
+      "defaultValue": "#232323",
       "description": "Background color of the pill."
     },
     {
       "name": "size",
       "type": "number",
-      "defaultValue": "40",
+      "defaultValue": "28",
       "description": "Diameter of the button in the closed state, in pixels."
     },
     {
       "name": "shape",
       "type": "VoicePillShape",
-      "defaultValue": "\"pill\"",
+      "defaultValue": "pill",
       "options": [
         "pill",
         "rounded"
@@ -44,7 +47,7 @@
     {
       "name": "reach",
       "type": "number",
-      "defaultValue": "12",
+      "defaultValue": "8",
       "description": "How far the pill opens ahead of the button."
     },
     {
@@ -110,7 +113,7 @@
     {
       "name": "mode",
       "type": "VoicePillMode",
-      "defaultValue": "\"auto\"",
+      "defaultValue": "auto",
       "options": [
         "auto",
         "hold",
@@ -127,7 +130,7 @@
     {
       "name": "reactive",
       "type": "VoicePillSource",
-      "defaultValue": "\"simulated\"",
+      "defaultValue": "simulated",
       "options": [
         "simulated",
         "mic"
@@ -143,7 +146,7 @@
     {
       "name": "ariaLabel",
       "type": "string",
-      "defaultValue": "\"ضبطِ صدا\"",
+      "defaultValue": "Voice recording",
       "description": "Screen reader label."
     },
     {
@@ -165,12 +168,11 @@
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "\"\"",
       "description": "Extra class on the root."
     }
   ],
   "tips": [
-    "mic mode needs a real microphone and the browser will ask for permission; for a demo, simulated mode is hassle-free.",
+    "Mic mode needs a real microphone and the browser will ask for permission; for a demo, simulated mode is hassle-free.",
     "For a button that starts with one tap and ends with another, use toggle mode.",
     "If you turn off slide-to-cancel, the user can finish recording only by releasing."
   ],

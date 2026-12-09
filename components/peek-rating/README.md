@@ -4,7 +4,7 @@ A row of stars where the star under the pointer lifts and grows while a bubble s
 
 - **Category:** Inputs
 - **Interaction:** Hover / Horizontal drag / Keyboard
-- **Dependencies:** none
+- **Dependencies:** `clsx`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/peek-rating](https://farsifyui.ir/components/peek-rating)
 - **Install ID:** `peek-rating`
 
@@ -78,13 +78,13 @@ export function Examples() {
 | `onChange` | `(value: number) => void` | — | — | Called on every commit; zero means cleared. |
 | `onPreview` | `(value: number \| null) => void` | — | — | Gives the step under the pointer on every pointer move; `null` on leave. |
 | `count` | `number` | `5` | — | Number of stars. |
-| `shape` | `"star" \| "heart" \| "bolt"` (`star` · `heart` · `bolt`) | `"star"` | — | Built-in glyph. |
+| `shape` | `"star" \| "heart" \| "bolt"` (`star` · `heart` · `bolt`) | `'star'` | — | Built-in glyph. |
 | `icon` | `ReactNode` | — | — | Custom glyph instead of the built-in one. |
 | `labels` | `string[]` | `[]` | — | Label for each step, used for the bubble and the star's accessible name. |
-| `activeColor` | `string` | `"#f5b400"` | — | Color of lit stars and the focus ring. |
-| `idleColor` | `string` | `"#52525b"` | — | Color of unlit stars. |
-| `tipColor` | `string` | `"#27272a"` | — | Background of the tooltip bubble. |
-| `tipTextColor` | `string` | `"#f5f5f5"` | — | Text color of the bubble. |
+| `activeColor` | `string` | `'#f5b400'` | — | Color of lit stars and the focus ring. |
+| `idleColor` | `string` | `'#525252'` | — | Color of unlit stars. |
+| `tipColor` | `string` | `'#232323'` | — | Background of the tooltip bubble. |
+| `tipTextColor` | `string` | `'#fafafa'` | — | Text color of the bubble. |
 | `size` | `number` | `28` | — | Glyph size, in pixels; spacing, bubble height and star height derive from it. |
 | `lift` | `number` | `6` | — | How many pixels the star under the pointer lifts. |
 | `magnify` | `number` | `1.15` | — | Magnification of the star under the pointer. |
@@ -94,15 +94,15 @@ export function Examples() {
 | `allowClear` | `boolean` | `true` | — | Whether clicking the same star again clears the rating. |
 | `readOnly` | `boolean` | `false` | — | Display only; stars become `<span>`s and the root takes the `img` role. |
 | `disabled` | `boolean` | `false` | — | Dimmed and unresponsive to input. |
-| `ariaLabel` | `string` | `"امتیاز"` | — | Accessible name of the radio group. |
-| `className` | `string` | `""` | — | Extra class for the root. |
+| `ariaLabel` | `string` | `'Rating'` | — | Accessible name of the radio group. |
+| `className` | `string` | — | — | Extra class for the root. |
 
 ## Tips
 
 - For a rating form, wire `onChange` to state and pass `defaultValue`; to display a stored rating just use `readOnly` with `value` — in that mode the stars are not buttons and the root becomes a readable image ("3 of 5").
 - `onPreview` is for what a screen reader or a label next to the form needs; it receives `null` on pointer leave, so you can restore the helper text to the committed value right away.
 - Pass labels **in Persian** and make their count at least equal to `count`: the bubble text comes from `labels` and each star's accessible name becomes "2 of 5, fairly good". If you do not pass them, only the step's Persian numeral is shown.
-- This component does not get RTL because it does not need to: the component handles mirroring itself in JS (both the star index and the bubble position), so in Persian the first star starts from the right side and everything stays in place.
+- This component is not mirrored for RTL because it does not need to be: it handles mirroring itself in JS (both the star index and the bubble position), so in Persian the first star starts from the right side and everything stays in place.
 - The glyphs are inline and copied from `@hugeicons/core-free-icons` so no external UI dependency is added; they have `fill="currentColor"`, so the glyph comes out solid and takes its color from `activeColor`/`idleColor`.
 - With `prefers-reduced-motion` the lift and magnification are removed entirely but the preview color stays — feedback is not lost, only its motion is reduced.
 

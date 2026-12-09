@@ -382,7 +382,9 @@ export default function Stepper({
       });
     }
     const axis = vertical ? "Y" : "X";
-    const rtl = document.documentElement.dir === "rtl";
+    const host = rootRef.current;
+    const rtl =
+      (host ? getComputedStyle(host).direction : document.documentElement.dir) === "rtl";
     const sign = axis === "X" && rtl ? -1 : 1;
     const shift = mode === "slide" ? 36 : 0;
     if (pane) {

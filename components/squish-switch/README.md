@@ -66,10 +66,10 @@ export function Examples() {
 | `onChange` | `(checked: boolean) => void` | — | — | Returns the new state on every change. |
 | `label` | `string` | — | — | The text next to the switch. If given, clicking it also toggles the switch (via `htmlFor`). |
 | `disabled` | `boolean` | `false` | — | Dims it and makes it non-interactive. |
-| `trackColor` | `string` | `#232323` | — | Track color in the off state. |
-| `trackOnColor` | `string` | `#fafafa` | — | Track color in the on state. |
-| `thumbColor` | `string` | `ترکیبِ دو رنگ نوار` | — | Handle color in the off state. Leave it empty to build it from a mix of `trackOnColor` and `trackColor`. |
-| `thumbOnColor` | `string` | `همان trackColor` | — | Handle color in the on state. Leave it empty to use `trackColor` itself. |
+| `trackColor` | `string` | `'#232323'` | — | Track color in the off state. |
+| `trackOnColor` | `string` | `'#fafafa'` | — | Track color in the on state. |
+| `thumbColor` | `string` | — | — | Handle color in the off state. Leave it empty to build it from a mix of `trackOnColor` and `trackColor`. |
+| `thumbOnColor` | `string` | — | — | Handle color in the on state. Leave it empty to use `trackColor` itself. |
 | `width` | `number` | `76` | — | Track width, pixels. |
 | `height` | `number` | `38` | — | Track height; the handle's inset from the edge and the handle's own size are calculated from it. |
 | `radius` | `number` | `19` | — | Track corner radius. Above half the height it is clipped to half (a pill switch). |

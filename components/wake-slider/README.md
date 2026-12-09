@@ -4,7 +4,7 @@ A slider built from slim bars; dragging sends a wave of height through them that
 
 - **Category:** Inputs
 - **Interaction:** Drag / Click / Keyboard
-- **Dependencies:** `motion`
+- **Dependencies:** `clsx`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/wake-slider](https://farsifyui.ir/components/wake-slider)
 - **Install ID:** `wake-slider`
 
@@ -63,8 +63,8 @@ export function VolumeLevel() {
 | `height` | `number` | `56` | — | Full height of the bars, in pixels. |
 | `restHeight` | `number` | `12` | — | Bar height at rest. |
 | `gap` | `number` | `4` | — | Spacing between the bars. |
-| `fillColor` | `string` | `"#f5f5f5"` | — | Color of the filled bars. |
-| `trackColor` | `string` | `"#27272a"` | — | Color of the empty bars. |
+| `fillColor` | `string` | `'#fafafa'` | — | Color of the filled bars. |
+| `trackColor` | `string` | `'#232323'` | — | Color of the empty bars. |
 | `crestColor` | `string` | — | — | Color of the wave crest layer; empty means the same as the fill color. |
 | `sensitivity` | `number` | `1` | — | Wave sensitivity to drag speed. |
 | `reach` | `number` | `6` | — | The maximum distance the wave reaches from the handle. |
@@ -74,8 +74,8 @@ export function VolumeLevel() {
 | `showValue` | `boolean` | `false` | — | Show the value number next to the track. |
 | `formatValue` | `(value: number) => string` | — | — | Formatting of the displayed number. |
 | `disabled` | `boolean` | `false` | — | Disable the whole control. |
-| `ariaLabel` | `string` | `"مقدار"` | — | Screen reader label. |
-| `className` | `string` | `""` | — | Extra classes on the root element that holds the track and the value label. |
+| `ariaLabel` | `string` | `'Value'` | — | Screen reader label. |
+| `className` | `string` | — | — | Extra classes on the root element that holds the track and the value label. |
 
 ## Tips
 

@@ -4,7 +4,7 @@ A stack of 3D cards that changes with drag, click or autoplay: the front card ju
 
 - **Category:** Showcase
 - **Interaction:** Drag / Click / Keyboard
-- **Dependencies:** none
+- **Dependencies:** `clsx`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/card-swap](https://farsifyui.ir/components/card-swap)
 - **Install ID:** `card-swap`
 
@@ -66,11 +66,10 @@ export function TravelDeck() {
 | `dim` | `number` | `0.5` | — | Dimming of the back cards; 0 to 1. |
 | `cardRadius` | `number` | `18` | — | Corner radius of the cards. |
 | `intro` | `boolean` | `true` | — | Staggered entry of the cards on mount. |
-| `theme` | `"dark" \| "light"` | `"dark"` | — | Palette of the tile, border and dimming; it can also be changed with `--swap-*` variables. |
+| `theme` | `"dark" \| "light"` (`dark` · `light`) | `'dark'` | — | Palette of the tile, border and dimming; it can also be changed with `--swap-*` variables. |
 | `onCardClick` | `(index: number) => void` | — | — | A click on any card (even the back ones). |
 | `onChange` | `(index: number) => void` | — | — | On every swap of the front card. |
-| `className` | `string` | `''` | — | Extra class for the root. |
-| `customClass` | `string` | — | — | Extra class on the card container. |
+| `className` | `string` | — | — | Extra class for the root. |
 
 ## Tips
 
@@ -79,4 +78,15 @@ export function TravelDeck() {
 - Set `hoverSpread` to zero and raise `dim` for a quiet, deep stack; for a product showcase, a high `hoverSpread` and a negative `skewAmount` give a shelf feel.
 - The stack opens up and to the right — the default look and not mirrored; the title on the card sits in Persian and RTL. If you ever want the stack to open to the left, make the sign of `cardDistance` negative rather than mirroring the whole engine.
 - With `children` and `<Card>` you build any content; `onCardClick` is called even for the back cards.
+- Each inner `<Card>` accepts `customClass`; put a card's extra classes there, not on `CardSwap`.
+
+## Demo images
+
+This component is shown with images on the website; those images are intentionally not part of this repository. Default paths used in the code and in the example above:
+
+- `/photos/mist.jpg`
+- `/photos/fjord.jpg`
+- `/photos/camp.jpg`
+
+Point them at your own files, or pass your images through props.
 

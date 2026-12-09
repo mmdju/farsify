@@ -4,7 +4,7 @@ A grid of glass icons that refract the color behind them; for docks, app grids, 
 
 - **Category:** Showcase
 - **Interaction:** Hover / Click / Keyboard
-- **Dependencies:** none
+- **Dependencies:** `clsx`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/glass-icons](https://farsifyui.ir/components/glass-icons)
 - **Install ID:** `glass-icons`
 
@@ -108,7 +108,7 @@ export function Examples() {
 | `shine` | `number` | `0.85` | — | Intensity of the light catch on the glass edge; from 0 to 1. |
 | `tint` | `string` | `'#dfdfdf'` | — | The glass's own color. |
 | `tintOpacity` | `number` | `0.2` | — | How much `tint` colors the glass; from 0 to 1. |
-| `iconColor` | `string` | `-` | — | Icon color on the glass. The default is white; on clear glass in a light theme it becomes near-black. |
+| `iconColor` | `string` | — | — | Icon color on the glass. The default is white; on clear glass in a light theme it becomes near-black. |
 | `plate` | `'tilt' \| 'offset' \| 'circle' \| 'none'` | `'tilt'` | — | Shape of the colored layer behind the glass: tilted card, offset card, circle, or none — which makes the glass fully clear. |
 | `tilt` | `number` | `30` | — | Angle of the tilted card in degrees. |
 | `spread` | `number` | `0.5` | — | How far the offset card or circle pokes out from behind the glass; from 0 to 1. |
@@ -117,7 +117,7 @@ export function Examples() {
 | `labels` | `'hover' \| 'always' \| 'none'` | `'hover'` | — | When the label under the icon appears. |
 | `intro` | `boolean` | `true` | — | The first time the icons come into view, the glass settles and the cards pop out one by one. |
 | `theme` | `'dark' \| 'light'` | `'dark'` | — | Color of the labels and the glass edge. |
-| `className` | `string` | `''` | — | Extra class for the main container. |
+| `className` | `string` | — | — | Extra class for the main container. |
 | `style` | `CSSProperties` | — | — | Inline style for the main container. |
 | `ref` | `Ref<GlassIconsHandle>` | — | — | Imperative handle with `hover(index, on, aim?)` — a virtual hover on one cell without a real pointer; for preview drivers and storytelling. |
 
@@ -126,6 +126,6 @@ export function Examples() {
 - It has no dependencies — the springs are written with raw rAF and the shader with raw WebGL2; where WebGL2 is unavailable it falls back to the DOM version on its own.
 - True light refraction (liquid glass) is only visible in Chrome and Edge; Safari and Firefox show the same scene with blur and a shine map.
 - For fully clear glass, set `plate` to `none` — then whatever is behind the component (image, gradient, card) gets bent and becomes meaningful; on a flat background nothing is visible.
-- For a dock, raise `columns` and lower `gap` — the `dock` preset in the demo does exactly this.
-- The geometry (card tilt, bulge direction) is deliberately not mirrored; in right-to-left only the texts become Persian and the motion physics stays the same.
+- For a dock, raise `columns` and lower `gap` — the `dock` preset in the live preview does exactly this.
+- The geometry (card tilt, bulge direction) is deliberately not mirrored; in RTL only the texts become Persian and the motion physics stays the same.
 

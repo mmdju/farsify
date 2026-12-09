@@ -9,6 +9,8 @@
  *   • one English translation per component
  *   • component counts in the READMEs and the component index
  *   • no site-only tokens or raw hex classes in component code
+ *   • no explanatory comments in shipped code (lint directives allowed)
+ *   • allowed dependencies only
  *   • Persian typography traps: positive tracking and alpha text colors
  *   • documentation is English-only (code fences/spans excluded)
  *   • referenced image files exist
@@ -24,6 +26,14 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const COMPONENTS = path.join(ROOT, "components");
 const TRANSLATIONS = path.join(ROOT, "translations", "en");
 const CATEGORIES = ["inputs", "actions", "navigation", "status", "showcase"];
+const ALLOWED_DEPENDENCIES = new Set([
+  "motion",
+  "lucide-react",
+  "clsx",
+  "tailwind-merge",
+  "three",
+  "@ncdai/react-wheel-picker",
+]);
 const SITE_TOKENS = [
   "text-fg-",
   "bg-fg-",
@@ -93,6 +103,63 @@ function commentLines(lines) {
   return inside;
 }
 
+/*
+ * The shipped files are comment-free; only compiler/linter directives may
+ * survive. A tiny scanner is enough here: it skips strings and template
+ * literals, then reports `//` and block comments with their line number.
+ */
+const KEPT_COMMENT =
+  /@ts-(?:ignore|nocheck|expect-error|check|narrow)|@jsx\w*|@__PURE__|@__NO_SIDE_EFFECTS__|@vite-ignore|@webpack|eslint-|prettier-|biome-ignore|c8 ignore|istanbul ignore/;
+
+function findComments(text) {
+  const found = [];
+  let line = 1;
+  let quote = null;
+  for (let index = 0; index < text.length; index += 1) {
+    const char = text[index];
+    if (char === "\n") {
+      line += 1;
+      continue;
+    }
+    if (quote) {
+      if (char === "\\") index += 1;
+      else if (char === quote) quote = null;
+      continue;
+    }
+    if (char === '"' || char === "`") {
+      quote = char;
+      continue;
+    }
+    if (char === "'") {
+      /* In JSX text an apostrophe ("don't") is not a string opener. */
+      const before = text[index - 1] ?? "";
+      if (!/[A-Za-z0-9)\]]/.test(before)) quote = char;
+      continue;
+    }
+    if (
+      char === "/" &&
+      text[index + 1] === "/" &&
+      text[index - 1] !== "\\" &&
+      text[index - 1] !== ":"
+    ) {
+      const end = text.indexOf("\n", index);
+      const stop = end === -1 ? text.length : end;
+      found.push({ line, text: text.slice(index, stop) });
+      index = stop;
+      continue;
+    }
+    if (char === "/" && text[index + 1] === "*" && text[index - 1] !== "\\") {
+      const end = text.indexOf("*/", index + 2);
+      const stop = end === -1 ? text.length : end + 2;
+      const text_ = text.slice(index, stop);
+      found.push({ line, text: text_ });
+      line += (text_.match(/\n/g) || []).length;
+      index = stop;
+    }
+  }
+  return found;
+}
+
 function walk(dir) {
   return readdirSync(dir).flatMap((name) => {
     const full = path.join(dir, name);
@@ -156,12 +223,27 @@ for (const slug of dirs) {
   if (PERSIAN.test(`${meta.name}\n${meta.description}\n${meta.interactionNotes}`)) {
     fail(`${slug}: meta.json documentation is not English-only.`);
   }
+  /*
+   * Defaults, types and options are published too. A Persian default that
+   * slipped through here would appear verbatim in the props table.
+   */
+  if (PERSIAN.test(JSON.stringify(meta))) {
+    fail(`${slug}: meta.json contains non-English text (default, type or option).`);
+  }
   if (!CATEGORIES.includes(meta.category)) {
     fail(`${slug}: category "${meta.category}" is invalid.`);
   } else {
     byCategory[meta.category] += 1;
   }
-  if (!Array.isArray(meta.dependencies)) fail(`${slug}: dependencies must be an array.`);
+  if (!Array.isArray(meta.dependencies)) {
+    fail(`${slug}: dependencies must be an array.`);
+  } else {
+    for (const dependency of meta.dependencies) {
+      if (!ALLOWED_DEPENDENCIES.has(dependency)) {
+        fail(`${slug}: dependency "${dependency}" is not on the allowed list.`);
+      }
+    }
+  }
   if (!Array.isArray(meta.props)) {
     fail(`${slug}: props must be an array.`);
   } else {
@@ -169,8 +251,17 @@ for (const slug of dirs) {
       if (!prop.name || !prop.type || !prop.description) {
         fail(`${slug}: incomplete prop (name/type/description).`);
       }
+      if (!/^[A-Za-z][\w-]*$/.test(prop.name)) {
+        fail(`${slug}: "${prop.name}" is not a real prop name.`);
+      }
       if (PERSIAN.test(prop.description)) {
         fail(`${slug}: prop "${prop.name}" description is not English.`);
+      }
+      if (prop.defaultValue !== undefined) {
+        const value = String(prop.defaultValue).trim();
+        if (value === "" || value === "undefined" || value === "—" || value === "-") {
+          fail(`${slug}: prop "${prop.name}" has a placeholder default ("${value}").`);
+        }
       }
     }
   }
@@ -200,6 +291,42 @@ for (const slug of dirs) {
     if (metaTips !== translatedTips) {
       fail(`${slug}: translation has ${translatedTips} tips, meta.json has ${metaTips}.`);
     }
+    /*
+     * meta.json is generated from the translation; editing one without the
+     * other silently forks the English copy. Fail on any drift.
+     */
+    for (const key of ["description", "interactionType", "interactionNotes"]) {
+      if (translation[key] !== meta[key]) {
+        fail(`${slug}: translation "${key}" does not match meta.json.`);
+      }
+    }
+    for (const prop of meta.props ?? []) {
+      if (translation.props?.[prop.name] !== prop.description) {
+        fail(`${slug}: translation for prop "${prop.name}" does not match meta.json.`);
+      }
+    }
+    if (JSON.stringify(translation.tips ?? []) !== JSON.stringify(meta.tips ?? [])) {
+      fail(`${slug}: translation tips do not match meta.json.`);
+    }
+    for (const [name, value] of Object.entries(translation.defaults ?? {})) {
+      if (!metaProps.includes(name)) {
+        fail(`${slug}: defaults.${name} does not match a prop.`);
+        continue;
+      }
+      if (typeof value !== "string" || value.trim() === "") {
+        fail(`${slug}: defaults.${name} is empty.`);
+        continue;
+      }
+      const prop = (meta.props ?? []).find((item) => item.name === name);
+      if (prop?.defaultValue === undefined) {
+        fail(`${slug}: defaults.${name} has no effect (meta has no default).`);
+        continue;
+      }
+      const normalized = value.trim().replace(/^(["'])([\s\S]*)\1$/, "$2").trim();
+      if (normalized !== prop.defaultValue) {
+        fail(`${slug}: defaults.${name} does not match meta.json (${prop.defaultValue}).`);
+      }
+    }
     if (PERSIAN.test(JSON.stringify(translation))) {
       fail(`${slug}: translation contains non-English text.`);
     }
@@ -212,6 +339,33 @@ for (const slug of dirs) {
 
   const code = read(tsxFile);
   if (code.trim() === "") fail(`${slug}: component file is empty.`);
+  for (const comment of findComments(code)) {
+    if (!KEPT_COMMENT.test(comment.text)) {
+      fail(`${slug}:${comment.line}: explanatory comment in shipped code.`);
+    }
+  }
+
+  /* Every package the file imports must be declared, and nothing else. */
+  const importedPackages = new Set();
+  for (const match of code.matchAll(/from\s+["']([^"']+)["']/g)) {
+    const specifier = match[1];
+    if (specifier.startsWith(".") || specifier.startsWith("@/")) continue;
+    const name = specifier.startsWith("@")
+      ? specifier.split("/").slice(0, 2).join("/")
+      : specifier.split("/")[0];
+    if (name === "react" || name === "react-dom") continue;
+    importedPackages.add(name);
+  }
+  for (const dependency of importedPackages) {
+    if (!(meta.dependencies ?? []).includes(dependency)) {
+      fail(`${slug}: imports "${dependency}" but does not declare it.`);
+    }
+  }
+  for (const dependency of meta.dependencies ?? []) {
+    if (!importedPackages.has(dependency)) {
+      fail(`${slug}: declares "${dependency}" but never imports it.`);
+    }
+  }
   for (const token of SITE_TOKENS) {
     if (code.includes(token)) fail(`${slug}: site-only token in code ("${token}").`);
   }
@@ -295,6 +449,7 @@ for (const category of CATEGORIES) {
     fail(`README.md: category "${category}" says ${match[1]}, found ${byCategory[category]}.`);
   }
 }
+
 /* The component index must list every folder and the same counts. */
 const indexFile = path.join(COMPONENTS, "README.md");
 if (!existsSync(indexFile)) {
@@ -310,6 +465,26 @@ if (!existsSync(indexFile)) {
   const unknown = [...uniqueListed].filter((slug) => !dirs.includes(slug));
   if (missing.length) fail(`components/README.md: missing ${missing.join(", ")}.`);
   if (unknown.length) fail(`components/README.md: unknown ${unknown.join(", ")}.`);
+
+  /* Every category stays alphabetical, so a component is easy to find. */
+  for (const section of index.split(/^## /m).slice(1)) {
+    const title = section.split("\n")[0].trim();
+    const ids = [
+      ...section.matchAll(/^\| \[[^\]]+\]\(([a-z0-9-]+)\/\) \| `[a-z0-9-]+` \|$/gm),
+    ].map((match) => match[1]);
+    if (ids.length === 0) {
+      fail(`components/README.md: section "${title}" has no component rows.`);
+      continue;
+    }
+    const links = [...section.matchAll(/\]\(([a-z0-9-]+)\/\)/g)].map((match) => match[1]);
+    if (links.length !== ids.length) {
+      fail(`components/README.md: section "${title}" has a malformed component row.`);
+    }
+    const sorted = [...ids].sort((a, b) => a.localeCompare(b, "en"));
+    if (JSON.stringify(ids) !== JSON.stringify(sorted)) {
+      fail(`components/README.md: section "${title}" is not alphabetical.`);
+    }
+  }
 
   const totalClaim = index.match(/\*\*([0-9]+) components\*\*/);
   if (!totalClaim) {

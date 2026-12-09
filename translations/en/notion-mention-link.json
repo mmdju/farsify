@@ -20,7 +20,7 @@
     "onOpenChange": "Called whenever the card opens or closes.",
     "invalidLabel": "Text shown in place of the mention when the URL is not a valid website address.",
     "previewClassName": "Extra class for the card surface.",
-    "autoPreview": "Site preview only: opens the card, holds it for a moment and closes it."
+    "autoPreview": "Demo mode — opens the card, holds it for a moment and closes it."
   },
   "tips": [
     "The card opens on hover and on keyboard focus and closes with Escape, so a keyboard user can read it without a mouse.",
@@ -31,5 +31,8 @@
     "Set the card side with `placement`; `auto` picks the side that has room and always keeps the card inside the viewport.",
     "When the title and the site name are the same, `showSiteName` hides the duplicate automatically.",
     "`showFavicon` and `underline` simplify the mention, and `onOpenChange` reports when the card opens or closes."
-  ]
+  ],
+  "defaults": {
+    "invalidLabel": "\"Enter a valid address.\""
+  }
 }

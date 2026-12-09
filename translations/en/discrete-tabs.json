@@ -7,7 +7,7 @@
     "active": "Controlled active id; pass it together with `onChange`, otherwise clicking does nothing.",
     "defaultActive": "Active id on the first render in uncontrolled mode; defaults to the first tab.",
     "onChange": "Called with the id of the pill that was picked.",
-    "accent": "Colour of the active pill's icon and label; the foreground token keeps it readable in both themes.",
+    "accent": "Color of the active pill's icon and label; the foreground token keeps it readable in both themes.",
     "size": "Icon size, padding and label size of every pill.",
     "className": "Extra class for the row.",
     "gap": "Space between the tabs in px.",
@@ -22,8 +22,11 @@
   "tips": [
     "Labels appear only on the active pill, so give every tab a `title` and an `icon`; the title is also the button's accessible name for the collapsed pills.",
     "The row is a plain flex container, so in RTL the first tab sits on the right with no extra work — pass the tabs in reading order.",
-    "`accent` defaults to the foreground token rather than a fixed colour so the active label stays readable when the page switches themes.",
+    "`accent` defaults to the foreground token rather than a fixed color so the active label stays readable when the page switches themes.",
     "Widths animate through real layout values, not scale transforms, so the labels never stretch while the row reflows.",
-    "Under `prefers-reduced-motion` the row resizes instantly and the label skips the blur; the active state and the colour change stay."
-  ]
+    "Under `prefers-reduced-motion` the row resizes instantly and the label skips the blur; the active state and the color change stay."
+  ],
+  "defaults": {
+    "ariaLabel": "\"Sections\""
+  }
 }

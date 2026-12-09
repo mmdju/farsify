@@ -29,5 +29,8 @@
     "This component needs no manual mirroring: the reading direction of the layout comes from the page's own flex, and the arrow keys swap based on `direction` — in RTL `ArrowLeft` moves forward.",
     "If the indicators are too low-contrast (a light background with a light bar), make `trackColor` one step darker than the surface, not one step lighter; this is the only place where the bar's contrast shows.",
     "With `prefers-reduced-motion` the spring jump becomes a simple change; momentum and stretch also turn off but selection still works correctly."
-  ]
+  ],
+  "defaults": {
+    "aria-label": "\"Segment choice\""
+  }
 }

@@ -5,7 +5,7 @@
   "category": "showcase",
   "dependencies": [],
   "interactionType": "Hover",
-  "interactionNotes": "The spotlight follows the pointer with an adjustable lag and, on exit, turns off over the \"fade out\" of a second or so. In \"card\" mode, instead of a global light, hovering each card colors only that card. The light coordinates are physical and need no mirroring in RTL; the texts lay out right-to-left by themselves.",
+  "interactionNotes": "The spotlight follows the pointer with an adjustable lag and, on exit, turns off over the \"fade out\" of a second or so. In \"card\" mode, instead of a global light, hovering each card colors only that card. The light coordinates are physical and need no mirroring in RTL; the texts lay out RTL by themselves.",
   "props": [
     {
       "name": "items",
@@ -81,7 +81,7 @@
     {
       "name": "reveal",
       "type": "\"spotlight\" | \"card\"",
-      "defaultValue": "\"spotlight\"",
+      "defaultValue": "spotlight",
       "options": [
         "spotlight",
         "card"
@@ -91,7 +91,7 @@
     {
       "name": "aspectRatio",
       "type": "string",
-      "defaultValue": "\"3 / 2\"",
+      "defaultValue": "3 / 2",
       "description": "Image ratio of the cards; such as \"1 / 1\" or \"16 / 10\"."
     },
     {
@@ -115,13 +115,16 @@
     {
       "name": "theme",
       "type": "\"dark\" | \"light\"",
-      "defaultValue": "\"dark\"",
+      "defaultValue": "dark",
+      "options": [
+        "dark",
+        "light"
+      ],
       "description": "Palette of the frame and the tiles."
     },
     {
       "name": "className",
       "type": "string",
-      "defaultValue": "''",
       "description": "Extra class for the root."
     }
   ],
@@ -133,7 +136,11 @@
     "It has no dependency and no permanent rAF loop: the light's falloff is a pre-built 13-stop gradient that only moves with two coordinate variables."
   ],
   "hasCss": true,
-  "assets": [],
-  "lines": 288,
+  "assets": [
+    "/works/one.jpg",
+    "/works/two.jpg",
+    "/works/three.jpg"
+  ],
+  "lines": 291,
   "version": 1
 }

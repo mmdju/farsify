@@ -29,5 +29,9 @@
     "For choices picked over and over, set `bounce` around 0.15; less bounce, calmer.",
     "If the chip labels are long, increase `size` rather than `gap`; a large gap scatters the group.",
     "You can also pass colors with a CSS variable, like `var(--color-brand)`."
-  ]
+  ],
+  "defaults": {
+    "items": "[\"Off\", \"Low\", \"Medium\", \"High\", \"Max\"]",
+    "ariaLabel": "Options"
+  }
 }

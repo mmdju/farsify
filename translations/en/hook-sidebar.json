@@ -24,6 +24,6 @@
     "`next/link` is deliberately not imported — the shipped version must compile in non-Next projects too. If you want soft navigation, feed `value` from the route.",
     "The line position is measured from the DOM, so long text or a different font size won't break it; a `ResizeObserver` watches both the rows and the whole list.",
     "In RTL the column comes in from the right and the hook turns to the left; don't mirror anything by hand.",
-    "For long lists a fixed height with `overflow-y-auto` is better than an endless column; the line is measured inside that frame."
+    "For long lists a fixed height with `overflow-y-auto` is better than an endless column; the line is measured inside that frame, so it stays aligned with the active row."
   ]
 }

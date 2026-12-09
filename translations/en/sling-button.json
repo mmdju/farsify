@@ -22,7 +22,7 @@
     "axis": "Free dragging, or one axis with a little play on the other axis.",
     "tapSends": "Whether a simple tap also sends; Enter always sends.",
     "disabled": "Dims the pad and ignores input.",
-    "autoPreview": "Site preview only: it performs the pull, arm and release itself so the flight, the particles and the elastic return can be seen along the real path.",
+    "autoPreview": "Demo mode — it performs the pull, arm and release itself so the flight, the particles and the elastic return can be seen along the real path.",
     "ariaLabel": "Accessible name of the button.",
     "className": "Extra class for the root."
   },
@@ -31,8 +31,11 @@
     "`armAt` and `maxPull` work together: the first says where it arms, the second caps the pull. If you bring `armAt` close to `maxPull`, the user has to pull all the way to fire.",
     "For a \"send\" button, set `armAt` at least larger than `size` so the arming motion extends beyond the pad and stays visible.",
     "Lower `recoil` (e.g. 0.05) for a dry, technical feel; raising it (near 0.3) makes the button more playful.",
-    "This component shows no feedback of its own; handle `onSend` and add your own message or state (the site demo does this with a \"Sent\" label).",
+    "This component shows no feedback of its own; handle `onSend` and add your own message or state (the live demo does this with a \"Sent\" label).",
     "Turn on `disabled` while sending so the user doesn't launch again.",
     "Set `particles` to zero if you want the pad to fly out without a burst; `spread` only matters when there are particles. `axis` only constrains the drag axis, not the launch — the launch is always along the drag direction."
-  ]
+  ],
+  "defaults": {
+    "ariaLabel": "\"Send\""
+  }
 }
