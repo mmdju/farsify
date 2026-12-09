@@ -940,6 +940,11 @@ const CardSwap = forwardRef<CardSwapHandle, CardSwapProps>(
     });
 
     const onKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+      const target = event.target as HTMLElement | null;
+      const tag = target?.tagName?.toLowerCase();
+      if (tag === "input" || tag === "textarea" || tag === "select" || target?.isContentEditable) {
+        return;
+      }
       if (event.key === "ArrowRight" || event.key === "ArrowDown") {
         event.preventDefault();
         apiRef.current?.next();

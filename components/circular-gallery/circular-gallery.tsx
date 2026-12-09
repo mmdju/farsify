@@ -501,6 +501,7 @@ const CircularGallery = ({
     };
 
     const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    let alive = true;
     const textures = new Map<string, TextureEntry>();
     const view = { width: 1, height: 1, ratio: 1 };
     const state: GalleryState = {
@@ -539,7 +540,7 @@ const CircularGallery = ({
       image.crossOrigin = "anonymous";
       image.decoding = "async";
       image.onload = () => {
-        if (!textures.has(url)) return;
+        if (!alive || !textures.has(url)) return;
         const texture = gl.createTexture();
         gl.bindTexture(gl.TEXTURE_2D, texture);
         gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
@@ -968,6 +969,11 @@ const CircularGallery = ({
       };
       state.lastInput = performance.now();
       wake();
+      try {
+        container.setPointerCapture?.(event.pointerId);
+      } catch {
+        void 0;
+      }
     };
 
     const onPointerMove = (event: PointerEvent) => {
@@ -978,6 +984,9 @@ const CircularGallery = ({
         if (!drag.moved && Math.hypot(dx, dy) > 6) {
           if (Math.abs(dy) > Math.abs(dx) && event.pointerType !== "mouse") {
             state.drag = null;
+            if (container.hasPointerCapture?.(event.pointerId)) {
+              container.releasePointerCapture(event.pointerId);
+            }
             return;
           }
           drag.moved = true;
@@ -1148,6 +1157,7 @@ const CircularGallery = ({
     };
 
     return () => {
+      alive = false;
       cancelAnimationFrame(raf);
       clearTimeout(snapTimer);
       engineRef.current = null;
@@ -1167,6 +1177,7 @@ const CircularGallery = ({
       document.removeEventListener("pointerdown", onAnyPointer, true);
       labelLayer.replaceChildren();
       textures.forEach((entry) => entry.texture && gl.deleteTexture(entry.texture));
+      textures.clear();
       gl.deleteTexture(blank);
       gl.deleteProgram(program.program);
       gl.deleteBuffer(vertexBuffer);

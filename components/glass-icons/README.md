@@ -24,15 +24,17 @@ Or copy `components/glass-icons/glass-icons.tsx` and `components/glass-icons/gla
 import { Cloud, Folder, Github, Heart } from "lucide-react";
 import GlassIcons from "@/components/farsify/glass-icons";
 
+const dockItems = [
+  { icon: <Folder size={24} strokeWidth={1.8} />, color: "blue", label: "فایل‌ها" },
+  { icon: <Heart size={24} strokeWidth={1.8} />, color: "red", label: "سلامت" },
+  { icon: <Cloud size={24} strokeWidth={1.8} />, color: "indigo", label: "آب‌وهوا" },
+];
+
 /** داکِ اپ‌ها — رنگ می‌تونه اسمِ گرادیانتِ آماده یا هر گرادیانتِ CSS باشه */
 export function AppDock() {
   return (
     <GlassIcons
-      items={[
-        { icon: <Folder size={24} strokeWidth={1.8} />, color: "blue", label: "فایل‌ها" },
-        { icon: <Heart size={24} strokeWidth={1.8} />, color: "red", label: "سلامت" },
-        { icon: <Cloud size={24} strokeWidth={1.8} />, color: "indigo", label: "آب‌وهوا" },
-      ]}
+      items={dockItems}
       size={82}
       gap={66}
     />
@@ -69,7 +71,7 @@ export function Examples() {
         dispersion={0.6}
         frost={0.15}
         tintOpacity={0.06}
-        items={items}
+        items={dockItems}
       />
 
       {/* داکِ فشرده با برچسبِ همیشگی */}

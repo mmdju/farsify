@@ -331,6 +331,7 @@ const ProfileCard = ({
     if (!root || !enableMobileTilt) return;
 
     let listening = false;
+    let alive = true;
     const onOrientation = (event: DeviceOrientationEvent) => {
       if (event.beta == null || event.gamma == null) return;
       const sensitivity = settingsRef.current.mobileTiltSensitivity;
@@ -346,7 +347,7 @@ const ProfileCard = ({
       if (Motion && typeof Motion.requestPermission === "function") {
         Motion.requestPermission()
           .then(state => {
-            if (state === "granted") listen();
+            if (alive && state === "granted") listen();
           })
           .catch(() => {});
       } else {
@@ -356,6 +357,7 @@ const ProfileCard = ({
 
     root.addEventListener("click", onClick);
     return () => {
+      alive = false;
       root.removeEventListener("click", onClick);
       window.removeEventListener("deviceorientation", onOrientation);
     };

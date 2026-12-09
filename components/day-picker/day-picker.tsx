@@ -24,7 +24,7 @@ function formatFa(value: number, decimals = 0) {
   );
 }
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Check, ChevronsUpDown } from "lucide-react";
 
@@ -138,6 +138,32 @@ export function DayPicker({
   const [frequency, setFrequency] = useState<DayFrequency>(defaultFrequency);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isDayRowOpen, setIsDayRowOpen] = useState(true);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const pendingFocus = useRef<"menu" | "trigger" | null>(null);
+
+  useEffect(() => {
+    if (isMenuOpen) {
+      if (pendingFocus.current !== "menu") return;
+      pendingFocus.current = null;
+      menuRef.current?.querySelector<HTMLButtonElement>("button:not([disabled])")?.focus();
+      return;
+    }
+    if (pendingFocus.current !== "trigger") return;
+    pendingFocus.current = null;
+    triggerRef.current?.focus();
+  }, [isMenuOpen]);
+
+  const closeMenu = () => {
+    pendingFocus.current = "trigger";
+    setIsMenuOpen(false);
+  };
+
+  const onMenuKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (!isMenuOpen || event.key !== "Escape") return;
+    event.preventDefault();
+    closeMenu();
+  };
 
   const autoDay = useRef(1);
 
@@ -201,6 +227,7 @@ export function DayPicker({
       role="group"
       aria-label={ariaLabel}
       aria-disabled={disabled || undefined}
+      onKeyDown={onMenuKeyDown}
       className={cn(
         "w-full",
         sizing.root,
@@ -232,7 +259,7 @@ export function DayPicker({
           </motion.div>
 
           {isMenuOpen ? (
-            <div className="absolute flex h-full w-full justify-between gap-2 p-0">
+            <div ref={menuRef} className="absolute flex h-full w-full justify-between gap-2 p-0">
               <div className="relative flex w-full items-center justify-between rounded-3xl">
                 <motion.div
                   layout
@@ -293,8 +320,8 @@ export function DayPicker({
                   layoutId="day-picker-button"
                   onClick={() => {
                     if (disabled) return;
-                    setIsMenuOpen(false);
                     setIsDayRowOpen(false);
+                    closeMenu();
                   }}
                   initial={{ filter: "blur(1px)", opacity: 0.6 }}
                   animate={{ filter: "blur(0px)", opacity: 1 }}
@@ -318,9 +345,14 @@ export function DayPicker({
             </div>
           ) : (
             <button
+              ref={triggerRef}
               type="button"
               disabled={disabled}
-              onClick={() => setIsMenuOpen(true)}
+              onClick={() => {
+                if (disabled) return;
+                pendingFocus.current = "menu";
+                setIsMenuOpen(true);
+              }}
               aria-expanded={isMenuOpen}
               aria-label={openAriaLabel}
               className="relative flex w-fit cursor-pointer items-center rounded-full p-0"

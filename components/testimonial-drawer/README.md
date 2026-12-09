@@ -81,7 +81,6 @@ export function DarkDrawer() {
 
 - Cards need no image: without `imageUrl` the footer falls back to the initials of the name on a solid disc, so nothing is requested at runtime.
 - The drawer, its plate and the handle come from `theme` and `material`; pass `background` when the page behind is close to the drawer, otherwise the front disappears into it.
-- `cards` recolours the stack without touching the drawer: pass your brand colours there and keep the material as it is.
 - The card height is fixed and a long quote is clipped, not scrolled: keep quotes to roughly 260 characters, or raise `height`.
 - On a narrow stage the component keeps 44px below the cards instead of 72px and drops the quote to 15px, so the same copy still lands above the drawer face.
 - Autoplay only runs while the block is on screen; hovering pauses it, and `prefers-reduced-motion` turns it off together with the drag and the entrance stagger.

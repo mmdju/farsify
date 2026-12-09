@@ -84,6 +84,7 @@ export default function CountdownDelete({
   const [count, setCount] = useState(total);
   const [isAnimating, setIsAnimating] = useState(false);
   const firedRef = useRef(false);
+  const guardTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const swapTo = (next: boolean) => {
     setIsAnimating(true);
@@ -92,8 +93,16 @@ export default function CountdownDelete({
       firedRef.current = false;
       setCount(total);
     }
-    setTimeout(() => setIsAnimating(false), GUARD_MS);
+    if (guardTimerRef.current) clearTimeout(guardTimerRef.current);
+    guardTimerRef.current = setTimeout(() => setIsAnimating(false), GUARD_MS);
   };
+
+  useEffect(
+    () => () => {
+      if (guardTimerRef.current) clearTimeout(guardTimerRef.current);
+    },
+    [],
+  );
 
   useEffect(() => {
     if (!autoPreview) return;

@@ -156,8 +156,13 @@ export default function AccordionOS({
 }: AccordionOSProps) {
   const reduce = useReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
-  const [activeIndex, setActiveIndex] = useState<number | null>(defaultActiveIndex);
+  const [activeIndex, setActiveIndex] = useState<number | null>(() => {
+    if (defaultActiveIndex === null || items.length === 0) return null;
+    if (!Number.isFinite(defaultActiveIndex)) return null;
+    return Math.min(Math.max(Math.round(defaultActiveIndex), 0), items.length - 1);
+  });
   const [isHovered, setIsHovered] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
   const spring: Transition = reduce ? { duration: 0 } : springPhysics;
   const soft: Transition = reduce ? { duration: 0 } : softSpring;
   const radiusMd = Math.round(radius * (2 / 3));
@@ -174,6 +179,7 @@ export default function AccordionOS({
   );
 
   const handlePrev = useCallback(() => {
+    if (!items.length) return;
     const next =
       activeIndex === null ? 0 : activeIndex > 0 ? activeIndex - 1 : items.length - 1;
     setActiveIndex(next);
@@ -181,6 +187,7 @@ export default function AccordionOS({
   }, [activeIndex, items.length, onItemChange]);
 
   const handleNext = useCallback(() => {
+    if (!items.length) return;
     const next =
       activeIndex === null ? 0 : activeIndex < items.length - 1 ? activeIndex + 1 : 0;
     setActiveIndex(next);
@@ -188,14 +195,14 @@ export default function AccordionOS({
   }, [activeIndex, items.length, onItemChange]);
 
   useEffect(() => {
-    if (!autoPlay || reduce || (pauseOnHover && isHovered)) return;
+    if (!autoPlay || reduce || isFocused || (pauseOnHover && isHovered)) return;
 
     const interval = setInterval(() => {
       handleNext();
     }, Math.max(500, autoPlayInterval));
 
     return () => clearInterval(interval);
-  }, [autoPlay, autoPlayInterval, pauseOnHover, isHovered, handleNext, reduce]);
+  }, [autoPlay, autoPlayInterval, pauseOnHover, isHovered, isFocused, handleNext, reduce]);
 
   useEffect(() => {
     const handleGlobalKeyDown = (e: KeyboardEvent) => {
@@ -235,6 +242,11 @@ export default function AccordionOS({
       ref={rootRef}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
+      onFocus={() => setIsFocused(true)}
+      onBlur={(event) => {
+        if (event.currentTarget.contains(event.relatedTarget as Node | null)) return;
+        setIsFocused(false);
+      }}
       className={`accordion-os-root ${className}`}
       role="group"
       aria-label={ariaLabel}

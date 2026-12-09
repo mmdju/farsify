@@ -1,6 +1,6 @@
 "use client";
 
-import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { CircleCheck, CircleX, Info, TriangleAlert, X, type LucideIcon } from "lucide-react";
 
@@ -91,13 +91,48 @@ export function ToastStack({
       }))
     : POOL;
   const shown = Math.max(0, Math.min(maxVisible, source.length));
+  const sourceKey = source
+    .map((t) => [t.kind, t.title, t.body, t.action ?? ""].join("\u0000"))
+    .join("\u0001");
   const sourceRef = useRef(source);
   sourceRef.current = source;
 
   const next = useRef(shown);
+  const shownRef = useRef(shown);
+  shownRef.current = shown;
   const [stack, setStack] = useState<Toast[]>(() =>
     source.slice(0, shown).map((t, i) => ({ ...t, id: i })),
   );
+  const stackRef = useRef(stack);
+  stackRef.current = stack;
+
+  const lastKey = useRef(sourceKey);
+  useLayoutEffect(() => {
+    const current = stackRef.current;
+    const changed = lastKey.current !== sourceKey;
+    lastKey.current = sourceKey;
+    let target: Toast[] | null = null;
+    if (changed) {
+      target = sourceRef.current
+        .slice(0, shown)
+        .map((t) => ({ ...t, id: next.current++ }));
+    } else if (current.length > shown) {
+      target = current.slice(0, shown);
+    } else if (current.length < shown) {
+      const pool = sourceRef.current;
+      if (pool.length > 0) {
+        const extra: Toast[] = [];
+        for (let i = current.length; i < shown; i += 1) {
+          const id = next.current++;
+          extra.push({ ...pool[id % pool.length], id });
+        }
+        target = [...current, ...extra];
+      }
+    }
+    if (!target) return;
+    stackRef.current = target;
+    setStack(target);
+  }, [shown, sourceKey]);
   const [leaving, setLeaving] = useState<number | null>(null);
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement | null>(null);
@@ -127,7 +162,7 @@ export function ToastStack({
         const pool = sourceRef.current;
         if (pool.length === 0) return rest;
         const fresh = { ...pool[n % pool.length], id: n };
-        return [fresh, ...rest];
+        return [fresh, ...rest].slice(0, shownRef.current);
       });
       setLeaving(null);
     }, 220);
@@ -218,6 +253,14 @@ export function ToastStack({
         if (!root.current?.contains(e.relatedTarget as Node | null)) setOpen(false);
       }}
     >
+      <div
+        className="sr-only"
+        role="status"
+        aria-live={autoPreview ? "off" : "polite"}
+        aria-atomic="true"
+      >
+        {stack[0] ? `${stack[0].title}: ${stack[0].body}` : ""}
+      </div>
       {stack.map((t, k) => {
         const Icon = ICON[t.kind];
         const out = leaving === t.id;

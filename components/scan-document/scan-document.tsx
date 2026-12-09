@@ -123,19 +123,22 @@ function ScanBar({
 
 function ScanningDocument({
   reduceMotion,
+  duration,
   width,
   height,
   scanColor,
 }: {
   reduceMotion: boolean;
+  duration: number;
   width: number;
   height: number;
   scanColor?: string;
 }) {
+  const exitSeconds = reduceMotion
+    ? REDUCED_SCAN_EXIT_DURATION_SECONDS
+    : SCAN_EXIT_DURATION_SECONDS;
   const scanCycle: Transition = {
-    duration: reduceMotion
-      ? REDUCED_SCAN_DURATION_MS / 1000 - REDUCED_SCAN_EXIT_DURATION_SECONDS
-      : SCAN_DURATION_MS / 1000 - SCAN_EXIT_DURATION_SECONDS,
+    duration: Math.max(0.05, duration / 1000 - exitSeconds),
     ease: EASE_IN_OUT,
     times: SCAN_MOVE_TIMES,
   };
@@ -250,6 +253,9 @@ export default function ScanDocument({
   const reduceMotion = useReducedMotion() ?? false;
   const timerRef = useRef<number | null>(null);
   const text = { ...DEFAULT_LABELS, ...labels };
+  const runMs = reduceMotion
+    ? REDUCED_SCAN_DURATION_MS
+    : Math.max(SCAN_EXIT_DURATION_SECONDS * 1000 + 50, duration);
 
   const clearTimer = useCallback(() => {
     if (timerRef.current === null) return;
@@ -274,7 +280,7 @@ export default function ScanDocument({
           timerRef.current = null;
         }, resetDelay);
       },
-      reduceMotion ? REDUCED_SCAN_DURATION_MS : duration,
+      runMs,
     );
   };
 
@@ -310,6 +316,7 @@ export default function ScanDocument({
             <ScanningDocument
               key="scanning-document"
               reduceMotion={reduceMotion}
+              duration={runMs}
               width={width}
               height={height}
               scanColor={scanColor}

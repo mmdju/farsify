@@ -92,6 +92,7 @@ const AccordionGallery = ({
   const count = items.length;
   const [active, setActive] = useState(() => clamp(Math.round(defaultIndex), 0, count - 1));
   const [mediaSize, setMediaSize] = useState(320);
+  const pressedActive = useRef<number | null>(null);
 
   const r = clamp(expandRatio, 0.2, 0.9);
   const grow = count > 1 ? (r * (count - 1)) / (1 - r) : 1;
@@ -128,7 +129,13 @@ const AccordionGallery = ({
   };
 
   const handleClick = (i: number, e: ReactMouseEvent) => {
-    if (i !== active) {
+    if (e.detail === 0) {
+      pressedActive.current = null;
+      return;
+    }
+    const wasActive = (pressedActive.current ?? active) === i;
+    pressedActive.current = null;
+    if (!wasActive) {
       e.preventDefault();
       setActive(i);
     }
@@ -197,6 +204,12 @@ const AccordionGallery = ({
               transform: panelTransform,
             }}
             href={item.link || undefined}
+            onPointerDown={() => {
+              pressedActive.current = active;
+            }}
+            onPointerCancel={() => {
+              pressedActive.current = null;
+            }}
             onClick={(e) => handleClick(i, e as unknown as ReactMouseEvent)}
             onMouseEnter={() => handleEnter(i)}
             onFocus={() => setActive(i)}

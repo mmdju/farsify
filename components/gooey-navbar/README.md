@@ -32,7 +32,7 @@ export function SiteHeader() {
           { label: "بلاگ", link: "/blog" },
           { label: "تماس", link: "/contact" },
         ]}
-        onSelect={(index, item) => router.push(item.link)}
+        onSelect={(index, item) => window.location.assign(item.link)}
       />
     </header>
   );

@@ -49,7 +49,7 @@ export function Examples() {
           const res = await fetch("/api/delete", { method: "POST" });
           if (!res.ok) throw new Error("حذف نشد");
         }}
-        onDone={() => router.refresh()}
+        onDone={() => console.log("حذف شد")}
         onError={(reason) => console.error(reason)}
       />
 
@@ -60,7 +60,7 @@ export function Examples() {
         height={48}
         radius={12}
         holdMs={0}
-        onConfirm={() => setDone(true)}
+        onConfirm={() => console.log("تأیید شد")}
       />
     </>
   );

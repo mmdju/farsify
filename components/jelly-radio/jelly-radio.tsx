@@ -143,10 +143,9 @@ const JellyRadio: React.FC<JellyRadioProps> = ({
   useEffect(() => {
     if (value !== undefined) setInner(value);
   }, [value]);
-  const at = Math.max(
-    0,
-    list.findIndex((it) => it.value === current),
-  );
+  const at = list.findIndex((it) => it.value === current);
+  const tabStop =
+    at >= 0 && !list[at]?.disabled ? at : list.findIndex((it) => !it.disabled);
   const reduce = useReducedMotion();
   const groupRef = useRef<HTMLDivElement>(null);
   const chipRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -186,9 +185,9 @@ const JellyRadio: React.FC<JellyRadioProps> = ({
       const mv = mvFor(i);
       const on = i === sel;
       const far = Math.abs(i - sel);
-      const dir = Math.sign(i - sel) * (rtl ? -1 : 1);
+      const dir = sel < 0 ? 0 : Math.sign(i - sel) * (rtl ? -1 : 1);
       const x = dir * push;
-      const s = on ? 1 + C.swell : 1 - C.shrink;
+      const s = sel < 0 ? 1 : on ? 1 + C.swell : 1 - C.shrink;
       if (instant || C.reduce) {
         mv.x.jump(x);
         mv.sx.jump(s);
@@ -321,7 +320,7 @@ const JellyRadio: React.FC<JellyRadioProps> = ({
           type="button"
           role="radio"
           aria-checked={i === at}
-          tabIndex={i === at ? 0 : -1}
+          tabIndex={i === tabStop ? 0 : -1}
           disabled={disabled || !!it.disabled}
           className="jelly-radio__chip"
           data-on={i === at ? "true" : "false"}

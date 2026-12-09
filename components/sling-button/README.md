@@ -60,7 +60,7 @@ export function Examples() {
       />
 
       {/* بدونِ ارسال با ضربه — فقط کشیدنِ مسلح می‌فرستد */}
-      <SlingButton tapSends={false} onSend={handleSend} />
+      <SlingButton tapSends={false} onSend={() => console.log("ارسال شد")} />
     </>
   );
 }

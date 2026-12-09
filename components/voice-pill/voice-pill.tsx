@@ -102,6 +102,7 @@ interface State {
   last: number;
   env: number;
   t0: number;
+  micGen: number;
   audio: AudioBits | null;
 }
 
@@ -226,17 +227,19 @@ const clock = (ms: number) => {
 };
 const ZERO_CLOCK = "۰:۰۰";
 
-const openMic = async (s: State) => {
+const openMic = async (s: State, gen: number) => {
   const Ctx = window.AudioContext || window.webkitAudioContext;
   if (!Ctx || !navigator.mediaDevices?.getUserMedia) throw new Error("unsupported");
   s.audio ??= { ctx: new Ctx(), stream: null, src: null, analyser: null, buf: null };
   const a = s.audio;
   if (a.ctx.state === "suspended") a.ctx.resume();
   const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-  if (!s.listening) {
+  if (gen !== s.micGen || !s.listening) {
     stream.getTracks().forEach((t) => t.stop());
     return;
   }
+  a.stream?.getTracks().forEach((t) => t.stop());
+  a.src?.disconnect();
   a.stream = stream;
   a.src = a.ctx.createMediaStreamSource(stream);
   a.analyser = a.ctx.createAnalyser();
@@ -341,6 +344,7 @@ export function VoicePillBase({
     last: 0,
     env: 0,
     t0: 0,
+    micGen: 0,
     audio: null,
   });
 
@@ -403,7 +407,12 @@ export function VoicePillBase({
     setAnnounce("در حال ضبط صدا");
     if (!s.raf) s.raf = requestAnimationFrame(frame);
     c.onStart?.({ source: c.reactive });
-    if (c.reactive === "mic") openMic(s).catch(() => end("mic-denied"));
+    if (c.reactive === "mic") {
+      const gen = ++s.micGen;
+      openMic(s, gen).catch(() => {
+        if (gen === s.micGen && s.listening) end("mic-denied");
+      });
+    }
   };
 
   const end = (reason: VoicePillStopReason) => {
@@ -411,6 +420,7 @@ export function VoicePillBase({
     const c = cfg.current;
     if (!s.listening) return;
     s.listening = false;
+    s.micGen += 1;
     closeMic(s);
     setListening(false);
     setInput(reason === "key" || reason === "escape" ? "key" : "pointer");

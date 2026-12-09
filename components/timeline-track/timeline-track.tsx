@@ -313,11 +313,13 @@ export function TimelineTrack({
     let velocity = 0;
     let down = false;
     let sliding = false;
+    let pointerId = -1;
     let dragScale = 1;
 
     const onDown = (event: PointerEvent) => {
       if (event.pointerType === "mouse" && event.button !== 0) return;
       down = true;
+      pointerId = event.pointerId;
       sliding = false;
       dragged.current = false;
       startX = event.clientX;
@@ -356,8 +358,9 @@ export function TimelineTrack({
       seek(next);
     };
 
-    const onUp = () => {
+    const onUp = (event: PointerEvent) => {
       if (!down) return;
+      if (event.pointerId !== pointerId) return;
       down = false;
       if (sliding) {
         const projected = target.current - velocity * 0.16;
@@ -382,6 +385,8 @@ export function TimelineTrack({
     el.addEventListener("pointermove", onMove);
     el.addEventListener("pointerup", onUp);
     el.addEventListener("pointercancel", onUp);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
     el.addEventListener("pointerenter", onEnter);
     el.addEventListener("pointerleave", onLeave);
     return () => {
@@ -390,6 +395,8 @@ export function TimelineTrack({
       el.removeEventListener("pointermove", onMove);
       el.removeEventListener("pointerup", onUp);
       el.removeEventListener("pointercancel", onUp);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
       el.removeEventListener("pointerenter", onEnter);
       el.removeEventListener("pointerleave", onLeave);
       if (wheelTimer.current !== null) window.clearTimeout(wheelTimer.current);

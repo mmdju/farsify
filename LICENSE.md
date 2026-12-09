@@ -1,41 +1,63 @@
 # Farsify Components License (FCL) v1.0
 
-Copyright (c) 2026 Farsify
+Copyright (c) 2026 Mohammadjavad (Mmdj) — Farsify
 
-## 1. Grant of Permission
+This license applies to the Farsify component source code and the files shipped
+with it (the "Components"). By using, copying, modifying or distributing the
+Components, you agree to these terms.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy of the Components and associated files, to use, copy, modify, and create derivative works for personal, educational, and commercial purposes.
+## 1. Permitted use
 
-You may incorporate the Components into applications, websites, products, and services, including commercial and closed-source projects. You may distribute and sell such products without publishing your own source code or providing attribution to Farsify.
+You may use the Components in personal, educational and commercial projects.
+You may modify, customize and combine them with other parts of your project.
 
-## 2. Redistribution Restrictions
+You may build and publish your own products with the Components, including
+commercial and closed-source products. You do not need to publish your project's
+code or credit Farsify in the final product.
 
-You may not sell, sublicense, or redistribute the Components themselves, whether in their original or modified form, as standalone or primarily reusable resources, whether for a fee or free of charge.
+## 2. Redistribution and sale
 
-This includes distributing them as libraries, packages, collections, UI kits, templates, themes, starter kits, boilerplates, or through component marketplaces.
+You may not publish, distribute or sell the Components themselves, on their own
+or as reusable resources, whether free or paid.
 
-Modifying, renaming, adapting, or porting the Components does not remove these restrictions.
+This includes, for example, offering them as a library, package, UI kit,
+template, starter kit, component collection or on a marketplace. Changing the
+code, the name or the appearance of the Components does not remove this
+restriction.
 
-These restrictions do not apply to Larger Products that incorporate the Components and provide substantial functionality beyond the Components themselves.
+Building and selling a website, application or product in which the Components
+are one part and which has its own independent functionality is allowed.
 
-## 3. Copyright and Branding
+## 3. Copyright notice
 
-Copies or substantial portions of the Components distributed by you must retain this copyright notice and a copy of this license.
+Where this license permits a copy of the Components to travel with a product,
+keep the copyright notice above and a copy of this license with it. This never
+grants a right to redistribute the Components on their own.
 
-The Farsify name, logo, trademarks, and website assets are not covered by this license. Their use is not permitted in ways that imply official endorsement, affiliation, or ownership.
+The Farsify name, logo, visual identity and the site's proprietary assets are
+not covered by this license. Using them must not suggest that Farsify is
+affiliated with, endorses or supports your project.
 
-Third-party assets remain subject to their respective licenses and terms.
+## 4. Third-party resources
 
-## 4. Disclaimer of Warranty and Liability
+Brand logos in the Components belong to their respective owners; Farsify claims
+no ownership of them. Their use is subject to each brand's own terms and
+licenses.
 
-THE COMPONENTS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
+Fonts, icons and other third-party resources are also subject to their own
+licenses and are not necessarily covered by this license.
 
-TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE COPYRIGHT HOLDER SHALL NOT BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM THE USE OF OR INABILITY TO USE THE COMPONENTS.
+## 5. No warranty
 
-## 5. Termination
+The site and the Components are provided "as is", without any warranty of
+error-free operation, compatibility with every environment or fitness for a
+particular purpose. Review and test the code before using it in production.
 
-This license automatically terminates if you fail to comply with its terms. Upon termination, you must cease any use and distribution not otherwise authorized.
+Content, Components and site features may change or be removed over time.
 
----
+## 6. Full terms
 
-For additional permissions, contact: mmdj.dev@gmail.com
+The terms page at https://farsifyui.ir/terms is a summary of this license. If
+they conflict, this file governs.
+
+Questions about licensing: mmdj.dev@gmail.com

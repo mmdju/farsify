@@ -21,6 +21,7 @@ Or copy `components/stepper/stepper.tsx` and `components/stepper/stepper.css` fr
 ```tsx
 "use client";
 
+import { useState } from "react";
 import Stepper, { Step } from "@/components/farsify/stepper";
 
 export function SignupFlow() {
@@ -43,7 +44,10 @@ export function SignupFlow() {
 }
 
 // کنترل‌شده: گامِ جاری از بیرون می‌آید
-<Stepper step={step} onStepChange={setStep} />
+export function ControlledSignup() {
+  const [step, setStep] = useState(0);
+  return <Stepper step={step} onStepChange={setStep} />;
+}
 ```
 
 ## Props

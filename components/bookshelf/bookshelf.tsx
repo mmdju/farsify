@@ -1023,7 +1023,8 @@ export function Bookshelf({
   className = "",
   style,
 }: BookshelfProps) {
-  const shelf = count && count > 0 ? books.slice(0, count) : books;
+  const limit = count === undefined ? books.length : Math.max(0, Math.floor(count));
+  const shelf = limit === books.length ? books : books.slice(0, limit);
   const [picked, setPicked] = useState<string | null>(null);
   const [reading, setReading] = useState<ShelfBook | null>(null);
   const [flying, setFlying] = useState<{
@@ -1061,8 +1062,9 @@ export function Bookshelf({
     if (!autoOpen || reading || flying) return;
     const id = setTimeout(() => {
       if (readingNow.current) return;
+      if (!shelf[0]) return;
       openedByUser.current = false;
-      setReading(shelf[0] ?? null);
+      setReading(shelf[0]);
       openChange.current?.(true);
     }, 900);
     return () => clearTimeout(id);

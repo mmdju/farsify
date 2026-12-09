@@ -143,11 +143,12 @@ const DriftWall = ({
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
+  const columnCount = Number.isFinite(columns) ? Math.max(1, Math.floor(columns)) : 1;
   const columnItems = useMemo<DriftWallItem[][]>(() => {
-    const cols: DriftWallItem[][] = Array.from({ length: columns }, () => []);
-    items.forEach((item, i) => cols[i % columns].push(item));
+    const cols: DriftWallItem[][] = Array.from({ length: columnCount }, () => []);
+    items.forEach((item, i) => cols[i % columnCount].push(item));
     return cols.map((col) => (col.length ? col : items.slice(0, 1)));
-  }, [items, columns]);
+  }, [items, columnCount]);
 
   const columnMeta = useMemo<ColumnMeta[]>(() => {
     const unit = tileHeight + gap;
@@ -179,11 +180,16 @@ const DriftWall = ({
   useEffect(() => {
     if (phaseSeedsRef.current.length !== columnMeta.length) {
       phaseSeedsRef.current = columnMeta.map((_, c) => (c * 0.37) % 1);
+      offsetsRef.current = columnMeta.map(
+        (meta, c) => meta.copyHeight * (phaseSeedsRef.current[c] ?? 0),
+      );
+      velocitiesRef.current = columnItems.map(() => 0);
+      return;
     }
-    offsetsRef.current = columnMeta.map(
-      (meta, c) => meta.copyHeight * (phaseSeedsRef.current[c] ?? 0),
-    );
-    velocitiesRef.current = columnItems.map(() => 0);
+    offsetsRef.current = columnMeta.map((meta, c) => {
+      const height = meta.copyHeight || 1;
+      return ((offsetsRef.current[c] ?? 0) % height + height) % height;
+    });
   }, [columnMeta, columnItems]);
 
   const applyPlaneTransform = useCallback(

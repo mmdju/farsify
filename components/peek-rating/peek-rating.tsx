@@ -299,14 +299,20 @@ export function PeekRating({
 
   const handleKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
     if (!interactive) return;
+    const root = rootRef.current;
+    const rtl = root ? getComputedStyle(root).direction === "rtl" : true;
     const min = allowClear ? 0 : 1;
     let next: number;
     switch (e.key) {
       case "ArrowLeft":
+        next = clamp(value + (rtl ? 1 : -1), min, count);
+        break;
+      case "ArrowRight":
+        next = clamp(value + (rtl ? -1 : 1), min, count);
+        break;
       case "ArrowUp":
         next = clamp(value + 1, min, count);
         break;
-      case "ArrowRight":
       case "ArrowDown":
         next = clamp(value - 1, min, count);
         break;

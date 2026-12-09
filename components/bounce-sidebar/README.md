@@ -55,12 +55,19 @@ export function SettingsMenu() {
 />
 
 // هم‌گام با مسیر — خودِ کامپوننت به Next وابسته نیست، پس مسیر را خودت می‌دهی
-const pathname = usePathname();
-const index = items.findIndex(
-  (item) => typeof item !== "string" && "href" in item && item.href === pathname,
-);
+import { usePathname } from "next/navigation";
 
-<BounceSidebar items={items} value={index} />
+function SidebarFromRoute() {
+  const pathname = usePathname();
+  const items = [
+    { label: "خانه", href: "/" },
+    { label: "محصولات", href: "/products" },
+  ];
+  const index = items.findIndex(
+    (item) => typeof item !== "string" && "href" in item && item.href === pathname,
+  );
+  return <BounceSidebar items={items} value={index} />;
+}
 ```
 
 ## Props

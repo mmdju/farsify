@@ -21,6 +21,7 @@ Or copy `components/folder/folder.tsx` and `components/folder/folder.css` from t
 ```tsx
 "use client";
 
+import { useState } from "react";
 import { Folder } from "@/components/farsify/folder";
 
 const documents = [
@@ -41,6 +42,8 @@ export function ProjectFolder() {
 
 // ---------- نمونه‌های استفاده ----------
 export function Examples() {
+  const [open, setOpen] = useState(false);
+
   return (
     <>
       {/* آبی را فقط وقتی بخواهی پوشه از سطحِ خنثی جدا شود بده */}

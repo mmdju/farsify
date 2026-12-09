@@ -42,9 +42,9 @@ export function OneTimeCode() {
         // کامپوننت قفل می‌ماند و کاربر نمی‌تواند دوباره تایپ کند
         setStatus("idle");
       }}
-      onComplete={async (done) => {
+      onComplete={(done) => {
         // این‌جا تصمیم می‌گیرید کد درست است یا نه
-        const ok = await verify(done);
+        const ok = done === "123456";
         setTimeout(() => {
           setStatus(ok ? "success" : "error");
           if (ok) {
@@ -71,7 +71,7 @@ export function Examples() {
 
       {/* در حالتِ خطا، خودِ کامپوننت خانه‌ها را از آخر به اول خالی می‌کند و تهش */}
       {/* onChange("") می‌دهد؛ لازم نیست خودت پاکش کنی */}
-      <CodeSlots value={code} status="error" onChange={setCode} />
+      <CodeSlots defaultValue="1234" status="error" />
     </>
   );
 }

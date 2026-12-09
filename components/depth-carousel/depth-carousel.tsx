@@ -391,6 +391,20 @@ const DepthCarousel = ({
   );
 
   useEffect(() => {
+    const end = (event: PointerEvent) => {
+      const drag = dragRef.current;
+      if (drag && event.pointerId !== drag.id) return;
+      onPointerEnd();
+    };
+    window.addEventListener("pointerup", end);
+    window.addEventListener("pointercancel", end);
+    return () => {
+      window.removeEventListener("pointerup", end);
+      window.removeEventListener("pointercancel", end);
+    };
+  }, [onPointerEnd]);
+
+  useEffect(() => {
     reducedRef.current =
       typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!autoplay || reducedRef.current || count < 2) return;
@@ -482,8 +496,6 @@ const DepthCarousel = ({
               cardRefs.current[i] = el;
             }}
             style={{ width: cardWidth, height: cardHeight, borderRadius: radius }}
-            aria-roledescription="slide"
-            aria-label={`${faNum(i + 1)} از ${faNum(count)}`}
             aria-hidden={active !== i}
             onClick={() => onCardClick(i)}
           >

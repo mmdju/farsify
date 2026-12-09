@@ -8,6 +8,31 @@ import "./otp.css";
 const toFaDigits = (value: string | number) =>
   String(value).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
 
+const LATIN_DIGIT: Record<string, string> = {
+  "۰": "0",
+  "۱": "1",
+  "۲": "2",
+  "۳": "3",
+  "۴": "4",
+  "۵": "5",
+  "۶": "6",
+  "۷": "7",
+  "۸": "8",
+  "۹": "9",
+  "٠": "0",
+  "١": "1",
+  "٢": "2",
+  "٣": "3",
+  "٤": "4",
+  "٥": "5",
+  "٦": "6",
+  "٧": "7",
+  "٨": "8",
+  "٩": "9",
+};
+const toLatinDigits = (value: string) =>
+  value.replace(/[۰-۹٠-٩]/g, (ch) => LATIN_DIGIT[ch] ?? ch);
+
 function useGoo(blur = 7, cut = 28) {
   const id = `goo-${useId().replace(/:/g, "")}`;
   const goo = (
@@ -126,6 +151,11 @@ export function Otp({
     timers.current.push(window.setTimeout(fn, ms));
   };
 
+  const cancelLater = () => {
+    timers.current.forEach(window.clearTimeout);
+    timers.current = [];
+  };
+
   const wake = () => {
     if (raf.current) return;
     let prev = 0;
@@ -194,6 +224,8 @@ export function Otp({
   };
 
   useEffect(() => {
+    timers.current.forEach(window.clearTimeout);
+    timers.current = [];
     setCode("");
     setPhase("type");
     merge.current = { m: 0, v: 0, to: 0 };
@@ -201,7 +233,7 @@ export function Otp({
 
   const onChange = (raw: string) => {
     if (phase !== "type") return;
-    const next = raw.replace(/\D/g, "").slice(0, n);
+    const next = toLatinDigits(raw).replace(/\D/g, "").slice(0, n);
     if (!still && next.length > code.length) {
       const t0 = performance.now();
       for (let i = code.length; i < next.length; i++) popAt.current[i] = t0 + (i - code.length) * 45;
@@ -230,6 +262,7 @@ export function Otp({
 
   const restart = () => {
     if (phase !== "ok") return;
+    cancelLater();
     setCode("");
     setPhase("type");
     fuse(0);
@@ -252,7 +285,7 @@ export function Otp({
         if (alive) fn();
       }, ms);
     };
-    const digits = "1234".slice(0, n);
+    const digits = "123456789".slice(0, n);
     let typed = 0;
     const step = (fn: () => void) => {
       if (held.current) {

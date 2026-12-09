@@ -177,7 +177,7 @@ export default function InputSwitch({
         disabled={disabled}
         onClick={() => {
           if (disabled) return;
-          const next = (activeIndex + 1) % presets.length;
+          const next = (activeIndex + 1) % presetCount;
           if (activeOption === undefined) setInnerIndex(next);
           onOptionChange?.(next);
         }}

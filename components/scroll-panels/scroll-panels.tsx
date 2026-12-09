@@ -228,7 +228,7 @@ function Panel({
       className={cn(
         "relative h-full min-w-0 flex-[1_1_0] [transform-style:preserve-3d]",
         "@container",
-        index > 0 && "-ml-px",
+        index > 0 && "-ms-px",
       )}
       style={{
         x,

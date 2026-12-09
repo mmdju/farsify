@@ -308,11 +308,30 @@ export function SpecularButton({
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     gl.bindVertexArray(null);
 
+    const resolveColor = (value: string) => {
+      const sample = document.createElement("span");
+      sample.style.cssText =
+        "position:absolute;width:0;height:0;visibility:hidden;pointer-events:none";
+      button.appendChild(sample);
+      sample.style.color = value;
+      const resolved = getComputedStyle(sample).color;
+      sample.remove();
+      return resolved || value;
+    };
+
     const probe = document
       .createElement("canvas")
       .getContext("2d", { willReadFrequently: true });
     const reduce = reduceMotionPref;
     const colors = new Map<string, readonly [number, number, number]>();
+    const themeWatcher = new MutationObserver(() => {
+      colors.clear();
+      wakeRef.current?.();
+    });
+    themeWatcher.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class", "style", "data-theme"],
+    });
     const view = { width: 1, height: 1, ratio: 1 };
     const pointer = { x: 0, y: 0, known: false };
     const state = { spot: 0, level: 0, press: 0, ready: false };
@@ -327,7 +346,7 @@ export function SpecularButton({
       if (probe) {
         probe.clearRect(0, 0, 1, 1);
         probe.fillStyle = "#000000";
-        probe.fillStyle = value;
+        probe.fillStyle = resolveColor(value);
         probe.fillRect(0, 0, 1, 1);
         const [r, g, b] = probe.getImageData(0, 0, 1, 1).data;
         rgb = [r / 255, g / 255, b / 255];
@@ -529,6 +548,7 @@ export function SpecularButton({
     return () => {
       cancelAnimationFrame(raf);
       wakeRef.current = null;
+      themeWatcher.disconnect();
       resizeObserver.disconnect();
       intersection.disconnect();
       window.removeEventListener("pointermove", onPointerMove);

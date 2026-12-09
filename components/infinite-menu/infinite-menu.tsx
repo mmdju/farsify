@@ -667,8 +667,9 @@ const InfiniteMenu = ({
         state.reveal < 1 ||
         atlas.dirty ||
         !state.started;
-      if (busy) raf = requestAnimationFrame(frame);
-      else {
+      if (busy) {
+        if (!raf) raf = requestAnimationFrame(frame);
+      } else {
         last = 0;
         if (s.autoplay > 0 && !state.hovered && !state.focused && !reduce) {
           clearTimeout(timer);

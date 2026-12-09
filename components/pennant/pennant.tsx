@@ -37,7 +37,7 @@ import {
 } from "react";
 
 function pad2(value: number) {
-  return toFaDigits((value + 1).toString().padStart(2, "0"));
+  return toFaDigits(value.toString().padStart(2, "0"));
 }
 
 function initials(name: string) {
@@ -364,7 +364,7 @@ export function Pennant({
         justifyContent: "center",
       }}
     >
-      <style>{`.pennant-tab:focus-visible{outline:2px solid var(--ring);outline-offset:3px}`}</style>
+      <style>{`.pennant-tab:focus-visible{outline:2px solid var(--ring);outline-offset:-3px}`}</style>
       <div
         role="tablist"
         aria-label={ariaLabel}
@@ -393,16 +393,7 @@ export function Pennant({
           return (
             <div
               key={index}
-              ref={(element) => {
-                tabRefs.current[index] = element;
-              }}
-              id={`${uid}-tab-${index}`}
-              role="tab"
-              className="pennant-tab"
-              aria-selected={active}
-              aria-controls={`${uid}-panel-${index}`}
-              aria-label={item.name}
-              tabIndex={active ? 0 : -1}
+              role="presentation"
               onMouseEnter={() => {
                 setHot(index);
                 if (openOn === "hover") open(index);
@@ -433,6 +424,24 @@ export function Pennant({
                 isolation: "isolate",
               }}
             >
+              <div
+                ref={(element) => {
+                  tabRefs.current[index] = element;
+                }}
+                id={`${uid}-tab-${index}`}
+                role="tab"
+                className="pennant-tab"
+                aria-selected={active}
+                aria-controls={`${uid}-panel-${index}`}
+                aria-label={item.name}
+                tabIndex={active ? 0 : -1}
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  borderRadius: "inherit",
+                  cursor: "inherit",
+                }}
+              />
               <div
                 id={`${uid}-panel-${index}`}
                 role="tabpanel"
@@ -491,7 +500,7 @@ export function Pennant({
                           lineHeight: 1.4,
                         }}
                       >
-                        {pad2(index)} / {pad2(count)}
+                        {pad2(index + 1)} / {pad2(count)}
                       </span>
                     ) : null}
                   </div>

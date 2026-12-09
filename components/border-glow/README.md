@@ -41,7 +41,7 @@ export function Examples() {
   return (
     <>
       {/* اگر رنگت هگز است، درون‌خطی به «H S L» ترجمه کن */}
-      <BorderGlow glowColor={hexToHsl("#f5daa3")} />
+      <BorderGlow glowColor="40 80 80" />
 
       {/* کارتِ لمس‌نپذیر (پیش‌نمایشِ فهرست) با جاروی تکرارشونده زنده می‌ماند */}
       <BorderGlow animated sweepLoop />

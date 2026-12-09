@@ -130,6 +130,8 @@ export function BranchedMenuBase({
   className = "",
 }: BranchedMenuProps) {
   const [open, setOpen] = useState<Set<number>>(() => toSet(defaultOpen));
+  const openRef = useRef(open);
+  openRef.current = open;
   const [active, setActive] = useState(() => {
     if (defaultActive) return defaultActive;
     const first = items.find((it, i) => it.children && toSet(defaultOpen).has(i));
@@ -184,26 +186,27 @@ export function BranchedMenuBase({
     latest.current.onSelect?.(value, item);
   };
 
+  const commitOpen = (next: Set<number>) => {
+    openRef.current = next;
+    setOpen(next);
+  };
+
   const toggle = (i: number) => {
-    setOpen((prev) => {
-      const next = new Set(prev);
-      const isOpen = !next.has(i);
-      if (isOpen) next.add(i);
-      else next.delete(i);
-      latest.current.onToggle?.(i, isOpen);
-      return next;
-    });
+    const next = new Set(openRef.current);
+    const isOpen = !next.has(i);
+    if (isOpen) next.add(i);
+    else next.delete(i);
+    commitOpen(next);
+    latest.current.onToggle?.(i, isOpen);
   };
 
   const setSection = (i: number, want: boolean) => {
-    setOpen((prev) => {
-      if (prev.has(i) === want) return prev;
-      const next = new Set(prev);
-      if (want) next.add(i);
-      else next.delete(i);
-      latest.current.onToggle?.(i, want);
-      return next;
-    });
+    if (openRef.current.has(i) === want) return;
+    const next = new Set(openRef.current);
+    if (want) next.add(i);
+    else next.delete(i);
+    commitOpen(next);
+    latest.current.onToggle?.(i, want);
   };
 
   useEffect(() => {
@@ -227,13 +230,11 @@ export function BranchedMenuBase({
     let timer: ReturnType<typeof setTimeout> | undefined;
     let foldTimer: ReturnType<typeof setTimeout> | undefined;
 
-    setOpen((prev) => {
-      const next = new Set(prev);
-      items.forEach((it, i) => {
-        if (it.children) next.add(i);
-      });
-      return next.size === prev.size ? prev : next;
+    const opened = new Set(openRef.current);
+    items.forEach((it, i) => {
+      if (it.children) opened.add(i);
     });
+    if (opened.size !== openRef.current.size) commitOpen(opened);
 
     const step = () => {
       if (!alive) return;
