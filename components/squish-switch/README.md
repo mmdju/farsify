@@ -2,7 +2,7 @@
 
 A switch whose handle stretches as you drag it and, when you let go, a spring throws it to one end.
 
-- **Category:** Inputs
+- **Category:** Toggles & Selectors
 - **Interaction:** Click / Drag / Keyboard
 - **Dependencies:** `motion`
 - **Live preview:** [https://farsifyui.ir/components/squish-switch](https://farsifyui.ir/components/squish-switch)

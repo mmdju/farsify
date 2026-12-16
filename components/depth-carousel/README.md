@@ -2,7 +2,7 @@
 
 A three-dimensional rail of image cards: the front card is centered and the ones behind recede into depth, tilting and becoming blurrier and darker. It turns with drag, the mouse wheel, arrows, or autoplay, and a flick with speed carries you to the next card.
 
-- **Category:** Showcase
+- **Category:** Carousels & Decks
 - **Interaction:** Drag / Mouse wheel / Keyboard / Auto
 - **Dependencies:** none
 - **Live preview:** [https://farsifyui.ir/components/depth-carousel](https://farsifyui.ir/components/depth-carousel)

@@ -2,7 +2,7 @@
   "slug": "package-box",
   "name": "Package Box",
   "description": "A three-dimensional cardboard box whose tape splits on click, its flaps fold open, and the order slip rises from inside and turns to face you.",
-  "category": "showcase",
+  "category": "objects-3d",
   "dependencies": [
     "clsx",
     "motion",

@@ -2,7 +2,7 @@
   "slug": "peek-rating",
   "name": "Peek Rating",
   "description": "A row of stars where the star under the pointer lifts and grows while a bubble shows that step's label; clicking commits and clicking again clears.",
-  "category": "inputs",
+  "category": "toggles-selectors",
   "dependencies": [
     "clsx",
     "tailwind-merge"

@@ -2,7 +2,7 @@
   "slug": "card-swap",
   "name": "Card Swap",
   "description": "A stack of 3D cards that changes with drag, click or autoplay: the front card jumps away, the rest shift with a five-axis spring, and a dimming halo builds depth.",
-  "category": "showcase",
+  "category": "carousels-decks",
   "dependencies": [
     "clsx",
     "tailwind-merge"

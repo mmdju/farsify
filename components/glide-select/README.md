@@ -2,7 +2,7 @@
 
 A glide selector whose list opens smoothly and whose raised pill slides onto the next option with a springy glide; dragging a finger across the list works too.
 
-- **Category:** Navigation
+- **Category:** Toggles & Selectors
 - **Interaction:** Click / Drag / Keyboard
 - **Dependencies:** none
 - **Live preview:** [https://farsifyui.ir/components/glide-select](https://farsifyui.ir/components/glide-select)

@@ -2,7 +2,7 @@
 
 A slider that thickens under the pointer and, if you pull past either end, stretches like a rubber band and springs back.
 
-- **Category:** Inputs
+- **Category:** Sliders & Dials
 - **Interaction:** Drag / Click / Keyboard / Mouse wheel
 - **Dependencies:** none
 - **Live preview:** [https://farsifyui.ir/components/elastic-slider](https://farsifyui.ir/components/elastic-slider)

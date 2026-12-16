@@ -2,7 +2,7 @@
 
 A sphere of image tiles that spins on drag, brings the nearest tile to the front and shows its title and description — with autoplay and four shape presets.
 
-- **Category:** Showcase
+- **Category:** Galleries & Walls
 - **Interaction:** Drag / Click / Keyboard
 - **Dependencies:** none
 - **Live preview:** [https://farsifyui.ir/components/infinite-menu](https://farsifyui.ir/components/infinite-menu)

@@ -2,7 +2,7 @@
   "slug": "squish-switch",
   "name": "Squish Switch",
   "description": "A switch whose handle stretches as you drag it and, when you let go, a spring throws it to one end.",
-  "category": "inputs",
+  "category": "toggles-selectors",
   "dependencies": [
     "motion"
   ],

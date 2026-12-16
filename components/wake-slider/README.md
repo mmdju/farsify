@@ -2,7 +2,7 @@
 
 A slider built from slim bars; dragging sends a wave of height through them that traces the path of movement.
 
-- **Category:** Inputs
+- **Category:** Sliders & Dials
 - **Interaction:** Drag / Click / Keyboard
 - **Dependencies:** `clsx`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/wake-slider](https://farsifyui.ir/components/wake-slider)

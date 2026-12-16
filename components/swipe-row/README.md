@@ -2,7 +2,7 @@
 
 A row whose hidden actions are revealed by swiping to the side; a full swipe performs the action itself.
 
-- **Category:** Buttons
+- **Category:** Lists & Data Display
 - **Interaction:** Drag / Keyboard
 - **Dependencies:** `clsx`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/swipe-row](https://farsifyui.ir/components/swipe-row)

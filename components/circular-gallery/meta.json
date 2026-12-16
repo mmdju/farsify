@@ -2,7 +2,7 @@
   "slug": "circular-gallery",
   "name": "Circular Gallery",
   "description": "An arced strip of image cards wrapped around an invisible cylinder: it turns with drag or mouse wheel, fades at both edges, and picks up a subtle wave during a fast spin. Clicking a card opens it — it scales up, its description appears, and the rest dim and lose their color.",
-  "category": "showcase",
+  "category": "carousels-decks",
   "dependencies": [],
   "interactionType": "Drag / Mouse wheel / Keyboard / Click",
   "interactionNotes": "Drag or spin with the mouse wheel — motion is inertial and snaps to the nearest card when it stops. The arrows and PageUp/PageDown step card by card, and Home/End jump to the two ends. Clicking a card opens it (a second click or Escape closes it), and hover lifts the card slightly.",

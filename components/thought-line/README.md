@@ -2,7 +2,7 @@
 
 A "thinking" bar that announces its steps one by one and finally settles and calms down.
 
-- **Category:** Loaders & status
+- **Category:** Status & Notifications
 - **Interaction:** Auto / Click to dismiss
 - **Dependencies:** `clsx`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/thought-line](https://farsifyui.ir/components/thought-line)

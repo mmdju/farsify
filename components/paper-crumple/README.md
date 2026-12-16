@@ -2,7 +2,7 @@
 
 An image that crumples like real paper when you hold it; you can drag it, and on release it either unfolds or keeps its creases, depending on your choice.
 
-- **Category:** Showcase
+- **Category:** 3D Objects & Glass
 - **Interaction:** Hold / Drag / Keyboard
 - **Dependencies:** `three`, `@types/three`
 - **Live preview:** [https://farsifyui.ir/components/paper-crumple](https://farsifyui.ir/components/paper-crumple)

@@ -2,7 +2,7 @@
 
 A media frame that takes an image from raw to complete with a mip pyramid — with no layout shift at all.
 
-- **Category:** Loaders & status
+- **Category:** Status & Notifications
 - **Interaction:** Non-interactive (display only)
 - **Dependencies:** none
 - **Live preview:** [https://farsifyui.ir/components/refine-frame](https://farsifyui.ir/components/refine-frame)

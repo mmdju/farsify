@@ -2,7 +2,7 @@
 
 A hold-to-record voice note: the pill opens into a live wave, sliding right throws the take away, and what you keep becomes a clip with a scrubbable wave.
 
-- **Category:** Inputs
+- **Category:** Fields & Pickers
 - **Interaction:** Hold / Drag / Keyboard
 - **Dependencies:** `lucide-react`
 - **Live preview:** [https://farsifyui.ir/components/voice-note](https://farsifyui.ir/components/voice-note)

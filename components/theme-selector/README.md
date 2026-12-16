@@ -2,7 +2,7 @@
 
 Two small cards, each showing a theme as a miniature preview of a browser window; click either one or move with the arrow keys and the selection ring settles on it while its label lights up.
 
-- **Category:** Inputs
+- **Category:** Toggles & Selectors
 - **Interaction:** Click / Keyboard
 - **Dependencies:** `clsx`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/theme-selector](https://farsifyui.ir/components/theme-selector)

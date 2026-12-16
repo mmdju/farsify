@@ -2,7 +2,7 @@
   "slug": "accordion-os",
   "name": "Accordion OS",
   "description": "A photo-backed accordion styled like an OS launcher: the open item widens into a pill that reveals its numbered badge and a short line of copy, the closed items stay as slim title pills, and the photo crossfades behind — with a prev/next deck and counter in the corner, auto-play and full keyboard control.",
-  "category": "showcase",
+  "category": "galleries-walls",
   "dependencies": [
     "clsx",
     "motion",

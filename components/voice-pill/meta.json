@@ -2,7 +2,7 @@
   "slug": "voice-pill",
   "name": "Voice Pill",
   "description": "A voice-recording button that opens like a messaging app: you hold it, it shows a waveform, and you slide aside to cancel.",
-  "category": "actions",
+  "category": "fields-pickers",
   "dependencies": [
     "clsx",
     "tailwind-merge"

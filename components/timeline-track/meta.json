@@ -2,7 +2,7 @@
   "slug": "timeline-track",
   "name": "Timeline Track",
   "description": "A horizontal milestone gallery where the focused card opens wide on a ruled track, its neighbours fold into narrow spines, and every move glides in on a soft spring with a short squeeze.",
-  "category": "showcase",
+  "category": "lists-data",
   "dependencies": [
     "clsx",
     "tailwind-merge"

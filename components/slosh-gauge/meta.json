@@ -2,7 +2,7 @@
   "slug": "slosh-gauge",
   "name": "Slosh Gauge",
   "description": "A vertical level gauge; its liquid chases the value, tilts while moving, and splashes against the wall when it fills or empties.",
-  "category": "showcase",
+  "category": "sliders-dials",
   "dependencies": [],
   "interactionType": "Drag / Click / Keyboard",
   "interactionNotes": "In interactive mode, dragging or clicking on the body moves the level up and down. If you drag from the middle of the handle, it moves smoothly and continuously; if you click elsewhere, the level springs to that spot. The tilt direction comes from velocity, so the faster you drag, the more the level tilts. The up and down keys, Page and Home/End work too, and Escape cancels a drag.",

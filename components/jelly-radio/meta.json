@@ -2,7 +2,7 @@
   "slug": "jelly-radio",
   "name": "Jelly Radio",
   "description": "A row of chips for picking an option; the chip you click swells and the others give way with a springy shove.",
-  "category": "inputs",
+  "category": "toggles-selectors",
   "dependencies": [
     "motion"
   ],

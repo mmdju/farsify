@@ -2,7 +2,7 @@
   "slug": "file-tree",
   "name": "File Tree",
   "description": "An animated file explorer with spring folder expand/collapse, a hover highlight that glides between rows, and automatic file-type icons.",
-  "category": "navigation",
+  "category": "sidebars-trees",
   "dependencies": [
     "clsx",
     "lucide-react",

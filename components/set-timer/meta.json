@@ -2,7 +2,7 @@
   "slug": "set-timer",
   "name": "Set Timer",
   "description": "A timer that morphs in place: a small pill opens a minutes wheel, the wheel rolls into a running countdown whose border drains with the remaining time, and it can be paused or cancelled without leaving the same surface.",
-  "category": "inputs",
+  "category": "fields-pickers",
   "dependencies": [
     "@ncdai/react-wheel-picker",
     "clsx",

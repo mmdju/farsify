@@ -2,7 +2,7 @@
 
 Three panels that together complete a single image; on scroll they open slightly, flip, and the text behind each panel is revealed.
 
-- **Category:** Showcase
+- **Category:** Galleries & Walls
 - **Interaction:** Scroll
 - **Dependencies:** `clsx`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/scroll-panels](https://farsifyui.ir/components/scroll-panels)

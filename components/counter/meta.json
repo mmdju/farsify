@@ -2,7 +2,7 @@
   "slug": "counter",
   "name": "Counter",
   "description": "A number whose digits roll like an odometer to reach the new value; digits and separators come from `Intl` itself, changes land with a spring and a stepped cascade, and fast-spinning digits pick up motion blur along the way.",
-  "category": "showcase",
+  "category": "lists-data",
   "dependencies": [],
   "interactionType": "Value change / Auto",
   "interactionNotes": "The component takes no input; you change the value from outside and the digits roll. The live demo has four scenes: a countdown that rolls over every second, a stats dashboard that moves live numbers up and down, a pricing scene that cycles through a monthly/annual segment and seat buttons, and a base scene where the minus/plus/random buttons shift the value. Each sample's entrance also has a welcome roll that plays as soon as it is seen.",

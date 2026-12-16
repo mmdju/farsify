@@ -2,7 +2,7 @@
   "slug": "drift-wall",
   "name": "Drift Wall",
   "description": "A wall of image-tile columns on a three-dimensional plane: each column drifts continuously up or down at its own speed, the plane tilts with the pointer, the edges fade into a radial mask, and the tile under the pointer comes forward at full color.",
-  "category": "showcase",
+  "category": "galleries-walls",
   "dependencies": [
     "clsx",
     "tailwind-merge"

@@ -2,7 +2,7 @@
 
 A strip of vertical testimonial flags: the open one unfolds into a full quote card with the photo, stars and a counter, and the rest wait as tall pennants that open on click or hover.
 
-- **Category:** Showcase
+- **Category:** Content Blocks
 - **Interaction:** Click / Hover / Keyboard
 - **Dependencies:** `clsx`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/pennant](https://farsifyui.ir/components/pennant)

@@ -2,7 +2,7 @@
   "slug": "task-list",
   "name": "Task List",
   "description": "A card-style task list that fills in, checks off, strikes through, and gives a tiny shake as each task is completed; finished tasks also move to the bottom so open ones stay on top.",
-  "category": "inputs",
+  "category": "lists-data",
   "dependencies": [
     "clsx",
     "motion",

@@ -2,7 +2,7 @@
   "slug": "delete-button",
   "name": "Delete Button",
   "description": "A trash-can button that opens on click with the two options \"Confirm\" and \"Cancel\" unfolding beside it; the bin's lid flips up and, after deletion, a check settles in.",
-  "category": "actions",
+  "category": "confirm-destructive",
   "dependencies": [
     "clsx",
     "motion",

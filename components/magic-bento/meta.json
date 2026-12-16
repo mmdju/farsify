@@ -2,7 +2,7 @@
   "slug": "magic-bento",
   "name": "Magic Bento",
   "description": "A bento grid with follow-the-pointer border glow, surface spotlight, springy tilt and magnetism, click ripple and star particles — with six built-in visuals from a chart to an integrations hub.",
-  "category": "showcase",
+  "category": "content-blocks",
   "dependencies": [],
   "interactionType": "Hover / Click / Keyboard",
   "interactionNotes": "Light near a card lights its border in the glow hue and casts a spotlight on the card itself; with tilt and magnetism the card under the pointer comes alive, and a click sends a ripple out from the click point and replays that card's inner animations. With the keyboard, Enter/Space fires the same click. The geometry is not mirrored: light and tilt are pointer physics, and the chart's time axis stays LTR on purpose (a chart convention).",

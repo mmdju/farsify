@@ -2,7 +2,7 @@
 
 A button that pulls like a slingshot; releasing flings the pad out of its seat and scatters particles.
 
-- **Category:** Buttons
+- **Category:** Buttons & Triggers
 - **Interaction:** Drag and release / Keyboard
 - **Dependencies:** `clsx`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/sling-button](https://farsifyui.ir/components/sling-button)

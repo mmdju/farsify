@@ -2,7 +2,7 @@
   "slug": "input-switch",
   "name": "Input Switch",
   "description": "A pill-shaped prompt input whose small side button cycles through prompt presets, each bringing its own icon and a word-by-word animated Persian placeholder; the arrow button and Enter hand the typed value over.",
-  "category": "inputs",
+  "category": "fields-pickers",
   "dependencies": [
     "clsx",
     "lucide-react",

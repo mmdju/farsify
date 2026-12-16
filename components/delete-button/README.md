@@ -2,7 +2,7 @@
 
 A trash-can button that opens on click with the two options "Confirm" and "Cancel" unfolding beside it; the bin's lid flips up and, after deletion, a check settles in.
 
-- **Category:** Buttons
+- **Category:** Confirm & Destructive
 - **Interaction:** Click / Keyboard
 - **Dependencies:** `clsx`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/delete-button](https://farsifyui.ir/components/delete-button)

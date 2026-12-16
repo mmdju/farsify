@@ -2,7 +2,7 @@
   "slug": "wake-slider",
   "name": "Wake Slider",
   "description": "A slider built from slim bars; dragging sends a wave of height through them that traces the path of movement.",
-  "category": "inputs",
+  "category": "sliders-dials",
   "dependencies": [
     "clsx",
     "motion",

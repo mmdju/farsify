@@ -2,7 +2,7 @@
 
 A grayscale gallery that gains color under a follow spot: only within the light's radius do the photos show their true hue and their edges show their own accent color.
 
-- **Category:** Showcase
+- **Category:** Galleries & Walls
 - **Interaction:** Hover
 - **Dependencies:** none
 - **Live preview:** [https://farsifyui.ir/components/chroma-grid](https://farsifyui.ir/components/chroma-grid)

@@ -2,7 +2,7 @@
 
 A list where pinning an item lifts it into its own section with a spring layout animation.
 
-- **Category:** Inputs
+- **Category:** Lists & Data Display
 - **Interaction:** Click / Keyboard
 - **Dependencies:** `clsx`, `lucide-react`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/pinned-list](https://farsifyui.ir/components/pinned-list)

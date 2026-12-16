@@ -2,7 +2,7 @@
 
 An arced strip of image cards wrapped around an invisible cylinder: it turns with drag or mouse wheel, fades at both edges, and picks up a subtle wave during a fast spin. Clicking a card opens it — it scales up, its description appears, and the rest dim and lose their color.
 
-- **Category:** Showcase
+- **Category:** Carousels & Decks
 - **Interaction:** Drag / Mouse wheel / Keyboard / Click
 - **Dependencies:** none
 - **Live preview:** [https://farsifyui.ir/components/circular-gallery](https://farsifyui.ir/components/circular-gallery)

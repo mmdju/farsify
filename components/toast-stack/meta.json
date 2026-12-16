@@ -2,7 +2,7 @@
   "slug": "toast-stack",
   "name": "Toast Stack",
   "description": "Three toasts that always stay stacked, the newest in front with a sliver of the two behind it, fanning open into a list on hover and gathering back when the pointer leaves.",
-  "category": "status",
+  "category": "status-notifications",
   "dependencies": [
     "lucide-react",
     "motion"

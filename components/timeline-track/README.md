@@ -2,7 +2,7 @@
 
 A horizontal milestone gallery where the focused card opens wide on a ruled track, its neighbours fold into narrow spines, and every move glides in on a soft spring with a short squeeze.
 
-- **Category:** Showcase
+- **Category:** Lists & Data Display
 - **Interaction:** Wheel / Drag / Keyboard / Auto
 - **Dependencies:** `clsx`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/timeline-track](https://farsifyui.ir/components/timeline-track)

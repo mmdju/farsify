@@ -2,7 +2,7 @@
 
 A navigation column where a dashed line runs down from the top and snaps into the active row with a cornered hook; the row under the indicator gets its own faint hook.
 
-- **Category:** Navigation
+- **Category:** Sidebars & Trees
 - **Interaction:** Click / Hover / Keyboard
 - **Dependencies:** `clsx`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/hook-sidebar](https://farsifyui.ir/components/hook-sidebar)

@@ -2,7 +2,7 @@
   "slug": "glide-select",
   "name": "Glide Select",
   "description": "A glide selector whose list opens smoothly and whose raised pill slides onto the next option with a springy glide; dragging a finger across the list works too.",
-  "category": "navigation",
+  "category": "toggles-selectors",
   "dependencies": [],
   "interactionType": "Click / Drag / Keyboard",
   "interactionNotes": "A click or `Space`/`Enter` opens the list and the raised pill lands on the active option. Move over the list with the pointer or the arrow keys so the pill glides with a spring; pressing and dragging a finger does the same and, with the release velocity, advances several rows. `Escape` closes it and typing the first letter jumps to the option whose name starts with it.",

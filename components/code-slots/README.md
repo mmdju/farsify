@@ -2,7 +2,7 @@
 
 A one-time code input; each digit springs into its own slot, an error empties the slots from last to first, and success draws a curtain with a tick rising in the middle.
 
-- **Category:** Inputs
+- **Category:** Fields & Pickers
 - **Interaction:** Keyboard typing / Paste / Click
 - **Dependencies:** `clsx`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/code-slots](https://farsifyui.ir/components/code-slots)

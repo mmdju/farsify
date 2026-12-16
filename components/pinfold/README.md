@@ -2,7 +2,7 @@
 
 A pinboard of paper testimonials: pinned notes sway on a transparent wall, can be dragged anywhere and stay there, and the host can shuffle or tidy them from its own buttons.
 
-- **Category:** Showcase
+- **Category:** Content Blocks
 - **Interaction:** Drag / Click / Keyboard
 - **Dependencies:** `clsx`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/pinfold](https://farsifyui.ir/components/pinfold)

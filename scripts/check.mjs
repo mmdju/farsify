@@ -25,7 +25,45 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const COMPONENTS = path.join(ROOT, "components");
 const TRANSLATIONS = path.join(ROOT, "translations", "en");
-const CATEGORIES = ["inputs", "actions", "navigation", "status", "showcase"];
+const FAMILIES = [
+  {
+    id: "controls",
+    label: "Controls & Actions",
+    categories: [
+      ["fields-pickers", "Fields & Pickers"],
+      ["sliders-dials", "Sliders & Dials"],
+      ["toggles-selectors", "Toggles & Selectors"],
+      ["buttons-triggers", "Buttons & Triggers"],
+      ["confirm-destructive", "Confirm & Destructive"],
+      ["status-notifications", "Status & Notifications"],
+    ],
+  },
+  {
+    id: "navigation",
+    label: "Navigation & Structure",
+    categories: [
+      ["menus-navbars", "Menus & Navbars"],
+      ["sidebars-trees", "Sidebars & Trees"],
+      ["tabs-flows", "Tabs & Flows"],
+    ],
+  },
+  {
+    id: "display",
+    label: "Display & Showcase",
+    categories: [
+      ["cards-surfaces", "Cards & Surfaces"],
+      ["carousels-decks", "Carousels & Decks"],
+      ["galleries-walls", "Galleries & Walls"],
+      ["objects-3d", "3D Objects & Glass"],
+      ["lists-data", "Lists & Data Display"],
+      ["content-blocks", "Content Blocks"],
+    ],
+  },
+];
+const CATEGORIES = FAMILIES.flatMap((family) =>
+  family.categories.map(([id]) => id),
+);
+const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const ALLOWED_DEPENDENCIES = new Set([
   "motion",
   "lucide-react",
@@ -439,14 +477,21 @@ const badgeMatch = readme.match(/badge\/components-([0-9]+)-/);
 if (badgeMatch && Number(badgeMatch[1]) !== total) {
   fail(`README.md: the components badge says ${badgeMatch[1]}, found ${total}.`);
 }
-for (const category of CATEGORIES) {
-  const match = readme.match(new RegExp(`\\| [^|]+ \\| \`${category}\` \\| ([0-9]+) \\|`));
-  if (!match) {
-    fail(`README.md: missing the "${category}" category row.`);
-    continue;
-  }
-  if (Number(match[1]) !== byCategory[category]) {
-    fail(`README.md: category "${category}" says ${match[1]}, found ${byCategory[category]}.`);
+for (const family of FAMILIES) {
+  for (const [category, label] of family.categories) {
+    const match = readme.match(
+      new RegExp(
+        `^\\|\\s*${escapeRegex(family.label)}\\s*\\|\\s*${escapeRegex(label)}\\s*\\|\\s*\`${category}\`\\s*\\|\\s*([0-9]+)\\s*\\|`,
+        "m",
+      ),
+    );
+    if (!match) {
+      fail(`README.md: missing the "${category}" category row under "${family.label}".`);
+      continue;
+    }
+    if (Number(match[1]) !== byCategory[category]) {
+      fail(`README.md: category "${category}" says ${match[1]}, found ${byCategory[category]}.`);
+    }
   }
 }
 
@@ -466,23 +511,84 @@ if (!existsSync(indexFile)) {
   if (missing.length) fail(`components/README.md: missing ${missing.join(", ")}.`);
   if (unknown.length) fail(`components/README.md: unknown ${unknown.join(", ")}.`);
 
-  /* Every category stays alphabetical, so a component is easy to find. */
-  for (const section of index.split(/^## /m).slice(1)) {
-    const title = section.split("\n")[0].trim();
-    const ids = [
-      ...section.matchAll(/^\| \[[^\]]+\]\(([a-z0-9-]+)\/\) \| `[a-z0-9-]+` \|$/gm),
-    ].map((match) => match[1]);
-    if (ids.length === 0) {
-      fail(`components/README.md: section "${title}" has no component rows.`);
+  /* The index groups categories under the three families. */
+  const familySections = index.split(/^## /m).slice(1);
+  if (familySections.length !== FAMILIES.length) {
+    fail(
+      `components/README.md: has ${familySections.length} family sections, expected ${FAMILIES.length}.`,
+    );
+  }
+  const matchedSections = new Set();
+  for (const family of FAMILIES) {
+    const section = familySections.find((part) =>
+      part.startsWith(`${family.label} (`),
+    );
+    if (!section) {
+      fail(`components/README.md: missing the "${family.label}" family section.`);
       continue;
     }
-    const links = [...section.matchAll(/\]\(([a-z0-9-]+)\/\)/g)].map((match) => match[1]);
-    if (links.length !== ids.length) {
-      fail(`components/README.md: section "${title}" has a malformed component row.`);
+    matchedSections.add(section);
+    const familyTotal = family.categories.reduce(
+      (sum, [id]) => sum + byCategory[id],
+      0,
+    );
+    const familyHeading = section
+      .split("\n")[0]
+      .trim()
+      .match(new RegExp(`^${escapeRegex(family.label)} \\((\\d+)\\)$`));
+    if (!familyHeading) {
+      fail(`components/README.md: malformed "${family.label}" family heading.`);
+    } else if (Number(familyHeading[1]) !== familyTotal) {
+      fail(
+        `components/README.md: "${family.label}" says ${familyHeading[1]}, found ${familyTotal}.`,
+      );
     }
-    const sorted = [...ids].sort((a, b) => a.localeCompare(b, "en"));
-    if (JSON.stringify(ids) !== JSON.stringify(sorted)) {
-      fail(`components/README.md: section "${title}" is not alphabetical.`);
+
+    const categorySections = section.split(/^### /m).slice(1);
+    if (categorySections.length !== family.categories.length) {
+      fail(
+        `components/README.md: "${family.label}" has ${categorySections.length} category sections, expected ${family.categories.length}.`,
+      );
+    }
+    for (const [id, label] of family.categories) {
+      const part = categorySections.find((item) => item.startsWith(`${label} (`));
+      if (!part) {
+        fail(`components/README.md: missing the "${label}" category section.`);
+        continue;
+      }
+      const heading = part.split("\n")[0].trim();
+      const match = heading.match(
+        new RegExp(`^${escapeRegex(label)} \\((\\d+)\\)$`),
+      );
+      if (!match) {
+        fail(`components/README.md: malformed "${label}" category heading.`);
+      } else if (Number(match[1]) !== byCategory[id]) {
+        fail(`components/README.md: "${label}" says ${match[1]}, found ${byCategory[id]}.`);
+      }
+
+      /* Every category stays alphabetical, so a component is easy to find. */
+      const ids = [
+        ...part.matchAll(/^\| \[[^\]]+\]\(([a-z0-9-]+)\/\) \| `[a-z0-9-]+` \|$/gm),
+      ].map((row) => row[1]);
+      if (ids.length === 0) {
+        fail(`components/README.md: section "${label}" has no component rows.`);
+        continue;
+      }
+      const links = [...part.matchAll(/\]\(([a-z0-9-]+)\/\)/g)].map((row) => row[1]);
+      if (links.length !== ids.length) {
+        fail(`components/README.md: section "${label}" has a malformed component row.`);
+      }
+      const sorted = [...ids].sort((a, b) => a.localeCompare(b, "en"));
+      if (JSON.stringify(ids) !== JSON.stringify(sorted)) {
+        fail(`components/README.md: section "${label}" is not alphabetical.`);
+      }
+    }
+  }
+  for (const section of familySections) {
+    if (!matchedSections.has(section)) {
+      fail(
+        `components/README.md: unexpected family section "${section.split("\n")[0].trim()}".`,
+      );
     }
   }
 
@@ -491,22 +597,6 @@ if (!existsSync(indexFile)) {
     fail("components/README.md: component count pattern not found.");
   } else if (Number(totalClaim[1]) !== total) {
     fail(`components/README.md: says ${totalClaim[1]} components, found ${total}.`);
-  }
-
-  const labels = {
-    Inputs: "inputs",
-    Buttons: "actions",
-    Navigation: "navigation",
-    "Loaders & status": "status",
-    Showcase: "showcase",
-  };
-  for (const [label, id] of Object.entries(labels)) {
-    const match = index.match(new RegExp(`^## ${label} \\((\\d+)\\)$`, "m"));
-    if (!match) {
-      fail(`components/README.md: missing the "${label}" section.`);
-    } else if (Number(match[1]) !== byCategory[id]) {
-      fail(`components/README.md: "${label}" says ${match[1]}, found ${byCategory[id]}.`);
-    }
   }
 }
 

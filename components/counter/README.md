@@ -2,7 +2,7 @@
 
 A number whose digits roll like an odometer to reach the new value; digits and separators come from `Intl` itself, changes land with a spring and a stepped cascade, and fast-spinning digits pick up motion blur along the way.
 
-- **Category:** Showcase
+- **Category:** Lists & Data Display
 - **Interaction:** Value change / Auto
 - **Dependencies:** none
 - **Live preview:** [https://farsifyui.ir/components/counter](https://farsifyui.ir/components/counter)

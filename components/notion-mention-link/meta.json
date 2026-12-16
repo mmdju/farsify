@@ -2,7 +2,7 @@
   "slug": "notion-mention-link",
   "name": "Notion Mention Link",
   "description": "A link mention that opens a rich preview card on hover, with the card data supplied by you or by an optional same-origin endpoint.",
-  "category": "showcase",
+  "category": "cards-surfaces",
   "dependencies": [
     "clsx",
     "motion",

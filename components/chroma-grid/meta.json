@@ -2,7 +2,7 @@
   "slug": "chroma-grid",
   "name": "Chroma Grid",
   "description": "A grayscale gallery that gains color under a follow spot: only within the light's radius do the photos show their true hue and their edges show their own accent color.",
-  "category": "showcase",
+  "category": "galleries-walls",
   "dependencies": [],
   "interactionType": "Hover",
   "interactionNotes": "The spotlight follows the pointer with an adjustable lag and, on exit, turns off over the \"fade out\" of a second or so. In \"card\" mode, instead of a global light, hovering each card colors only that card. The light coordinates are physical and need no mirroring in RTL; the texts lay out RTL by themselves.",

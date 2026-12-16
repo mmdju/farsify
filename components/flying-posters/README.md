@@ -2,7 +2,7 @@
 
 An endless ring of posters that spins with scroll or drag, and every poster loops around as it passes the edges and comes back from the other side — with alternating columns, scroll lean and edge fade.
 
-- **Category:** Showcase
+- **Category:** Galleries & Walls
 - **Interaction:** Scroll / Drag / Mouse wheel
 - **Dependencies:** none
 - **Live preview:** [https://farsifyui.ir/components/flying-posters](https://farsifyui.ir/components/flying-posters)

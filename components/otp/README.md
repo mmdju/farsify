@@ -2,7 +2,7 @@
 
 Four or six cells and a caret that take a one-time code: a right code draws the cells together until they fuse into one capsule that says verified, a wrong one shivers and drains.
 
-- **Category:** Inputs
+- **Category:** Fields & Pickers
 - **Interaction:** Type / Paste / Keyboard
 - **Dependencies:** `lucide-react`
 - **Live preview:** [https://farsifyui.ir/components/otp](https://farsifyui.ir/components/otp)

@@ -2,7 +2,7 @@
 
 A row of stars where the star under the pointer lifts and grows while a bubble shows that step's label; clicking commits and clicking again clears.
 
-- **Category:** Inputs
+- **Category:** Toggles & Selectors
 - **Interaction:** Hover / Horizontal drag / Keyboard
 - **Dependencies:** `clsx`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/peek-rating](https://farsifyui.ir/components/peek-rating)

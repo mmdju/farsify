@@ -2,7 +2,7 @@
   "slug": "testimonial-drawer",
   "name": "Testimonial Drawer",
   "description": "A wooden file drawer of testimonials: the card in front rises out of the drawer, the rest wait as colored tabs, and every change slides on a short spring under a brass label plate and a working handle.",
-  "category": "showcase",
+  "category": "content-blocks",
   "dependencies": [
     "clsx",
     "tailwind-merge"

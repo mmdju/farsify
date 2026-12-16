@@ -2,7 +2,7 @@
 
 A tiny round button that opens on click and turns into a full menu; the background indicator springs between options and "Exit" closes the menu.
 
-- **Category:** Navigation
+- **Category:** Menus & Navbars
 - **Interaction:** Click / Keyboard
 - **Dependencies:** `clsx`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/pop-menu](https://farsifyui.ir/components/pop-menu)

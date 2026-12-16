@@ -2,7 +2,7 @@
 
 A pill-shaped prompt input whose small side button cycles through prompt presets, each bringing its own icon and a word-by-word animated Persian placeholder; the arrow button and Enter hand the typed value over.
 
-- **Category:** Inputs
+- **Category:** Fields & Pickers
 - **Interaction:** Click / Keyboard
 - **Dependencies:** `clsx`, `lucide-react`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/input-switch](https://farsifyui.ir/components/input-switch)

@@ -2,7 +2,7 @@
 
 A deck of photo cards fanned on top of each other; "Start" opens the top card, you page through with arrows or by dragging card to card, and closing gathers the deck back in place.
 
-- **Category:** Showcase
+- **Category:** Carousels & Decks
 - **Interaction:** Click / Drag / Keyboard
 - **Dependencies:** `motion`
 - **Live preview:** [https://farsifyui.ir/components/memories](https://farsifyui.ir/components/memories)

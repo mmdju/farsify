@@ -2,7 +2,7 @@
 
 A grid of glass icons that refract the color behind them; for docks, app grids, and social links.
 
-- **Category:** Showcase
+- **Category:** 3D Objects & Glass
 - **Interaction:** Hover / Click / Keyboard
 - **Dependencies:** `clsx`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/glass-icons](https://farsifyui.ir/components/glass-icons)

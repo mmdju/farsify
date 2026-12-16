@@ -2,7 +2,7 @@
 
 A pill navigation bar whose active pill breaks into gooey droplets when you pick any item, flies over to the new item, and merges back into one piece.
 
-- **Category:** Navigation
+- **Category:** Menus & Navbars
 - **Interaction:** Click / Keyboard / Hover
 - **Dependencies:** none
 - **Live preview:** [https://farsifyui.ir/components/gooey-nav](https://farsifyui.ir/components/gooey-nav)

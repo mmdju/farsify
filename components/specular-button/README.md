@@ -2,7 +2,7 @@
 
 A glass button with a band of light circling its edge: it is drawn toward the cursor, dims with distance, and flashes once on click.
 
-- **Category:** Buttons
+- **Category:** Buttons & Triggers
 - **Interaction:** Hover / Click / Touch
 - **Dependencies:** none
 - **Live preview:** [https://farsifyui.ir/components/specular-button](https://farsifyui.ir/components/specular-button)

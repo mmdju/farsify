@@ -2,7 +2,7 @@
 
 A round bell that carries the number of unread notifications; it rattles as the count goes up, the clapper lags behind and the badge digits roll like an odometer.
 
-- **Category:** Buttons
+- **Category:** Status & Notifications
 - **Interaction:** Click / Keyboard
 - **Dependencies:** `clsx`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/notification-bell](https://farsifyui.ir/components/notification-bell)

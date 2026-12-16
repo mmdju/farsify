@@ -2,7 +2,7 @@
   "slug": "elastic-slider",
   "name": "Elastic Slider",
   "description": "A slider that thickens under the pointer and, if you pull past either end, stretches like a rubber band and springs back.",
-  "category": "inputs",
+  "category": "sliders-dials",
   "dependencies": [],
   "interactionType": "Drag / Click / Keyboard / Mouse wheel",
   "interactionNotes": "Drag or click on the track; the track thickens under your finger and, if you pull past either end, it stretches and then springs back. In RTL the track fills from the **right** and the arrow keys are mirrored too (left = more); in vertical mode it fills from the bottom. The mouse wheel (when `wheel` is on) and the Home/End keys can change the value as well.",

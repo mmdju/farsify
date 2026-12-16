@@ -2,7 +2,7 @@
   "slug": "sling-button",
   "name": "Sling Button",
   "description": "A button that pulls like a slingshot; releasing flings the pad out of its seat and scatters particles.",
-  "category": "actions",
+  "category": "buttons-triggers",
   "dependencies": [
     "clsx",
     "motion",

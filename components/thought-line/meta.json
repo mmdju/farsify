@@ -2,7 +2,7 @@
   "slug": "thought-line",
   "name": "Thought Line",
   "description": "A \"thinking\" bar that announces its steps one by one and finally settles and calms down.",
-  "category": "status",
+  "category": "status-notifications",
   "dependencies": [
     "clsx",
     "motion",

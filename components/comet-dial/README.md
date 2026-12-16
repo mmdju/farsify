@@ -2,7 +2,7 @@
 
 A rotary dial with a comet tail: the arc fills by dragging, the indicator head leaves fading particles behind, and the number sits in the middle in fixed-width Persian digits.
 
-- **Category:** Inputs
+- **Category:** Sliders & Dials
 - **Interaction:** Drag / Keyboard
 - **Dependencies:** `clsx`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/comet-dial](https://farsifyui.ir/components/comet-dial)

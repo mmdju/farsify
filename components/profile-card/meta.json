@@ -2,7 +2,7 @@
   "slug": "profile-card",
   "name": "Profile Card",
   "description": "A holographic profile card with spring tilt under the pointer, a patternable holo layer, light glare and parallax depth — plus a status indicator and a contact button.",
-  "category": "showcase",
+  "category": "cards-surfaces",
   "dependencies": [],
   "interactionType": "Hover / Touch / Gyroscope",
   "interactionNotes": "The card tilts under the pointer with a spring, the light rotates with it and the hologram layer shifts in place; on touch the same happens with your finger, and with `enableMobileTilt` tilting the phone also moves the card (on iOS it asks for permission on the first touch). Entry is a stretched 1.4-second spring. The geometry is not mirrored: tilt and light are physical.",

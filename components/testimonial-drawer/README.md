@@ -2,7 +2,7 @@
 
 A wooden file drawer of testimonials: the card in front rises out of the drawer, the rest wait as colored tabs, and every change slides on a short spring under a brass label plate and a working handle.
 
-- **Category:** Showcase
+- **Category:** Content Blocks
 - **Interaction:** Drag / Click / Keyboard / Auto
 - **Dependencies:** `clsx`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/testimonial-drawer](https://farsifyui.ir/components/testimonial-drawer)

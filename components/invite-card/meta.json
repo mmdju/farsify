@@ -2,7 +2,7 @@
   "slug": "invite-card",
   "name": "Holographic Referral Card",
   "description": "A 3D referral card that tilts toward the pointer with a holographic sheen following it; a black-and-white photo in the middle, a badge up top and a ticket number at the bottom — like a cinema ticket.",
-  "category": "showcase",
+  "category": "cards-surfaces",
   "dependencies": [
     "clsx",
     "lucide-react",

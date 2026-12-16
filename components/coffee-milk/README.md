@@ -2,7 +2,7 @@
 
 A ratio bar whose two shares grow and shrink as you drag it; coffee and milk, with it always clear which side has more.
 
-- **Category:** Showcase
+- **Category:** Sliders & Dials
 - **Interaction:** Drag / Keyboard
 - **Dependencies:** `motion`
 - **Live preview:** [https://farsifyui.ir/components/coffee-milk](https://farsifyui.ir/components/coffee-milk)

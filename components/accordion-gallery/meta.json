@@ -2,7 +2,7 @@
   "slug": "accordion-gallery",
   "name": "Accordion Gallery",
   "description": "A row of image frames that opens like an accordion: the active frame grows with a soft bend and gains color, the rest stay dark gray and slightly tilted, and its label reveals with a staggered delay — horizontal or vertical, on hover or click.",
-  "category": "showcase",
+  "category": "galleries-walls",
   "dependencies": [],
   "interactionType": "Hover / Click / Keyboard",
   "interactionNotes": "With `trigger: hover` simply moving the pointer over a frame opens it, while `trigger: click` requires a click; clicking an open frame again follows its link (if it has a `link`). Focus and the arrow keys also move between the frames — ArrowRight/ArrowDown forward, ArrowLeft/ArrowUp back.",

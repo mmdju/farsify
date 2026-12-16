@@ -2,7 +2,7 @@
 
 A motorized carousel with five transition effects (tilt, slide, scale, fade and cube), momentum dragging, autoplay with a progress bar and seamless loop — for text, images or any other content.
 
-- **Category:** Navigation
+- **Category:** Carousels & Decks
 - **Interaction:** Drag / Click / Keyboard / Mouse wheel
 - **Dependencies:** `clsx`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/carousel](https://farsifyui.ir/components/carousel)

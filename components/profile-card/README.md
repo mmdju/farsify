@@ -2,7 +2,7 @@
 
 A holographic profile card with spring tilt under the pointer, a patternable holo layer, light glare and parallax depth — plus a status indicator and a contact button.
 
-- **Category:** Showcase
+- **Category:** Cards & Surfaces
 - **Interaction:** Hover / Touch / Gyroscope
 - **Dependencies:** none
 - **Live preview:** [https://farsifyui.ir/components/profile-card](https://farsifyui.ir/components/profile-card)

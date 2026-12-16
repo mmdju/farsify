@@ -2,7 +2,7 @@
   "slug": "comet-dial",
   "name": "Comet Dial",
   "description": "A rotary dial with a comet tail: the arc fills by dragging, the indicator head leaves fading particles behind, and the number sits in the middle in fixed-width Persian digits.",
-  "category": "inputs",
+  "category": "sliders-dials",
   "dependencies": [
     "clsx",
     "motion",

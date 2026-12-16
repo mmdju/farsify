@@ -2,7 +2,7 @@
   "slug": "stepper",
   "name": "Stepper",
   "description": "Walk the user through steps one at a time; you can use numbers, dots, or bars as indicators, lay the flow out horizontally or vertically, and swap each step's content with a smooth transition.",
-  "category": "inputs",
+  "category": "tabs-flows",
   "dependencies": [
     "clsx",
     "tailwind-merge"

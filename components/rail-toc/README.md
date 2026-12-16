@@ -2,7 +2,7 @@
 
 A page-contents list beside the page with a dotted rail and a paper plane that travels along it as you scroll: it glides forward, banks over subheadings, and turns around and comes back if you scroll up.
 
-- **Category:** Navigation
+- **Category:** Sidebars & Trees
 - **Interaction:** Scroll / Click / Keyboard
 - **Dependencies:** `clsx`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/rail-toc](https://farsifyui.ir/components/rail-toc)

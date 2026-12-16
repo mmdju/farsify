@@ -35,7 +35,7 @@ Write `meta.json` in exactly this shape:
   "slug": "magnet",
   "name": "Magnet",
   "description": "One sentence about what the component does and how it feels.",
-  "category": "actions",
+  "category": "buttons-triggers",
   "dependencies": ["motion"],
   "interactionType": "Click / Keyboard",
   "interactionNotes": "Exactly what happens, in short sentences.",
@@ -52,7 +52,13 @@ Write `meta.json` in exactly this shape:
 }
 ```
 
-Categories: `inputs`, `actions`, `navigation`, `status`, `showcase`. All documentation is in English. Usage examples keep Persian sample text and Persian comments because the components target Persian interfaces; the prose around them is English.
+Pick one category ID from these 15, grouped into three families:
+
+- **Controls & Actions:** `fields-pickers`, `sliders-dials`, `toggles-selectors`, `buttons-triggers`, `confirm-destructive`, `status-notifications`
+- **Navigation & Structure:** `menus-navbars`, `sidebars-trees`, `tabs-flows`
+- **Display & Showcase:** `cards-surfaces`, `carousels-decks`, `galleries-walls`, `objects-3d`, `lists-data`, `content-blocks`
+
+The component index and each component README show the matching English label for the ID. All documentation is in English. Usage examples keep Persian sample text and Persian comments because the components target Persian interfaces; the prose around them is English.
 
 English copy lives in `translations/en/<slug>.json` and is what generates each component page and `meta.json`. When you add or change a component, add the matching translation file with `description`, `interactionType`, `interactionNotes`, one entry per prop in `props`, the same number of `tips` in the same order, and — when the registry default is Persian — an English `defaults` entry for that prop. The check script fails when a translation is missing, misaligned with `meta.json`, or contains non-English text.
 

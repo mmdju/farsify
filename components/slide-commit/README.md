@@ -2,7 +2,7 @@
 
 A button whose handle you must drag all the way to confirm; the result is shown with a spinner and then a success or rejection chip.
 
-- **Category:** Buttons
+- **Category:** Confirm & Destructive
 - **Interaction:** Drag / Keyboard
 - **Dependencies:** `clsx`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/slide-commit](https://farsifyui.ir/components/slide-commit)

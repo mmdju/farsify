@@ -2,7 +2,7 @@
   "slug": "slide-commit",
   "name": "Slide Commit",
   "description": "A button whose handle you must drag all the way to confirm; the result is shown with a spinner and then a success or rejection chip.",
-  "category": "actions",
+  "category": "confirm-destructive",
   "dependencies": [
     "clsx",
     "motion",

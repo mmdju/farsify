@@ -2,7 +2,7 @@
 
 A collection block whose items spring between a stacked list, a two-column card grid and a tilted pack, driven by a pill tab switcher.
 
-- **Category:** Showcase
+- **Category:** Content Blocks
 - **Interaction:** Click / Keyboard
 - **Dependencies:** `clsx`, `lucide-react`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/animated-collection](https://farsifyui.ir/components/animated-collection)

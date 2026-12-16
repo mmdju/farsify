@@ -2,7 +2,7 @@
   "slug": "border-glow",
   "name": "Border Glow",
   "description": "Move the pointer toward the card's border: from that same side a cone of colored light settles on the edge, a multi-hue mesh rotates around the frame, and a halo shines outside the card.",
-  "category": "showcase",
+  "category": "cards-surfaces",
   "dependencies": [],
   "interactionType": "Hover",
   "interactionNotes": "The pointer's proximity to the card border and its angle relative to the center create two live CSS variables, and the glow itself happens entirely in CSS — with no continuous render loop. The halo only wakes within the \"edge sensitivity\" of the border; \"animated\" gives a one-off four-second sweep. The geometry is not mirrored: angle and proximity are pointer physics and mean the same in RTL.",

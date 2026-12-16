@@ -2,7 +2,7 @@
 
 A segmented bar with a rubbery glass thumb: it stretches as it jumps, sets an anchor and glides into the new cell with momentum.
 
-- **Category:** Navigation
+- **Category:** Tabs & Flows
 - **Interaction:** Click / Drag / Keyboard
 - **Dependencies:** `motion`
 - **Live preview:** [https://farsifyui.ir/components/rubber-segment](https://farsifyui.ir/components/rubber-segment)

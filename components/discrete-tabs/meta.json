@@ -2,7 +2,7 @@
   "slug": "discrete-tabs",
   "name": "Discrete Tabs",
   "description": "A row of icon pills where the active one widens to reveal its label: the pills reflow with a spring while the label materialises out of a blur.",
-  "category": "navigation",
+  "category": "tabs-flows",
   "dependencies": [
     "clsx",
     "motion",

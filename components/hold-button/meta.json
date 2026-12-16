@@ -2,7 +2,7 @@
   "slug": "hold-button",
   "name": "Hold Button",
   "description": "A button that only fills while held; releasing early empties it, and the fill edge advances with a water ripple.",
-  "category": "actions",
+  "category": "confirm-destructive",
   "dependencies": [
     "clsx",
     "motion",

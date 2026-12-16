@@ -2,7 +2,7 @@
 
 A button that only fills while held; releasing early empties it, and the fill edge advances with a water ripple.
 
-- **Category:** Buttons
+- **Category:** Confirm & Destructive
 - **Interaction:** Hold / Keyboard / Touch
 - **Dependencies:** `clsx`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/hold-button](https://farsifyui.ir/components/hold-button)

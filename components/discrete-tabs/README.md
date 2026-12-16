@@ -2,7 +2,7 @@
 
 A row of icon pills where the active one widens to reveal its label: the pills reflow with a spring while the label materialises out of a blur.
 
-- **Category:** Navigation
+- **Category:** Tabs & Flows
 - **Interaction:** Click / Keyboard
 - **Dependencies:** `clsx`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/discrete-tabs](https://farsifyui.ir/components/discrete-tabs)

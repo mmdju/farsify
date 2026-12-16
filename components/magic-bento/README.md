@@ -2,7 +2,7 @@
 
 A bento grid with follow-the-pointer border glow, surface spotlight, springy tilt and magnetism, click ripple and star particles — with six built-in visuals from a chart to an integrations hub.
 
-- **Category:** Showcase
+- **Category:** Content Blocks
 - **Interaction:** Hover / Click / Keyboard
 - **Dependencies:** none
 - **Live preview:** [https://farsifyui.ir/components/magic-bento](https://farsifyui.ir/components/magic-bento)

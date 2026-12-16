@@ -2,7 +2,7 @@
   "slug": "spotlight-card",
   "name": "Spotlight Card",
   "description": "The card surface lights up under the cursor; a soft circular light follows you, the card edge blocks the light, and pressing expands it.",
-  "category": "showcase",
+  "category": "cards-surfaces",
   "dependencies": [],
   "interactionType": "Hover / Press / Keyboard",
   "interactionNotes": "The light wakes up when the cursor approaches from outside the card (within the card's outer reach, in pixels) and follows the cursor inside the card; pressing expands it and makes it brighter. It is alive with the keyboard too: any focusable element inside the card with `:focus-visible` draws the light toward itself. With `prefers-reduced-motion` the light settles instantly and the ambient drift turns off.",

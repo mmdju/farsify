@@ -2,7 +2,7 @@
   "slug": "glare-hover",
   "name": "Glare Hover",
   "description": "A shell that sends a diagonal band of light across its content: it sweeps on hover, moves with the cursor, repeats in a loop, or arrives on click — with three light profiles and a rim that glints too.",
-  "category": "showcase",
+  "category": "cards-surfaces",
   "dependencies": [],
   "interactionType": "Hover / Cursor / Click / Auto",
   "interactionNotes": "With `mode: hover`, the pointer entering triggers a sweep in the entry direction and leaving sweeps it back (with `playOnce` only once). With `follow` the band stays under the cursor with a spring. With `loop` it sweeps every `interval` seconds, and with `click` on click. Keyboard focus also sweeps.",

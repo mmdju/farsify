@@ -2,7 +2,7 @@
   "slug": "voice-note",
   "name": "Voice Note",
   "description": "A hold-to-record voice note: the pill opens into a live wave, sliding right throws the take away, and what you keep becomes a clip with a scrubbable wave.",
-  "category": "inputs",
+  "category": "fields-pickers",
   "dependencies": [
     "lucide-react"
   ],

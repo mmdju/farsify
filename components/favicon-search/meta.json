@@ -2,7 +2,7 @@
   "slug": "favicon-search",
   "name": "Favicon Search",
   "description": "A search field that reads a website URL, extracts its domain, and fades that site's favicon into the field as you type.",
-  "category": "inputs",
+  "category": "fields-pickers",
   "dependencies": [
     "clsx",
     "lucide-react",

@@ -2,7 +2,7 @@
   "slug": "depth-carousel",
   "name": "Depth Carousel",
   "description": "A three-dimensional rail of image cards: the front card is centered and the ones behind recede into depth, tilting and becoming blurrier and darker. It turns with drag, the mouse wheel, arrows, or autoplay, and a flick with speed carries you to the next card.",
-  "category": "showcase",
+  "category": "carousels-decks",
   "dependencies": [],
   "interactionType": "Drag / Mouse wheel / Keyboard / Auto",
   "interactionNotes": "Drag the scene and let go — the flick carries the release velocity and lands on the nearest card. The mouse wheel gives continuous motion, and the left/right arrows (or the keys for the same direction when the scene has focus) move card by card. The arrows beside the scene and the dots at the bottom are direct routes too; with `autoplay` the scene takes a step on its own every `autoplayDelay` milliseconds and pauses temporarily on hover.",

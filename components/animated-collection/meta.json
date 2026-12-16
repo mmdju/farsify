@@ -2,7 +2,7 @@
   "slug": "animated-collection",
   "name": "Animated Collection",
   "description": "A collection block whose items spring between a stacked list, a two-column card grid and a tilted pack, driven by a pill tab switcher.",
-  "category": "showcase",
+  "category": "content-blocks",
   "dependencies": [
     "clsx",
     "lucide-react",

@@ -2,7 +2,7 @@
   "slug": "scan-document",
   "name": "Scan Document Button",
   "description": "A scan button that folds open a small paper card while it works: the card rises from the bottom, flips twice on its vertical axis and an orange beam sweeps across it, then the button reports the result and falls back to its resting state.",
-  "category": "status",
+  "category": "buttons-triggers",
   "dependencies": [
     "lucide-react",
     "motion"

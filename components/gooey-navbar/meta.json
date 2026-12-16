@@ -2,7 +2,7 @@
   "slug": "gooey-navbar",
   "name": "Gooey Navbar",
   "description": "A liquid navigation bar: the active item sits in a solid pill, and a gap opens around whichever item you hover or select while the two pills bend into a curved neck, so the bar reads as a single drop of liquid being stretched.",
-  "category": "navigation",
+  "category": "menus-navbars",
   "dependencies": [
     "clsx",
     "tailwind-merge"

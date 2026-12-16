@@ -2,7 +2,7 @@
 
 A 3D referral card that tilts toward the pointer with a holographic sheen following it; a black-and-white photo in the middle, a badge up top and a ticket number at the bottom — like a cinema ticket.
 
-- **Category:** Showcase
+- **Category:** Cards & Surfaces
 - **Interaction:** Hover / Touch hold / Focus
 - **Dependencies:** `clsx`, `lucide-react`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/invite-card](https://farsifyui.ir/components/invite-card)

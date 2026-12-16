@@ -2,7 +2,7 @@
 
 A numeric chip that increases and decreases by dragging horizontally and accepts typed input; values are displayed with Persian digits.
 
-- **Category:** Inputs
+- **Category:** Sliders & Dials
 - **Interaction:** Drag / Type / Keyboard
 - **Dependencies:** `clsx`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/scrub-field](https://farsifyui.ir/components/scrub-field)

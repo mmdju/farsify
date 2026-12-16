@@ -2,7 +2,7 @@
 
 An animated file explorer with spring folder expand/collapse, a hover highlight that glides between rows, and automatic file-type icons.
 
-- **Category:** Navigation
+- **Category:** Sidebars & Trees
 - **Interaction:** Click / Hover / Keyboard
 - **Dependencies:** `clsx`, `lucide-react`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/file-tree](https://farsifyui.ir/components/file-tree)

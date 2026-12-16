@@ -2,7 +2,7 @@
   "slug": "scrub-field",
   "name": "Scrub Field",
   "description": "A numeric chip that increases and decreases by dragging horizontally and accepts typed input; values are displayed with Persian digits.",
-  "category": "inputs",
+  "category": "sliders-dials",
   "dependencies": [
     "clsx",
     "motion",

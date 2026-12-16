@@ -2,7 +2,7 @@
 
 A destructive-action button that morphs from a red "delete account" pill into a soft "cancel deletion" pill with a live Persian-digit countdown, and reverts on its own when the countdown ends.
 
-- **Category:** Buttons
+- **Category:** Confirm & Destructive
 - **Interaction:** Click
 - **Dependencies:** `clsx`, `lucide-react`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/countdown-delete](https://farsifyui.ir/components/countdown-delete)

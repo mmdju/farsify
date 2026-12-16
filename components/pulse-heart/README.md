@@ -2,7 +2,7 @@
 
 A like pill that beats on every press: the heart contracts, springs out of place, and the counter digit rolls up one step like an odometer.
 
-- **Category:** Buttons
+- **Category:** Buttons & Triggers
 - **Interaction:** Click / Touch / Keyboard
 - **Dependencies:** `clsx`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/pulse-heart](https://farsifyui.ir/components/pulse-heart)

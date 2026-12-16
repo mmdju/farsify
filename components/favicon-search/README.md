@@ -2,7 +2,7 @@
 
 A search field that reads a website URL, extracts its domain, and fades that site's favicon into the field as you type.
 
-- **Category:** Inputs
+- **Category:** Fields & Pickers
 - **Interaction:** Typing / Keyboard
 - **Dependencies:** `clsx`, `lucide-react`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/favicon-search](https://farsifyui.ir/components/favicon-search)

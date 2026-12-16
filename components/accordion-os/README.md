@@ -2,7 +2,7 @@
 
 A photo-backed accordion styled like an OS launcher: the open item widens into a pill that reveals its numbered badge and a short line of copy, the closed items stay as slim title pills, and the photo crossfades behind — with a prev/next deck and counter in the corner, auto-play and full keyboard control.
 
-- **Category:** Showcase
+- **Category:** Galleries & Walls
 - **Interaction:** Auto-play / Click / Keyboard
 - **Dependencies:** `clsx`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/accordion-os](https://farsifyui.ir/components/accordion-os)

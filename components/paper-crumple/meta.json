@@ -2,7 +2,7 @@
   "slug": "paper-crumple",
   "name": "Paper Crumple",
   "description": "An image that crumples like real paper when you hold it; you can drag it, and on release it either unfolds or keeps its creases, depending on your choice.",
-  "category": "showcase",
+  "category": "objects-3d",
   "dependencies": [
     "three"
   ],

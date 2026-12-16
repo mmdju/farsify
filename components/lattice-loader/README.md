@@ -2,7 +2,7 @@
 
 A grid of tiny cells that runs through preset patterns and finally settles into a check or a cross, with a label and an elapsed-time counter.
 
-- **Category:** Loaders & status
+- **Category:** Status & Notifications
 - **Interaction:** State-driven / Autonomous
 - **Dependencies:** `clsx`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/lattice-loader](https://farsifyui.ir/components/lattice-loader)

@@ -2,7 +2,7 @@
 
 A subscribe-to-updates button that rings the bell when switched on, sends out ripple rings and swaps its text with a crossfade; it also has a notification-count badge.
 
-- **Category:** Buttons
+- **Category:** Status & Notifications
 - **Interaction:** Click / Keyboard
 - **Dependencies:** `clsx`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/bell-toggle](https://farsifyui.ir/components/bell-toggle)

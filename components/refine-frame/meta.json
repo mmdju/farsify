@@ -2,7 +2,7 @@
   "slug": "refine-frame",
   "name": "Refine Frame",
   "description": "A media frame that takes an image from raw to complete with a mip pyramid — with no layout shift at all.",
-  "category": "status",
+  "category": "status-notifications",
   "dependencies": [],
   "interactionType": "Non-interactive (display only)",
   "interactionNotes": "It is a status display, not a control. It takes `status` and advances the image on a canvas through a stack of blocky versions: each step is less blurry than the next, and the edge between two steps is softened with bands so the forward passage is visible. In the error state, the \"Retry\" button (if `onRetry` is passed) sits small in the middle of the frame.",

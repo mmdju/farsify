@@ -2,7 +2,7 @@
 
 A three-dimensional folder whose flap opens on click; the papers come out, peek when hovered, and can be dropped anywhere by dragging.
 
-- **Category:** Showcase
+- **Category:** 3D Objects & Glass
 - **Interaction:** Click / Drag / Hover / Keyboard
 - **Dependencies:** none
 - **Live preview:** [https://farsifyui.ir/components/folder](https://farsifyui.ir/components/folder)

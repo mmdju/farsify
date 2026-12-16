@@ -2,7 +2,7 @@
 
 A liquid navigation bar: the active item sits in a solid pill, and a gap opens around whichever item you hover or select while the two pills bend into a curved neck, so the bar reads as a single drop of liquid being stretched.
 
-- **Category:** Navigation
+- **Category:** Menus & Navbars
 - **Interaction:** Click / Hover / Keyboard
 - **Dependencies:** `clsx`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/gooey-navbar](https://farsifyui.ir/components/gooey-navbar)

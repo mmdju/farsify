@@ -2,7 +2,7 @@
 
 A card-style task list that fills in, checks off, strikes through, and gives a tiny shake as each task is completed; finished tasks also move to the bottom so open ones stay on top.
 
-- **Category:** Inputs
+- **Category:** Lists & Data Display
 - **Interaction:** Click / Keyboard
 - **Dependencies:** `clsx`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/task-list](https://farsifyui.ir/components/task-list)

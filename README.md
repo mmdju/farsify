@@ -24,17 +24,27 @@ No package of our own to install, no build step, no link back to this site.
 
 <div align="center">
 
-| Category | ID | Count | Examples |
-| --- | --- | --- | --- |
-| Inputs | `inputs` | 19 | `squish-switch`, `wake-slider`, `theme-selector`, `comet-dial` |
-| Buttons | `actions` | 15 | `magnet`, `hold-button`, `slide-commit`, `voice-pill` |
-| Navigation | `navigation` | 15 | `gooey-nav`, `branched-menu`, `rail-toc`, `carousel` |
-| Loaders & status | `status` | 6 | `lattice-loader`, `status-mark`, `thought-line`, `refine-frame` |
-| Showcase | `showcase` | 33 | `card-swap`, `glass-icons`, `tilted-card`, `paper-crumple` |
+| Family | Category | ID | Count | Examples |
+| --- | --- | --- | --- | --- |
+| Controls & Actions | Fields & Pickers | `fields-pickers` | 8 | `input-switch`, `otp`, `day-picker`, `set-timer` |
+| Controls & Actions | Sliders & Dials | `sliders-dials` | 6 | `wake-slider`, `comet-dial`, `scrub-field`, `slosh-gauge` |
+| Controls & Actions | Toggles & Selectors | `toggles-selectors` | 6 | `squish-switch`, `jelly-radio`, `peek-rating`, `theme-selector` |
+| Controls & Actions | Buttons & Triggers | `buttons-triggers` | 7 | `magnet`, `save-button`, `scan-document`, `slingshot` |
+| Controls & Actions | Confirm & Destructive | `confirm-destructive` | 5 | `hold-button`, `fuse-button`, `delete-button`, `countdown-delete` |
+| Controls & Actions | Status & Notifications | `status-notifications` | 7 | `status-mark`, `lattice-loader`, `toast-stack`, `notification-bell` |
+| Navigation & Structure | Menus & Navbars | `menus-navbars` | 6 | `gooey-nav`, `filter-menu`, `pop-menu`, `bottom-menu` |
+| Navigation & Structure | Sidebars & Trees | `sidebars-trees` | 5 | `hook-sidebar`, `bounce-sidebar`, `file-tree`, `rail-toc` |
+| Navigation & Structure | Tabs & Flows | `tabs-flows` | 3 | `rubber-segment`, `discrete-tabs`, `stepper` |
+| Display & Showcase | Cards & Surfaces | `cards-surfaces` | 7 | `tilted-card`, `profile-card`, `spotlight-card`, `glare-hover` |
+| Display & Showcase | Carousels & Decks | `carousels-decks` | 5 | `carousel`, `card-swap`, `depth-carousel`, `memories` |
+| Display & Showcase | Galleries & Walls | `galleries-walls` | 7 | `accordion-gallery`, `drift-wall`, `chroma-grid`, `scroll-panels` |
+| Display & Showcase | 3D Objects & Glass | `objects-3d` | 5 | `folder`, `package-box`, `bookshelf`, `glass-icons` |
+| Display & Showcase | Lists & Data Display | `lists-data` | 5 | `task-list`, `pinned-list`, `timeline-track`, `counter` |
+| Display & Showcase | Content Blocks | `content-blocks` | 6 | `magic-bento`, `animated-collection`, `premium-paywall`, `pinfold` |
 
 </div>
 
-Each component has a folder in [`components/`](components/README.md) with its code and a short guide, plus a page on the site with live controls. The full list is in the [component index](components/README.md).
+The 15 role-based categories are grouped into three families: **Controls & Actions** (39), **Navigation & Structure** (14) and **Display & Showcase** (35). Each component has a folder in [`components/`](components/README.md) with its code and a short guide, plus a page on the site with live controls. The full list, grouped by family and category, is in the [component index](components/README.md).
 
 ![Components](assets/readme/components.webp)
 
@@ -81,7 +91,7 @@ npx shadcn@latest add @farsify/magnet
 
 ```
 components/
-  README.md            index, grouped by category
+  README.md            index, grouped by family and category
   <slug>/
     <slug>.tsx         component source (single file, no explanatory comments; lint directives may remain)
     <slug>.css         only when the component needs CSS

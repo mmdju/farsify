@@ -2,7 +2,7 @@
 
 A repeat-interval picker: a compact card shows the current frequency, springs open into a row of daily, weekly, monthly and yearly options, and reveals a weekday row when the interval is weekly, so a schedule is two taps away.
 
-- **Category:** Inputs
+- **Category:** Fields & Pickers
 - **Interaction:** Click / Keyboard
 - **Dependencies:** `clsx`, `lucide-react`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/day-picker](https://farsifyui.ir/components/day-picker)

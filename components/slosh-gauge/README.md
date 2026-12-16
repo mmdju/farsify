@@ -2,7 +2,7 @@
 
 A vertical level gauge; its liquid chases the value, tilts while moving, and splashes against the wall when it fills or empties.
 
-- **Category:** Showcase
+- **Category:** Sliders & Dials
 - **Interaction:** Drag / Click / Keyboard
 - **Dependencies:** none
 - **Live preview:** [https://farsifyui.ir/components/slosh-gauge](https://farsifyui.ir/components/slosh-gauge)

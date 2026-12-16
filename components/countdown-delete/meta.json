@@ -2,7 +2,7 @@
   "slug": "countdown-delete",
   "name": "Countdown Delete",
   "description": "A destructive-action button that morphs from a red \"delete account\" pill into a soft \"cancel deletion\" pill with a live Persian-digit countdown, and reverts on its own when the countdown ends.",
-  "category": "actions",
+  "category": "confirm-destructive",
   "dependencies": [
     "clsx",
     "lucide-react",

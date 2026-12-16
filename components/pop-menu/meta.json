@@ -2,7 +2,7 @@
   "slug": "pop-menu",
   "name": "Pop Menu",
   "description": "A tiny round button that opens on click and turns into a full menu; the background indicator springs between options and \"Exit\" closes the menu.",
-  "category": "navigation",
+  "category": "menus-navbars",
   "dependencies": [
     "clsx",
     "motion",

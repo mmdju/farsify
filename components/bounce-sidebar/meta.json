@@ -2,7 +2,7 @@
   "slug": "bounce-sidebar",
   "name": "Bounce Sidebar",
   "description": "A navigation column whose selection indicator is a small dot; when the row changes, the dot jumps outward from the text along a shallow arc instead of a plain slide.",
-  "category": "navigation",
+  "category": "sidebars-trees",
   "dependencies": [
     "clsx",
     "motion",

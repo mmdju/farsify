@@ -2,7 +2,7 @@
   "slug": "fuse-button",
   "name": "Fuse Button",
   "description": "A button that lights a fuse with one press and gives you until it burns out to take it back; when the fuse runs out, the action is committed.",
-  "category": "actions",
+  "category": "confirm-destructive",
   "dependencies": [
     "clsx",
     "tailwind-merge"

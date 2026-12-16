@@ -2,7 +2,7 @@
 
 A timer that morphs in place: a small pill opens a minutes wheel, the wheel rolls into a running countdown whose border drains with the remaining time, and it can be paused or cancelled without leaving the same surface.
 
-- **Category:** Inputs
+- **Category:** Fields & Pickers
 - **Interaction:** Click / Drag / Scroll / Keyboard
 - **Dependencies:** `@ncdai/react-wheel-picker`, `clsx`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/set-timer](https://farsifyui.ir/components/set-timer)

@@ -2,7 +2,7 @@
 
 Three toasts that always stay stacked, the newest in front with a sliver of the two behind it, fanning open into a list on hover and gathering back when the pointer leaves.
 
-- **Category:** Loaders & status
+- **Category:** Status & Notifications
 - **Interaction:** Hover / Click / Keyboard
 - **Dependencies:** `lucide-react`, `motion`
 - **Live preview:** [https://farsifyui.ir/components/toast-stack](https://farsifyui.ir/components/toast-stack)

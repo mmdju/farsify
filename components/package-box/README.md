@@ -2,7 +2,7 @@
 
 A three-dimensional cardboard box whose tape splits on click, its flaps fold open, and the order slip rises from inside and turns to face you.
 
-- **Category:** Showcase
+- **Category:** 3D Objects & Glass
 - **Interaction:** Click / Hover / Keyboard
 - **Dependencies:** `clsx`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/package-box](https://farsifyui.ir/components/package-box)

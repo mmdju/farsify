@@ -2,7 +2,7 @@
   "slug": "pinned-list",
   "name": "Pinned List",
   "description": "A list where pinning an item lifts it into its own section with a spring layout animation.",
-  "category": "inputs",
+  "category": "lists-data",
   "dependencies": [
     "clsx",
     "lucide-react",

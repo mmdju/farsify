@@ -2,7 +2,7 @@
 
 A support card that lets the reader pick what to pay: a segmented plan switch, a price that rolls one digit at a time, and a detent slider that steps through five amounts with a caption that crossfades at every stop.
 
-- **Category:** Showcase
+- **Category:** Content Blocks
 - **Interaction:** Drag / Click / Keyboard
 - **Dependencies:** `clsx`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/premium-paywall](https://farsifyui.ir/components/premium-paywall)

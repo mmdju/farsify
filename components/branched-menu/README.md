@@ -2,7 +2,7 @@
 
 A nested menu whose sections open and close like tree branches, and a path line is drawn all the way to the selected option.
 
-- **Category:** Navigation
+- **Category:** Sidebars & Trees
 - **Interaction:** Click / Keyboard
 - **Dependencies:** `clsx`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/branched-menu](https://farsifyui.ir/components/branched-menu)

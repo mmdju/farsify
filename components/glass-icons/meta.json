@@ -2,7 +2,7 @@
   "slug": "glass-icons",
   "name": "Glass Icons",
   "description": "A grid of glass icons that refract the color behind them; for docks, app grids, and social links.",
-  "category": "showcase",
+  "category": "objects-3d",
   "dependencies": [
     "clsx",
     "tailwind-merge"

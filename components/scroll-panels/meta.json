@@ -2,7 +2,7 @@
   "slug": "scroll-panels",
   "name": "Scroll Panels",
   "description": "Three panels that together complete a single image; on scroll they open slightly, flip, and the text behind each panel is revealed.",
-  "category": "showcase",
+  "category": "galleries-walls",
   "dependencies": [
     "clsx",
     "motion",

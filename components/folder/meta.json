@@ -2,7 +2,7 @@
   "slug": "folder",
   "name": "Folder",
   "description": "A three-dimensional folder whose flap opens on click; the papers come out, peek when hovered, and can be dropped anywhere by dragging.",
-  "category": "showcase",
+  "category": "objects-3d",
   "dependencies": [],
   "interactionType": "Click / Drag / Hover / Keyboard",
   "interactionNotes": "Clicking the folder body opens and closes it; while open, hovering a paper lifts it, a click zooms it, and dragging takes it out of the folder. Clicking outside or Escape closes it. Papers that came out go back by dragging them into the folder again.",

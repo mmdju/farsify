@@ -2,7 +2,7 @@
 
 Walk the user through steps one at a time; you can use numbers, dots, or bars as indicators, lay the flow out horizontally or vertically, and swap each step's content with a smooth transition.
 
-- **Category:** Inputs
+- **Category:** Tabs & Flows
 - **Interaction:** Click / Keyboard
 - **Dependencies:** `clsx`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/stepper](https://farsifyui.ir/components/stepper)

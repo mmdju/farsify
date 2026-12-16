@@ -2,7 +2,7 @@
 
 A checkbox that fills when checked, draws a check and strikes through its text.
 
-- **Category:** Inputs
+- **Category:** Toggles & Selectors
 - **Interaction:** Click / Keyboard
 - **Dependencies:** `motion`
 - **Live preview:** [https://farsifyui.ir/components/spring-check](https://farsifyui.ir/components/spring-check)

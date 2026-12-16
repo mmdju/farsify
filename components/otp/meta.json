@@ -2,7 +2,7 @@
   "slug": "otp",
   "name": "OTP",
   "description": "Four or six cells and a caret that take a one-time code: a right code draws the cells together until they fuse into one capsule that says verified, a wrong one shivers and drains.",
-  "category": "inputs",
+  "category": "fields-pickers",
   "dependencies": [
     "lucide-react"
   ],

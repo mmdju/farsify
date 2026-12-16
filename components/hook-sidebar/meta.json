@@ -2,7 +2,7 @@
   "slug": "hook-sidebar",
   "name": "Hook Sidebar",
   "description": "A navigation column where a dashed line runs down from the top and snaps into the active row with a cornered hook; the row under the indicator gets its own faint hook.",
-  "category": "navigation",
+  "category": "sidebars-trees",
   "dependencies": [
     "clsx",
     "motion",

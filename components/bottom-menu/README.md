@@ -2,7 +2,7 @@
 
 A bottom toolbar where every icon owns a small panel above it: notes and capture shortcuts, a search field with quick filters, notification categories, account links, and a theme switch. Moving between icons morphs the panel's width and height while the old content blurs out and the new one sharpens in.
 
-- **Category:** Navigation
+- **Category:** Menus & Navbars
 - **Interaction:** Click / Outside click / Keyboard
 - **Dependencies:** `clsx`, `lucide-react`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/bottom-menu](https://farsifyui.ir/components/bottom-menu)

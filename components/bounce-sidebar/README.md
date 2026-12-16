@@ -2,7 +2,7 @@
 
 A navigation column whose selection indicator is a small dot; when the row changes, the dot jumps outward from the text along a shallow arc instead of a plain slide.
 
-- **Category:** Navigation
+- **Category:** Sidebars & Trees
 - **Interaction:** Click / Keyboard
 - **Dependencies:** `clsx`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/bounce-sidebar](https://farsifyui.ir/components/bounce-sidebar)

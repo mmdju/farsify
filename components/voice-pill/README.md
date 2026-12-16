@@ -2,7 +2,7 @@
 
 A voice-recording button that opens like a messaging app: you hold it, it shows a waveform, and you slide aside to cancel.
 
-- **Category:** Buttons
+- **Category:** Fields & Pickers
 - **Interaction:** Hold / Drag / Keyboard
 - **Dependencies:** `clsx`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/voice-pill](https://farsifyui.ir/components/voice-pill)

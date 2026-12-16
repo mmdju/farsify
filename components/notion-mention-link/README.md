@@ -2,7 +2,7 @@
 
 A link mention that opens a rich preview card on hover, with the card data supplied by you or by an optional same-origin endpoint.
 
-- **Category:** Showcase
+- **Category:** Cards & Surfaces
 - **Interaction:** Hover / Focus / Click
 - **Dependencies:** `clsx`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/notion-mention-link](https://farsifyui.ir/components/notion-mention-link)

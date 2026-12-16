@@ -2,7 +2,7 @@
 
 A shell that sends a diagonal band of light across its content: it sweeps on hover, moves with the cursor, repeats in a loop, or arrives on click — with three light profiles and a rim that glints too.
 
-- **Category:** Showcase
+- **Category:** Cards & Surfaces
 - **Interaction:** Hover / Cursor / Click / Auto
 - **Dependencies:** none
 - **Live preview:** [https://farsifyui.ir/components/glare-hover](https://farsifyui.ir/components/glare-hover)

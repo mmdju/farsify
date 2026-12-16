@@ -2,7 +2,7 @@
   "slug": "tilted-card",
   "name": "Tilted Card",
   "description": "A 3D card that tilts toward the pointer as it moves; a light glare slides across its surface, its shadow shifts beneath it, its layers float, and a click shows its back.",
-  "category": "showcase",
+  "category": "cards-surfaces",
   "dependencies": [],
   "interactionType": "Hover / Click / Keyboard / Gyroscope",
   "interactionNotes": "As the pointer moves over the card, the card tilts toward it and the glare and shadow shift with the same angle; a small caption also follows the pointer. If you provide `backContent`, a click or Enter flips the card (dragging the pointer more than 6 pixels cancels the flip so it is not confused with text selection). On mobile, tilting works by tilting the phone itself (on iOS it asks permission on the first touch). With `prefers-reduced-motion` the tilt amplitude drops to 30% and the drifting caption turns off.",

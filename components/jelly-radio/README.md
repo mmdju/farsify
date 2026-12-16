@@ -2,7 +2,7 @@
 
 A row of chips for picking an option; the chip you click swells and the others give way with a springy shove.
 
-- **Category:** Inputs
+- **Category:** Toggles & Selectors
 - **Interaction:** Click / Keyboard
 - **Dependencies:** `motion`
 - **Live preview:** [https://farsifyui.ir/components/jelly-radio](https://farsifyui.ir/components/jelly-radio)

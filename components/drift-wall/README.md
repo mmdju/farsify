@@ -2,7 +2,7 @@
 
 A wall of image-tile columns on a three-dimensional plane: each column drifts continuously up or down at its own speed, the plane tilts with the pointer, the edges fade into a radial mask, and the tile under the pointer comes forward at full color.
 
-- **Category:** Showcase
+- **Category:** Galleries & Walls
 - **Interaction:** Hover / Pointer / Auto
 - **Dependencies:** `clsx`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/drift-wall](https://farsifyui.ir/components/drift-wall)

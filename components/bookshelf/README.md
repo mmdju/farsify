@@ -2,7 +2,7 @@
 
 A shelf of book spines; click one and the book flies onto the table, its cover opens with real physics, and the pages turn with real paper geometry. With Esc or a click outside, it goes back to the shelf.
 
-- **Category:** Showcase
+- **Category:** 3D Objects & Glass
 - **Interaction:** Click / Drag / Keyboard
 - **Dependencies:** `clsx`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/bookshelf](https://farsifyui.ir/components/bookshelf)

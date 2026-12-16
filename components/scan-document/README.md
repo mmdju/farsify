@@ -2,7 +2,7 @@
 
 A scan button that folds open a small paper card while it works: the card rises from the bottom, flips twice on its vertical axis and an orange beam sweeps across it, then the button reports the result and falls back to its resting state.
 
-- **Category:** Loaders & status
+- **Category:** Buttons & Triggers
 - **Interaction:** Click / Timed
 - **Dependencies:** `lucide-react`, `motion`
 - **Live preview:** [https://farsifyui.ir/components/scan-document](https://farsifyui.ir/components/scan-document)

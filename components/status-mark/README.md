@@ -2,7 +2,7 @@
 
 A status glyph with five states — pending, running, done, failed, and cancelled — whose ring spins and finally lands on a check or a cross.
 
-- **Category:** Loaders & status
+- **Category:** Status & Notifications
 - **Interaction:** Status-driven / autonomous
 - **Dependencies:** `clsx`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/status-mark](https://farsifyui.ir/components/status-mark)

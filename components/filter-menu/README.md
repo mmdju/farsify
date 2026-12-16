@@ -2,7 +2,7 @@
 
 A round filter button that expands into a list of filter categories, while a second circle beside it slides away carrying the icon of whatever is selected.
 
-- **Category:** Navigation
+- **Category:** Menus & Navbars
 - **Interaction:** Click / Keyboard
 - **Dependencies:** `clsx`, `lucide-react`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/filter-menu](https://farsifyui.ir/components/filter-menu)

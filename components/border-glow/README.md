@@ -2,7 +2,7 @@
 
 Move the pointer toward the card's border: from that same side a cone of colored light settles on the edge, a multi-hue mesh rotates around the frame, and a halo shines outside the card.
 
-- **Category:** Showcase
+- **Category:** Cards & Surfaces
 - **Interaction:** Hover
 - **Dependencies:** none
 - **Live preview:** [https://farsifyui.ir/components/border-glow](https://farsifyui.ir/components/border-glow)

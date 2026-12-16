@@ -2,7 +2,7 @@
   "slug": "filter-menu",
   "name": "Filter Menu",
   "description": "A round filter button that expands into a list of filter categories, while a second circle beside it slides away carrying the icon of whatever is selected.",
-  "category": "navigation",
+  "category": "menus-navbars",
   "dependencies": [
     "clsx",
     "lucide-react",

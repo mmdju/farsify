@@ -2,7 +2,7 @@
   "slug": "notification-bell",
   "name": "Notification Bell",
   "description": "A round bell that carries the number of unread notifications; it rattles as the count goes up, the clapper lags behind and the badge digits roll like an odometer.",
-  "category": "actions",
+  "category": "status-notifications",
   "dependencies": [
     "clsx",
     "motion",

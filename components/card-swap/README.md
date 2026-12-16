@@ -2,7 +2,7 @@
 
 A stack of 3D cards that changes with drag, click or autoplay: the front card jumps away, the rest shift with a five-axis spring, and a dimming halo builds depth.
 
-- **Category:** Showcase
+- **Category:** Carousels & Decks
 - **Interaction:** Drag / Click / Keyboard
 - **Dependencies:** `clsx`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/card-swap](https://farsifyui.ir/components/card-swap)

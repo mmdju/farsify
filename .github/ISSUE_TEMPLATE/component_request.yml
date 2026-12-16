@@ -17,11 +17,21 @@ body:
     attributes:
       label: Category
       options:
-        - Inputs
-        - Buttons
-        - Navigation
-        - Loaders & status
-        - Showcase
+        - Fields & Pickers
+        - Sliders & Dials
+        - Toggles & Selectors
+        - Buttons & Triggers
+        - Confirm & Destructive
+        - Status & Notifications
+        - Menus & Navbars
+        - Sidebars & Trees
+        - Tabs & Flows
+        - Cards & Surfaces
+        - Carousels & Decks
+        - Galleries & Walls
+        - 3D Objects & Glass
+        - Lists & Data Display
+        - Content Blocks
     validations:
       required: true
 

@@ -2,7 +2,7 @@
 
 Pulls any element toward the pointer: translation, 3D tilt and scale on a spring, plus a soft return when the pointer moves away.
 
-- **Category:** Buttons
+- **Category:** Buttons & Triggers
 - **Interaction:** Hover / Pointer
 - **Dependencies:** none
 - **Live preview:** [https://farsifyui.ir/components/magnet](https://farsifyui.ir/components/magnet)

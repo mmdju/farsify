@@ -2,7 +2,7 @@
   "slug": "pinfold",
   "name": "Pinfold",
   "description": "A pinboard of paper testimonials: pinned notes sway on a transparent wall, can be dragged anywhere and stay there, and the host can shuffle or tidy them from its own buttons.",
-  "category": "showcase",
+  "category": "content-blocks",
   "dependencies": [
     "clsx",
     "tailwind-merge"

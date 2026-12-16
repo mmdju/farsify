@@ -2,7 +2,7 @@
   "slug": "carousel",
   "name": "Carousel",
   "description": "A motorized carousel with five transition effects (tilt, slide, scale, fade and cube), momentum dragging, autoplay with a progress bar and seamless loop — for text, images or any other content.",
-  "category": "navigation",
+  "category": "carousels-decks",
   "dependencies": [
     "clsx",
     "tailwind-merge"

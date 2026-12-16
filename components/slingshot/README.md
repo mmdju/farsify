@@ -2,7 +2,7 @@
 
 A slingshot toy: pull the ball back in its elastic socket, let go, and it flies on an arc, bounces off the stage's own edges and settles back into the socket.
 
-- **Category:** Buttons
+- **Category:** Buttons & Triggers
 - **Interaction:** Drag and release / Keyboard
 - **Dependencies:** `lucide-react`
 - **Live preview:** [https://farsifyui.ir/components/slingshot](https://farsifyui.ir/components/slingshot)

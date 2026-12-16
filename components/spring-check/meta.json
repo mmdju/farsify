@@ -2,7 +2,7 @@
   "slug": "spring-check",
   "name": "Spring Check",
   "description": "A checkbox that fills when checked, draws a check and strikes through its text.",
-  "category": "inputs",
+  "category": "toggles-selectors",
   "dependencies": [
     "motion"
   ],

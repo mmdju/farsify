@@ -2,7 +2,7 @@
   "slug": "branched-menu",
   "name": "Branched Menu",
   "description": "A nested menu whose sections open and close like tree branches, and a path line is drawn all the way to the selected option.",
-  "category": "navigation",
+  "category": "sidebars-trees",
   "dependencies": [
     "clsx",
     "tailwind-merge"

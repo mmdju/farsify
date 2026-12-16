@@ -2,7 +2,7 @@
 
 A row of image frames that opens like an accordion: the active frame grows with a soft bend and gains color, the rest stay dark gray and slightly tilted, and its label reveals with a staggered delay — horizontal or vertical, on hover or click.
 
-- **Category:** Showcase
+- **Category:** Galleries & Walls
 - **Interaction:** Hover / Click / Keyboard
 - **Dependencies:** none
 - **Live preview:** [https://farsifyui.ir/components/accordion-gallery](https://farsifyui.ir/components/accordion-gallery)

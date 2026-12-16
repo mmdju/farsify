@@ -2,7 +2,7 @@
 
 A button that lights a fuse with one press and gives you until it burns out to take it back; when the fuse runs out, the action is committed.
 
-- **Category:** Buttons
+- **Category:** Confirm & Destructive
 - **Interaction:** Click / Keyboard
 - **Dependencies:** `clsx`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/fuse-button](https://farsifyui.ir/components/fuse-button)

@@ -2,7 +2,7 @@
   "slug": "specular-button",
   "name": "Specular Button",
   "description": "A glass button with a band of light circling its edge: it is drawn toward the cursor, dims with distance, and flashes once on click.",
-  "category": "actions",
+  "category": "buttons-triggers",
   "dependencies": [],
   "interactionType": "Hover / Click / Touch",
   "interactionNotes": "The light travels along the button's perimeter, not inside it: as the cursor comes near, it sticks to the nearest point on the edge and dims with distance; inside the button it slides slightly toward the cursor, and a click gives a brief shine. With `autoAnimate`, it circles the edge by itself when the cursor is away. The light is rendered in WebGL2; if the browser doesn't support it, the glass body and text stay in place with CSS.",

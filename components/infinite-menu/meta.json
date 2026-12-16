@@ -2,7 +2,7 @@
   "slug": "infinite-menu",
   "name": "Infinite Menu",
   "description": "A sphere of image tiles that spins on drag, brings the nearest tile to the front and shows its title and description — with autoplay and four shape presets.",
-  "category": "showcase",
+  "category": "galleries-walls",
   "dependencies": [],
   "interactionType": "Drag / Click / Keyboard",
   "interactionNotes": "Spin the sphere with the pointer or a finger; the release velocity carries on with inertia and the nearest tile snaps to the front. Clicking the front tile only selects it; to open it or act you must provide `onItemClick` or `link` (otherwise no action arrow is rendered). The arrow keys move to a neighbouring tile and Enter fires the current selection; hover/focus pauses autoplay.",

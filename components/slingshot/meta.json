@@ -2,7 +2,7 @@
   "slug": "slingshot",
   "name": "Slingshot",
   "description": "A slingshot toy: pull the ball back in its elastic socket, let go, and it flies on an arc, bounces off the stage's own edges and settles back into the socket.",
-  "category": "actions",
+  "category": "buttons-triggers",
   "dependencies": [
     "lucide-react"
   ],

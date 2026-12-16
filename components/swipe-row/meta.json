@@ -2,7 +2,7 @@
   "slug": "swipe-row",
   "name": "Swipe Row",
   "description": "A row whose hidden actions are revealed by swiping to the side; a full swipe performs the action itself.",
-  "category": "actions",
+  "category": "lists-data",
   "dependencies": [
     "clsx",
     "motion",

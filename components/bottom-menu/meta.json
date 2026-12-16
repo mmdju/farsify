@@ -2,7 +2,7 @@
   "slug": "bottom-menu",
   "name": "Bottom Menu",
   "description": "A bottom toolbar where every icon owns a small panel above it: notes and capture shortcuts, a search field with quick filters, notification categories, account links, and a theme switch. Moving between icons morphs the panel's width and height while the old content blurs out and the new one sharpens in.",
-  "category": "navigation",
+  "category": "menus-navbars",
   "dependencies": [
     "clsx",
     "lucide-react",

@@ -2,7 +2,7 @@
   "slug": "pulse-heart",
   "name": "Pulse Heart",
   "description": "A like pill that beats on every press: the heart contracts, springs out of place, and the counter digit rolls up one step like an odometer.",
-  "category": "actions",
+  "category": "buttons-triggers",
   "dependencies": [
     "clsx",
     "tailwind-merge"

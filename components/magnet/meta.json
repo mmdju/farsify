@@ -2,7 +2,7 @@
   "slug": "magnet",
   "name": "Magnet",
   "description": "Pulls any element toward the pointer: translation, 3D tilt and scale on a spring, plus a soft return when the pointer moves away.",
-  "category": "actions",
+  "category": "buttons-triggers",
   "dependencies": [],
   "interactionType": "Hover / Pointer",
   "interactionNotes": "As the pointer gets close, the element is pulled toward it, harder the nearer it is; at the same time it tilts slightly toward the pointer and scales up. When the pointer moves away, the spring brings it back into place instead of dropping the motion mid-way. If several magnets share one area, by default only the one closest to the pointer is pulled; turn `exclusive` off and they all build a field together. Touch screens have no pointer, so nothing moves — for that case provide `autoPreview` or a fallback animation.",

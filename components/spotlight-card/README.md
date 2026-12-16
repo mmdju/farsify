@@ -2,7 +2,7 @@
 
 The card surface lights up under the cursor; a soft circular light follows you, the card edge blocks the light, and pressing expands it.
 
-- **Category:** Showcase
+- **Category:** Cards & Surfaces
 - **Interaction:** Hover / Press / Keyboard
 - **Dependencies:** none
 - **Live preview:** [https://farsifyui.ir/components/spotlight-card](https://farsifyui.ir/components/spotlight-card)

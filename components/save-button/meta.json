@@ -2,7 +2,7 @@
   "slug": "save-button",
   "name": "Save Button",
   "description": "A save button that owns its own state: a muted saving face with a spinning badge, then a green tick when the save lands, then back to idle.",
-  "category": "actions",
+  "category": "buttons-triggers",
   "dependencies": [
     "clsx",
     "lucide-react",

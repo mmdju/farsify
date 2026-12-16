@@ -2,7 +2,7 @@
   "slug": "flower-menu",
   "name": "Flower Menu",
   "description": "A button with a + icon whose icons bloom around it like petals; a second tap gathers them back with the same calm.",
-  "category": "navigation",
+  "category": "menus-navbars",
   "dependencies": [
     "clsx",
     "lucide-react",

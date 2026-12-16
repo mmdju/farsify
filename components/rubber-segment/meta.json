@@ -2,7 +2,7 @@
   "slug": "rubber-segment",
   "name": "Rubber Segment",
   "description": "A segmented bar with a rubbery glass thumb: it stretches as it jumps, sets an anchor and glides into the new cell with momentum.",
-  "category": "navigation",
+  "category": "tabs-flows",
   "dependencies": [
     "motion"
   ],

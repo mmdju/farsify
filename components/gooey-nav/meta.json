@@ -2,7 +2,7 @@
   "slug": "gooey-nav",
   "name": "Gooey Nav",
   "description": "A pill navigation bar whose active pill breaks into gooey droplets when you pick any item, flies over to the new item, and merges back into one piece.",
-  "category": "navigation",
+  "category": "menus-navbars",
   "dependencies": [],
   "interactionType": "Click / Keyboard / Hover",
   "interactionNotes": "Tap any item and the active pill breaks into tiny droplets, crosses the bar, and gathers again on the new item. As the pointer passes, a soft halo lights up behind the item under it. The bar works with the keyboard too: each item is a real link or button with a focus ring. If you do not pass `href`, the item becomes a button and only calls `onChange`.",

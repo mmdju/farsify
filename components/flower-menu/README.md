@@ -2,7 +2,7 @@
 
 A button with a + icon whose icons bloom around it like petals; a second tap gathers them back with the same calm.
 
-- **Category:** Navigation
+- **Category:** Menus & Navbars
 - **Interaction:** Click / Keyboard
 - **Dependencies:** `clsx`, `lucide-react`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/flower-menu](https://farsifyui.ir/components/flower-menu)

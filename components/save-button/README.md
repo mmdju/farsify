@@ -2,7 +2,7 @@
 
 A save button that owns its own state: a muted saving face with a spinning badge, then a green tick when the save lands, then back to idle.
 
-- **Category:** Buttons
+- **Category:** Buttons & Triggers
 - **Interaction:** Click / Keyboard
 - **Dependencies:** `clsx`, `lucide-react`, `motion`, `tailwind-merge`
 - **Live preview:** [https://farsifyui.ir/components/save-button](https://farsifyui.ir/components/save-button)

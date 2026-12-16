@@ -2,7 +2,7 @@
   "slug": "bell-toggle",
   "name": "Bell Toggle",
   "description": "A subscribe-to-updates button that rings the bell when switched on, sends out ripple rings and swaps its text with a crossfade; it also has a notification-count badge.",
-  "category": "actions",
+  "category": "status-notifications",
   "dependencies": [
     "clsx",
     "motion",

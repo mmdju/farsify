@@ -2,7 +2,7 @@
   "slug": "status-mark",
   "name": "Status Mark",
   "description": "A status glyph with five states — pending, running, done, failed, and cancelled — whose ring spins and finally lands on a check or a cross.",
-  "category": "status",
+  "category": "status-notifications",
   "dependencies": [
     "clsx",
     "motion",

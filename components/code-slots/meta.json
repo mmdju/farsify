@@ -2,7 +2,7 @@
   "slug": "code-slots",
   "name": "Code Slots",
   "description": "A one-time code input; each digit springs into its own slot, an error empties the slots from last to first, and success draws a curtain with a tick rising in the middle.",
-  "category": "inputs",
+  "category": "fields-pickers",
   "dependencies": [
     "clsx",
     "motion",

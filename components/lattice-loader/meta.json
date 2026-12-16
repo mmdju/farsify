@@ -2,7 +2,7 @@
   "slug": "lattice-loader",
   "name": "Lattice Loader",
   "description": "A grid of tiny cells that runs through preset patterns and finally settles into a check or a cross, with a label and an elapsed-time counter.",
-  "category": "status",
+  "category": "status-notifications",
   "dependencies": [
     "clsx",
     "tailwind-merge"

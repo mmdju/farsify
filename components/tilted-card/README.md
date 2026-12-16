@@ -2,7 +2,7 @@
 
 A 3D card that tilts toward the pointer as it moves; a light glare slides across its surface, its shadow shifts beneath it, its layers float, and a click shows its back.
 
-- **Category:** Showcase
+- **Category:** Cards & Surfaces
 - **Interaction:** Hover / Click / Keyboard / Gyroscope
 - **Dependencies:** none
 - **Live preview:** [https://farsifyui.ir/components/tilted-card](https://farsifyui.ir/components/tilted-card)
