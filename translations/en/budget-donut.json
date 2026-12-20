@@ -1,0 +1,31 @@
+{
+  "description": "A monthly budget drawn as a ring of soft slices: pick one to lift it forward and roll the central figure to its amount, and tip the whole ring between a raised 3D view and a flat view.",
+  "interactionType": "Click / Hover / Keyboard",
+  "interactionNotes": "Clicking a slice or its legend entry selects that category: the slice comes forward, the others step back to a grey tint, and the figure in the middle rolls to the category's amount while the legend marks it as checked. Clicking the selected slice again or clicking the hole clears the selection and rolls back to the total. Hovering a slice or legend entry gives it a small lift. The view switch tips the ring over and turns it once while its slices rise or sink one after another. Both the view switch and the legend are radio groups: the arrow keys move between choices, Home and End jump to the ends, and the selected choice is the single tab stop. Under prefers-reduced-motion the slices appear without the drop-in intro, the view changes instantly and the digits do not roll.",
+  "props": {
+    "items": "Categories in ring order; each needs a name and a positive amount, plus an optional slice color. Without a color the built-in five-color palette is used by index.",
+    "title": "Heading at the start of the card; also the fallback accessible name.",
+    "unit": "Unit placed under the central figure and read in its screen-reader label; an empty string hides it.",
+    "tone": "Color mode; `mono` turns the slices into stepped shades of the theme ink instead of their own colors.",
+    "depth": "Height of the walls under the slices in the 3D view, in pixels; zero removes them.",
+    "hole": "Size of the center hole as a percentage of the outer radius.",
+    "defaultView": "View the ring starts in; changing it also switches the current view.",
+    "value": "Controlled selected category index, or null for no selection; leave it out to keep the state internal.",
+    "defaultValue": "Selected category index in uncontrolled mode, or null for none.",
+    "onChange": "Runs with the new selected index, or null when the selection is cleared.",
+    "ariaLabel": "Accessible name of the card group; defaults to `title`.",
+    "className": "Extra class on the component root."
+  },
+  "tips": [
+    "Amounts and percentages are shown in Persian digits; pass `unit=\"\"` when the numbers are plain counts.",
+    "Use `value` and `onChange` to mirror the selected category in your own state; leave both out and the component keeps the selection itself.",
+    "`depth` affects only the 3D view, and `hole` stays inside 30 to 90 percent, so extreme values cannot break the ring.",
+    "With `tone=\"mono\"` the slices are shades of the theme ink and stay readable in both light and dark themes without category colors.",
+    "The card is 360px wide and shrinks to its container below that, so it needs no horizontal scrolling on a 390px screen.",
+    "Under `prefers-reduced-motion` the intro, selection lift, view change and rolling digits all resolve instantly."
+  ],
+  "defaults": {
+    "title": "\"Budget\"",
+    "unit": "\"thousand toman\""
+  }
+}
