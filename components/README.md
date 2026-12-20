@@ -1,6 +1,6 @@
 # Components
 
-**88 components** in 15 categories across 3 families. Each folder holds the component source, its CSS (if any), `meta.json` and a short guide.
+**89 components** in 15 categories across 3 families. Each folder holds the component source, its CSS (if any), `meta.json` and a short guide.
 
 ## Controls & Actions (39)
 
@@ -104,12 +104,13 @@
 | [Rubber Segment](rubber-segment/) | `rubber-segment` |
 | [Stepper](stepper/) | `stepper` |
 
-## Display & Showcase (35)
+## Display & Showcase (36)
 
-### Cards & Surfaces (7)
+### Cards & Surfaces (8)
 
 | Component | ID |
 | --- | --- |
+| [Blob Card](blob-card/) | `blob-card` |
 | [Border Glow](border-glow/) | `border-glow` |
 | [Glare Hover](glare-hover/) | `glare-hover` |
 | [Holographic Referral Card](invite-card/) | `invite-card` |

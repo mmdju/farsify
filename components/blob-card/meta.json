@@ -1,0 +1,71 @@
+{
+  "slug": "blob-card",
+  "name": "Blob Card",
+  "description": "A card whose header holds four blurred, drifting color blobs and whose frame is wrapped in a softly rotating glow; the blobs lean toward the pointer and the whole palette is generated from one color.",
+  "category": "cards-surfaces",
+  "dependencies": [
+    "clsx",
+    "motion",
+    "tailwind-merge"
+  ],
+  "interactionType": "Pointer / Auto",
+  "interactionNotes": "Four blurred blobs drift and pulse inside the header on their own, while a conic glow turns around the card frame. Moving the pointer within 60 pixels of the header pulls the blobs toward it with a spring; leaving, releasing a touch, or blurring the window lets them ease back to their resting spots. With `prefers-reduced-motion`, the blobs stay still, the glow stops turning, and pointer following is off. When `interactive` is false, the blobs keep drifting but ignore the pointer.",
+  "props": [
+    {
+      "name": "header",
+      "type": "ReactNode",
+      "description": "Content rendered over the blob header, such as a title or price."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "description": "Content rendered below the header inside the card."
+    },
+    {
+      "name": "headerHeight",
+      "type": "number",
+      "defaultValue": "224",
+      "description": "Height of the blob header area, in pixels."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "defaultValue": "#0ea5e9",
+      "description": "Base color as a three- or six-digit hex value; the four blob shades and the glow colors are derived from it for both themes. Invalid values fall back to the default blue."
+    },
+    {
+      "name": "glow",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Whether the rotating glow border behind the card is rendered."
+    },
+    {
+      "name": "glowDuration",
+      "type": "number",
+      "defaultValue": "5",
+      "description": "Seconds for one full rotation of the glow; values below 0.5 are raised to 0.5."
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Whether the blobs follow the pointer when it comes near the header; when off, they still drift."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Extra class for the outer wrapper."
+    }
+  ],
+  "tips": [
+    "Pass `color` once and the component builds the light blob shades, the darker theme shades and the glow colors from that hue, so you do not need separate colors per theme.",
+    "Text over the header sits directly on the blobs; keep it on `text-foreground` and avoid alpha text colors on Persian copy so contrast holds in both themes.",
+    "The header wrapper clips its overflow: content taller than `headerHeight` is cut off, so raise `headerHeight` when you add more lines or larger type.",
+    "Set `glow={false}` when many cards sit side by side, or raise `glowDuration` to slow the rotation down; the card layout does not change.",
+    "Pointer following reaches 60 pixels outside the header, and dragging a finger moves the blobs on touch screens; with `prefers-reduced-motion` the drift, pulse, glow rotation and pointer following all stop."
+  ],
+  "hasCss": false,
+  "assets": [],
+  "lines": 500,
+  "version": 1
+}
