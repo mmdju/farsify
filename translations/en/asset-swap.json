@@ -1,0 +1,33 @@
+{
+  "description": "Two stacked slabs show an asset, its amount and its USD value: press the arrow between them to reverse which side pays, or press an asset to grow that slab into a picker in place and choose another.",
+  "interactionType": "Click / Keyboard",
+  "interactionNotes": "Pressing the arrow between the slabs turns it half a turn in the same direction each time, swaps which slab pays and which receives, and recalculates both amounts from the paying slab's lot at the configured fee. Pressing a slab's coin button grows that same slab over the whole card into a picker while the other slab squeezes away; the list fades in, choosing an asset shrinks the slab back, and choosing the asset already on the other slab swaps the two. Escape or the close button shuts the picker, opening moves focus to its first row and closing returns focus to the coin button. The arrow hides until the open slab has finished shrinking back, labels and numbers follow Persian and RTL conventions, and `prefers-reduced-motion` makes the springs, scales and fades instant.",
+  "props": {
+    "assets": "Which asset set the slabs pick from: `crypto` for the five coins or `currency` for the five currencies; changing it resets the pair to the active set's starting pair (or `defaultPair` when valid) and closes an open picker.",
+    "defaultPair": "Preferred starting symbols as `[pay, receive]`; falls back to the set's own starting pair when a symbol is missing from the active set or both symbols match. Changing it resets the pair.",
+    "defaultReversed": "Whether the swap opens with the arrow already flipped so the bottom slab pays. Changing it after mount does not change the current state.",
+    "feePercent": "Fee taken from the receiving side as a percentage, clamped between 0 and 100; `0.3` means 0.3%.",
+    "bounce": "How much the arrow overshoots as it turns, 0 to 100; values outside that range are clamped.",
+    "corner": "The slabs' corner radius in pixels, clamped to at least 0; the arrow button follows it up to a circle at 20.",
+    "width": "Preferred card width in pixels, clamped to at least 240; the card still shrinks to fit a narrower container.",
+    "payLabel": "Role label of the paying slab and the picker heading opened from it.",
+    "receiveLabel": "Role label of the receiving slab and the picker heading opened from it.",
+    "ariaLabel": "Accessible name of the swap group.",
+    "onChange": "Called after the arrow reverses or an asset is chosen, with the new symbols, both computed amounts and whether the bottom slab is paying (`reversed`).",
+    "className": "Extra class for the root card."
+  },
+  "tips": [
+    "Pass `defaultPair` as `[paySymbol, receiveSymbol]` such as `[\"ETH\", \"BTC\"]` to choose the opening pair; missing or duplicate symbols fall back to the active set's starting pair.",
+    "Use `feePercent` to match your exchange fee; it is a percentage from 0 to 100, so the default `0.3` takes 0.3% from the receiving side.",
+    "`defaultReversed` opens with the bottom slab paying; changing it after mount does not flip the live swap, so remount with a key or press the arrow to change direction at runtime.",
+    "Call `onChange` to mirror the swap in a parent: it fires after the arrow reverses or an asset is chosen with `paySymbol`, `receiveSymbol`, `payAmount`, `receiveAmount` and `reversed`.",
+    "Choosing the asset already sitting on the other slab swaps the two sides instead of allowing the same asset in both.",
+    "The card starts at 300×235 px; `width` clamps at 240 and still shrinks to fit narrow containers, while `corner` shapes the slabs and the arrow follows it up to a circle at 20.",
+    "With `prefers-reduced-motion`, the slab growth, arrow turn and fades become instant; opening a picker moves focus to its first row and Escape, the close button or choosing an asset returns focus to the coin button."
+  ],
+  "defaults": {
+    "payLabel": "You pay",
+    "receiveLabel": "You receive",
+    "ariaLabel": "Asset swap"
+  }
+}
