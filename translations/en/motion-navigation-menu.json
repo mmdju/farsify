@@ -1,0 +1,25 @@
+{
+  "description": "A compound navigation menu whose panels share one spring-resized container, with a highlight pill that glides between hovered items, direction-aware panel transitions that follow the page direction, and an arrow indicator under the open trigger.",
+  "interactionType": "Hover / Click / Keyboard",
+  "interactionNotes": "Hovering or focusing a trigger opens its panel and glides the highlight pill to it with a spring; clicking or tapping a trigger opens the same panel, and a pointer leaving the menu or tapping outside closes it. With `viewport` on, every panel renders inside one shared container whose width and height spring to the active content; switching between triggers slides content horizontally in the direction of the new trigger, so RTL and LTR pages both move the right way. `ArrowDown` and `ArrowUp` on a trigger open its panel and focus the first or last link, while `Escape` closes the panel and returns focus to the trigger. With `prefers-reduced-motion`, all spring transitions become instant changes.",
+  "props": {
+    "children": "The menu content, normally a `MotionNavigationMenuList` holding items, triggers, content panels, links and the optional indicator.",
+    "viewport": "Renders open content inside one shared container that springs between panel sizes; when false, each panel is positioned relative to its own item and sizes itself.",
+    "viewportClassName": "Extra class for the shared viewport panel; only applies when `viewport` is on.",
+    "springBounce": "Bounce of the spring used for viewport resizing, panel transitions and the indicator.",
+    "springStiffness": "Stiffness of the spring used for viewport resizing, panel transitions and the indicator.",
+    "springDamping": "Damping of the spring used for viewport resizing, panel transitions and the indicator.",
+    "value": "Controlled value of the open item; pass an empty string to close the menu. Omit it to let the menu keep its own state.",
+    "onValueChange": "Called with the new open item's value whenever it changes, or with an empty string when the menu closes.",
+    "className": "Extra class for the root `nav` element."
+  },
+  "tips": [
+    "Pass `value` with `onValueChange` to control which item is open, or omit both and let the menu remember it; an empty string closes the menu.",
+    "A `MotionNavigationMenuItem` needs a `value` when it pairs a trigger with content; leave `value` off when the item is a plain top-level link.",
+    "The list and content highlights default to `bg-accent`, which reads best on a `bg-card` or `bg-popover` surface; pass `highlightClassName` to the list or content when the menu sits on another background.",
+    "With `viewport` on, content is measured to size the shared panel, so put fixed widths on the content's `className` — for example `w-[min(21rem,calc(100vw-2.5rem))]` — rather than on the grid inside it.",
+    "Place `MotionNavigationMenuIndicator` directly inside the list; it follows the open trigger in both viewport modes and stays hidden while nothing is open.",
+    "Keyboard: `ArrowDown` and `ArrowUp` move focus from a trigger into its panel, and `Escape` closes the panel and returns focus to the trigger. With `prefers-reduced-motion`, springs are replaced by instant changes."
+  ],
+  "defaults": {}
+}

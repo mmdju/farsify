@@ -1,6 +1,6 @@
 # Components
 
-**88 components** in 15 categories across 3 families. Each folder holds the component source, its CSS (if any), `meta.json` and a short guide.
+**89 components** in 15 categories across 3 families. Each folder holds the component source, its CSS (if any), `meta.json` and a short guide.
 
 ## Controls & Actions (39)
 
@@ -73,9 +73,9 @@
 | [Thought Line](thought-line/) | `thought-line` |
 | [Toast Stack](toast-stack/) | `toast-stack` |
 
-## Navigation & Structure (14)
+## Navigation & Structure (15)
 
-### Menus & Navbars (6)
+### Menus & Navbars (7)
 
 | Component | ID |
 | --- | --- |
@@ -84,6 +84,7 @@
 | [Flower Menu](flower-menu/) | `flower-menu` |
 | [Gooey Nav](gooey-nav/) | `gooey-nav` |
 | [Gooey Navbar](gooey-navbar/) | `gooey-navbar` |
+| [Motion Navigation Menu](motion-navigation-menu/) | `motion-navigation-menu` |
 | [Pop Menu](pop-menu/) | `pop-menu` |
 
 ### Sidebars & Trees (5)

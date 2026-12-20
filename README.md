@@ -4,13 +4,13 @@
 
 # Farsify
 
-**88 components** for Persian, right-to-left React interfaces.
+**89 components** for Persian, right-to-left React interfaces.
 
 Every one is a source file you copy into your project and own from then on — plus a CSS file when the component needs one.
 No package of our own to install, no build step, no link back to this site.
 
 [![License](https://img.shields.io/badge/license-FCL%201.0-0b0b0b?style=flat-square)](LICENSE.md)
-[![Components](https://img.shields.io/badge/components-88-0b0b0b?style=flat-square)](components/README.md)
+[![Components](https://img.shields.io/badge/components-89-0b0b0b?style=flat-square)](components/README.md)
 [![React](https://img.shields.io/badge/React-19-0b0b0b?style=flat-square&logo=react&logoColor=white)](https://react.dev)
 [![Live](https://img.shields.io/badge/live%20previews-farsifyui.ir-0b0b0b?style=flat-square)](https://farsifyui.ir)
 
@@ -32,7 +32,7 @@ No package of our own to install, no build step, no link back to this site.
 | Controls & Actions | Buttons & Triggers | `buttons-triggers` | 7 | `magnet`, `save-button`, `scan-document`, `slingshot` |
 | Controls & Actions | Confirm & Destructive | `confirm-destructive` | 5 | `hold-button`, `fuse-button`, `delete-button`, `countdown-delete` |
 | Controls & Actions | Status & Notifications | `status-notifications` | 7 | `status-mark`, `lattice-loader`, `toast-stack`, `notification-bell` |
-| Navigation & Structure | Menus & Navbars | `menus-navbars` | 6 | `gooey-nav`, `filter-menu`, `pop-menu`, `bottom-menu` |
+| Navigation & Structure | Menus & Navbars | `menus-navbars` | 7 | `gooey-nav`, `filter-menu`, `pop-menu`, `bottom-menu` |
 | Navigation & Structure | Sidebars & Trees | `sidebars-trees` | 5 | `hook-sidebar`, `bounce-sidebar`, `file-tree`, `rail-toc` |
 | Navigation & Structure | Tabs & Flows | `tabs-flows` | 3 | `rubber-segment`, `discrete-tabs`, `stepper` |
 | Display & Showcase | Cards & Surfaces | `cards-surfaces` | 7 | `tilted-card`, `profile-card`, `spotlight-card`, `glare-hover` |
@@ -44,7 +44,7 @@ No package of our own to install, no build step, no link back to this site.
 
 </div>
 
-The 15 role-based categories are grouped into three families: **Controls & Actions** (39), **Navigation & Structure** (14) and **Display & Showcase** (35). Each component has a folder in [`components/`](components/README.md) with its code and a short guide, plus a page on the site with live controls. The full list, grouped by family and category, is in the [component index](components/README.md).
+The 15 role-based categories are grouped into three families: **Controls & Actions** (39), **Navigation & Structure** (15) and **Display & Showcase** (35). Each component has a folder in [`components/`](components/README.md) with its code and a short guide, plus a page on the site with live controls. The full list, grouped by family and category, is in the [component index](components/README.md).
 
 ![Components](assets/readme/components.webp)
 
