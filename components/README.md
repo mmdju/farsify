@@ -1,6 +1,6 @@
 # Components
 
-**88 components** in 15 categories across 3 families. Each folder holds the component source, its CSS (if any), `meta.json` and a short guide.
+**89 components** in 15 categories across 3 families. Each folder holds the component source, its CSS (if any), `meta.json` and a short guide.
 
 ## Controls & Actions (39)
 
@@ -104,9 +104,9 @@
 | [Rubber Segment](rubber-segment/) | `rubber-segment` |
 | [Stepper](stepper/) | `stepper` |
 
-## Display & Showcase (35)
+## Display & Showcase (36)
 
-### Cards & Surfaces (7)
+### Cards & Surfaces (8)
 
 | Component | ID |
 | --- | --- |
@@ -117,6 +117,7 @@
 | [Profile Card](profile-card/) | `profile-card` |
 | [Spotlight Card](spotlight-card/) | `spotlight-card` |
 | [Tilted Card](tilted-card/) | `tilted-card` |
+| [Voice Call](voice-call/) | `voice-call` |
 
 ### Carousels & Decks (5)
 

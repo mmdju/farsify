@@ -90,7 +90,7 @@ These are not negotiable; the shipped code must respect them:
 5. **No demo images in the repository.** If a component needs images, accept them through props or a relative path; the exporter lists those paths under a "Demo images" heading in the component README.
 6. **Self-contained.** The shipped file must not import `@/lib/utils` or any internal file; helper functions (`cn`, `formatFa`, `toFaDigits`, `groupNumber`) are inlined. `"use client"`, when needed, must be the first statement.
 7. **Accessibility.** Correct roles and `aria-label`s, keyboard support, a visible focus state and respect for `prefers-reduced-motion`.
-8. **Minimal dependencies.** New packages only after discussion. Allowed: `motion`, `lucide-react`, `clsx`, `tailwind-merge`, `@ncdai/react-wheel-picker`, and `three` only where it is genuinely needed (the site loads those components dynamically, so the page itself stays light).
+8. **Minimal dependencies.** New packages only after discussion. Allowed: `motion`, `lucide-react`, `clsx`, `tailwind-merge`, `@ncdai/react-wheel-picker`, `@outpacelabs/avatars`, and `three` only where it is genuinely needed (the site loads those components dynamically, so the page itself stays light).
 9. **No explanatory comments.** Shipped files are published without notes; compiler and linter directives (`eslint-disable`, `@ts-expect-error`) may remain. Put design notes in `meta.json` or the README.
 
 ## Try it locally

@@ -4,13 +4,13 @@
 
 # Farsify
 
-**88 components** for Persian, right-to-left React interfaces.
+**89 components** for Persian, right-to-left React interfaces.
 
 Every one is a source file you copy into your project and own from then on — plus a CSS file when the component needs one.
 No package of our own to install, no build step, no link back to this site.
 
 [![License](https://img.shields.io/badge/license-FCL%201.0-0b0b0b?style=flat-square)](LICENSE.md)
-[![Components](https://img.shields.io/badge/components-88-0b0b0b?style=flat-square)](components/README.md)
+[![Components](https://img.shields.io/badge/components-89-0b0b0b?style=flat-square)](components/README.md)
 [![React](https://img.shields.io/badge/React-19-0b0b0b?style=flat-square&logo=react&logoColor=white)](https://react.dev)
 [![Live](https://img.shields.io/badge/live%20previews-farsifyui.ir-0b0b0b?style=flat-square)](https://farsifyui.ir)
 
@@ -35,7 +35,7 @@ No package of our own to install, no build step, no link back to this site.
 | Navigation & Structure | Menus & Navbars | `menus-navbars` | 6 | `gooey-nav`, `filter-menu`, `pop-menu`, `bottom-menu` |
 | Navigation & Structure | Sidebars & Trees | `sidebars-trees` | 5 | `hook-sidebar`, `bounce-sidebar`, `file-tree`, `rail-toc` |
 | Navigation & Structure | Tabs & Flows | `tabs-flows` | 3 | `rubber-segment`, `discrete-tabs`, `stepper` |
-| Display & Showcase | Cards & Surfaces | `cards-surfaces` | 7 | `tilted-card`, `profile-card`, `spotlight-card`, `glare-hover` |
+| Display & Showcase | Cards & Surfaces | `cards-surfaces` | 8 | `tilted-card`, `profile-card`, `spotlight-card`, `glare-hover` |
 | Display & Showcase | Carousels & Decks | `carousels-decks` | 5 | `carousel`, `card-swap`, `depth-carousel`, `memories` |
 | Display & Showcase | Galleries & Walls | `galleries-walls` | 7 | `accordion-gallery`, `drift-wall`, `chroma-grid`, `scroll-panels` |
 | Display & Showcase | 3D Objects & Glass | `objects-3d` | 5 | `folder`, `package-box`, `bookshelf`, `glass-icons` |
@@ -44,7 +44,7 @@ No package of our own to install, no build step, no link back to this site.
 
 </div>
 
-The 15 role-based categories are grouped into three families: **Controls & Actions** (39), **Navigation & Structure** (14) and **Display & Showcase** (35). Each component has a folder in [`components/`](components/README.md) with its code and a short guide, plus a page on the site with live controls. The full list, grouped by family and category, is in the [component index](components/README.md).
+The 15 role-based categories are grouped into three families: **Controls & Actions** (39), **Navigation & Structure** (14) and **Display & Showcase** (36). Each component has a folder in [`components/`](components/README.md) with its code and a short guide, plus a page on the site with live controls. The full list, grouped by family and category, is in the [component index](components/README.md).
 
 ![Components](assets/readme/components.webp)
 
@@ -82,7 +82,7 @@ npx shadcn@latest add @farsify/magnet
 
 - React 19, tested with Next.js 15. Other React setups work as well.
 - Tailwind CSS v4 and the standard shadcn theme tokens: `background`, `foreground`, `muted`, `muted-foreground`, `accent`, `card`, `border`, `primary`, `destructive`, `ring`. Any project created with `npx shadcn init` already has them.
-- Some components use `motion`, `lucide-react`, `three` or `@ncdai/react-wheel-picker`, and the inlined helper uses `clsx` and `tailwind-merge`; the shadcn CLI installs the declared dependencies for you, so there is nothing to add by hand. Each component README lists its own set.
+- Some components use `motion`, `lucide-react`, `@outpacelabs/avatars`, `three` or `@ncdai/react-wheel-picker`, and the inlined helper uses `clsx` and `tailwind-merge`; the shadcn CLI installs the declared dependencies for you, so there is nothing to add by hand. Each component README lists its own set.
 - Components that need CSS bring their own prefixed variables. None of them refer to the Farsify site.
 
 > **Demo images:** a few components (galleries, photo cards) need pictures. The site uses its own photos; this repository ships none. Each affected component's README lists the default paths, so you can point them at your own images or pass them in as props.

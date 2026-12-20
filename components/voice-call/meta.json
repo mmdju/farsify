@@ -1,0 +1,106 @@
+{
+  "slug": "voice-call",
+  "name": "Voice Call",
+  "description": "A voice-call room card with generative gradient avatars: pressing join pops your orb into the row while the others spring aside, a sound wave marks whoever is speaking, and mute, more-options and leave buttons appear once you are in.",
+  "category": "cards-surfaces",
+  "dependencies": [
+    "@outpacelabs/avatars",
+    "lucide-react",
+    "motion"
+  ],
+  "interactionType": "Click / Keyboard",
+  "interactionNotes": "Pressing the join button adds you to the row: the existing orbs spring aside while your avatar scales in, and a speaking marker moves between participants on a timer with a pulsing wave over the active orb. While you are in the room, round mute and more-options buttons sit beside the leave button, and your orb dims while muted; pressing leave animates your orb out and closes the row back up. Buttons expose their state with `aria-pressed` and visible focus rings, the layout follows the page direction, and `prefers-reduced-motion` turns the spring layout, scale and wave animations into instant changes.",
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "Voice call",
+      "description": "Text shown in the card header."
+    },
+    {
+      "name": "participants",
+      "type": "VoiceCallParticipant[]",
+      "description": "The other people in the room; each has a `name` and an optional `hue` in degrees for its gradient. Without one, hues cycle through a fallback palette. Defaults to two sample participants."
+    },
+    {
+      "name": "youName",
+      "type": "string",
+      "defaultValue": "You",
+      "description": "Name shown under the avatar that joins the room when you press join."
+    },
+    {
+      "name": "joinLabel",
+      "type": "string",
+      "defaultValue": "Join voice call",
+      "description": "Label of the main button before joining."
+    },
+    {
+      "name": "leaveLabel",
+      "type": "string",
+      "defaultValue": "Leave",
+      "description": "Label of the main button while joined."
+    },
+    {
+      "name": "width",
+      "type": "number",
+      "defaultValue": "340",
+      "description": "Card width in pixels, clamped to at least 240; the card still shrinks to fit its container."
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "defaultValue": "24",
+      "description": "Corner radius of the card in pixels, clamped to at least 0."
+    },
+    {
+      "name": "speakerIntervalMs",
+      "type": "number",
+      "defaultValue": "1700",
+      "description": "Milliseconds between the speaking marker moving to another participant; values below 300 are clamped to 300."
+    },
+    {
+      "name": "defaultJoined",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Whether the room starts with you already joined. Changing it after mount does not change the current state."
+    },
+    {
+      "name": "showMoreButton",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Whether the round more-options button appears beside the mute and leave buttons while joined."
+    },
+    {
+      "name": "onJoinedChange",
+      "type": "(joined: boolean) => void",
+      "description": "Called with the new joined state whenever you press join or leave."
+    },
+    {
+      "name": "onMutedChange",
+      "type": "(muted: boolean) => void",
+      "description": "Called with the new muted state whenever mute is toggled, including being reset to `false` on leave."
+    },
+    {
+      "name": "onMoreClick",
+      "type": "() => void",
+      "description": "Called when the more-options button is pressed, so you can open your own menu."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Extra class for the root card."
+    }
+  ],
+  "tips": [
+    "Pass `participants` as any number of `{ name, hue? }` entries; the row wraps onto another line when the orbs no longer fit, and `youName` joins with the fixed peach hue.",
+    "Use `onJoinedChange` and `onMutedChange` to mirror the call state in a parent, or set `defaultJoined` to start with the room already joined.",
+    "Wire `onMoreClick` to open your own options menu; the button is rendered whenever you are joined and `showMoreButton` is on.",
+    "`width` is clamped to at least 240 and `radius` to at least 0, while the card stays fluid inside narrow containers such as a 390px screen.",
+    "Keep `speakerIntervalMs` at or above 300; while muted, the speaking marker skips your avatar and returns to the first participant if it was on you.",
+    "With `prefers-reduced-motion`, the layout spring, avatar scale and wave animations are replaced by instant changes; labels default to Persian and can be overridden with `title`, `youName`, `joinLabel` and `leaveLabel`."
+  ],
+  "hasCss": true,
+  "assets": [],
+  "lines": 228,
+  "version": 1
+}

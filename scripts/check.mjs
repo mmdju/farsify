@@ -71,6 +71,7 @@ const ALLOWED_DEPENDENCIES = new Set([
   "tailwind-merge",
   "three",
   "@ncdai/react-wheel-picker",
+  "@outpacelabs/avatars",
 ]);
 const SITE_TOKENS = [
   "text-fg-",
