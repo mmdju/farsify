@@ -66,6 +66,7 @@ const CATEGORIES = FAMILIES.flatMap((family) =>
 const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const ALLOWED_DEPENDENCIES = new Set([
   "motion",
+  "framer-motion",
   "lucide-react",
   "clsx",
   "tailwind-merge",

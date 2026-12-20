@@ -1,6 +1,6 @@
 # Components
 
-**88 components** in 15 categories across 3 families. Each folder holds the component source, its CSS (if any), `meta.json` and a short guide.
+**89 components** in 15 categories across 3 families. Each folder holds the component source, its CSS (if any), `meta.json` and a short guide.
 
 ## Controls & Actions (39)
 
@@ -104,7 +104,7 @@
 | [Rubber Segment](rubber-segment/) | `rubber-segment` |
 | [Stepper](stepper/) | `stepper` |
 
-## Display & Showcase (35)
+## Display & Showcase (36)
 
 ### Cards & Surfaces (7)
 
@@ -150,12 +150,13 @@
 | [Package Box](package-box/) | `package-box` |
 | [Paper Crumple](paper-crumple/) | `paper-crumple` |
 
-### Lists & Data Display (5)
+### Lists & Data Display (6)
 
 | Component | ID |
 | --- | --- |
 | [Counter](counter/) | `counter` |
 | [Pinned List](pinned-list/) | `pinned-list` |
+| [Stacked Bars](stacked-bars/) | `stacked-bars` |
 | [Swipe Row](swipe-row/) | `swipe-row` |
 | [Task List](task-list/) | `task-list` |
 | [Timeline Track](timeline-track/) | `timeline-track` |

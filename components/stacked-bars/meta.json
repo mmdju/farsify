@@ -1,0 +1,120 @@
+{
+  "slug": "stacked-bars",
+  "name": "Stacked Bars",
+  "description": "A traffic card of stacked columns: hover or scrub across a period to outline one column, dim the rest and read its total, top sources and escalated count, while the headline pops in when the period changes.",
+  "category": "lists-data",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "interactionType": "Click / Hover / Drag / Keyboard",
+  "interactionNotes": "Hovering or dragging across the plot selects the column under the pointer: a ring frames its whole stack, the other columns mix toward the card color instead of fading, and one tooltip glides beside it with the period label, its total, its two largest sources and the escalated count. Clicking or dragging on touch selects a column and releasing clears it; with a mouse the selection clears when the pointer leaves the plot. The period tabs swap the dataset, with every segment easing to its new height and offset a beat after its left neighbor, while the headline pops in; the same transition grows the columns from the baseline the first time the card is seen. The period switch is a tablist: the arrow keys move between tabs according to the page direction, Home and End jump to the ends, and the active tab is the single tab stop. The plot is a keyboard slider: arrow keys move between columns according to the page direction, Home and End jump to the ends, Escape clears the selection, and the plot is the single tab stop. Under prefers-reduced-motion the intro, tab thumb, ring and tooltip springs and digit pop resolve instantly.",
+  "props": [
+    {
+      "name": "series",
+      "type": "StackedBarsSeries[]",
+      "description": "Stack segments in stacking order; each has a name and an optional color. Without colors the built-in palette is used by index, or stepped ink in mono tone."
+    },
+    {
+      "name": "periods",
+      "type": "StackedBarsPeriod[]",
+      "description": "Time periods shown as tabs; each has a label and its own list of columns. Leave it out to use the built-in Persian two-period sample."
+    },
+    {
+      "name": "bars",
+      "type": "number",
+      "defaultValue": "20",
+      "description": "Number of columns in the built-in sample, clamped between 2 and 30; ignored when you pass your own `periods`."
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "defaultValue": "6",
+      "description": "Gap between columns in pixels; it yields before a column gets thinner than 3px."
+    },
+    {
+      "name": "tone",
+      "type": "\"color\" | \"mono\"",
+      "defaultValue": "color",
+      "options": [
+        "color",
+        "mono"
+      ],
+      "description": "Color mode; `mono` turns the series into stepped shades of the theme ink and draws escalated bars as a hatched ink fill."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "Traffic",
+      "description": "Heading at the start of the card; also the fallback accessible name."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "defaultValue": "visits",
+      "description": "Unit placed beside the headline figure and read in its screen-reader label; an empty string hides it."
+    },
+    {
+      "name": "escalatedLabel",
+      "type": "string",
+      "defaultValue": "Escalated",
+      "description": "Tooltip row label for the bars under the baseline."
+    },
+    {
+      "name": "formatValue",
+      "type": "(value: number) => string",
+      "description": "Formats every number shown in the headline, tooltip and screen-reader text; the default rounds and formats with Persian digits. Non-numeric text is animated as one label."
+    },
+    {
+      "name": "defaultPeriod",
+      "type": "string",
+      "defaultValue": "Week",
+      "description": "Label of the period shown first; changing it also switches the active tab. An unknown label falls back to the first period."
+    },
+    {
+      "name": "value",
+      "type": "number | null",
+      "description": "Controlled selected column index, or null for no selection; leave it out to keep the state internal."
+    },
+    {
+      "name": "defaultValue",
+      "type": "number | null",
+      "defaultValue": "null",
+      "description": "Selected column index in uncontrolled mode, or null for none."
+    },
+    {
+      "name": "onChange",
+      "type": "(index: number | null) => void",
+      "description": "Runs with the new selected column index, or null when the selection is cleared."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": "Accessible name of the card group; defaults to `title`."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Extra class on the component root."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "description": "Inline styles merged on the component root, for custom width or placement; layout variables are still set by the component."
+    }
+  ],
+  "tips": [
+    "Without `periods`, the built-in two-period sample is shown; `bars` only trims that sample and is ignored once you pass your own periods.",
+    "`values` is matched to `series` by index: missing entries are treated as zero and extra ones are ignored; a series without `color` falls back to the built-in palette, or stepped ink in mono tone.",
+    "The escalated band and its tooltip row stay hidden until at least one column has `escalated` greater than zero.",
+    "`formatValue` receives the raw number and its output is used everywhere; if it returns Persian text, the headline animates as one label so the letters keep their joining.",
+    "The period tabs are built from `periods`; keep their labels short and unique, and pass two or more periods when you want the switch to appear.",
+    "All colors and type come from the project's semantic tokens (`--foreground`, `--card`, `--border`, `--ring`, `--destructive`, `--font-sans`) scoped to the component; no global tokens are added.",
+    "The card is 300px wide and shrinks with its container; override the width with `style` when you need another size.",
+    "On touch, drag across the plot to scrub and release to clear; with a mouse the selection follows the pointer and clears when it leaves the plot.",
+    "Under `prefers-reduced-motion` the intro, tab thumb, ring and tooltip springs and digit pop resolve instantly."
+  ],
+  "hasCss": true,
+  "assets": [],
+  "lines": 794,
+  "version": 1
+}
