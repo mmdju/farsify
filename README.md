@@ -4,13 +4,13 @@
 
 # Farsify
 
-**88 components** for Persian, right-to-left React interfaces.
+**94 components** for Persian, right-to-left React interfaces.
 
 Every one is a source file you copy into your project and own from then on — plus a CSS file when the component needs one.
 No package of our own to install, no build step, no link back to this site.
 
 [![License](https://img.shields.io/badge/license-FCL%201.0-0b0b0b?style=flat-square)](LICENSE.md)
-[![Components](https://img.shields.io/badge/components-88-0b0b0b?style=flat-square)](components/README.md)
+[![Components](https://img.shields.io/badge/components-94-0b0b0b?style=flat-square)](components/README.md)
 [![React](https://img.shields.io/badge/React-19-0b0b0b?style=flat-square&logo=react&logoColor=white)](https://react.dev)
 [![Live](https://img.shields.io/badge/live%20previews-farsifyui.ir-0b0b0b?style=flat-square)](https://farsifyui.ir)
 
@@ -35,16 +35,16 @@ No package of our own to install, no build step, no link back to this site.
 | Navigation & Structure | Menus & Navbars | `menus-navbars` | 6 | `gooey-nav`, `filter-menu`, `pop-menu`, `bottom-menu` |
 | Navigation & Structure | Sidebars & Trees | `sidebars-trees` | 5 | `hook-sidebar`, `bounce-sidebar`, `file-tree`, `rail-toc` |
 | Navigation & Structure | Tabs & Flows | `tabs-flows` | 3 | `rubber-segment`, `discrete-tabs`, `stepper` |
-| Display & Showcase | Cards & Surfaces | `cards-surfaces` | 7 | `tilted-card`, `profile-card`, `spotlight-card`, `glare-hover` |
-| Display & Showcase | Carousels & Decks | `carousels-decks` | 5 | `carousel`, `card-swap`, `depth-carousel`, `memories` |
+| Display & Showcase | Cards & Surfaces | `cards-surfaces` | 10 | `tilted-card`, `context-meter`, `asset-swap`, `voice-call` |
+| Display & Showcase | Carousels & Decks | `carousels-decks` | 6 | `carousel`, `card-deck`, `card-swap`, `depth-carousel` |
 | Display & Showcase | Galleries & Walls | `galleries-walls` | 7 | `accordion-gallery`, `drift-wall`, `chroma-grid`, `scroll-panels` |
 | Display & Showcase | 3D Objects & Glass | `objects-3d` | 5 | `folder`, `package-box`, `bookshelf`, `glass-icons` |
-| Display & Showcase | Lists & Data Display | `lists-data` | 5 | `task-list`, `pinned-list`, `timeline-track`, `counter` |
+| Display & Showcase | Lists & Data Display | `lists-data` | 7 | `task-list`, `stacked-bars`, `budget-donut`, `timeline-track` |
 | Display & Showcase | Content Blocks | `content-blocks` | 6 | `magic-bento`, `animated-collection`, `premium-paywall`, `pinfold` |
 
 </div>
 
-The 15 role-based categories are grouped into three families: **Controls & Actions** (39), **Navigation & Structure** (14) and **Display & Showcase** (35). Each component has a folder in [`components/`](components/README.md) with its code and a short guide, plus a page on the site with live controls. The full list, grouped by family and category, is in the [component index](components/README.md).
+The 15 role-based categories are grouped into three families: **Controls & Actions** (39), **Navigation & Structure** (14) and **Display & Showcase** (41). Each component has a folder in [`components/`](components/README.md) with its code and a short guide, plus a page on the site with live controls. The full list, grouped by family and category, is in the [component index](components/README.md).
 
 ![Components](assets/readme/components.webp)
 

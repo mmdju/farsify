@@ -1,6 +1,6 @@
 # Components
 
-**88 components** in 15 categories across 3 families. Each folder holds the component source, its CSS (if any), `meta.json` and a short guide.
+**94 components** in 15 categories across 3 families. Each folder holds the component source, its CSS (if any), `meta.json` and a short guide.
 
 ## Controls & Actions (39)
 
@@ -104,24 +104,28 @@
 | [Rubber Segment](rubber-segment/) | `rubber-segment` |
 | [Stepper](stepper/) | `stepper` |
 
-## Display & Showcase (35)
+## Display & Showcase (41)
 
-### Cards & Surfaces (7)
+### Cards & Surfaces (10)
 
 | Component | ID |
 | --- | --- |
+| [Asset Swap](asset-swap/) | `asset-swap` |
 | [Border Glow](border-glow/) | `border-glow` |
+| [Context Control](context-meter/) | `context-meter` |
 | [Glare Hover](glare-hover/) | `glare-hover` |
 | [Holographic Referral Card](invite-card/) | `invite-card` |
 | [Notion Mention Link](notion-mention-link/) | `notion-mention-link` |
 | [Profile Card](profile-card/) | `profile-card` |
 | [Spotlight Card](spotlight-card/) | `spotlight-card` |
 | [Tilted Card](tilted-card/) | `tilted-card` |
+| [Voice Call](voice-call/) | `voice-call` |
 
-### Carousels & Decks (5)
+### Carousels & Decks (6)
 
 | Component | ID |
 | --- | --- |
+| [Card Deck](card-deck/) | `card-deck` |
 | [Card Swap](card-swap/) | `card-swap` |
 | [Carousel](carousel/) | `carousel` |
 | [Circular Gallery](circular-gallery/) | `circular-gallery` |
@@ -150,12 +154,14 @@
 | [Package Box](package-box/) | `package-box` |
 | [Paper Crumple](paper-crumple/) | `paper-crumple` |
 
-### Lists & Data Display (5)
+### Lists & Data Display (7)
 
 | Component | ID |
 | --- | --- |
+| [Budget Donut](budget-donut/) | `budget-donut` |
 | [Counter](counter/) | `counter` |
 | [Pinned List](pinned-list/) | `pinned-list` |
+| [Stacked Bars](stacked-bars/) | `stacked-bars` |
 | [Swipe Row](swipe-row/) | `swipe-row` |
 | [Task List](task-list/) | `task-list` |
 | [Timeline Track](timeline-track/) | `timeline-track` |

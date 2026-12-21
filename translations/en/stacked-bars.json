@@ -1,0 +1,39 @@
+{
+  "description": "A stacked column chart card for traffic: hover or drag over a period or column to outline it, dim the rest, and read its total, top sources and escalated count.",
+  "interactionType": "Click / Hover / Drag / Keyboard",
+  "interactionNotes": "Move or drag across the chart to select the column under the pointer and show a tooltip with its total, two main sources and escalated count. Use the tabs at the top to switch periods; the arrow keys move between columns and Escape clears the selection. Changing periods swaps the headline figure with a short pop, and with `prefers-reduced-motion` the motion is removed.",
+  "props": {
+    "series": "The series with a name and optional color; a series without a color picks one from the built-in palette.",
+    "periods": "The periods; each has a `label` and `data`: an array of columns with `label`, `short`, `values` and optional `escalated`.",
+    "bars": "Number of columns when `periods` is not given; between 2 and 30.",
+    "gap": "Gap between columns in pixels; it narrows by itself on narrow widths.",
+    "tone": "Color of the series or a single-tone ink ramp.",
+    "title": "Card heading.",
+    "unit": "Unit beside the figure and in the tooltip; an empty string hides it.",
+    "escalatedLabel": "Label of the escalated row in the tooltip.",
+    "formatValue": "Format the numbers; the default uses Persian digits with separators.",
+    "defaultPeriod": "The period selected first; if not found, the first period is used.",
+    "value": "Index of the selected column in controlled mode; `null` means no selection.",
+    "defaultValue": "The initially selected column in uncontrolled mode.",
+    "onChange": "Runs with the index when a column is selected or cleared.",
+    "ariaLabel": "Accessible label of the group; falls back to `title`.",
+    "className": "Extra class on the root.",
+    "style": "Inline style on the root.",
+    "autoPreview": "Demo mode - cycles through periods and columns on its own. Leave it off in normal use."
+  },
+  "tips": [
+    "If you have real data, pass `periods`; otherwise `bars` sets the number of sample columns.",
+    "Give each series its `color`; without it the built-in six-color palette is used.",
+    "To keep the exact value of a column, pass `value` and `onChange` controlled so it stays in sync with your app.",
+    "With `tone=\"mono\"` the chart suits single-color and print reports.",
+    "The left and right arrow keys work correctly in RTL too; Home and End jump to the first and last column."
+  ],
+  "defaults": {
+    "series": "[{\"name\":\"Direct\"},{\"name\":\"Search\"},{\"name\":\"Social\"},{\"name\":\"Email\"}]",
+    "periods": "[]",
+    "title": "\"Traffic\"",
+    "unit": "\"visits\"",
+    "escalatedLabel": "\"Escalated\"",
+    "defaultPeriod": "\"Week\""
+  }
+}

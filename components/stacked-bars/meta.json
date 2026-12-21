@@ -1,0 +1,124 @@
+{
+  "slug": "stacked-bars",
+  "name": "Stacked Bars",
+  "description": "A stacked column chart card for traffic: hover or drag over a period or column to outline it, dim the rest, and read its total, top sources and escalated count.",
+  "category": "lists-data",
+  "dependencies": [
+    "motion"
+  ],
+  "interactionType": "Click / Hover / Drag / Keyboard",
+  "interactionNotes": "Move or drag across the chart to select the column under the pointer and show a tooltip with its total, two main sources and escalated count. Use the tabs at the top to switch periods; the arrow keys move between columns and Escape clears the selection. Changing periods swaps the headline figure with a short pop, and with `prefers-reduced-motion` the motion is removed.",
+  "props": [
+    {
+      "name": "series",
+      "type": "StackedBarsSeries[]",
+      "defaultValue": "[{\"name\":\"Direct\"},{\"name\":\"Search\"},{\"name\":\"Social\"},{\"name\":\"Email\"}]",
+      "description": "The series with a name and optional color; a series without a color picks one from the built-in palette."
+    },
+    {
+      "name": "periods",
+      "type": "StackedBarsPeriod[]",
+      "defaultValue": "[]",
+      "description": "The periods; each has a `label` and `data`: an array of columns with `label`, `short`, `values` and optional `escalated`."
+    },
+    {
+      "name": "bars",
+      "type": "number",
+      "defaultValue": "20",
+      "description": "Number of columns when `periods` is not given; between 2 and 30."
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "defaultValue": "6",
+      "description": "Gap between columns in pixels; it narrows by itself on narrow widths."
+    },
+    {
+      "name": "tone",
+      "type": "\"color\" | \"mono\"",
+      "defaultValue": "color",
+      "options": [
+        "color",
+        "mono"
+      ],
+      "description": "Color of the series or a single-tone ink ramp."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "Traffic",
+      "description": "Card heading."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "defaultValue": "visits",
+      "description": "Unit beside the figure and in the tooltip; an empty string hides it."
+    },
+    {
+      "name": "escalatedLabel",
+      "type": "string",
+      "defaultValue": "Escalated",
+      "description": "Label of the escalated row in the tooltip."
+    },
+    {
+      "name": "formatValue",
+      "type": "(value: number) => string",
+      "description": "Format the numbers; the default uses Persian digits with separators."
+    },
+    {
+      "name": "defaultPeriod",
+      "type": "string",
+      "defaultValue": "Week",
+      "description": "The period selected first; if not found, the first period is used."
+    },
+    {
+      "name": "value",
+      "type": "number | null",
+      "description": "Index of the selected column in controlled mode; `null` means no selection."
+    },
+    {
+      "name": "defaultValue",
+      "type": "number | null",
+      "defaultValue": "null",
+      "description": "The initially selected column in uncontrolled mode."
+    },
+    {
+      "name": "onChange",
+      "type": "(index: number | null) => void",
+      "description": "Runs with the index when a column is selected or cleared."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": "Accessible label of the group; falls back to `title`."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Extra class on the root."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "description": "Inline style on the root."
+    },
+    {
+      "name": "autoPreview",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Demo mode - cycles through periods and columns on its own. Leave it off in normal use."
+    }
+  ],
+  "tips": [
+    "If you have real data, pass `periods`; otherwise `bars` sets the number of sample columns.",
+    "Give each series its `color`; without it the built-in six-color palette is used.",
+    "To keep the exact value of a column, pass `value` and `onChange` controlled so it stays in sync with your app.",
+    "With `tone=\"mono\"` the chart suits single-color and print reports.",
+    "The left and right arrow keys work correctly in RTL too; Home and End jump to the first and last column."
+  ],
+  "hasCss": true,
+  "assets": [],
+  "lines": 843,
+  "version": 1
+}

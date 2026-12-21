@@ -1,0 +1,106 @@
+{
+  "slug": "budget-donut",
+  "name": "Budget Donut",
+  "description": "A monthly budget donut with soft slices you can select and lift, and switch between a 3D and a flat view.",
+  "category": "lists-data",
+  "dependencies": [
+    "motion"
+  ],
+  "interactionType": "Click / Hover / Keyboard",
+  "interactionNotes": "Click or hold any slice or any name below to lift it out of the ring and show that category's amount in the middle of the donut; click again to clear the selection. Use the switch at the top to move between the 3D and flat view; the slices drop in or rise with a spring. Explore categories and views with the arrow keys; everything is readable in both themes.",
+  "props": [
+    {
+      "name": "items",
+      "type": "BudgetDonutItem[]",
+      "required": true,
+      "description": "The categories in ring order; each has a `name`, a positive `amount` and an optional color."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "Budget",
+      "description": "Heading at the top of the card and the default accessible label."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "defaultValue": "thousand toman",
+      "description": "Unit under the middle figure and in the screen-reader label; leave empty to hide it."
+    },
+    {
+      "name": "tone",
+      "type": "\"color\" | \"mono\"",
+      "defaultValue": "color",
+      "options": [
+        "color",
+        "mono"
+      ],
+      "description": "Color of the categories or a single-tone ink ramp."
+    },
+    {
+      "name": "depth",
+      "type": "number",
+      "defaultValue": "24",
+      "description": "Height of the slice walls in the 3D view, in pixels; zero means no walls."
+    },
+    {
+      "name": "hole",
+      "type": "number",
+      "defaultValue": "68",
+      "description": "Size of the center hole relative to the outer radius, percent; between 30 and 90."
+    },
+    {
+      "name": "defaultView",
+      "type": "\"3d\" | \"flat\"",
+      "defaultValue": "3d",
+      "options": [
+        "3d",
+        "flat"
+      ],
+      "description": "Initial view of the ring; changing it also changes the current view."
+    },
+    {
+      "name": "value",
+      "type": "number | null",
+      "description": "Index of the selected category in controlled mode; `null` means no selection."
+    },
+    {
+      "name": "defaultValue",
+      "type": "number | null",
+      "defaultValue": "null",
+      "description": "The initially selected category in uncontrolled mode."
+    },
+    {
+      "name": "onChange",
+      "type": "(index: number | null) => void",
+      "description": "Runs with the new index or `null` when the selection is cleared."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": "Accessible label of the group; defaults to `title`."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Extra class on the root."
+    },
+    {
+      "name": "autoPreview",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Demo mode - cycles through categories and views on its own. Leave it off in normal use."
+    }
+  ],
+  "tips": [
+    "To give a category its own color, pass `color` in the item; without it the built-in five-color palette is used in order.",
+    "If you show the budget total with Persian digits, set `unit` precisely.",
+    "`depth` and `hole` change the ring's look; less `depth` works better for small cards.",
+    "To keep the selection in sync with your app, pass `value` and `onChange`; `defaultValue` only sets the starting point.",
+    "With `tone=\"mono\"` and `defaultView=\"flat\"`, the chart suits simple and print reports."
+  ],
+  "hasCss": true,
+  "assets": [],
+  "lines": 770,
+  "version": 1
+}

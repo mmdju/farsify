@@ -1,0 +1,111 @@
+{
+  "slug": "voice-call",
+  "name": "Voice Call",
+  "description": "A voice room card with gradient avatars: press join and your avatar pops into the row, a sound wave circles the active speaker, and mute and more buttons appear.",
+  "category": "cards-surfaces",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "interactionType": "Click / Keyboard",
+  "interactionNotes": "Press the join button and your orb enters the row with a spring while the others make room; a speaker marker cycles between people every few seconds with a sound wave over their orb. Inside the room, mute and more buttons appear next to the leave button; mute dims your orb and leaving animates it out. The buttons expose their state with `aria-pressed` and focus rings, and with `prefers-reduced-motion` the motion becomes instant.",
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "Voice call",
+      "description": "Text of the card heading."
+    },
+    {
+      "name": "participants",
+      "type": "VoiceCallParticipant[]",
+      "defaultValue": "[{\"name\":\"Aida\",\"hue\":268},{\"name\":\"Reza\",\"hue\":168}]",
+      "description": "The other people in the room; each has a `name` and an optional `hue` for its gradient."
+    },
+    {
+      "name": "youName",
+      "type": "string",
+      "defaultValue": "You",
+      "description": "The name shown under your orb after joining."
+    },
+    {
+      "name": "joinLabel",
+      "type": "string",
+      "defaultValue": "Join voice call",
+      "description": "Main button text before joining."
+    },
+    {
+      "name": "leaveLabel",
+      "type": "string",
+      "defaultValue": "Leave",
+      "description": "Main button text after joining."
+    },
+    {
+      "name": "width",
+      "type": "number",
+      "defaultValue": "340",
+      "description": "Card width in pixels; at least 240 and it narrows on narrower frames."
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "defaultValue": "24",
+      "description": "Corner radius of the card in pixels."
+    },
+    {
+      "name": "speakerIntervalMs",
+      "type": "number",
+      "defaultValue": "1700",
+      "description": "Interval between speaker marker moves in milliseconds; at least 300."
+    },
+    {
+      "name": "defaultJoined",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Start already joined to the room; changing it after mount has no effect on the current state."
+    },
+    {
+      "name": "showMoreButton",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Show the round more-options button next to mute and leave."
+    },
+    {
+      "name": "onJoinedChange",
+      "type": "(joined: boolean) => void",
+      "description": "Runs with the new state when joining or leaving."
+    },
+    {
+      "name": "onMutedChange",
+      "type": "(muted: boolean) => void",
+      "description": "Runs when mute is toggled, including when it resets on leaving."
+    },
+    {
+      "name": "onMoreClick",
+      "type": "() => void",
+      "description": "Called when the more-options button is pressed, so you can open your own menu."
+    },
+    {
+      "name": "autoPreview",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Demo mode - joins, mutes and leaves on its own. Leave it off in normal use."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Extra class on the card."
+    }
+  ],
+  "tips": [
+    "Pass any number of guests as `{ name, hue? }`; the row wraps to another line when space runs out.",
+    "Each orb's gradient color is built from its `hue` in degrees; close numbers give similar colors.",
+    "With `defaultJoined` you can show the room already full; connect `onJoinedChange` to keep it in sync with your app.",
+    "Mute only affects your own orb, and when the speaker marker is on you it returns to the first person.",
+    "Keep `speakerIntervalMs` at 300 or more; smaller values are clamped to 300."
+  ],
+  "hasCss": true,
+  "assets": [],
+  "lines": 282,
+  "version": 1
+}

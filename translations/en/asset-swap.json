@@ -1,0 +1,32 @@
+{
+  "description": "Two stacked cards for swapping assets: the arrow button swaps payer and receiver, and tapping either card opens the asset list in place so you can pick another.",
+  "interactionType": "Click / Keyboard",
+  "interactionNotes": "Click the arrow button to swap the cards with a spring and switch which side pays and which receives. Tap either card to enlarge it and open the asset list in place; choosing an asset closes the list and updates the amounts including the fee. Escape closes the list and returns focus to the button; with `prefers-reduced-motion` the motion becomes instant.",
+  "props": {
+    "assets": "The asset set: five currencies or five cryptocurrencies; changing it swaps the starting pair.",
+    "defaultPair": "Preferred starting pair as `[pay, receive]`; if invalid, the set's own pair is used.",
+    "defaultReversed": "Start with the arrow flipped so the bottom card pays.",
+    "feePercent": "Fee from the receiving side, percent between 0 and 100; `0.3` means 0.3 percent.",
+    "bounce": "How much the arrow overshoots as it turns, between 0 and 100.",
+    "corner": "Corner radius of the cards in pixels; the arrow button follows it up to 20 pixels.",
+    "width": "Card width in pixels; at least 240 and it narrows on narrower frames.",
+    "payLabel": "Label of the paying card and the title of the list opened from it.",
+    "receiveLabel": "Label of the receiving card and the title of the list opened from it.",
+    "ariaLabel": "Accessible name of the swap group.",
+    "onChange": "Runs after the arrow flips or an asset is chosen with the symbols, amounts and paying direction.",
+    "className": "Extra class on the card.",
+    "autoPreview": "Demo mode - opens the list, picks another asset and flips the arrow. Leave it off in normal use."
+  },
+  "tips": [
+    "To start with a specific pair, pass `defaultPair={[\"USD\", \"EUR\"]}` (or choose a crypto pair with `assets=\"crypto\"`); an invalid pair falls back to the set's default pair.",
+    "Pass `feePercent` from 0 to 100; `0.3` deducts 0.3 percent from the receiving side.",
+    "With `defaultReversed` the bottom card starts as the payer; use the arrow to change it at runtime.",
+    "Choosing the asset already on the other card swaps the two cards so you never have the same asset twice.",
+    "Wire `onChange` to keep the pay and receive amounts in your form or app logic."
+  ],
+  "defaults": {
+    "payLabel": "\"You pay\"",
+    "receiveLabel": "\"You receive\"",
+    "ariaLabel": "\"Asset swap\""
+  }
+}

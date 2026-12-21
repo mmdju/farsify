@@ -1,0 +1,137 @@
+{
+  "slug": "context-meter",
+  "name": "Context Control",
+  "description": "A usage control card for the context window with a counting figure and a bar or dot field; compacting the chat frees part of the space and shows a wave of change.",
+  "category": "cards-surfaces",
+  "dependencies": [
+    "motion"
+  ],
+  "interactionType": "Click / Hover / Keyboard",
+  "interactionNotes": "Hold or focus any bar segment, dot or chip to highlight that kind while the rest fade and its own usage figure rises. The compact-chat button shrinks the chat and sends a wave through the dots and bars to show the change; the restore button puts everything back. With `prefers-reduced-motion` the waves and number motion are removed.",
+  "props": [
+    {
+      "name": "style",
+      "type": "\"Field\" | \"Bar\"",
+      "defaultValue": "Bar",
+      "options": [
+        "Bar",
+        "Field"
+      ],
+      "description": "Meter layout: `Bar` for a stacked bar and `Field` for a 20 by 10 dot grid."
+    },
+    {
+      "name": "colour",
+      "type": "\"Colour\" | \"Mono\"",
+      "defaultValue": "Colour",
+      "options": [
+        "Colour",
+        "Mono"
+      ],
+      "description": "Color palette of the five usage kinds, or the single-tone ink ramp."
+    },
+    {
+      "name": "values",
+      "type": "Partial<Record<ContextMeterKindId, number>>",
+      "defaultValue": "Sample values",
+      "description": "Usage of each kind (`sys`, `tools`, `files`, `chat`, `mem`) in thousands; merged over the defaults."
+    },
+    {
+      "name": "window",
+      "type": "number",
+      "defaultValue": "200",
+      "description": "Size of the context window in thousands; at least 1."
+    },
+    {
+      "name": "compactChat",
+      "type": "number",
+      "defaultValue": "30.4",
+      "description": "Chat usage after compacting, in thousands; clamped between zero and the current chat value."
+    },
+    {
+      "name": "defaultCompact",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Start in the compacted state; changing it after mount has no effect on the current state."
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "defaultValue": "300",
+      "description": "Minimum height of the card in pixels; at least 240."
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "defaultValue": "20",
+      "description": "Corner radius of the card in pixels."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "Context Control",
+      "description": "Heading at the top of the card."
+    },
+    {
+      "name": "compactLabel",
+      "type": "string",
+      "defaultValue": "Compact",
+      "description": "Button text before compacting."
+    },
+    {
+      "name": "restoreLabel",
+      "type": "string",
+      "defaultValue": "Restore",
+      "description": "Button text in the compacted state."
+    },
+    {
+      "name": "unitLabel",
+      "type": "string",
+      "defaultValue": "K",
+      "description": "Unit after the figure and beside the window."
+    },
+    {
+      "name": "ofLabel",
+      "type": "string",
+      "defaultValue": "of",
+      "description": "Word before the window total when no kind is highlighted."
+    },
+    {
+      "name": "kindLabels",
+      "type": "Partial<Record<ContextMeterKindId, string>>",
+      "description": "Custom names for the five usage kinds in the chips and the figure."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "defaultValue": "Context Control",
+      "description": "Accessible label of the whole group."
+    },
+    {
+      "name": "onChange",
+      "type": "(state: ContextMeterState) => void",
+      "description": "Runs after compacting or restoring with the new state."
+    },
+    {
+      "name": "autoPreview",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Demo mode - compacts and restores by itself. Leave it off in normal use."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Extra class on the card."
+    }
+  ],
+  "tips": [
+    "For smaller windows pass a smaller `window` so the numbers and ratios stay realistic.",
+    "If you only want a different shape, `style=\"Field\"` gives finer dots and more room.",
+    "Negative or invalid values count as zero; `compactChat` is clamped to the current chat value.",
+    "Use `onChange` to store the compact state in your app; `defaultCompact` only sets the starting state.",
+    "Colors come from the component's own palette and match light and dark themes; in `Mono` mode everything becomes an ink ramp."
+  ],
+  "hasCss": true,
+  "assets": [],
+  "lines": 419,
+  "version": 1
+}

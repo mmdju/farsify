@@ -1,0 +1,41 @@
+{
+  "description": "A usage control card for the context window with a counting figure and a bar or dot field; compacting the chat frees part of the space and shows a wave of change.",
+  "interactionType": "Click / Hover / Keyboard",
+  "interactionNotes": "Hold or focus any bar segment, dot or chip to highlight that kind while the rest fade and its own usage figure rises. The compact-chat button shrinks the chat and sends a wave through the dots and bars to show the change; the restore button puts everything back. With `prefers-reduced-motion` the waves and number motion are removed.",
+  "props": {
+    "style": "Meter layout: `Bar` for a stacked bar and `Field` for a 20 by 10 dot grid.",
+    "colour": "Color palette of the five usage kinds, or the single-tone ink ramp.",
+    "values": "Usage of each kind (`sys`, `tools`, `files`, `chat`, `mem`) in thousands; merged over the defaults.",
+    "window": "Size of the context window in thousands; at least 1.",
+    "compactChat": "Chat usage after compacting, in thousands; clamped between zero and the current chat value.",
+    "defaultCompact": "Start in the compacted state; changing it after mount has no effect on the current state.",
+    "height": "Minimum height of the card in pixels; at least 240.",
+    "radius": "Corner radius of the card in pixels.",
+    "title": "Heading at the top of the card.",
+    "compactLabel": "Button text before compacting.",
+    "restoreLabel": "Button text in the compacted state.",
+    "unitLabel": "Unit after the figure and beside the window.",
+    "ofLabel": "Word before the window total when no kind is highlighted.",
+    "kindLabels": "Custom names for the five usage kinds in the chips and the figure.",
+    "ariaLabel": "Accessible label of the whole group.",
+    "onChange": "Runs after compacting or restoring with the new state.",
+    "autoPreview": "Demo mode - compacts and restores by itself. Leave it off in normal use.",
+    "className": "Extra class on the card."
+  },
+  "tips": [
+    "For smaller windows pass a smaller `window` so the numbers and ratios stay realistic.",
+    "If you only want a different shape, `style=\"Field\"` gives finer dots and more room.",
+    "Negative or invalid values count as zero; `compactChat` is clamped to the current chat value.",
+    "Use `onChange` to store the compact state in your app; `defaultCompact` only sets the starting state.",
+    "Colors come from the component's own palette and match light and dark themes; in `Mono` mode everything becomes an ink ramp."
+  ],
+  "defaults": {
+    "values": "\"Sample values\"",
+    "title": "\"Context Control\"",
+    "compactLabel": "\"Compact\"",
+    "restoreLabel": "\"Restore\"",
+    "unitLabel": "\"K\"",
+    "ofLabel": "\"of\"",
+    "ariaLabel": "\"Context Control\""
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "slug": "asset-swap",
+  "name": "Asset Swap",
+  "description": "Two stacked cards for swapping assets: the arrow button swaps payer and receiver, and tapping either card opens the asset list in place so you can pick another.",
+  "category": "cards-surfaces",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "interactionType": "Click / Keyboard",
+  "interactionNotes": "Click the arrow button to swap the cards with a spring and switch which side pays and which receives. Tap either card to enlarge it and open the asset list in place; choosing an asset closes the list and updates the amounts including the fee. Escape closes the list and returns focus to the button; with `prefers-reduced-motion` the motion becomes instant.",
+  "props": [
+    {
+      "name": "assets",
+      "type": "\"crypto\" | \"currency\"",
+      "defaultValue": "currency",
+      "options": [
+        "crypto",
+        "currency"
+      ],
+      "description": "The asset set: five currencies or five cryptocurrencies; changing it swaps the starting pair."
+    },
+    {
+      "name": "defaultPair",
+      "type": "[string, string]",
+      "description": "Preferred starting pair as `[pay, receive]`; if invalid, the set's own pair is used."
+    },
+    {
+      "name": "defaultReversed",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Start with the arrow flipped so the bottom card pays."
+    },
+    {
+      "name": "feePercent",
+      "type": "number",
+      "defaultValue": "0.3",
+      "description": "Fee from the receiving side, percent between 0 and 100; `0.3` means 0.3 percent."
+    },
+    {
+      "name": "bounce",
+      "type": "number",
+      "defaultValue": "30",
+      "description": "How much the arrow overshoots as it turns, between 0 and 100."
+    },
+    {
+      "name": "corner",
+      "type": "number",
+      "defaultValue": "20",
+      "description": "Corner radius of the cards in pixels; the arrow button follows it up to 20 pixels."
+    },
+    {
+      "name": "width",
+      "type": "number",
+      "defaultValue": "300",
+      "description": "Card width in pixels; at least 240 and it narrows on narrower frames."
+    },
+    {
+      "name": "payLabel",
+      "type": "string",
+      "defaultValue": "You pay",
+      "description": "Label of the paying card and the title of the list opened from it."
+    },
+    {
+      "name": "receiveLabel",
+      "type": "string",
+      "defaultValue": "You receive",
+      "description": "Label of the receiving card and the title of the list opened from it."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "defaultValue": "Asset swap",
+      "description": "Accessible name of the swap group."
+    },
+    {
+      "name": "onChange",
+      "type": "(selection: AssetSwapSelection) => void",
+      "description": "Runs after the arrow flips or an asset is chosen with the symbols, amounts and paying direction."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Extra class on the card."
+    },
+    {
+      "name": "autoPreview",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Demo mode - opens the list, picks another asset and flips the arrow. Leave it off in normal use."
+    }
+  ],
+  "tips": [
+    "To start with a specific pair, pass `defaultPair={[\"USD\", \"EUR\"]}` (or choose a crypto pair with `assets=\"crypto\"`); an invalid pair falls back to the set's default pair.",
+    "Pass `feePercent` from 0 to 100; `0.3` deducts 0.3 percent from the receiving side.",
+    "With `defaultReversed` the bottom card starts as the payer; use the arrow to change it at runtime.",
+    "Choosing the asset already on the other card swaps the two cards so you never have the same asset twice.",
+    "Wire `onChange` to keep the pay and receive amounts in your form or app logic."
+  ],
+  "hasCss": true,
+  "assets": [],
+  "lines": 553,
+  "version": 1
+}

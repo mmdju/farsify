@@ -1,0 +1,144 @@
+{
+  "slug": "card-deck",
+  "name": "Card Deck",
+  "description": "A deck of photo cards stacked in depth: pull or click the front card and it goes to the back while the rest move forward with a smooth motion.",
+  "category": "carousels-decks",
+  "dependencies": [],
+  "interactionType": "Drag / Click / Keyboard",
+  "interactionNotes": "Grab and pull the front card: dragging far or fast, or simply clicking it, sends it to the back and brings the others forward; a short drag springs back into place. With `auto`, the deck swaps on its own every few seconds and pauses on hover, focus, drag or a hidden tab. The front card also swaps with Enter and Space, focus follows it, and the cards behind are hidden from screen readers.",
+  "props": [
+    {
+      "name": "cards",
+      "type": "CardSwapCard[]",
+      "defaultValue": "[{\"id\":\"mount\",\"title\":\"Mountain\",\"src\":\"/photos/mountain.jpg\"},{\"id\":\"bloom\",\"title\":\"Blossom\",\"src\":\"/photos/flower.jpg\"},{\"id\":\"peak\",\"title\":\"Peak\",\"src\":\"/photos/peak.jpg\"},{\"id\":\"wings\",\"title\":\"Butterfly\",\"src\":\"/photos/butterfly.jpg\"}]",
+      "description": "The deck cards; each has a `title`, a `src` and an optional `id` and `alt`."
+    },
+    {
+      "name": "width",
+      "type": "number",
+      "defaultValue": "360",
+      "description": "Width of the scene frame in pixels; it scales down on narrower widths."
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "defaultValue": "350",
+      "description": "Height of the scene frame in pixels; together with `width` it sets the aspect ratio."
+    },
+    {
+      "name": "cardWidth",
+      "type": "number",
+      "defaultValue": "196",
+      "description": "Width of each card in pixels."
+    },
+    {
+      "name": "cardHeight",
+      "type": "number",
+      "defaultValue": "246",
+      "description": "Height of each card in pixels."
+    },
+    {
+      "name": "stepX",
+      "type": "number",
+      "defaultValue": "34",
+      "description": "Horizontal offset of each card further back in pixels; cards further back sit further to the right."
+    },
+    {
+      "name": "stepY",
+      "type": "number",
+      "defaultValue": "26",
+      "description": "Vertical rise of each card further back in pixels."
+    },
+    {
+      "name": "stepZ",
+      "type": "number",
+      "defaultValue": "70",
+      "description": "Depth of each card further back in pixels; with `perspective` the back cards look smaller."
+    },
+    {
+      "name": "skew",
+      "type": "number",
+      "defaultValue": "6",
+      "description": "Slant of the cards in degrees; a negative number leans them the other way."
+    },
+    {
+      "name": "cardRadius",
+      "type": "number",
+      "defaultValue": "20",
+      "description": "Corner radius of the card frame in pixels; the photo corner is 3px smaller so the corners stay concentric."
+    },
+    {
+      "name": "perspective",
+      "type": "number",
+      "defaultValue": "1000",
+      "description": "Perspective depth of the scene in pixels; less means more depth."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "defaultValue": "600",
+      "description": "Duration of the card swap in milliseconds; zero means instant."
+    },
+    {
+      "name": "auto",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Swap the front card automatically every `every` seconds; pauses on hover, focus, drag and a hidden tab."
+    },
+    {
+      "name": "every",
+      "type": "number",
+      "defaultValue": "2.5",
+      "description": "Interval between automatic swaps in seconds; at least 1.5 seconds."
+    },
+    {
+      "name": "draggable",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Let the front card also swap by dragging; when off, click and keyboard still work."
+    },
+    {
+      "name": "pauseOnHover",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Pause automatic swaps while the pointer is over the deck."
+    },
+    {
+      "name": "onChange",
+      "type": "(card: CardSwapCard, index: number) => void",
+      "description": "Runs after every swap with the front card and its index."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "defaultValue": "Card stack",
+      "description": "Accessible label of the whole deck."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Extra class on the root."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "description": "Inline style on the root; layout variables are set by the component itself."
+    }
+  ],
+  "tips": [
+    "If your images have different ratios, match `cardWidth` and `cardHeight` to them so they are not cropped.",
+    "For a stronger sense of depth, lower `perspective`; too low makes the cards look exaggerated.",
+    "With `auto` the deck moves on its own; turn it off if you want the user to control it.",
+    "`draggable` only enables dragging the front card; with `draggable={false}` click and keyboard still work.",
+    "The front card is reachable with Tab and swaps with Enter/Space; the cards behind are hidden from screen readers."
+  ],
+  "hasCss": true,
+  "assets": [
+    "/photos/mountain.jpg",
+    "/photos/flower.jpg",
+    "/photos/peak.jpg",
+    "/photos/butterfly.jpg"
+  ],
+  "lines": 393,
+  "version": 1
+}

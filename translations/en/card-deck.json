@@ -1,0 +1,38 @@
+{
+  "description": "A deck of photo cards stacked in depth: pull or click the front card and it goes to the back while the rest move forward with a smooth motion.",
+  "interactionType": "Drag / Click / Keyboard",
+  "interactionNotes": "Grab and pull the front card: dragging far or fast, or simply clicking it, sends it to the back and brings the others forward; a short drag springs back into place. With `auto`, the deck swaps on its own every few seconds and pauses on hover, focus, drag or a hidden tab. The front card also swaps with Enter and Space, focus follows it, and the cards behind are hidden from screen readers.",
+  "props": {
+    "cards": "The deck cards; each has a `title`, a `src` and an optional `id` and `alt`.",
+    "width": "Width of the scene frame in pixels; it scales down on narrower widths.",
+    "height": "Height of the scene frame in pixels; together with `width` it sets the aspect ratio.",
+    "cardWidth": "Width of each card in pixels.",
+    "cardHeight": "Height of each card in pixels.",
+    "stepX": "Horizontal offset of each card further back in pixels; cards further back sit further to the right.",
+    "stepY": "Vertical rise of each card further back in pixels.",
+    "stepZ": "Depth of each card further back in pixels; with `perspective` the back cards look smaller.",
+    "skew": "Slant of the cards in degrees; a negative number leans them the other way.",
+    "cardRadius": "Corner radius of the card frame in pixels; the photo corner is 3px smaller so the corners stay concentric.",
+    "perspective": "Perspective depth of the scene in pixels; less means more depth.",
+    "duration": "Duration of the card swap in milliseconds; zero means instant.",
+    "auto": "Swap the front card automatically every `every` seconds; pauses on hover, focus, drag and a hidden tab.",
+    "every": "Interval between automatic swaps in seconds; at least 1.5 seconds.",
+    "draggable": "Let the front card also swap by dragging; when off, click and keyboard still work.",
+    "pauseOnHover": "Pause automatic swaps while the pointer is over the deck.",
+    "onChange": "Runs after every swap with the front card and its index.",
+    "ariaLabel": "Accessible label of the whole deck.",
+    "className": "Extra class on the root.",
+    "style": "Inline style on the root; layout variables are set by the component itself."
+  },
+  "tips": [
+    "If your images have different ratios, match `cardWidth` and `cardHeight` to them so they are not cropped.",
+    "For a stronger sense of depth, lower `perspective`; too low makes the cards look exaggerated.",
+    "With `auto` the deck moves on its own; turn it off if you want the user to control it.",
+    "`draggable` only enables dragging the front card; with `draggable={false}` click and keyboard still work.",
+    "The front card is reachable with Tab and swaps with Enter/Space; the cards behind are hidden from screen readers."
+  ],
+  "defaults": {
+    "cards": "[{\"id\":\"mount\",\"title\":\"Mountain\",\"src\":\"/photos/mountain.jpg\"},{\"id\":\"bloom\",\"title\":\"Blossom\",\"src\":\"/photos/flower.jpg\"},{\"id\":\"peak\",\"title\":\"Peak\",\"src\":\"/photos/peak.jpg\"},{\"id\":\"wings\",\"title\":\"Butterfly\",\"src\":\"/photos/butterfly.jpg\"}]",
+    "ariaLabel": "\"Card stack\""
+  }
+}

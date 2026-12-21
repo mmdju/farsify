@@ -1,0 +1,255 @@
+.hdl {
+  --hdl-ink: var(--foreground, #0a0a0a);
+  --hdl-slab: var(--card, #ffffff);
+  --hdl-mute: color-mix(in srgb, var(--hdl-ink) 52%, var(--hdl-slab));
+  --hdl-w6: color-mix(in srgb, var(--hdl-ink) 6%, var(--hdl-slab));
+  --hdl-w12: color-mix(in srgb, var(--hdl-ink) 12%, var(--hdl-slab));
+  --hdl-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --hdl-pop: cubic-bezier(0.24, 1.34, 0.38, 1);
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 340px;
+  padding: 20px;
+  border: 1px solid var(--border, rgb(0 0 0 / 0.14));
+  border-radius: 24px;
+  background: var(--hdl-slab);
+  color: var(--hdl-ink);
+  font-family: inherit;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.hdl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hdl-title {
+  font-size: 17px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.hdl-room {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px 20px;
+  margin-top: 20px;
+}
+
+.hdl-person {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.hdl-orb {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  overflow: hidden;
+  transition: opacity 200ms ease;
+}
+
+.hdl-orb > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hdl-wave {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.32);
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 200ms ease,
+    transform 260ms var(--hdl-pop);
+  pointer-events: none;
+}
+
+.hdl[data-live] .hdl-person[data-talking] .hdl-wave {
+  opacity: 1;
+  transform: none;
+}
+
+.hdl-wave i {
+  width: 3px;
+  height: 8px;
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+.hdl-wave i:nth-child(2),
+.hdl-wave i:nth-child(3) {
+  height: 14px;
+}
+
+.hdl[data-live] .hdl-person[data-talking] .hdl-wave i {
+  animation: hdl-wave 1300ms cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+
+.hdl[data-live] .hdl-person[data-talking] .hdl-wave i:nth-child(2),
+.hdl[data-live] .hdl-person[data-talking] .hdl-wave i:nth-child(3) {
+  animation-delay: -650ms;
+}
+
+.hdl-name {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--hdl-mute);
+  transition: color 160ms ease;
+}
+
+.hdl[data-live] .hdl-person[data-talking] .hdl-name {
+  color: var(--hdl-ink);
+  font-weight: 600;
+}
+
+.hdl-keys {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.hdl-go {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--hdl-slab);
+  color: var(--hdl-ink);
+  box-shadow: inset 0 0 0 1px var(--border, rgb(0 0 0 / 0.14));
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 220ms ease,
+    color 220ms ease,
+    scale 160ms var(--hdl-out);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hdl-go:not([data-in]):hover {
+  background: var(--hdl-w6);
+}
+
+.dark .hdl-go:not([data-in]) {
+  background: var(--hdl-ink);
+  color: var(--hdl-slab);
+  box-shadow: none;
+}
+
+.dark .hdl-go:not([data-in]):hover {
+  background: color-mix(in srgb, var(--hdl-ink) 88%, var(--hdl-slab));
+}
+
+.hdl-mute,
+.hdl-more {
+  flex: none;
+  width: 44px;
+  background: var(--hdl-w6);
+  color: var(--hdl-ink);
+  box-shadow: inset 0 0 0 1px var(--border, rgb(0 0 0 / 0.14));
+  animation: hdl-meta 220ms var(--hdl-out) both;
+}
+
+.hdl-mute:hover,
+.hdl-more:hover {
+  background: var(--hdl-w12);
+}
+
+.hdl-mute span,
+.hdl-more span {
+  display: grid;
+  place-items: center;
+}
+
+.hdl-mute[data-muted] {
+  background: var(--hdl-ink);
+  color: var(--hdl-slab);
+  box-shadow: none;
+}
+
+.hdl-person[data-muted] .hdl-orb {
+  opacity: 0.45;
+}
+
+.hdl-go:active {
+  scale: 0.96;
+}
+
+.hdl-go:focus-visible {
+  outline: 2px solid var(--ring, #0a0a0a);
+  outline-offset: 2px;
+}
+
+.hdl-go[data-in] {
+  background: var(--destructive, #e5484d);
+  color: var(--destructive-foreground, #ffffff);
+  box-shadow: none;
+}
+
+.hdl-go[data-in]:hover {
+  background: color-mix(in srgb, var(--destructive, #e5484d) 88%, #000);
+}
+
+.hdl-go span {
+  animation: hdl-meta 220ms var(--hdl-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hdl-wave {
+    transition: none;
+  }
+
+  .hdl[data-live] .hdl-person[data-talking] .hdl-wave i {
+    animation: none;
+  }
+
+  .hdl-go span {
+    animation: none;
+  }
+}
+
+@keyframes hdl-meta {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hdl-wave {
+  from {
+    transform: scaleY(0.62);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
