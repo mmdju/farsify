@@ -1,10 +1,10 @@
 # Components
 
-**88 components** in 15 categories across 3 families. Each folder holds the component source, its CSS (if any), `meta.json` and a short guide.
+**89 components** in 15 categories across 3 families. Each folder holds the component source, its CSS (if any), `meta.json` and a short guide.
 
-## Controls & Actions (39)
+## Controls & Actions (40)
 
-### Fields & Pickers (8)
+### Fields & Pickers (9)
 
 | Component | ID |
 | --- | --- |
@@ -12,6 +12,7 @@
 | [Day Picker](day-picker/) | `day-picker` |
 | [Favicon Search](favicon-search/) | `favicon-search` |
 | [Input Switch](input-switch/) | `input-switch` |
+| [Label Input](label-input/) | `label-input` |
 | [OTP](otp/) | `otp` |
 | [Set Timer](set-timer/) | `set-timer` |
 | [Voice Note](voice-note/) | `voice-note` |

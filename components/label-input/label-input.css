@@ -1,0 +1,241 @@
+.lbi {
+  --lbi-ink: var(--foreground, #0a0a0a);
+  --lbi-slab: var(--card, #ffffff);
+  --lbi-muted: var(--muted-foreground, #525252);
+  --lbi-ink-4: color-mix(in srgb, var(--lbi-ink) 64%, var(--lbi-slab));
+  --lbi-edge: color-mix(in srgb, var(--lbi-ink) 40%, var(--lbi-slab));
+  --lbi-edge-strong: color-mix(in srgb, var(--lbi-ink) 52%, var(--lbi-slab));
+  --lbi-focus: var(--ring, #0a0a0a);
+  position: relative;
+  font-family: inherit;
+  display: grid;
+  place-items: center;
+  padding-top: 12px;
+}
+
+.lbi-box {
+  position: relative;
+  background: transparent;
+  cursor: text;
+}
+
+.lbi-ring {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+  transform: scaleX(-1);
+}
+
+.lbi-ring path {
+  fill: none;
+  stroke: var(--lbi-edge);
+  stroke-width: 1;
+  stroke-linecap: butt;
+  transition:
+    stroke 220ms ease,
+    stroke-width 220ms ease;
+}
+
+.lbi[data-focus="true"] .lbi-ring path {
+  stroke: var(--lbi-ink);
+  stroke-width: 1.5;
+}
+
+.lbi[data-filled="true"]:not([data-focus="true"]) .lbi-ring path {
+  stroke: var(--lbi-edge-strong);
+}
+
+.lbi-gap {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 0;
+  transition:
+    stroke 220ms ease,
+    stroke-width 220ms ease,
+    stroke-dashoffset 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lbi[data-up="true"] .lbi-gap {
+  stroke-dashoffset: -1;
+}
+
+.lbi-label {
+  position: absolute;
+  right: var(--lbi-x);
+  top: 50%;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  white-space: pre;
+  color: var(--lbi-ink-4);
+  transform-origin: right center;
+  transform: translateY(-50%);
+  transition:
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 220ms ease;
+  cursor: text;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.lbi[data-up="true"] .lbi-label {
+  transform: translateY(-50%) translateY(-26px) scale(0.78);
+  color: var(--lbi-muted);
+}
+
+.lbi[data-focus="true"] .lbi-label {
+  color: var(--lbi-ink);
+}
+
+.lbi-label span {
+  display: inline-block;
+}
+
+.lbi[data-focus="true"] .lbi-label span {
+  animation: lbi-hop 460ms cubic-bezier(0.3, 0.7, 0.3, 1) both;
+  animation-delay: calc(var(--i) * 24ms);
+}
+
+.lbi-field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0 var(--lbi-x);
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  font: inherit;
+  font-size: 16px;
+  letter-spacing: 0;
+  color: var(--lbi-ink);
+  outline: none;
+}
+
+.lbi-field[data-flip="1"] {
+  animation: lbi-flip-a 260ms ease-out;
+}
+
+.lbi-field[data-flip="0"] {
+  animation: lbi-flip-b 260ms ease-out;
+}
+
+.lbi-eye {
+  position: absolute;
+  inset-inline-end: 10px;
+  top: 50%;
+  width: 30px;
+  height: 30px;
+  margin-top: -15px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--lbi-ink-4);
+  cursor: pointer;
+  transition:
+    color 160ms ease,
+    scale 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lbi-eye:hover:not(:disabled) {
+  color: var(--lbi-ink);
+}
+
+.lbi-eye:focus-visible {
+  outline: 2px solid var(--lbi-focus);
+  outline-offset: 2px;
+}
+
+.lbi-eye:active:not(:disabled) {
+  scale: 0.96;
+}
+
+.lbi-eye:disabled {
+  cursor: not-allowed;
+}
+
+.lbi[data-disabled="true"] {
+  opacity: 0.55;
+}
+
+.lbi[data-disabled="true"] .lbi-box,
+.lbi[data-disabled="true"] .lbi-label {
+  cursor: default;
+}
+
+.lbi-eye svg {
+  grid-area: 1 / 1;
+  transition:
+    opacity 220ms ease,
+    scale 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 220ms ease;
+}
+
+.lbi-eye svg:last-child {
+  opacity: 0;
+  scale: 0.7;
+  filter: blur(2px);
+}
+
+.lbi-eye[data-show="true"] svg:first-child {
+  opacity: 0;
+  scale: 0.7;
+  filter: blur(2px);
+}
+
+.lbi-eye[data-show="true"] svg:last-child {
+  opacity: 1;
+  scale: 1;
+  filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lbi-ring path,
+  .lbi-gap,
+  .lbi-label {
+    transition-duration: 160ms;
+  }
+
+  .lbi-eye,
+  .lbi-eye svg {
+    transition-duration: 1ms;
+  }
+
+  .lbi-eye:active {
+    scale: 1;
+  }
+
+  .lbi[data-focus="true"] .lbi-label span,
+  .lbi-field {
+    animation: none;
+  }
+}
+
+@keyframes lbi-hop {
+  0% {
+    transform: translateY(0);
+  }
+  38% {
+    transform: translateY(-3px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes lbi-flip-a {
+  from {
+    filter: blur(3px);
+    opacity: 0.5;
+  }
+}
+
+@keyframes lbi-flip-b {
+  from {
+    filter: blur(3px);
+    opacity: 0.5;
+  }
+}

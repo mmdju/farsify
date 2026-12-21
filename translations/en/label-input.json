@@ -1,0 +1,44 @@
+{
+  "description": "A floating-label field whose label doubles as its placeholder until focus or text lifts it into a notch in the top edge, with a small hop, a darker outline and the top line parting from its middle; password fields add a blurred eye toggle and preview mode keeps a showcase field quiet on touch.",
+  "interactionType": "Click / Keyboard",
+  "interactionNotes": "Focusing the field or typing lifts the label from the middle of the box into the top-edge notch: the label scales around its start edge, its parts hop once in sequence, the outline thickens and switches to ink, and two short gap strokes retract from the middle outward to make room. Emptying the field and blurring lets the label settle back and the line close. In password mode the eye button swaps between Eye and EyeOff with a blur-and-scale crossfade and flips the input between masked and visible without taking focus from the field. Showcase mode keeps the input type text, masks a hidden password with text security, disables autofill hints and suppresses the on-screen keyboard on coarse pointers, while real use keeps the real types. Under prefers-reduced-motion the label hop and field blur animations are off and transitions shorten.",
+  "props": {
+    "type": "Which field the input is: `email`, `password` or `text`; it picks the input's HTML type, its default label and whether the reveal eye appears.",
+    "label": "Floating label shown inside the field and lifted into the top edge; defaults to the matching label for `type` (Email, Password or Text).",
+    "name": "Form field name; in showcase mode the input is named `search-preview` instead.",
+    "id": "Input id and the label's `htmlFor` target; generated when omitted.",
+    "value": "Controlled text value; without it the field keeps its own state.",
+    "defaultValue": "Starting text when uncontrolled; changing it after mount does not change the current value.",
+    "onChange": "Called with the field's next text on every keystroke.",
+    "onFocus": "Called when the field receives focus.",
+    "onBlur": "Called when the field loses focus.",
+    "onRevealChange": "Called when the eye button switches the password between masked and visible.",
+    "required": "Marks the input as required for form validation and assistive technology.",
+    "disabled": "Disables typing, focus and the eye button, and dims the field.",
+    "readOnly": "Makes the text read-only while keeping the field focusable and the label lifting.",
+    "autoComplete": "Autocompletion hint for real forms; showcase mode always forces `off` and adds ignore markers for password managers.",
+    "corner": "Field corner radius in pixels, clamped between 0 and 26 so half the height is a pill.",
+    "width": "Field width in pixels, clamped between 200 and 480; the height stays 52.",
+    "showcase": "Preview mode: keeps the field a plain text input, disables autofill hints, masks a password with text security, and suppresses the on-screen keyboard on coarse pointers.",
+    "showPasswordLabel": "Accessible label of the eye button while the password is masked.",
+    "hidePasswordLabel": "Accessible label of the eye button while the password is visible.",
+    "className": "Extra class for the root wrapper."
+  },
+  "tips": [
+    "Use `type=\"password\"` for a secret field: the label defaults to the matching password word, an eye button appears at the end side, and the input switches between masked and visible without losing focus.",
+    "Pass `label` to override the default text for the chosen type; labels with Persian or Arabic script are animated word by word so letters keep joining, while Latin labels hop letter by letter.",
+    "`corner` runs from 0 to 26 px — half the 52 px height is a pill — and `width` clamps between 200 and 480 px while height stays 52 px.",
+    "Without `value` the field keeps its own text from `defaultValue`; pass `value` and `onChange` to control it. Changing `type` clears the internal text and hides the password so an email is never left inside a password field.",
+    "Showcase mode is for previews and feeds: it keeps the input as `text`, masks a hidden password with `-webkit-text-security`, adds password-manager ignore attributes and suppresses the touch keyboard on coarse pointers; leave it off for real forms.",
+    "`disabled` dims the field and blocks typing, focus and the eye button; `readOnly` keeps focus and the lifted label but blocks edits; `required` sets the native validation attribute.",
+    "Set `autoComplete` for real forms (for example `current-password` or `email`); showcase mode always forces it off. `id` and `name` pass through to the input when you need external labels or form submission.",
+    "`onChange` receives the next string on every keystroke; `onFocus`, `onBlur` and `onRevealChange(shown)` let a parent follow interaction and password visibility.",
+    "The outline starts as a grey hairline, gets a step darker once filled and becomes full ink with a 1.5 px stroke on focus; the gap only opens once the label lifts, and the label is linked to the input with `htmlFor` while the SVG ring is hidden from assistive technology.",
+    "With `prefers-reduced-motion` the hop and blur reveal are disabled and transitions shorten; the eye button keeps a visible ring-token focus outline for keyboard use."
+  ],
+  "defaults": {
+    "label": "Email",
+    "showPasswordLabel": "Show password",
+    "hidePasswordLabel": "Hide password"
+  }
+}
