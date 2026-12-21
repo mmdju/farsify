@@ -1,0 +1,43 @@
+{
+  "description": "A context window meter card with a rolling usage figure, a stacked bar or a field of dots for five kinds of usage and the free room left, and a chip for each kind: pointing at or focusing a kind holds it while the rest fall back, and Compact folds the chat down with a ripple across the changed dots and bands.",
+  "interactionType": "Click / Hover / Keyboard",
+  "interactionNotes": "Compact shortens the chat band, swaps changed dots to their new kind with a ripple from the far end, rolls the figure to the new total and flips its pattern; pressing it again restores the chat and reverses the wave. Pointing at a bar segment, field dot or chip, or focusing a chip, holds that kind while the rest fade and the figure rolls to its share; clicking a chip also holds it on touch. The decorative bar and field are hidden from assistive technology, the figure exposes its current value through an aria-live text, and the action and chips are native buttons with visible focus rings. The field fits its fixed tracks and logical RTL order, numbers use Persian digits, and reduced motion makes the ripple, presses, scales and rolling figure instant.",
+  "props": {
+    "style": "Which layout the meter uses: `Bar` for one stacked bar with a faint tail for free room, or `Field` for a 20 by 10 grid of dots.",
+    "colour": "Whether the five kinds use the colour palette (`Colour`) or strengths of the ink (`Mono`).",
+    "values": "Token usage per kind in thousands (`sys`, `tools`, `files`, `chat`, `mem`), merged over the built-in defaults; negative or non-finite entries become 0.",
+    "window": "The context window in thousands, clamped to at least 1; it drives the room left, the `of` label and the dot and bar proportions.",
+    "compactChat": "The chat's usage in thousands after Compact, clamped between 0 and the chat's current value.",
+    "defaultCompact": "Whether the meter opens already compacted. Changing it after mount does not change the current state.",
+    "height": "Minimum card height in pixels, clamped to at least 240; the `Field` layout still grows to fit its dot grid.",
+    "radius": "Card corner radius in pixels, clamped to at least 0.",
+    "title": "Card heading.",
+    "compactLabel": "Label of the action button before compacting.",
+    "restoreLabel": "Label of the action button while compacted.",
+    "unitLabel": "Unit printed after the figure and the window total.",
+    "ofLabel": "Word placed before the window total while no kind is highlighted.",
+    "kindLabels": "Overrides for the five kind names shown in the chips and the figure.",
+    "ariaLabel": "Accessible name of the meter group.",
+    "onChange": "Called after Compact or the restore button is pressed, with the new `compact` flag, total `used`, `window` and per-kind `values`.",
+    "className": "Extra class for the root card."
+  },
+  "tips": [
+    "Pass `values` as an object in thousands such as `{ chat: 92.4, files: 38 }` to show your own usage; omitted kinds keep the built-in defaults and negative or non-finite numbers become 0.",
+    "Raise `window` for a larger model: the window total, the room tail and the dot field scale to it. If the values exceed the window, the room tail disappears and the dot field caps at 200 dots.",
+    "Use `compactChat` to set how small the chat gets after Compact; it is clamped to the chat's current value, so it never makes the chat grow.",
+    "`defaultCompact` starts the meter compacted; changing it after mount does not toggle the live state, so remount with a key or press the action button.",
+    "The card is 309 px wide and starts 300 px tall; `height` is a minimum clamped at 240 (Field grows to fit its grid) and `radius` clamps at 0.",
+    "Localize or reword with `title`, `compactLabel`, `restoreLabel`, `unitLabel`, `ofLabel`, `kindLabels` and `ariaLabel`; digits stay Persian and the layout stays RTL.",
+    "Call `onChange` to mirror the meter: it fires after Compact or restore with `{ compact, used, window, values }`, where `values` reflects the compacted chat while `compact` is true.",
+    "In `Field`, each dot is one 200th of the window (one thousand tokens at the default 200) and fills down each column from the right; in `Bar`, segment order is fixed by the uncompacted values so Compact never reshuffles them.",
+    "Pointing at a chip, bar segment or dot (or focusing a chip) holds that kind and fades the rest; clicking a chip also holds it on touch. With `prefers-reduced-motion`, the ripple, press, scales and rolling digits become instant."
+  ],
+  "defaults": {
+    "title": "Context",
+    "compactLabel": "Compact",
+    "restoreLabel": "Undo",
+    "unitLabel": "K",
+    "ofLabel": "of",
+    "ariaLabel": "Context control"
+  }
+}
