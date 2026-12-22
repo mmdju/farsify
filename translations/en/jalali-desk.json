@@ -1,0 +1,25 @@
+{
+  "description": "A Persian desk calendar with curling pages, a Saturday-first month picker and a seasonal ink landscape drawn in Canvas.",
+  "interactionType": "Drag / Click / Keyboard",
+  "interactionNotes": "Drag up for tomorrow or down for yesterday. A short pull returns to the current date. Open the month heading to browse without committing. Select a day to confirm or press Escape to cancel. The arrow buttons provide a tap alternative to dragging.",
+  "props": {
+    "value": "Controlled date as a Gregorian YYYY-MM-DD string. Update it from onChange.",
+    "defaultValue": "Initial uncontrolled date in the same format. Omit it to start on today.",
+    "onChange": "Receives a Gregorian YYYY-MM-DD string when the user chooses a different day.",
+    "timeZone": "IANA time zone used to determine today. Explicit dates keep their calendar day.",
+    "showGregorian": "Show the Gregorian equivalent below the selected Persian date.",
+    "animateLandscape": "Animate the ink landscape and seasonal transitions. Page turns remain interactive.",
+    "showSoundToggle": "Show the sound control when Web Audio is available. Sound starts muted.",
+    "showHint": "Show the short Persian interaction hint below the calendar.",
+    "className": "Additional classes for the outer element.",
+    "ariaLabel": "Accessible group name. The built-in label is in Persian."
+  },
+  "tips": [
+    "Keep date strings in Gregorian YYYY-MM-DD format even though the visible calendar is Persian.",
+    "Use a host font with Persian digits. The artwork and sound are generated locally.",
+    "Reduced motion disables page curls, tilt and weather effects. The month picker remains available."
+  ],
+  "defaults": {
+    "ariaLabel": "Persian calendar"
+  }
+}
