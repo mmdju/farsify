@@ -1,0 +1,245 @@
+@import "tailwindcss";
+
+@plugin "@tailwindcss/typography";
+
+/* Class-based dark mode (toggled on <html class="dark">) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Tailwind v4 defaults border color to currentColor.
+  Restore the v3 gray-200 default so bare `border` classes stay light.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, #e5e7eb);
+  }
+}
+
+@theme {
+  --color-primary: var(--color-neutral-700);
+  --color-secondary: var(--color-neutral-500);
+
+  --background-image-gradient-radial: radial-gradient(var(--tw-gradient-stops));
+  --background-image-gradient-conic: conic-gradient(
+    from 180deg at 50% 50%,
+    var(--tw-gradient-stops)
+  );
+}
+
+:root {
+  --neutral-500: var(--color-neutral-500);
+  --neutral-700: var(--color-neutral-700);
+
+  /*
+    Fonts: swap --font-fa to change the Persian typeface.
+    The Persian face is bundled locally; the free build ships Vazirmatn
+    (SIL OFL - see src/app/fonts/OFL.txt).
+  */
+  --font-fa: var(--font-persian);
+  --font-body: var(--font-persian);
+  --font-heading: var(--font-cal);
+}
+
+html[lang="fa"] {
+  --font-body: var(--font-fa);
+  --font-heading: var(--font-fa);
+}
+
+body {
+  font-family: var(--font-body);
+}
+
+/* Dark theme: flip the semantic primary/secondary tokens used across the UI */
+.dark {
+  --color-primary: var(--color-neutral-100);
+  --color-secondary: var(--color-neutral-400);
+}
+
+/* Persian body text: generous line height, no letter spacing. */
+html[lang="fa"] body {
+  line-height: 1.9;
+  letter-spacing: 0;
+}
+
+html[lang="fa"] body,
+html[lang="fa"] p,
+html[lang="fa"] li,
+html[lang="fa"] blockquote,
+html[lang="fa"] dd,
+html[lang="fa"] .prose,
+html[lang="fa"] .prose p,
+html[lang="fa"] .prose li {
+  line-height: 1.9;
+}
+
+html[lang="fa"] :where(p, li, a, span, button, input, textarea, label, h1, h2, h3, h4, h5, h6) {
+  letter-spacing: 0;
+}
+
+html[lang="fa"] .prose :where(h2, h3, h4) {
+  line-height: 1.6;
+}
+
+/* Inline code gets a soft pill instead of the default typography backticks. */
+.prose :where(code):not(:where(pre code))::before,
+.prose :where(code):not(:where(pre code))::after {
+  content: none;
+}
+
+/* Block code lives inside CodeWindow's own shell; keep the inline pill off it. */
+.prose pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-weight: inherit;
+  color: inherit;
+}
+
+/* Keep multi-line titles balanced and paragraphs free of orphans. */
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Visible keyboard focus everywhere. */
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-sky-500);
+  outline-offset: 2px;
+}
+
+/*
+  Entrance animation for content lists (products, blog cards, …).
+  Pure CSS on purpose: if the JS animation loop stalls (background tab,
+  slow hydration), fill-mode keeps the final visible state instead of
+  trapping content at opacity: 0. Direction mirrors in RTL.
+*/
+@keyframes fade-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fade-slide-in-rtl {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.anim-fade-slide {
+  animation: fade-slide-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html[dir="rtl"] .anim-fade-slide {
+  animation-name: fade-slide-in-rtl;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-fade-slide {
+    animation: none;
+  }
+}
+
+/*
+  Code is always LTR, even inside an RTL page — otherwise the Unicode
+  bidi algorithm reverses lines and connected punctuation scrambles.
+*/
+pre,
+code {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+}
+
+/* ---------------------------------------------------------------
+   Themed scrollbars.
+   One quiet, rounded pill for the app frame, the sidebar and any
+   overflow area (code blocks) — subtle on the light background and
+   inverted for the dark theme.
+   --------------------------------------------------------------- */
+:root {
+  --scrollbar-size: 10px;
+  --scrollbar-thumb: rgba(23, 23, 23, 0.18);
+  --scrollbar-thumb-hover: rgba(23, 23, 23, 0.36);
+}
+
+.dark {
+  --scrollbar-thumb: rgba(255, 255, 255, 0.16);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.32);
+}
+
+/*
+  Themed scrollbars — one quiet rounded pill that follows the theme.
+
+  Chrome/Safari use the ::-webkit-scrollbar renderer below. The standard
+  `scrollbar-*` properties must NOT coexist with it in Chromium: when they are
+  set, Chromium ignores ::-webkit-scrollbar and falls back to the native
+  Windows bar (square trough + up/down arrow buttons). So they are scoped to
+  browsers that don't know ::-webkit-scrollbar — i.e. Firefox.
+*/
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+}
+
+::-webkit-scrollbar {
+  width: var(--scrollbar-size);
+  height: var(--scrollbar-size);
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border: 2px solid transparent;
+  border-radius: 9999px;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+
+/*
+  Reserve the scrollbar lane on the main frame so the content never
+  jumps sideways when moving between a short page and a long one.
+*/
+.app-scroll {
+  scrollbar-gutter: stable;
+}
+
+/* Slim horizontal bar inside code blocks keeps the card untouched */
+.code-scroll {
+  scrollbar-gutter: stable;
+}

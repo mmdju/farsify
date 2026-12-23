@@ -1,0 +1,55 @@
+import { BlogLayout } from "@/components/BlogLayout";
+import { CodeWindow } from "@/components/CodeWindow";
+import { blogMetas } from "@/constants/blogs";
+
+export const meta = blogMetas["dark-mode-with-nextjs"].fa;
+
+export default (props) => <BlogLayout meta={meta} {...props} />;
+
+اگر تم تیره را بعد از بارگذاری صفحه با جاوااسکریپت فعال کنی، کاربر برای یک لحظه صفحه‌ی سفید می‌بیند و بعد رنگ‌ها عوض می‌شوند. این پرش کوچک روی صفحه‌های تیره آزاردهنده است. راه‌حل ساده است: انتخاب تم را ذخیره کن و پیش از اولین رنگ‌آمیزی روی `<html>` اعمال کن.
+
+## تم را روی ریشه‌ی صفحه نگه دار
+
+در Tailwind CSS حالت تیره را با کلاس `dark` روی `<html>` کنترل می‌کنیم. پس فقط کافی است بدانیم کاربر کدام حالت را انتخاب کرده و همان کلاس را زودتر از رندر اضافه یا حذف کنیم.
+
+<CodeWindow title="theme-script.js">
+
+```js
+(function () {
+  try {
+    var saved = localStorage.getItem("theme");
+    var isDark = saved === "dark";
+    document.documentElement.classList.toggle("dark", isDark);
+    document.documentElement.style.colorScheme = isDark ? "dark" : "light";
+  } catch (e) {}
+})();
+```
+
+</CodeWindow>
+
+این اسکریپت کوچک را داخل `<head>` و قبل از بدنه‌ی صفحه قرار بده. چون قبل از رسم اولین فریم اجرا می‌شود، صفحه از همان ابتدا با رنگ درست دیده می‌شود و خبری از پرش نیست.
+
+## دکمه‌ی تعویض را سمت کلاینت نگه دار
+
+خود دکمه در یک کامپوننت کلاینتی است. با هر کلیک، مقدار جدید را در `localStorage` و در صورت نیاز در cookie ذخیره کن و کلاس `dark` را روی ریشه عوض کن. اگر سایتت چند صفحه دارد، ذخیره‌کردن در cookie هم کمک می‌کند انتخاب کاربر در درخواست‌های بعدی هم دیده شود.
+
+```tsx
+function toggleTheme(current: "light" | "dark") {
+  const next = current === "dark" ? "light" : "dark";
+  localStorage.setItem("theme", next);
+  document.cookie = `theme=${next}; path=/; max-age=31536000; samesite=lax`;
+  document.documentElement.classList.toggle("dark", next === "dark");
+  document.documentElement.style.colorScheme = next;
+  return next;
+}
+```
+
+چون مقدار اولیه‌ی HTML با تم پیش‌فرض ساخته می‌شود، روی `<html>` ویژگی `suppressHydrationWarning` بگذار تا React به‌خاطر تفاوت کلاس `dark` هشدار ندهد.
+
+## چند نکته‌ی کوچک
+
+- در تم تیره از رنگ‌های ثابت مثل `text-neutral-100` استفاده کن، نه از `text-black` یا `text-white` که در یک تم خوانا نیستند.
+- رنگ پس‌زمینه و متن را در یک متغیر مشترک تعریف کن تا هر دو تم هم‌زمان درست بمانند.
+- اگر کاربر انتخاب نکرده است، می‌توانی به `prefers-color-scheme` نگاه کنی؛ ولی انتخاب دستی کاربر همیشه اولویت دارد.
+
+در نهایت مهم این است که منطق تم در یک جای مشخص باشد. وقتی یک اسکریپت کوچک در `<head>` و یک تابع برای تعویض داشته باشی، نگه‌داشتنش ساده می‌ماند.

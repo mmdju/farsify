@@ -1,0 +1,62 @@
+import { BlogLayout } from "@/components/BlogLayout";
+import { CodeWindow } from "@/components/CodeWindow";
+import { blogMetas } from "@/constants/blogs";
+
+export const meta = blogMetas["clean-code"].en;
+
+export default (props) => <BlogLayout meta={meta} {...props} />;
+
+Clean code is mostly a favor to your future self. When you come back to a file six months later to add one small feature, you shouldn't need ten minutes just to work out where the data comes from and where it goes.
+
+## Start with names
+
+A variable or function name should describe what it does, not just what type it holds. Compare `items` with `activeProjects`: precise names remove the need for most comments, so you can delete them.
+
+## One job per component
+
+A component that fetches server data, keeps a pile of local state and renders the whole page quickly becomes hard to change. Try to give each component one clear responsibility: either rendering a piece of UI or managing one workflow.
+
+When a file passes roughly 200 lines, it's usually a good sign that some parts want to move out. You don't need a full architecture on day one; split things when you see real repetition.
+
+## Keep state close to where it's used
+
+Move each piece of state down to the component that actually reads it. Global state is for values that several distant parts need, not for every small flag like whether a menu is open.
+
+<CodeWindow title="UserCard.tsx">
+
+```tsx
+type UserCardProps = {
+  name: string;
+  role: string;
+  isOnline: boolean;
+};
+
+export function UserCard({ name, role, isOnline }: UserCardProps) {
+  return (
+    <article className="rounded-xl border p-4">
+      <div className="flex items-center gap-3">
+        <span
+          aria-hidden="true"
+          className={
+            isOnline
+              ? "h-2.5 w-2.5 rounded-full bg-emerald-500"
+              : "h-2.5 w-2.5 rounded-full bg-neutral-400"
+          }
+        />
+        <div>
+          <h3 className="font-semibold">{name}</h3>
+          <p className="text-sm text-neutral-500">{role}</p>
+        </div>
+      </div>
+    </article>
+  );
+}
+```
+
+</CodeWindow>
+
+This component only renders what its props give it and makes no extra decisions. If you later need to show online status somewhere else, the logic can move without touching the look of the card.
+
+## A simple test
+
+Before you hand off a change, ask yourself: "Could a new teammate read this file tomorrow without asking me questions?" If the answer is yes, the code is probably clean enough.

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img">
+  <defs>
+    <linearGradient id="b1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#164e63"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#b1)"/>
+  <circle cx="1020" cy="120" r="180" fill="#38bdf8" opacity=".12"/>
+  <circle cx="160" cy="540" r="220" fill="#22d3ee" opacity=".1"/>
+  <rect x="180" y="120" width="840" height="390" rx="24" fill="#0b1220" stroke="#334155" stroke-width="3"/>
+  <rect x="180" y="120" width="840" height="58" rx="24" fill="#1e293b"/>
+  <circle cx="224" cy="149" r="9" fill="#f87171"/>
+  <circle cx="254" cy="149" r="9" fill="#fbbf24"/>
+  <circle cx="284" cy="149" r="9" fill="#34d399"/>
+  <g font-family="Consolas, monospace" font-size="26">
+    <text x="230" y="235" fill="#64748b">01</text>
+    <text x="290" y="235" fill="#7dd3fc">export function</text>
+    <text x="512" y="235" fill="#fde68a">Card</text>
+    <text x="580" y="235" fill="#e2e8f0">({ title }) {</text>
+    <text x="230" y="287" fill="#64748b">02</text>
+    <text x="290" y="287" fill="#f472b6">return</text>
+    <text x="376" y="287" fill="#e2e8f0">&lt;article&gt;</text>
+    <text x="230" y="339" fill="#64748b">03</text>
+    <text x="290" y="339" fill="#e2e8f0">&lt;h2&gt;{title}&lt;/h2&gt;</text>
+    <text x="230" y="391" fill="#64748b">04</text>
+    <text x="290" y="391" fill="#e2e8f0">&lt;/article&gt;;</text>
+    <text x="230" y="443" fill="#64748b">05</text>
+    <text x="290" y="443" fill="#e2e8f0">}</text>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="تصویر نمادین بهرام کیانی">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#0ea5e9"/>
+    </linearGradient>
+  </defs>
+  <rect width="160" height="160" rx="80" fill="url(#bg)"/>
+  <circle cx="80" cy="62" r="29" fill="#f1c7a5"/>
+  <path d="M50 56c2-20 14-32 30-32s28 12 30 32c-8-10-17-14-30-14s-22 4-30 14z" fill="#1f2937"/>
+  <path d="M34 160c3-37 22-56 46-56s43 19 46 56z" fill="url(#shirt)"/>
+  <path d="M68 104c4 8 20 8 24 0l-4 16H72z" fill="#e2e8f0" opacity=".9"/>
+</svg>

@@ -1,0 +1,55 @@
+import { BlogLayout } from "@/components/BlogLayout";
+import { CodeWindow } from "@/components/CodeWindow";
+import { blogMetas } from "@/constants/blogs";
+
+export const meta = blogMetas["dark-mode-with-nextjs"].en;
+
+export default (props) => <BlogLayout meta={meta} {...props} />;
+
+If you turn on dark mode with JavaScript after the page loads, the user sees a white page for a moment and then the colors change. That small flash is annoying on dark screens. The fix is straightforward: save the choice and apply it on `<html>` before the first paint.
+
+## Keep the theme on the root element
+
+With Tailwind CSS we control dark mode with a `dark` class on `<html>`. All we need is to know what the user picked and add or remove that class early enough.
+
+<CodeWindow title="theme-script.js">
+
+```js
+(function () {
+  try {
+    var saved = localStorage.getItem("theme");
+    var isDark = saved === "dark";
+    document.documentElement.classList.toggle("dark", isDark);
+    document.documentElement.style.colorScheme = isDark ? "dark" : "light";
+  } catch (e) {}
+})();
+```
+
+</CodeWindow>
+
+Place this small script inside `<head>`, before the page body. It runs before the first frame is painted, so the page appears with the right colors from the start with no flash.
+
+## Keep the toggle on the client
+
+The button itself lives in a client component. On each click, store the new value in `localStorage` (and a cookie if the site has several pages), toggle the `dark` class on the root element and update `colorScheme`. Saving a cookie also helps later requests see the same choice.
+
+```tsx
+function toggleTheme(current: "light" | "dark") {
+  const next = current === "dark" ? "light" : "dark";
+  localStorage.setItem("theme", next);
+  document.cookie = `theme=${next}; path=/; max-age=31536000; samesite=lax`;
+  document.documentElement.classList.toggle("dark", next === "dark");
+  document.documentElement.style.colorScheme = next;
+  return next;
+}
+```
+
+Because the initial HTML uses the default theme, add `suppressHydrationWarning` to `<html>` so React doesn't warn about the `dark` class difference.
+
+## A few small notes
+
+- In dark mode use semantic colors such as `text-neutral-100`, not hard-coded black or white that only work in one theme.
+- Define background and text colors as shared variables so both themes stay readable.
+- If the user hasn't chosen anything, you can check `prefers-color-scheme`; an explicit user choice should always win.
+
+The main thing is to keep theme logic in one place. One tiny script in `<head>` and one function for toggling keeps it easy to maintain.

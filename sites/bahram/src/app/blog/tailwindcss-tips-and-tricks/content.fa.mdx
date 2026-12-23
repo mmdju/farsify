@@ -1,0 +1,53 @@
+import { BlogLayout } from "@/components/BlogLayout";
+import { CodeWindow } from "@/components/CodeWindow";
+import { blogMetas } from "@/constants/blogs";
+
+export const meta = blogMetas["tailwindcss-tips-and-tricks"].fa;
+
+export default (props) => <BlogLayout meta={meta} {...props} />;
+
+Tailwind CSS وقتی مرتب استفاده شود، سرعت کار را بالا می‌برد و لازم نیست برای هر تغییر کوچک بین چند فایل جابه‌جا شوی. چند عادت ساده کمک می‌کند پروژه با گذشت زمان شلوغ نشود.
+
+## از خواص منطقی استفاده کن
+
+اگر سایت فارسی یا دوطرفه داری، به‌جای `ml-4` و `mr-4` از `ms-4` و `me-4` استفاده کن؛ به‌جای `left-0` و `right-0` هم `start-0` و `end-0`. این کلاس‌ها با تغییر جهت صفحه خودشان آینه می‌شوند و لازم نیست برای RTL کلاس جدا بنویسی. برای گوشه‌ها هم `rounded-s-lg` و `rounded-e-lg` همین کار را می‌کنند.
+
+<CodeWindow title="ProjectCard.tsx">
+
+```tsx
+export function ProjectCard({ title, summary }) {
+  return (
+    <article className="rounded-s-xl rounded-e-xl border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-900">
+      <div className="flex items-start gap-4">
+        <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-sky-500" />
+        <div className="min-w-0 flex-1 text-start">
+          <h3 className="font-semibold text-neutral-900 dark:text-neutral-100">
+            {title}
+          </h3>
+          <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
+            {summary}
+          </p>
+        </div>
+      </div>
+    </article>
+  );
+}
+```
+
+</CodeWindow>
+
+## اول موبایل، بعد صفحه‌های بزرگ‌تر
+
+کلاس‌های پایه را برای عرض کوچک بنویس و بعد با `sm`، `md` و `lg` تغییر بده. این روش جلوی درگیری با کلاس‌های اضافه را می‌گیرد و مطمئن می‌شوی در عرض ۳۶۰ پیکسل هم چیزی از کادر بیرون نمی‌زند.
+
+## کامپوننت بساز، ولی نه زودهنگام
+
+اگر یک ترکیب کلاس فقط یک بار استفاده شده، همان‌جا بگذارش. وقتی همان الگو برای بار دوم یا سوم تکرار شد، وقت ساختن کامپوننت یا یک متغیر مشترک است. جداسازی زودهنگام معمولاً کار را سخت‌تر می‌کند، نه راحت‌تر.
+
+## رنگ‌ها را معنایی نگه دار
+
+به‌جای تکرار `text-neutral-700 dark:text-neutral-100` در همه‌جا، دو یا سه متغیر معنایی برای متن اصلی، متن فرعی و پس‌زمینه تعریف کن. بعداً اگر خواستی تم را کمی تغییر بدهی، فقط یک جا را عوض می‌کنی و همه‌ی صفحه‌ها درست می‌مانند.
+
+## از مقدارهای دلخواه کم استفاده کن
+
+کلاس‌های با کروشه مثل `w-[213px]` گاهی لازم‌اند، ولی اگر زیاد شوند نشان می‌دهند مقیاس فاصله‌ها درست انتخاب نشده است. تا جای ممکن از مقیاس پیش‌فرض استفاده کن تا طراحی در همه‌ی صفحه‌ها یکدست بماند.

@@ -1,0 +1,53 @@
+import { BlogLayout } from "@/components/BlogLayout";
+import { CodeWindow } from "@/components/CodeWindow";
+import { blogMetas } from "@/constants/blogs";
+
+export const meta = blogMetas["tailwindcss-tips-and-tricks"].en;
+
+export default (props) => <BlogLayout meta={meta} {...props} />;
+
+Tailwind CSS speeds up your work when it's used with a bit of order. You don't need to jump between files for every small tweak, and a few simple habits keep a project from getting messy over time.
+
+## Use logical properties
+
+If your site is right-to-left or bilingual, reach for `ms-4` and `me-4` instead of `ml-4` and `mr-4`, and `start-0` and `end-0` instead of `left-0` and `right-0`. These classes mirror automatically when the page direction changes, so you don't need separate RTL overrides. The same goes for corner radii with `rounded-s-lg` and `rounded-e-lg`.
+
+<CodeWindow title="ProjectCard.tsx">
+
+```tsx
+export function ProjectCard({ title, summary }) {
+  return (
+    <article className="rounded-s-xl rounded-e-xl border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-900">
+      <div className="flex items-start gap-4">
+        <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-sky-500" />
+        <div className="min-w-0 flex-1 text-start">
+          <h3 className="font-semibold text-neutral-900 dark:text-neutral-100">
+            {title}
+          </h3>
+          <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
+            {summary}
+          </p>
+        </div>
+      </div>
+    </article>
+  );
+}
+```
+
+</CodeWindow>
+
+## Mobile first, then wider screens
+
+Write the base classes for small widths and adjust with `sm`, `md` and `lg` on larger screens. This avoids piling up overrides and helps make sure nothing overflows at 360px.
+
+## Extract components, but not too early
+
+If a set of classes appears once, leave it inline. When the same pattern shows up a second or third time, turn it into a component or a shared variable. Early extraction usually makes things harder, not easier.
+
+## Keep colors semantic
+
+Instead of repeating `text-neutral-700 dark:text-neutral-100` everywhere, define two or three semantic tokens for main text, secondary text and background. If you later tweak the theme, you change one place and every screen stays consistent.
+
+## Go easy on arbitrary values
+
+Arbitrary classes like `w-[213px]` are useful sometimes, but if they show up everywhere, your spacing scale probably isn't doing its job. Stick to the default scale where you can so the design stays consistent across pages.
