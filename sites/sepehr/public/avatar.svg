@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="تصویر پروفایل">
+  <rect width="800" height="800" fill="#E9E3D7" />
+  <circle cx="400" cy="390" r="305" fill="#DED6C7" />
+
+  <!-- shoulders -->
+  <path d="M140 800c8-128 92-208 192-226l68 62 68-62c100 18 184 98 192 226H140Z" fill="#2E332D" />
+  <path d="M330 574l70 62 70-62-28-14-42 38-42-38-28 14Z" fill="#EFE9DC" />
+
+  <!-- neck -->
+  <path d="M345 486h110v112c0 34-24 56-55 56s-55-22-55-56V486Z" fill="#C68F6B" />
+  <path d="M345 532c34 30 76 30 110 0v58c-30 28-80 28-110 0v-58Z" fill="#B57E5C" opacity=".45" />
+
+  <!-- ears -->
+  <ellipse cx="266" cy="402" rx="24" ry="36" fill="#C68F6B" />
+  <ellipse cx="534" cy="402" rx="24" ry="36" fill="#C68F6B" />
+
+  <!-- face -->
+  <path d="M400 202c100 0 154 78 154 180 0 112-66 194-154 194s-154-82-154-194c0-102 54-180 154-180Z" fill="#D3A07B" />
+
+  <!-- hair -->
+  <path d="M244 382c-10-112 48-196 156-196s166 84 156 196c-6-56-18-86-40-102-22 18-56 32-116 32s-94-14-116-32c-22 16-34 46-40 102Z" fill="#26211E" />
+  <path d="M262 322c10-58 58-108 138-108 52 0 92 22 118 58-30-18-74-28-118-28-58 0-108 24-138 78Z" fill="#332C28" />
+  <path d="M268 350c-4 24-6 48-4 70l14-6c-4-22-2-46 2-68l-12 4Zm264 0c4 24 6 48 4 70l-14-6c4-22 2-46-2-68l12 4Z" fill="#26211E" />
+
+  <!-- brows -->
+  <rect x="306" y="346" width="62" height="11" rx="5.5" fill="#332A25" transform="rotate(-4 306 346)" />
+  <rect x="432" y="346" width="62" height="11" rx="5.5" fill="#332A25" transform="rotate(4 432 346)" />
+
+  <!-- eyes -->
+  <ellipse cx="342" cy="386" rx="9" ry="7" fill="#201A17" />
+  <ellipse cx="458" cy="386" rx="9" ry="7" fill="#201A17" />
+
+  <!-- nose -->
+  <path d="M401 386l-10 58c7 6 16 7 25 3" fill="none" stroke="#A97455" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- beard + moustache -->
+  <path d="M258 414c5 99 64 172 142 172s137-73 142-172c-12 76-52 118-142 118s-130-42-142-118Z" fill="#3A2F29" />
+  <path d="M366 462c12-8 24-12 34-12s22 4 34 12c-10 9-21 13-34 13s-24-4-34-13Z" fill="#3A2F29" />
+
+  <!-- mouth -->
+  <path d="M378 492c14 8 30 8 44 0" fill="none" stroke="#7E4A38" stroke-width="7" stroke-linecap="round" />
+
+  <!-- collar detail -->
+  <path d="M292 666c30-20 68-32 108-32s78 12 108 32" fill="none" stroke="#454B42" stroke-width="6" stroke-linecap="round" opacity=".7" />
+</svg>

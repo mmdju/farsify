@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>سپهر نیکزاد — مهندس طراحی و توسعه‌دهندهٔ فرانت‌اند</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta
+      name="description"
+      content="پورتفولیوی سپهر نیکزاد؛ طراحی و توسعهٔ رابط‌های وب با تمرکز بر سادگی، تایپوگرافی فارسی و جزئیات."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fa_IR" />
+    <meta property="og:site_name" content="سپهر نیکزاد" />
+    <meta
+      property="og:title"
+      content="سپهر نیکزاد — مهندس طراحی و توسعه‌دهندهٔ فرانت‌اند"
+    />
+    <meta
+      property="og:description"
+      content="پورتفولیوی سپهر نیکزاد؛ طراحی و توسعهٔ رابط‌های وب با تمرکز بر سادگی، تایپوگرافی فارسی و جزئیات."
+    />
+    <meta property="og:image" content="/og.png" />
+    <meta property="og:url" content="https://sepehr-site.pages.dev/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="سپهر نیکزاد — مهندس طراحی و توسعه‌دهندهٔ فرانت‌اند" />
+    <meta
+      name="twitter:description"
+      content="پورتفولیوی سپهر نیکزاد؛ طراحی و توسعهٔ رابط‌های وب با تمرکز بر سادگی، تایپوگرافی فارسی و جزئیات."
+    />
+    <meta name="twitter:image" content="/og.png" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://sepehr-site.pages.dev/" />
+    <style>
+      /* the saved theme decides the page colour before the CSS bundle arrives */
+      html {
+        background-color: #f5f5f5;
+      }
+      html.dark {
+        background-color: #0a0a0a;
+      }
+    </style>
+    <meta name="theme-color" content="#f5f5f5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+    <link
+      rel="preload"
+      href="/fonts/persian-vf.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script>
+      // apply the saved theme before the first paint to avoid a flash
+      (function () {
+        try {
+          var stored = localStorage.getItem("sepehr-portfolio-theme");
+          var dark =
+            stored === "dark" ||
+            (stored !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.classList.toggle("dark", dark);
+          document.documentElement.style.colorScheme = dark ? "dark" : "light";
+        } catch (error) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
