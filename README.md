@@ -9,12 +9,14 @@
 Every one is a source file you copy into your project and own from then on — plus a CSS file when the component needs one.
 No package of our own to install, no build step, no link back to this site.
 
+The repository also ships four complete Persian websites under [`sites/`](sites/README.md), licensed under MIT with Attribution.
+
 [![License](https://img.shields.io/badge/license-FCL%201.0-0b0b0b?style=flat-square)](LICENSE.md)
 [![Components](https://img.shields.io/badge/components-94-0b0b0b?style=flat-square)](components/README.md)
 [![React](https://img.shields.io/badge/React-19-0b0b0b?style=flat-square&logo=react&logoColor=white)](https://react.dev)
 [![Live](https://img.shields.io/badge/live%20previews-farsifyui.ir-0b0b0b?style=flat-square)](https://farsifyui.ir)
 
-[Live previews](https://farsifyui.ir) · [Component index](components/README.md) · [Contributing](CONTRIBUTING.md) · [License](LICENSE.md)
+[Live previews](https://farsifyui.ir) · [Component index](components/README.md) · [Premade sites](sites/README.md) · [Contributing](CONTRIBUTING.md) · [License](LICENSE.md)
 
 </div>
 
@@ -87,6 +89,21 @@ npx shadcn@latest add @farsify/magnet
 
 > **Demo images:** a few components (galleries, photo cards) need pictures. The site uses its own photos; this repository ships none. Each affected component's README lists the default paths, so you can point them at your own images or pass them in as props.
 
+## Premade sites
+
+Four complete Persian, RTL websites live under [`sites/`](sites/README.md): a personal
+site and blog, a product engineer's site, a minimal portfolio and a single-page
+landing page, built with Next.js or Vite and React 19. Each folder is a standalone app
+with its own README, package file and license; it is not a shadcn component and does
+not install through the registry. The same archives are available from
+[farsifyui.ir/market](https://farsifyui.ir/market).
+
+Premade sites use **MIT with Attribution**, separate from the components' FCL v1.0.
+You may use, modify and redistribute them, including in commercial or closed-source
+projects, as long as the copyright notice and license travel with the source and every
+website built from them keeps a visible credit to Farsify linking to
+https://farsifyui.ir in its footer. The full terms are in each `sites/<slug>/LICENSE`.
+
 ## Repository layout
 
 ```
@@ -98,10 +115,16 @@ components/
     meta.json          machine-readable metadata: category, props, dependencies, tips
     README.md          install command, usage example, props table
 translations/en/       English copy used to generate the pages above
+sites/
+  README.md            index of the premade sites
+  <slug>/              one standalone site source, MIT with Attribution
 assets/readme/         images used by this file
 ```
 
 The component code is generated from the site repository; the English copy in `translations/en/` is maintained here and is the source for the generated READMEs and `meta.json` files. What you see here is exactly what `shadcn add` gives you. Documentation is in English; the live site is in Persian. The components keep Persian labels as their defaults (the library is RTL-first), and the props tables show an English equivalent for reference — pass your own strings through props whenever you need another language.
+
+The folders under `sites/` are generated from the same source repository as the live
+sites; edit the source there, not in this generated copy.
 
 ## Contributing
 
@@ -110,3 +133,5 @@ New components, fixes and bug reports are all welcome. Read [`CONTRIBUTING.md`](
 ## License
 
 [Farsify Components License (FCL) v1.0](LICENSE.md). Free for personal, educational and commercial use. You can build and sell products with the components, closed-source or not, without credit in the final product. When a copy of the source travels with a product, keep the copyright notice and a copy of the license with it. Selling or redistributing the components themselves — alone, as a kit, or through a marketplace — is not allowed. The Farsify name, logo and the documentation images in `assets/readme/` are not licensed for reuse in other projects.
+
+The premade sites under [`sites/`](sites/README.md) use a different license: **MIT with Attribution**. Each `sites/<slug>/LICENSE` carries the full text. In short, you may use, modify and redistribute a site, including commercially, provided the copyright notice and license are included with the source and every website built from it keeps a visible credit to Farsify linking to https://farsifyui.ir in its footer. The credit must not be removed, hidden or made illegible.

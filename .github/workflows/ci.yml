@@ -23,4 +23,4 @@ jobs:
       # check.mjs reads the source as text; this step makes sure every file is
       # valid TSX before a broken component reaches the site build.
       - name: Parse every TSX
-        run: npx --yes esbuild@0.25.0 $(find components -name '*.tsx') --loader:.tsx=tsx --outdir=/tmp/farsify-parse --log-level=warning
+        run: npx --yes esbuild@0.25.0 $(find components sites -name '*.tsx') --loader:.tsx=tsx --outdir=/tmp/farsify-parse --log-level=warning

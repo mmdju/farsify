@@ -4,8 +4,10 @@ Thanks for being here. This repository is the home of the Farsify component sour
 
 ## What this repository is
 
-- **Is:** each component's source file (plus its CSS when needed), metadata (`meta.json`) and a short component guide.
+- **Is:** each component's source file (plus its CSS when needed), metadata (`meta.json`) and a short component guide; and the four complete websites under `sites/`.
 - **Is not:** the website, its shell, brand fonts, demo images or internal tooling. Components depend on none of those.
+
+The folders under `sites/` are standalone premade websites, generated from the site repository and licensed under MIT with Attribution rather than FCL. They are not components and are not edited here by hand; see [`sites/README.md`](sites/README.md).
 
 ## Before you start
 

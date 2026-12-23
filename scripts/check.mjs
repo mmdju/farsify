@@ -617,6 +617,93 @@ for (const file of ["LICENSE.md", "CONTRIBUTING.md"]) {
   if (!existsSync(path.join(ROOT, file))) fail(`${file} is missing.`);
 }
 
+/* Premade sites */
+const SITES = path.join(ROOT, "sites");
+let siteDirs = [];
+if (!existsSync(SITES)) {
+  fail("sites/ is missing.");
+} else {
+  siteDirs = readdirSync(SITES, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort();
+  if (siteDirs.length === 0) fail("sites/ has no site folders.");
+  const BANNED_PATHS = new Set([
+    "node_modules",
+    ".next",
+    "out",
+    "dist",
+    "dist-ssr",
+    ".wrangler",
+    ".git",
+    "screenshots",
+  ]);
+  for (const slug of siteDirs) {
+    const dir = path.join(SITES, slug);
+    for (const file of ["LICENSE", "README.md", "package.json"]) {
+      if (!existsSync(path.join(dir, file))) {
+        fail(`sites/${slug}: ${file} is missing.`);
+      }
+    }
+    const licenseFile = path.join(dir, "LICENSE");
+    if (existsSync(licenseFile)) {
+      const license = read(licenseFile);
+      if (
+        !license.includes("MIT License with Attribution") ||
+        !license.includes("https://farsifyui.ir")
+      ) {
+        fail(`sites/${slug}: LICENSE is not the MIT + Attribution text.`);
+      }
+    }
+    const pkgFile = path.join(dir, "package.json");
+    if (existsSync(pkgFile)) {
+      try {
+        const pkg = JSON.parse(read(pkgFile));
+        if (pkg.license !== "SEE LICENSE IN LICENSE") {
+          fail(`sites/${slug}: package.json license must be "SEE LICENSE IN LICENSE".`);
+        }
+      } catch {
+        fail(`sites/${slug}: package.json is not valid JSON.`);
+      }
+    }
+    const siteFilesList = walk(dir);
+    for (const file of siteFilesList) {
+      const rel = path.relative(dir, file).split(path.sep);
+      const badFolder = rel.find((part) => BANNED_PATHS.has(part));
+      if (badFolder) {
+        fail(`sites/${slug}: generated or private folder "${badFolder}" is committed.`);
+      }
+      const base = path.basename(file);
+      if (base === "tsconfig.tsbuildinfo" || base.startsWith(".env")) {
+        fail(`sites/${slug}: generated or private file "${base}" is committed.`);
+      }
+    }
+    const sourceFiles = siteFilesList.filter((file) =>
+      /\.(tsx?|jsx?|html)$/.test(file),
+    );
+    const hasCredit = sourceFiles.some((file) =>
+      read(file).includes("https://farsifyui.ir"),
+    );
+    if (!hasCredit) {
+      fail(`sites/${slug}: no footer credit link to https://farsifyui.ir.`);
+    }
+  }
+  const sitesIndex = path.join(SITES, "README.md");
+  if (!existsSync(sitesIndex)) {
+    fail("sites/README.md is missing.");
+  } else {
+    const index = read(sitesIndex);
+    const listed = new Set(
+      [...index.matchAll(/\]\(([a-z0-9-]+)\/\)/g)].map((match) => match[1]),
+    );
+    const missing = siteDirs.filter((slug) => !listed.has(slug));
+    const unknown = [...listed].filter((slug) => !siteDirs.includes(slug));
+    if (missing.length) fail(`sites/README.md: missing ${missing.join(", ")}.`);
+    if (unknown.length) fail(`sites/README.md: unknown ${unknown.join(", ")}.`);
+    englishOnly("sites/README.md", index);
+  }
+}
+
 /* Template files must be English too */
 for (const file of walk(path.join(ROOT, ".github"))) {
   if (!/\.(md|yml|yaml)$/.test(file)) continue;
@@ -640,5 +727,5 @@ if (problems.length) {
   process.exit(1);
 }
 console.log(
-  `\u2713 All good — ${total} components in ${CATEGORIES.length} categories, ${files} files.`,
+  `\u2713 All good — ${total} components in ${CATEGORIES.length} categories, ${siteDirs.length} sites, ${files} component files.`,
 );
