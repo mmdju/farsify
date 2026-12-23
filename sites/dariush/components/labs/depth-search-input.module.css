@@ -1,0 +1,136 @@
+/* The depth search input, in both themes. */
+.stage {
+  pointer-events: none;
+  background: #f2f2f2;
+  place-items: center;
+  padding: 24px;
+  display: grid;
+  position: absolute;
+  inset: 0;
+}
+.field {
+  pointer-events: auto;
+  --text-inset: 48px;
+  width: min(100%, 352px);
+  position: relative;
+}
+.field[data-caret="true"] {
+  --text-inset: 28px;
+}
+.measure {
+  visibility: hidden;
+  white-space: pre;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.morph {
+  color: #aaa;
+  pointer-events: none;
+  width: 26px;
+  height: 28px;
+  position: absolute;
+  top: 0;
+  left: -12.5px;
+}
+.hidden {
+  opacity: 0;
+}
+.blink {
+  animation: 1.1s step-end 0.55s infinite caret-blink;
+}
+:global(.dark) .stage {
+  background: var(--muted);
+}
+:global(.dark) .morph {
+  color: var(--muted-foreground);
+}
+.input.input {
+  border-radius: var(--radius-xl);
+  color: #777;
+  background: linear-gradient(#fff 0%, #fbfbfb 52%, #f8f8f8 100%);
+  border: 1px solid #fff;
+  width: 100%;
+  height: 56px;
+  font-size: 17px;
+  line-height: 28px;
+  box-shadow:
+    inset 0 1px 2px #fff,
+    inset 0 -2px 4px #d2d2d229,
+    0 1px 1px #fffffff2,
+    0 4px 8px #0000000f,
+    0 14px 22px #00000008;
+}
+.input.input:focus-within {
+  border-color: #fff;
+  box-shadow:
+    inset 0 1px 2px #fff,
+    inset 0 -2px 4px #d2d2d229,
+    0 1px 1px #fffffff2,
+    0 4px 8px #0000000f,
+    0 14px 22px #00000008,
+    0 0 0 3px #64646417;
+}
+:global(.dark) .input.input {
+  border-color: var(--border);
+  background: linear-gradient(180deg, var(--card) 0%, color-mix(in oklab, var(--card) 84%, var(--muted)) 100%);
+  color: var(--foreground);
+  box-shadow:
+    inset 0 1px 2px color-mix(in oklab, var(--foreground) 8%, transparent),
+    inset 0 -2px 4px color-mix(in oklab, var(--background) 24%, transparent),
+    0 1px 1px color-mix(in oklab, var(--foreground) 5%, transparent),
+    0 4px 8px color-mix(in oklab, var(--background) 28%, transparent),
+    0 14px 22px color-mix(in oklab, var(--background) 22%, transparent);
+}
+:global(.dark) .input.input:focus-within {
+  border-color: var(--border);
+  box-shadow:
+    inset 0 1px 2px color-mix(in oklab, var(--foreground) 8%, transparent),
+    inset 0 -2px 4px color-mix(in oklab, var(--background) 24%, transparent),
+    0 1px 1px color-mix(in oklab, var(--foreground) 5%, transparent),
+    0 4px 8px color-mix(in oklab, var(--background) 28%, transparent),
+    0 14px 22px color-mix(in oklab, var(--background) 22%, transparent),
+    0 0 0 3px color-mix(in oklab, var(--ring) 28%, transparent);
+}
+.input > div:first-child {
+  left: 0;
+  right: 16px;
+}
+.input > div:first-child > div {
+  left: var(--text-inset);
+  transition: left 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.input > input {
+  padding: 13px 16px 13px var(--text-inset);
+  transition: padding-left 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.input > input::placeholder {
+  color: #aaa;
+  opacity: 1;
+}
+:global(.dark) .input > input::placeholder {
+  color: var(--muted-foreground);
+}
+.field[data-caret="true"] .input > input::placeholder {
+  color: transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  .input.input,
+  .input > div:first-child > div,
+  .input > input {
+    transition: none;
+  }
+  .blink {
+    animation: none;
+  }
+}
+@keyframes caret-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  99% {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "title": "Creating Product Launch Videos with Remotion",
+  "slug": "creating-product-launch-videos-with-remotion",
+  "kind": "fragments",
+  "sections": [
+    {
+      "id": "start-with-references",
+      "title": "Start with references"
+    },
+    {
+      "id": "write-the-story",
+      "title": "Write the story"
+    },
+    {
+      "id": "build-the-storyboard",
+      "title": "Build the storyboard"
+    },
+    {
+      "id": "make-a-system",
+      "title": "Make a system"
+    },
+    {
+      "id": "animate-the-cut",
+      "title": "Animate the cut"
+    },
+    {
+      "id": "finish-the-film",
+      "title": "Finish the film"
+    },
+    {
+      "id": "resources",
+      "title": "Resources"
+    }
+  ],
+  "cover": "/images/sanad-preview.webp"
+}

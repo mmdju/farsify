@@ -1,0 +1,36 @@
+{
+  "title": "Testing Expo apps with Maestro",
+  "slug": "testing-expo-apps-with-maestro",
+  "kind": "fragments",
+  "sections": [
+    {
+      "id": "the-job-to-be-done",
+      "title": "The job to be done"
+    },
+    {
+      "id": "where-maestro-fits",
+      "title": "Where Maestro fits"
+    },
+    {
+      "id": "start-with-one-path",
+      "title": "Start with one path"
+    },
+    {
+      "id": "write-a-flow",
+      "title": "Write a flow"
+    },
+    {
+      "id": "keep-flows-reliable",
+      "title": "Keep flows reliable"
+    },
+    {
+      "id": "run-it-in-ci",
+      "title": "Run it in CI"
+    },
+    {
+      "id": "resources",
+      "title": "Resources"
+    }
+  ],
+  "cover": "/images/maestro-show-1.webp"
+}

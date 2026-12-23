@@ -1,0 +1,44 @@
+{
+  "title": "Self-Hosting Next.js on a VPS",
+  "slug": "self-hosting-nextjs-on-a-vps",
+  "kind": "fragments",
+  "sections": [
+    {
+      "id": "choose-the-shape",
+      "title": "Choose the shape"
+    },
+    {
+      "id": "prepare-the-server",
+      "title": "Prepare the server"
+    },
+    {
+      "id": "build-for-production",
+      "title": "Build for production"
+    },
+    {
+      "id": "run-next-reliably",
+      "title": "Run Next reliably"
+    },
+    {
+      "id": "put-nginx-in-front",
+      "title": "Put Nginx in front"
+    },
+    {
+      "id": "release-without-surprises",
+      "title": "Release without surprises"
+    },
+    {
+      "id": "keep-it-healthy",
+      "title": "Keep it healthy"
+    },
+    {
+      "id": "know-when-to-scale",
+      "title": "Know when to scale"
+    },
+    {
+      "id": "resources",
+      "title": "Resources"
+    }
+  ],
+  "cover": "/images/vps-cover.webp"
+}

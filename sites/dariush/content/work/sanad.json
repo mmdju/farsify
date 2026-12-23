@@ -1,0 +1,48 @@
+{
+  "title": "Sanad",
+  "slug": "sanad",
+  "kind": "work",
+  "sections": [
+    {
+      "id": "about",
+      "title": "Why I built Sanad"
+    },
+    {
+      "id": "problem",
+      "title": "The contract workflow gap"
+    },
+    {
+      "id": "highlight-templates",
+      "title": "Start with a template"
+    },
+    {
+      "id": "highlight-signing",
+      "title": "From draft to signature"
+    },
+    {
+      "id": "planning",
+      "title": "Choose what to build"
+    },
+    {
+      "id": "execution",
+      "title": "Build the whole workflow"
+    },
+    {
+      "id": "testing",
+      "title": "Test the real journey"
+    },
+    {
+      "id": "landing-page",
+      "title": "Explain the product"
+    },
+    {
+      "id": "branding",
+      "title": "Create a trusted identity"
+    },
+    {
+      "id": "reflection",
+      "title": "What the launch taught me"
+    }
+  ],
+  "cover": "/images/sanad-mark.svg"
+}

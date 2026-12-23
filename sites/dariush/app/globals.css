@@ -1,0 +1,346 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-invert: var(--invert);
+  --color-invert-foreground: var(--invert-foreground);
+  --color-text-editor-slate: var(--text-editor-slate);
+  --color-text-editor-blue: var(--text-editor-blue);
+  --color-text-editor-violet: var(--text-editor-violet);
+  --color-text-editor-pink: var(--text-editor-pink);
+  --color-text-editor-red: var(--text-editor-red);
+  --color-text-editor-ink: var(--text-editor-ink);
+  --color-spectrum-peach: var(--spectrum-peach);
+  --color-spectrum-violet: var(--spectrum-violet);
+  --font-sans: var(--font-geist);
+  --font-fa: var(--font-persian);
+  --font-mono: var(--font-mono);
+  --font-serif: var(--font-fraunces);
+  --font-caveat: var(--font-caveat);
+  --font-space: var(--font-space-grotesk);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --background: #fbfbfb;
+  --foreground: #09090b;
+  --card: #ffffff;
+  --card-foreground: #09090b;
+  --popover: #ffffff;
+  --popover-foreground: #09090b;
+  --primary: #18181b;
+  --primary-foreground: #fafafa;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #18181b;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717b;
+  --accent: #f4f4f5;
+  --accent-foreground: #18181b;
+  --destructive: #e40014;
+  --border: #e4e4e7;
+  --input: #e4e4e7;
+  --ring: #9f9fa9;
+  --chart-1: #d4d4d8;
+  --chart-2: #71717b;
+  --chart-3: #52525c;
+  --chart-4: #3f3f46;
+  --chart-5: #27272a;
+  --text-editor-slate: #4f7189;
+  --text-editor-blue: #2563eb;
+  --text-editor-violet: #7c3aed;
+  --text-editor-pink: #db2777;
+  --text-editor-red: #dc2626;
+  --text-editor-ink: #111827;
+  --radius: 0.625rem;
+  --scrollbar-thumb: #d4d4d8;
+  --scrollbar-thumb-hover: #a1a1aa;
+  --sidebar: #fafafa;
+  --sidebar-foreground: #09090b;
+  --sidebar-primary: #18181b;
+  --sidebar-primary-foreground: #fafafa;
+  --sidebar-accent: #f4f4f5;
+  --sidebar-accent-foreground: #18181b;
+  --sidebar-border: #e4e4e7;
+  --sidebar-ring: #9f9fa9;
+  --destructive-foreground: #9f0712;
+  --success: #00bb7f;
+  --success-foreground: #004e3b;
+  --info: #8d54ff;
+  --info-foreground: #4d179a;
+  --warning: #edb200;
+  --warning-foreground: #733e0a;
+  --invert: #18181b;
+  --invert-foreground: #fafafa;
+  --spectrum-peach: #ffc9aa;
+  --spectrum-violet: #966fff;
+  --icon-core-bottom: #141414;
+  --icon-core-mid: #303030;
+  --icon-core-top: #686868;
+  --icon-glass-bottom: #777777;
+  --icon-glass-mid: #bcbcbc;
+  --icon-glass-top: #f2f2f2;
+  --metrics-blue-glow-a: #e5e4f3;
+  --metrics-blue-glow-b: #d8d7ef;
+  --metrics-blue-glow-c: #c3c1e8;
+  --metrics-blue-tooltip-bottom: #282466;
+  --metrics-control-bg: #f9faf8;
+  --metrics-control-border: #c9ccca;
+  --metrics-control-fg: #181a19;
+  --metrics-control-hover: #ffffff;
+  --metrics-control-muted: #737775;
+  --metrics-control-well: #e7e9e7;
+  --metrics-green-glow-a: #e1eee3;
+  --metrics-green-glow-b: #d0e8d5;
+  --metrics-green-glow-c: #b6ddbf;
+  --metrics-green-tooltip-bottom: #123d20;
+  --metrics-platform-body-bottom: #707475;
+  --metrics-platform-body-top: #adb1b1;
+  --metrics-platform-deck-bottom: #202324;
+  --metrics-platform-deck-outline: #5d6262;
+  --metrics-platform-deck-top: #343839;
+  --metrics-platform-inner-outline: #838787;
+  --metrics-platform-inner: #4a4e4f;
+  --metrics-platform-lip-highlight: #c3c6c5;
+  --metrics-platform-lower-edge: #545859;
+  --metrics-platform-outline: #f1f2f1;
+  --metrics-platform-rim-bottom: #777b7b;
+  --metrics-platform-rim-mid: #a1a5a4;
+  --metrics-platform-rim-top: #d4d6d5;
+  --metrics-platform-top-highlight: #ffffff;
+  --metrics-radial: #ffffff;
+  --metrics-rose-glow-a: #f5e1e7;
+  --metrics-rose-glow-b: #efcbd6;
+  --metrics-rose-glow-c: #e8aabe;
+  --metrics-rose-tooltip-bottom: #59152a;
+  --metrics-scene-bg: #eceeeb;
+  --metrics-scene-fg: #171918;
+  --metrics-yellow-glow-a: #f2ecd9;
+  --metrics-yellow-glow-b: #eadfb8;
+  --metrics-yellow-glow-c: #dfca8a;
+  --metrics-yellow-tooltip-bottom: #514011;
+  --roller-ease: linear(
+    0,
+    0.035 4%,
+    0.15 10%,
+    0.39 18%,
+    0.69 28%,
+    0.92 38%,
+    1.045 48%,
+    1.065 56%,
+    1.037 68%,
+    1.008 82%,
+    1
+  );
+}
+
+.dark {
+  --background: #1a1a1a;
+  --foreground: #fafafa;
+  --card: #18181b;
+  --card-foreground: #fafafa;
+  --popover: #18181b;
+  --popover-foreground: #fafafa;
+  --primary: #e4e4e7;
+  --primary-foreground: #18181b;
+  --secondary: #27272a;
+  --secondary-foreground: #fafafa;
+  --muted: #27272a;
+  --muted-foreground: #9f9fa9;
+  --accent: #27272a;
+  --accent-foreground: #fafafa;
+  --destructive: #ff6568;
+  --border: #ffffff1a;
+  --input: #ffffff26;
+  --ring: #71717b;
+  --chart-1: #d4d4d8;
+  --chart-2: #71717b;
+  --chart-3: #52525c;
+  --chart-4: #3f3f46;
+  --chart-5: #27272a;
+  --text-editor-slate: #4f7189;
+  --text-editor-blue: #2563eb;
+  --text-editor-violet: #7c3aed;
+  --text-editor-pink: #db2777;
+  --text-editor-red: #dc2626;
+  --text-editor-ink: #111827;
+  --sidebar: #18181b;
+  --sidebar-foreground: #fafafa;
+  --sidebar-primary: #1447e6;
+  --sidebar-primary-foreground: #fafafa;
+  --sidebar-accent: #27272a;
+  --sidebar-accent-foreground: #fafafa;
+  --sidebar-border: #ffffff1a;
+  --sidebar-ring: #71717b;
+  --destructive-foreground: #e40014;
+  --success: #00bb7f;
+  --success-foreground: #009767;
+  --info: #8d54ff;
+  --info-foreground: #7f22fe;
+  --warning: #edb200;
+  --warning-foreground: #cd8900;
+  --invert: #3f3f46;
+  --invert-foreground: #fafafa;
+  --scrollbar-thumb: #3f3f46;
+  --scrollbar-thumb-hover: #52525b;
+  --icon-core-bottom: #222222;
+  --icon-core-mid: #414141;
+  --icon-core-top: #797979;
+  --icon-glass-bottom: #646464;
+  --icon-glass-mid: #a5a5a5;
+  --icon-glass-top: #dedede;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background-color: var(--scrollbar-thumb);
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-thumb-hover);
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-geist), Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  html[lang="fa"] body {
+    font-family: var(--font-persian), var(--font-geist), Arial, sans-serif;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--foreground) 14%, transparent);
+  }
+}
+
+/* Persian mode: the Persian face for mono-labelled text, Geist Mono stays for code.
+   Unlayered on purpose so these win over Tailwind's utilities layer. */
+html[lang="fa"] .font-mono {
+  font-family: var(--font-persian), var(--font-mono), monospace;
+}
+html[lang="fa"] [data-slot="code-block"],
+html[lang="fa"] [data-slot="code-block"] *,
+html[lang="fa"] pre,
+html[lang="fa"] code {
+  font-family: var(--font-mono), monospace;
+}
+
+@utility geist-portfolio-type {
+  font-feature-settings: "ss08" 1, "ss05" 1;
+}
+
+@utility scroll-fade-x {
+  --_scroll-fade-size-s: var(--scroll-fade-s-size, var(--scroll-fade-size, min(12%, calc(var(--spacing) * 10))));
+  --_scroll-fade-size-e: var(--scroll-fade-e-size, var(--scroll-fade-size, min(12%, calc(var(--spacing) * 10))));
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--scroll-fade-s, 0px),
+    #000 calc(100% - var(--scroll-fade-e, 0px)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--scroll-fade-s, 0px),
+    #000 calc(100% - var(--scroll-fade-e, 0px)),
+    transparent 100%
+  );
+}
+
+@utility shimmer {
+  --_spread: var(--shimmer-spread, calc(3ch + 40px));
+  --_base: currentColor;
+  --_highlight: var(--shimmer-color, oklch(from currentColor l c h / calc(alpha * 0.2)));
+  background-image: linear-gradient(
+    calc(90deg + var(--shimmer-angle, 20deg)),
+    var(--_base) calc(50% - var(--_spread)),
+    color-mix(in oklch, var(--_highlight), var(--_base) 50%) 50%,
+    var(--_base) calc(50% + var(--_spread))
+  );
+  background-repeat: no-repeat;
+  background-size: calc(200% + var(--_spread) * 2) 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: tw-shimmer var(--shimmer-duration, 2s) linear infinite;
+}
+
+@keyframes tw-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Lab page view transitions */
+::view-transition-group(.lab-preview) {
+  animation-duration: 0.36s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-old(.lab-preview) {
+  mix-blend-mode: normal;
+  animation-duration: 0.16s;
+}
+::view-transition-new(.lab-preview) {
+  mix-blend-mode: normal;
+  animation-duration: 0.16s;
+}

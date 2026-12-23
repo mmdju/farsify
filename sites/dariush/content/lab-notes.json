@@ -1,0 +1,172 @@
+{
+  "character-facial-animation": {
+    "hint": "Move your pointer over the character, then click to change its mood",
+    "notes": [
+      {
+        "term": "Expression",
+        "description": "Click or tap the character to move through a set of distinct moods."
+      },
+      {
+        "term": "Gaze",
+        "description": "On pointer devices, the eyes and body gently follow the cursor; touch input keeps the pose stable."
+      },
+      {
+        "term": "Motion",
+        "description": "Blinking and expression changes adapt to the system reduced-motion preference."
+      }
+    ]
+  },
+  "glass-buttons": {
+    "hint": "Choose Pay or Request, then press Escape to close",
+    "notes": [
+      {
+        "term": "States",
+        "description": "Choose Pay or Request to reveal the next set of actions, then use Close to return."
+      },
+      {
+        "term": "Keyboard",
+        "description": "The buttons keep native keyboard behavior, and Escape closes the active state and returns focus."
+      },
+      {
+        "term": "Material",
+        "description": "A shared glass silhouette stretches between actions while its contents move into place."
+      }
+    ]
+  },
+  "glass-carousel": {
+    "hint": "Drag horizontally or focus the carousel",
+    "notes": [
+      {
+        "term": "Interaction",
+        "description": "Drag to browse, or focus the carousel and use the arrow keys. A gentle drift keeps the strip moving when you leave it alone."
+      },
+      {
+        "term": "Material",
+        "description": "Each orb grows as it reaches the center. A canvas layer traces the glass edge, while the artwork stays crisp underneath."
+      },
+      {
+        "term": "Details",
+        "description": "The loop wraps continuously, pointer release adds a little inertia, and reduced-motion preferences pause the automatic movement."
+      }
+    ]
+  },
+  "glass-stack-picker": {
+    "hint": "Drag vertically, scroll, or use ↑ / ↓ to choose a check",
+    "notes": [
+      {
+        "term": "Interaction",
+        "description": "Drag the stack vertically, scroll, or use the arrow keys to move between checks."
+      },
+      {
+        "term": "Depth",
+        "description": "Cards rise and settle with spring motion. Perspective, blur, and the stack a layered glass feel."
+      },
+      {
+        "term": "Selection",
+        "description": "The wheel loops continuously while keeping the current check available to assistive as a selectable option."
+      }
+    ]
+  },
+  "glass-timer-button": {
+    "hint": "Start, pause, resume, or stop the timer",
+    "notes": [
+      {
+        "term": "Control",
+        "description": "Start the timer, pause and resume it with the primary button, or stop it while paused."
+      },
+      {
+        "term": "Progress",
+        "description": "The time and circular progress indicator update as the countdown runs."
+      },
+      {
+        "term": "Motion",
+        "description": "The controls rearrange between states and honor reduced motion preferences."
+      }
+    ]
+  },
+  "hydration-timeline": {
+    "hint": "Choose a day, then open its report",
+    "notes": [
+      {
+        "term": "Day selector",
+        "description": "Drag the date dock or use its controls to move between days."
+      },
+      {
+        "term": "Report",
+        "description": "Open the selected day to see its hydration report, then close it to return to the timeline."
+      },
+      {
+        "term": "Feedback",
+        "description": "The dock and report use coordinated motion and subtle selection cues."
+      }
+    ]
+  },
+  "roller-stepper": {
+    "hint": "Use the arrows or focus the quantity and press ↑ / ↓",
+    "notes": [
+      {
+        "term": "Control",
+        "description": "Use the arrow buttons or focus the quantity and press Up or Down to change the value."
+      },
+      {
+        "term": "Range",
+        "description": "The quantity stays between one and ten. Home and End jump to either limit."
+      },
+      {
+        "term": "Motion",
+        "description": "The numeral reel and side ribs travel together, with transitions disabled for reduced motion."
+      }
+    ]
+  },
+  "saas-metrics-3d": {
+    "hint": "Select the product control to see the next dataset",
+    "notes": [
+      {
+        "term": "Datasets",
+        "description": "Use the product control to cycle through Slack, Notion, and Figma metrics."
+      },
+      {
+        "term": "Depth",
+        "description": "Layered bars and a platform give each metric a sense of depth without hiding its value."
+      },
+      {
+        "term": "Motion",
+        "description": "The bars and values settle into their new positions as the selected product changes."
+      }
+    ]
+  },
+  "search-input": {
+    "hint": "Focus the field and try typing",
+    "notes": [
+      {
+        "term": "Focus",
+        "description": "The magnifying glass shifts into a caret as the field receives focus and typing begins."
+      },
+      {
+        "term": "Feedback",
+        "description": "Typing uses the input’s particle treatment while keeping a standard text field underneath."
+      },
+      {
+        "term": "Access",
+        "description": "The field retains native text editing, focus, and screen-reader labeling behavior."
+      }
+    ]
+  },
+  "soft-icons": {
+    "hint": "Click or tap an icon to see its alternate state",
+    "notes": [
+      {
+        "term": "Morphs",
+        "description": "Each icon shifts into a related state, from play to pause and lock to unlock."
+      },
+      {
+        "term": "Input",
+        "description": "Every icon is a button. Click, tap, or focus one and press Enter or Space to toggle it."
+      },
+      {
+        "term": "Motion",
+        "description": "Path transitions share a spring feel, with reduced-motion preferences respected."
+      }
+    ]
+  }
+}
