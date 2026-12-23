@@ -1,0 +1,31 @@
+/* Shared button primitives. Sizing is set per context (header, hero, sections, sheet). */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-btn);
+  text-decoration: none;
+  white-space: nowrap;
+  line-height: 1.4;
+  font-family: var(--font-display);
+  border: 0;
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+
+.ghost {
+  background: transparent;
+  color: var(--ink);
+  border: calc(1 * var(--u)) solid var(--hairline);
+}
+.ghost:hover {
+  background: rgb(var(--rgb-white) / 10%);
+}
+
+.solid {
+  background: var(--solid);
+  color: var(--ink-dark);
+}
+.solid:hover {
+  background: var(--solid-hover);
+}

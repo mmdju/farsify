@@ -1,0 +1,107 @@
+/* Below-the-fold sections: shared layout, typography and section-level buttons. */
+
+.sections {
+  position: relative;
+  background: var(--page-bg);
+  color: var(--ink);
+}
+
+.sec {
+  position: relative;
+  padding: 96px 24px;
+  border-top: 0;
+}
+
+.sec--ambient {
+  background: var(--page-bg);
+}
+
+.sec--pricing {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.sec-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.sec-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--pricing-scrim);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.wrap {
+  position: relative;
+  z-index: 2;
+  width: min(984px, 100%);
+  margin: 0 auto;
+}
+
+.kicker {
+  margin: 0 0 10px;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: rgb(var(--rgb-white) / 55%);
+}
+
+.sec-title {
+  margin: 0;
+  max-width: 19ch;
+  font-family: var(--font-display);
+  font-size: clamp(29px, 3.2vw, 41px);
+  font-weight: 580;
+  line-height: 1.34;
+  letter-spacing: 0;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+.sec-sub {
+  margin: 14px 0 0;
+  max-width: 56ch;
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.9;
+  letter-spacing: 0;
+  text-wrap: balance;
+  color: var(--ink-sub);
+}
+
+.sections .btn {
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 540;
+  line-height: 1.4;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+
+.sections .ghost {
+  border: 1px solid rgb(var(--rgb-white) / 32%);
+}
+.sections .ghost:hover {
+  border-color: rgb(var(--rgb-white) / 78%);
+  background: rgb(var(--rgb-white) / 8%);
+}
+
+@media (max-width: 720px) {
+  .sec { padding: 64px 20px; }
+  .sec-title { font-size: 28px; }
+  .sec-sub { font-size: 15px; }
+}

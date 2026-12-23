@@ -1,0 +1,108 @@
+/* Footer row — sits in its own dark band after <main>, as a top-level
+   contentinfo landmark. */
+
+.foot-band {
+  position: relative;
+  z-index: 1;
+  background: var(--page-bg);
+  padding: 0 24px 64px;
+}
+.foot-band .wrap {
+  width: min(984px, 100%);
+}
+
+.foot {
+  margin-top: 16px;
+  padding-top: 24px;
+  border-top: 1px solid rgb(var(--rgb-white) / 10%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--ink-sub);
+}
+
+.foot-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 32px;
+  color: rgb(var(--rgb-white) / 82%);
+  text-decoration: none;
+  font-weight: 520;
+}
+.foot-brand span {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+.foot-brand svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.foot-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.foot-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 4px;
+  color: rgb(var(--rgb-white) / 64%);
+  text-decoration: none;
+  transition: color .18s ease;
+}
+.foot-links a:hover {
+  color: var(--ink);
+}
+.foot-copy {
+  font-variant-numeric: tabular-nums;
+}
+.foot-copy a {
+  color: rgb(var(--rgb-white) / 68%);
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--rgb-white) / 24%);
+  text-underline-offset: 3px;
+  transition: color .18s ease;
+}
+.foot-copy a:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 720px) {
+  .foot-band {
+    padding: 0 20px 56px;
+  }
+  .foot {
+    margin-top: 28px;
+    padding-top: 20px;
+  }
+}
+
+@media (max-width: 560px) {
+  .foot {
+    justify-content: space-between;
+    row-gap: 8px;
+  }
+  .foot-brand {
+    min-height: 44px;
+  }
+  .foot-links {
+    gap: 8px;
+  }
+  .foot-links a {
+    min-height: 44px;
+  }
+  .foot-copy {
+    flex-basis: 100%;
+    margin-top: 6px;
+    text-align: center;
+  }
+}

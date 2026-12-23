@@ -1,0 +1,215 @@
+/* Header: floating bar with brand, primary links, actions and the mobile menu sheet.
+   Laid out with logical properties so it reads right-to-left on the Persian page. */
+
+.bar {
+  position: absolute;
+  left: calc(50% - 495.5 * var(--u));
+  top: calc(7.5 * var(--u));
+  width: calc(983.5 * var(--u));
+  height: max(36px, calc(36.2 * var(--u)));
+  z-index: 3;
+}
+
+.brand {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  gap: max(8px, calc(9 * var(--u)));
+  color: var(--ink-mark);
+  text-decoration: none;
+}
+.brand svg {
+  width: max(22px, calc(22 * var(--u)));
+  height: max(22px, calc(22 * var(--u)));
+  display: block;
+  flex-shrink: 0;
+}
+.brand span {
+  font-family: var(--font-display);
+  font-size: max(17px, calc(18 * var(--u)));
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+/* Centred nav cluster; its order mirrors automatically in RTL. */
+.links {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: max(16px, calc(24 * var(--u)));
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 2px;
+  font-family: var(--font-body);
+  font-size: max(12.5px, calc(13 * var(--u)));
+  font-weight: 480;
+  letter-spacing: 0;
+  line-height: 1.5;
+  color: var(--ink-nav);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color .18s ease;
+}
+.links a:hover {
+  color: var(--ink);
+}
+
+.actions {
+  position: absolute;
+  inset-inline-end: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: max(6px, calc(7.8 * var(--u)));
+}
+
+.bar .btn {
+  height: max(36px, calc(36.2 * var(--u)));
+  padding: 0 max(14px, calc(14 * var(--u)));
+  font-size: max(13px, calc(12.6 * var(--u)));
+  font-weight: 520;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.bar .solid {
+  padding: 0 max(15px, calc(15 * var(--u)));
+  font-size: max(13px, calc(12.8 * var(--u)));
+  font-weight: 560;
+}
+
+.menu {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid rgb(var(--rgb-white) / 35%);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  padding: 0;
+  transition: background-color .18s ease;
+}
+.menu:hover {
+  background: rgb(var(--rgb-white) / 10%);
+}
+.menu svg {
+  width: 20px;
+  height: 14px;
+  display: block;
+}
+
+/* Mobile dropdown sheet — opens from the inline-end edge (left in RTL). */
+.sheet {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  inset-inline-end: 0;
+  min-width: 232px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 84px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px;
+  border-radius: 14px;
+  background: rgb(var(--rgb-panel-menu) / 94%);
+  border: 1px solid rgb(var(--rgb-white) / 15%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 18px 44px rgb(var(--rgb-black) / 55%);
+}
+.sheet a:not(.btn) {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: var(--ink-nav);
+  font-size: 15px;
+  font-weight: 470;
+  line-height: 1.7;
+  letter-spacing: 0;
+  text-decoration: none;
+  transition: background-color .18s ease, color .18s ease;
+}
+.sheet a:not(.btn):hover,
+.sheet a:not(.btn):focus-visible {
+  background: rgb(var(--rgb-white) / 8%);
+  color: var(--ink);
+}
+.bar .sheet .solid {
+  display: flex;
+  width: 100%;
+  height: 44px;
+  margin-top: 8px;
+  font-size: 14.5px;
+  font-weight: 540;
+  letter-spacing: 0;
+  color: var(--ink-dark);
+}
+
+/* Compact bar (tablet + phone): brand right, free-plan button + menu left */
+@media (max-width: 1023px) {
+  .bar {
+    left: 16px;
+    right: 16px;
+    top: 10px;
+    width: auto;
+    height: 44px;
+  }
+  .brand {
+    min-height: 44px;
+    gap: 9px;
+  }
+  .brand svg {
+    width: 26px;
+    height: 26px;
+  }
+  .brand span {
+    font-size: 18px;
+  }
+  .links,
+  .actions > .solid {
+    display: none;
+  }
+  .actions {
+    gap: 8px;
+  }
+  .bar .btn {
+    height: 44px;
+    padding: 0 16px;
+    font-size: 13.5px;
+  }
+  .bar .ghost {
+    border-width: 1px;
+  }
+  .menu {
+    display: inline-flex;
+  }
+  .bar[data-open="true"] .sheet {
+    display: block;
+  }
+}
+
+@media (max-width: 360px) {
+  .bar {
+    left: 12px;
+    right: 12px;
+  }
+  .bar .btn {
+    padding: 0 13px;
+    font-size: 13px;
+  }
+}

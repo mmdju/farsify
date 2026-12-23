@@ -1,0 +1,210 @@
+/* Design tokens + base element styles.
+   Every color in the UI is defined here once; components read these custom
+   properties instead of hard-coding color values.
+   --u is the hero's responsive unit: 1/1563 of the viewport width, capped by height. */
+
+:root {
+  color-scheme: dark;
+
+  /* Scale + radius */
+  --u: max(min(calc(100vw / 1563), calc(100vh / 460)), 0.80px);
+  --r-btn: max(10px, calc(10 * var(--u)));
+
+  /* Raw palette (RGB channels so alpha blends stay token-driven) */
+  --rgb-white: 255 255 255;
+  --rgb-black: 0 0 0;
+  --rgb-violet: 108 60 214;
+  --rgb-indigo: 74 38 158;
+  --rgb-mint: 98 218 182;
+  --rgb-teal: 52 144 124;
+  --rgb-panel: 10 10 14;
+  --rgb-panel-strong: 18 18 24;
+  --rgb-panel-menu: 18 18 20;
+  --rgb-popover: 12 12 18;
+
+  /* Surfaces */
+  --page-bg: #000000;
+  --solid: #ffffff;
+  --solid-hover: #e9e9ea;
+  --glass-bg: rgb(var(--rgb-white) / 12%);
+  --glass-line: rgb(var(--rgb-white) / 15%);
+  --hairline: rgb(var(--rgb-white) / 98%);
+
+  /* Text + semantic colors */
+  --ink: #ffffff;
+  --ink-mark: rgb(var(--rgb-white) / 98%);
+  --ink-nav: rgb(var(--rgb-white) / 91%);
+  --ink-sub: rgb(var(--rgb-white) / 56%);
+  --ink-pill: rgb(var(--rgb-white) / 88%);
+  --ink-dark: #000000;
+  --success: #9be7d0;
+  --danger: #ffb4b4;
+  --focus-ring: #9b8cff;
+  --accent: #9db4ff;
+  --link-on-dark: #cdd6ff;
+
+  /* Celestial targets illustration */
+  --target-kepler: #9b8cff;
+  --target-kepler-halo: rgb(155 140 255 / 38%);
+  --target-europa: #7ee7c7;
+  --target-europa-halo: rgb(126 231 199 / 38%);
+  --target-titan: #ffffff;
+  --target-titan-halo: rgb(255 255 255 / 34%);
+  --sky-ring-outer: rgb(var(--rgb-white) / 16%);
+  --sky-ring: rgb(var(--rgb-white) / 55%);
+  --sky-disc-fill: rgb(var(--rgb-white) / 8%);
+  --sky-disc-stroke: rgb(var(--rgb-white) / 85%);
+
+  /* Gallery canvas */
+  --arc-accent: #9db4ff;
+  --arc-caption: rgb(var(--rgb-white) / 68%);
+  --arc-placeholder: 14 12 24;
+
+  /* Section atmosphere */
+  --hero-glow:
+    radial-gradient(36% 78% at 14% 100%, rgb(var(--rgb-violet) / 34%) 0%, rgb(var(--rgb-indigo) / 14%) 52%, transparent 86%),
+    radial-gradient(38% 76% at 50% 100%, rgb(var(--rgb-mint) / 18%) 0%, rgb(var(--rgb-teal) / 8%) 54%, transparent 86%),
+    radial-gradient(36% 78% at 86% 100%, rgb(var(--rgb-violet) / 34%) 0%, rgb(var(--rgb-indigo) / 14%) 52%, transparent 86%),
+    linear-gradient(to bottom, rgb(var(--rgb-black) / 0%) 0%, rgb(5 4 12 / 36%) 44%, rgb(8 6 18 / 82%) 82%, #070511 100%);
+  --hero-mobile-scrim: linear-gradient(
+    to bottom,
+    transparent 30%,
+    rgb(var(--rgb-black) / 42%) 58%,
+    rgb(var(--rgb-black) / 80%) 82%,
+    rgb(var(--rgb-black) / 45%) 94%,
+    transparent 100%
+  );
+  --hero-wide-veil: linear-gradient(
+    to bottom,
+    rgb(var(--rgb-black) / 82%) 0%,
+    rgb(var(--rgb-black) / 72%) 55%,
+    rgb(var(--rgb-black) / 18%) 100%
+  );
+  --arc-section-bg:
+    radial-gradient(36% 240px at 14% 0%, rgb(108 60 214 / 28%) 0%, rgb(70 36 152 / 11%) 52%, transparent 88%),
+    radial-gradient(38% 230px at 50% 0%, rgb(98 218 182 / 15%) 0%, rgb(48 132 114 / 6%) 54%, transparent 86%),
+    radial-gradient(36% 240px at 86% 0%, rgb(112 60 218 / 28%) 0%, rgb(70 36 152 / 11%) 52%, transparent 88%),
+    linear-gradient(to bottom, #070511 0%, #05040c 120px, #000000 320px);
+  --pricing-scrim: linear-gradient(
+    to bottom,
+    #000000 0%,
+    rgb(var(--rgb-black) / 46%) 36%,
+    rgb(var(--rgb-black) / 62%) 78%,
+    rgb(var(--rgb-black) / 86%) 100%
+  );
+  --sky-stage-fade: linear-gradient(to top, rgb(var(--rgb-black) / 42%) 0%, transparent 40%);
+
+  /* Type stacks — Inter first keeps Latin glyphs and symbols consistent; Persian
+     glyphs fall through to the self-hosted Persian face. */
+  --font-display: "Inter", "Persian", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-body: "Inter", "Persian", "Helvetica Neue", Arial, system-ui, sans-serif;
+}
+@supports (height: 100dvh) {
+  :root {
+    --u: max(min(calc(100vw / 1563), calc(100dvh / 460)), 0.80px);
+  }
+}
+@supports not (width: max(1px, 1vw)) {
+  :root {
+    --u: calc(100vw / 1563);
+  }
+}
+
+@media (max-width: 1023px) {
+  :root { --u: max(0.80px, calc(100vw / 900)); }
+}
+@media (max-width: 1023px) and (max-height: 520px) {
+  :root { --u: max(0.80px, min(calc(100vw / 900), calc(100vh / 470))); }
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+  background: var(--page-bg);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+html,
+body { min-height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--ink);
+  overflow-x: hidden;
+  overflow-y: auto;
+  font-family: var(--font-body);
+  font-optical-sizing: none;
+  font-feature-settings: "kern" 1, "calt" 1;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: rgb(var(--rgb-white) / 8%);
+  text-rendering: geometricPrecision;
+}
+
+a,
+button,
+input,
+select { touch-action: manipulation; }
+
+/* Skip navigation: visible only when focused with the keyboard */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  inset-inline-start: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--solid);
+  color: var(--ink-dark);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 560;
+  line-height: 1.7;
+  text-decoration: none;
+  box-shadow: 0 12px 30px rgb(var(--rgb-black) / 45%);
+  transform: translateY(calc(-100% - 24px));
+  transition: transform .16s ease;
+}
+.skip-link:focus-visible {
+  transform: none;
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+:where(main):focus { outline: none; }
+
+/* Visually hidden, still available to assistive tech */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

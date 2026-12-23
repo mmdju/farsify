@@ -1,0 +1,13 @@
+/* Global stylesheet entry. Import order: fonts → tokens/base → buttons → header
+   → hero → sections → arc → overview → pricing → footer. */
+
+@import './styles/fonts.css';
+@import './styles/tokens.css';
+@import './styles/buttons.css';
+@import './components/layout/Header.css';
+@import './components/hero/Hero.css';
+@import './styles/sections-shared.css';
+@import './components/arc/ArcGallery.css';
+@import './components/sections/FieldOverview.css';
+@import './components/sections/PricingSection.css';
+@import './components/layout/Footer.css';
