@@ -9,7 +9,7 @@
 Every one is a source file you copy into your project and own from then on — plus a CSS file when the component needs one.
 No package of our own to install, no build step, no link back to this site.
 
-The repository also ships four complete Persian websites under [`sites/`](sites/README.md), licensed under MIT with Attribution.
+The repository also ships five complete Persian websites under [`sites/`](sites/README.md), licensed under MIT with Attribution.
 
 [![License](https://img.shields.io/badge/license-FCL%201.0-0b0b0b?style=flat-square)](LICENSE.md)
 [![Components](https://img.shields.io/badge/components-94-0b0b0b?style=flat-square)](components/README.md)
@@ -91,11 +91,12 @@ npx shadcn@latest add @farsify/magnet
 
 ## Premade sites
 
-Four complete Persian, RTL websites live under [`sites/`](sites/README.md): a personal
-site and blog, a product engineer's site, a minimal portfolio and a single-page
-landing page, built with Next.js or Vite and React 19. Each folder is a standalone app
-with its own README, package file and license; it is not a shadcn component and does
-not install through the registry. The same archives are available from
+Five complete Persian, RTL websites live under [`sites/`](sites/README.md): a personal
+site and blog, a product engineer's site, a minimal portfolio, a single-page landing
+page and a product designer's portfolio with three long case studies, built with
+Next.js or Vite and React. Each folder is a standalone app with its own README, package
+file and license; it is not a shadcn component and does not install through the
+registry. The same archives are available from
 [farsifyui.ir/market](https://farsifyui.ir/market).
 
 Premade sites use **MIT with Attribution**, separate from the components' FCL v1.0.

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-default-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="author" content="پویا رادفر" />
+    <meta name="theme-color" content="#16141d" />
+    <meta
+      name="description"
+      content="پویا رادفر، طراح محصول و سیستم‌های دیجیتال. نمونه‌کارهایی از طراحی محصول، سیستم طراحی و هویت بصری برای تیم‌های نرم‌افزاری."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/persian-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/persian-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/persian-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/persian-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/persian-800.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- Social scrapers need absolute URLs. Replace https://radfar-site.pages.dev with your own domain when deploying. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="پویا رادفر" />
+    <meta property="og:locale" content="fa_IR" />
+    <meta property="og:url" content="https://radfar-site.pages.dev/" />
+    <meta property="og:title" content="پویا رادفر — طراح محصول و سیستم‌های دیجیتال" />
+    <meta
+      property="og:description"
+      content="پویا رادفر، طراح محصول و سیستم‌های دیجیتال. نمونه‌کارهایی از طراحی محصول، سیستم طراحی و هویت بصری برای تیم‌های نرم‌افزاری."
+    />
+    <meta property="og:image" content="https://radfar-site.pages.dev/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:alt" content="پویا رادفر — طراح محصول و سیستم‌های دیجیتال" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="پویا رادفر — طراح محصول و سیستم‌های دیجیتال" />
+    <meta name="twitter:description" content="پویا رادفر، طراح محصول و سیستم‌های دیجیتال. نمونه‌کارهایی از طراحی محصول، سیستم طراحی و هویت بصری برای تیم‌های نرم‌افزاری." />
+    <meta name="twitter:image" content="https://radfar-site.pages.dev/og.jpg" />
+    <meta name="twitter:image:alt" content="پویا رادفر — طراح محصول و سیستم‌های دیجیتال" />
+
+    <title>پویا رادفر — طراح محصول و سیستم‌های دیجیتال</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "پویا رادفر",
+        "jobTitle": "طراح محصول و سیستم‌های دیجیتال",
+        "description": "طراح محصول و سیستم‌های دیجیتال با تمرکز بر محصولات نرم‌افزاری، ابزارهای توسعه‌دهنده و سیستم‌های طراحی.",
+        "knowsAbout": ["طراحی محصول", "سیستم طراحی", "معماری اطلاعات", "طراحی تعامل", "طراحی رابط کاربری"],
+        "address": { "@type": "PostalAddress", "addressLocality": "تهران", "addressCountry": "IR" }
+      }
+    </script>
+    <script>
+      // Applied before paint to avoid a theme flash. A ?theme=light|dark query wins once;
+      // otherwise the stored preference (or the dark default) is used.
+      (() => {
+        const root = document.documentElement;
+        const fromQuery = new URLSearchParams(location.search).get('theme');
+        let stored = null;
+        try {
+          stored = localStorage.getItem('radfar-theme');
+        } catch {}
+        const fallback = root.dataset.defaultTheme === 'light' ? 'light' : 'dark';
+        const theme =
+          fromQuery === 'light' || fromQuery === 'dark' ? fromQuery : stored === 'light' || stored === 'dark' ? stored : fallback;
+        root.dataset.theme = theme;
+        // Keep the browser UI colour in sync with the theme (matches --bg in tokens.css).
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) themeColor.setAttribute('content', theme === 'light' ? '#fbfafc' : '#16141d');
+
+        // Arm the scroll-reveal hidden state only while JS is running.
+        root.classList.add('reveal-ready');
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        window.scrollTo(0, 0);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

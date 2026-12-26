@@ -1,0 +1,241 @@
+/*
+ * Design tokens — the only place where colour values are defined.
+ * Components and section styles consume these custom properties exclusively.
+ */
+
+:root {
+  /* Native UI (scrollbars, form controls) follows the active theme */
+  color-scheme: dark;
+
+  /* Typography */
+  --font-family-body: 'Persian', Tahoma, system-ui, sans-serif;
+  --font-family-display: 'Persian', Tahoma, system-ui, sans-serif;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extra: 800;
+
+  --text-xs-font-size: 12px;
+  --text-xs-line-height: 20px;
+  --text-sm-font-size: 14px;
+  --text-sm-line-height: 24px;
+  --text-md-font-size: 16px;
+  --text-md-line-height: 28px;
+  --text-lg-font-size: 18px;
+  --text-lg-line-height: 32px;
+  --text-xl-font-size: 24px;
+  --text-xl-line-height: 38px;
+  --text-3xl-font-size: 48px;
+  --text-3xl-line-height: 62px;
+  --text-5xl-font-size: 86px;
+  --text-5xl-line-height: 104px;
+
+  /* Spacing & grid */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-12: 96px;
+  --grid-col: 64px;
+  --grid-gutter: 32px;
+  --grid-cols: 12;
+  --grid-width: 1120px;
+  --grid-padding: 32px;
+  --nav-pill-width: calc(var(--grid-col) * 6 + var(--grid-gutter) * 7);
+  --cs-hero-offset: 232px;
+
+  /* Raw neutral scale (dark surfaces) */
+  --neutral-25: #f9f0fc;
+  --neutral-50: #ded6e4;
+  --neutral-100: #c4bccb;
+  --neutral-200: #a9a4b2;
+  --neutral-300: #9a95a5;
+  --neutral-400: #787382;
+  --neutral-500: #605d6b;
+  --neutral-600: #4a4854;
+  --neutral-650: #403e4a;
+  --neutral-700: #373540;
+  --neutral-750: #2e2c37;
+  --neutral-800: #25242e;
+  --neutral-850: #1c1b25;
+  --neutral-900: #16141d;
+  --neutral-950: #07060e;
+
+  /* Raw neutral scale (light surfaces) */
+  --neutral-light-25: #ffffff;
+  --neutral-light-50: #fbfafc;
+  --neutral-light-100: #f5f3f8;
+  --neutral-light-200: #ebe8f0;
+  --neutral-light-300: #ded9e6;
+  --neutral-light-400: #c4bdd0;
+  --neutral-light-500: #9a93a8;
+  --neutral-light-600: #6b6576;
+  --neutral-light-700: #534d5d;
+  --neutral-light-800: #3b3645;
+  --neutral-light-850: #2c2834;
+  --neutral-light-900: #16141d;
+  --neutral-light-950: #07060e;
+
+  /* Raw lime accent scale */
+  --lime-50: #d8fec4;
+  --lime-100: #bff89e;
+  --lime-200: #a3f072;
+  --lime-300: #8cd55b;
+  --lime-400: #74bb43;
+  --lime-500: #5ea12a;
+  --lime-600: #4f8a24;
+  --lime-800: #3d4f1d;
+  --lime-900: #28320d;
+
+  /* Fictional project brand colours (used by logos and artwork panels) */
+  --brand-sepidar-coral: #ff6b8a;
+  --brand-sepidar-cream: #fff4e4;
+  --brand-sepidar-ink: #15131c;
+  --brand-sepidar-yellow: #ffd34e;
+  --brand-jam-coral: #ff7a59;
+  --brand-jam-amber: #ffc24b;
+  --brand-jam-teal: #2ec4b6;
+  --brand-jam-violet: #7b61ff;
+  --brand-jam-ink: #16141d;
+  --brand-aram-sun: #f3d37a;
+  --brand-aram-mint: #8fe0c3;
+  --brand-aram-deep: #163b3d;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-sm:
+    0 0 0.289px 0.578px rgba(0, 0, 0, 0.1), 0 1px 1px 1px rgba(0, 0, 0, 0.15), 0 0.5px 3px 0 rgba(0, 0, 0, 0.1),
+    0 1px 2px 0 rgba(0, 0, 0, 0.2), 0 1px 1px 0 rgba(17, 17, 17, 0.08);
+  --shadow-lg:
+    0 2px 1px 0 rgba(22, 20, 29, 0.24), 0 54px 22px 0 rgba(22, 20, 29, 0.04), 0 31px 18px 0 rgba(22, 20, 29, 0.12),
+    0 14px 14px 0 rgba(22, 20, 29, 0.2), 0 3px 7px 0 rgba(22, 20, 29, 0.24);
+
+  /* Semantic colours — dark theme (default) */
+  --fg-strong: var(--neutral-25);
+  --fg: var(--neutral-50);
+  --fg-muted: var(--neutral-200);
+  --fg-subtle: var(--neutral-300);
+  --bg: var(--neutral-900);
+  --bg-raised: var(--neutral-850);
+  --bg-hover: var(--neutral-800);
+  --bg-pressed: var(--neutral-750);
+  --bg-subtle: var(--neutral-800);
+  --border-strong: var(--neutral-700);
+  --border: var(--neutral-800);
+  --border-subtle: var(--neutral-850);
+  --border-active: #6b6675;
+  --accent: var(--lime-200);
+  --accent-rgb: 163, 240, 114;
+  --focus-ring: var(--lime-200);
+  --selection-bg: var(--lime-200);
+  --selection-fg: var(--lime-800);
+
+  /* Buttons */
+  --action-primary-bg: var(--neutral-25);
+  --action-primary-bg-hover: var(--neutral-50);
+  --action-primary-bg-pressed: var(--neutral-100);
+  --action-primary-fg: var(--neutral-950);
+  --action-secondary-bg: var(--neutral-750);
+  --action-secondary-bg-hover: var(--neutral-700);
+  --action-secondary-bg-pressed: var(--neutral-650);
+  --action-secondary-border: var(--neutral-600);
+  --btn-primary-fill-from: var(--action-primary-bg);
+  --btn-primary-fill-to: var(--action-primary-bg);
+  --btn-primary-fill-from-hover: var(--action-primary-bg-hover);
+  --btn-primary-fill-to-hover: var(--action-primary-bg-hover);
+  --btn-primary-fill-from-active: var(--action-primary-bg-pressed);
+  --btn-primary-fill-to-active: var(--action-primary-bg-pressed);
+  --btn-primary-stroke-from: var(--neutral-25);
+  --btn-primary-stroke-to: var(--neutral-100);
+  --btn-primary-shadow: var(--shadow-sm), inset 0 -1px #ffffff;
+  --btn-primary-focus-shadow: var(--btn-primary-shadow);
+  --btn-primary-text-shadow: none;
+
+  /* Decorative layers */
+  --color-line-grid: var(--border);
+  --glow-color-rgb: 225, 205, 255;
+  --star-color: #ffffff;
+  --particle-base-rgb: 255, 255, 255;
+  --particle-accent-rgb: 163, 240, 114;
+  --mask-ink: #000000;
+  --mask-clear: transparent;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --grid-cols: 8;
+    --grid-width: 736px;
+    --grid-padding: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --grid-cols: 4;
+    --grid-width: 100%;
+    --grid-padding: 24px;
+    --cs-hero-offset: 200px;
+    --text-5xl-font-size: 62px;
+    --text-5xl-line-height: 78px;
+    --text-3xl-font-size: 38px;
+    --text-3xl-line-height: 52px;
+  }
+}
+
+/* Semantic colours — light theme */
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --fg-strong: var(--neutral-light-850);
+  --fg: var(--neutral-light-800);
+  --fg-muted: var(--neutral-light-700);
+  --fg-subtle: var(--neutral-light-600);
+  --bg: var(--neutral-light-50);
+  --bg-raised: var(--neutral-light-25);
+  --bg-hover: var(--neutral-light-100);
+  --bg-pressed: var(--neutral-light-200);
+  --bg-subtle: var(--neutral-light-200);
+  --border-strong: var(--neutral-light-500);
+  --border: var(--neutral-light-200);
+  --border-subtle: var(--neutral-light-100);
+  --border-active: var(--neutral-light-500);
+  --accent: var(--lime-500);
+  --accent-rgb: 94, 161, 42;
+  --focus-ring: var(--lime-500);
+  --selection-bg: var(--lime-200);
+  --selection-fg: var(--lime-900);
+
+  --action-primary-bg: var(--neutral-light-900);
+  --action-primary-bg-hover: var(--neutral-light-850);
+  --action-primary-bg-pressed: var(--neutral-light-800);
+  --action-primary-fg: var(--neutral-light-25);
+  --action-secondary-bg: var(--neutral-light-25);
+  --action-secondary-bg-hover: var(--neutral-light-100);
+  --action-secondary-bg-pressed: var(--neutral-light-300);
+  --action-secondary-border: var(--neutral-light-400);
+  --btn-primary-fill-from: var(--neutral-light-800);
+  --btn-primary-fill-to: var(--neutral-light-800);
+  --btn-primary-fill-from-hover: var(--neutral-light-850);
+  --btn-primary-fill-to-hover: var(--neutral-light-850);
+  --btn-primary-fill-from-active: var(--neutral-light-900);
+  --btn-primary-fill-to-active: var(--neutral-light-900);
+  --btn-primary-stroke-from: var(--neutral-light-850);
+  --btn-primary-stroke-to: var(--neutral-light-850);
+  --shadow-xs: 0 1px 2px rgba(43, 50, 88, 0.06);
+  --shadow-sm: 0 1px 2px rgba(67, 51, 73, 0.06), 0 2px 6px rgba(67, 51, 73, 0.05);
+  --shadow-lg: 0 1px 2px rgba(43, 50, 88, 0.05), 0 8px 24px rgba(43, 50, 88, 0.09);
+  --btn-primary-shadow: 0 1px 2px rgba(22, 20, 29, 0.1), 0 4px 10px rgba(22, 20, 29, 0.08);
+  --btn-primary-focus-shadow:
+    0 1px 2px rgba(22, 20, 29, 0.1), 0 4px 10px rgba(22, 20, 29, 0.08), inset 0 0 0 2px #ffffff;
+
+  --glow-color-rgb: 150, 116, 224;
+  --star-color: #2a2636;
+  --particle-base-rgb: 92, 76, 130;
+  --particle-accent-rgb: 94, 161, 42;
+  --color-line-grid: var(--border);
+}

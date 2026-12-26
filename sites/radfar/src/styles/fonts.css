@@ -1,0 +1,39 @@
+/*
+ * Self-hosted Persian typeface, weights 400–800, served from /public/fonts as woff2.
+ * No external font service or CDN is contacted at runtime.
+ */
+@font-face {
+  font-family: 'Persian';
+  src: url('/fonts/persian-400.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Persian';
+  src: url('/fonts/persian-500.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Persian';
+  src: url('/fonts/persian-600.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Persian';
+  src: url('/fonts/persian-700.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Persian';
+  src: url('/fonts/persian-800.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+}
