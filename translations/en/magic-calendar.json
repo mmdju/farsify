@@ -1,0 +1,22 @@
+{
+  "description": "A Jalali (Shamsi) month calendar whose marked days come alive: picking a Persian occasion turns the card into a themed scene and plays a small canvas celebration with optional sound, and birthdays or extra moments bring eighteen effects along.",
+  "interactionType": "Click / Keyboard",
+  "interactionNotes": "Clicking a marked day celebrates it: the card crossfades into that occasion's scene, a canvas effect plays from the chosen date, and the panel below names the occasion with its icon. Clicking a plain day clears the effect with a soft tick. When a day holds more than one occasion, the count appears beside the title and the repeat button cycles through them; otherwise it replays the current one. The month arrows slide the grid, blurring in the direction of travel, and an Today button returns to the current Shamsi date when you have moved away. Every day is a button: arrow keys move one day or one week (left is the next day in RTL), Enter or Space selects, and Escape stops the effect. A roving tabindex keeps one cell in the tab order, focus rings stay visible on every control, and the panel and live region announce the selected occasion. With `prefers-reduced-motion` the scenes remain, each effect is frozen on a still frame and slides become simple fades.",
+  "props": {
+    "birthday": "A birthday to celebrate with balloons, given in the Shamsi calendar; `month` is 1 to 12 and `day` must exist in that month. The optional `name` becomes part of the occasion title.",
+    "moments": "Extra occasions to celebrate on top of the built-in ones. Each entry takes a Shamsi `month` (1 to 12), `day`, an optional `year`, a `title`, an `effect` name and an optional `color`; omit `year` to repeat it every year.",
+    "sound": "Play soft synthesised sounds for celebrations and interactions. Browsers keep audio silent until the first click or key press on the page.",
+    "volume": "Loudness of the sound, from 0 to 1.",
+    "autoplay": "When the card is in view, take a slow tour through the year's occasions; any click or key press stops it.",
+    "className": "Extra class for the outer card."
+  },
+  "tips": [
+    "Months, weekdays and numbers are shown in Persian with the week starting on Saturday; `birthday` and `moments` use Shamsi months (1 to 12) and days, not Gregorian ones.",
+    "Lunar occasions (the start of Ramadan, Eid al-Fitr, Eid al-Adha, Eid al-Ghadir, Mab'ath, Mid-Sha'ban and Father's Day) are tabled for the Shamsi years 1404 to 1408 (2025–2029). Outside that range add them with `moments`, because lunar dates move every year and can shift by a day with the moon sighting.",
+    "Every effect has a matching scene by default — `snow`, `fireworks`, `confetti`, `hearts`, `bats`, `lights`, `colours`, `petals`, `balloons`, `prank`, `lanterns`, `crescent`, `candles`, `kites`, `eggs`, `bonfire`, `splash` and `glitter` — so a custom moment picks its backdrop from its `effect` name.",
+    "With `prefers-reduced-motion` the scene stays, each effect is drawn once as a still frame and the animations become fades; the celebration still reads from the color, icon and title.",
+    "Sound stays silent until the first pointer or key gesture, so `autoplay` only makes noise once someone uses the page; set `sound={false}` or lower `volume` for busy pages.",
+    "The canvas loop stops when the card leaves the viewport or the tab is hidden; the calendar shows the current Shamsi date on first render and follows the device's local time zone."
+  ],
+  "defaults": {}
+}
