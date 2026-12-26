@@ -1,0 +1,76 @@
+{
+  "slug": "jalali-desk",
+  "name": "Jalali Desk Calendar",
+  "category": "fields-pickers",
+  "dependencies": [],
+  "description": "A Persian desk calendar with curling pages, a Saturday-first month picker and a seasonal ink landscape drawn in Canvas.",
+  "interactionType": "Drag / Click / Keyboard",
+  "interactionNotes": "Drag up for tomorrow or down for yesterday. A short pull returns to the current date. Open the month heading to browse without committing. Select a day to confirm or press Escape to cancel. The arrow buttons provide a tap alternative to dragging.",
+  "props": [
+    {
+      "name": "value",
+      "type": "string",
+      "description": "Controlled date as a Gregorian YYYY-MM-DD string. Update it from onChange."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "description": "Initial uncontrolled date in the same format. Omit it to start on today."
+    },
+    {
+      "name": "onChange",
+      "type": "(date: string) => void",
+      "description": "Receives a Gregorian YYYY-MM-DD string when the user chooses a different day."
+    },
+    {
+      "name": "timeZone",
+      "type": "string",
+      "defaultValue": "Asia/Tehran",
+      "description": "IANA time zone used to determine today. Explicit dates keep their calendar day."
+    },
+    {
+      "name": "showGregorian",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Show the Gregorian equivalent below the selected Persian date."
+    },
+    {
+      "name": "animateLandscape",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Animate the ink landscape and seasonal transitions. Page turns remain interactive."
+    },
+    {
+      "name": "showSoundToggle",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Show the sound control when Web Audio is available. Sound starts muted."
+    },
+    {
+      "name": "showHint",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Show the short Persian interaction hint below the calendar."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Additional classes for the outer element."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "defaultValue": "Persian calendar",
+      "description": "Accessible group name. The built-in label is in Persian."
+    }
+  ],
+  "tips": [
+    "Keep date strings in Gregorian YYYY-MM-DD format even though the visible calendar is Persian.",
+    "Use a host font with Persian digits. The artwork and sound are generated locally.",
+    "Reduced motion disables page curls, tilt and weather effects. The month picker remains available."
+  ],
+  "hasCss": true,
+  "assets": [],
+  "lines": 1694,
+  "version": 1
+}
